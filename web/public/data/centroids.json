@@ -1,0 +1,602 @@
+{
+  "cortex_glass": {
+    "id": "cortex_glass",
+    "name": "Casca Cortical",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -29.81,
+      "y": -23.96,
+      "z": 6.69
+    },
+    "right": {
+      "x": 29.81,
+      "y": -23.96,
+      "z": 6.69
+    },
+    "center": {
+      "x": 0.0,
+      "y": -23.96,
+      "z": 6.69
+    }
+  },
+  "brainstem_ref": {
+    "id": "brainstem_ref",
+    "name": "Tronco Encefálico",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -6.35,
+      "y": -31.41,
+      "z": -36.28
+    },
+    "right": {
+      "x": 6.35,
+      "y": -31.41,
+      "z": -36.28
+    },
+    "center": {
+      "x": 0.0,
+      "y": -31.41,
+      "z": -36.28
+    }
+  },
+  "dlpfc": {
+    "id": "dlpfc",
+    "name": "Córtex Pré-Frontal Dorsolateral",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -37.93,
+      "y": 31.24,
+      "z": 29.01
+    },
+    "right": {
+      "x": 37.93,
+      "y": 31.24,
+      "z": 29.01
+    },
+    "center": {
+      "x": -0.0,
+      "y": 31.24,
+      "z": 29.01
+    }
+  },
+  "vmpfc": {
+    "id": "vmpfc",
+    "name": "Córtex Pré-Frontal Ventromedial (vmPFC)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -5.41,
+      "y": 37.81,
+      "z": -18.05
+    },
+    "right": {
+      "x": 5.41,
+      "y": 37.81,
+      "z": -18.05
+    },
+    "center": {
+      "x": 0.0,
+      "y": 37.81,
+      "z": -18.05
+    }
+  },
+  "ofc": {
+    "id": "ofc",
+    "name": "Córtex Orbitofrontal Lateral (OFC)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -22.61,
+      "y": 35.99,
+      "z": -19.15
+    },
+    "right": {
+      "x": 22.61,
+      "y": 35.99,
+      "z": -19.15
+    },
+    "center": {
+      "x": 0.0,
+      "y": 35.99,
+      "z": -19.15
+    }
+  },
+  "acc": {
+    "id": "acc",
+    "name": "Córtex Cingulado Anterior",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -5.32,
+      "y": 28.64,
+      "z": 14.66
+    },
+    "right": {
+      "x": 5.32,
+      "y": 28.64,
+      "z": 14.66
+    },
+    "center": {
+      "x": 0.0,
+      "y": 28.64,
+      "z": 14.66
+    }
+  },
+  "motor_sma": {
+    "id": "motor_sma",
+    "name": "Córtex Motor e Área Motora Suplementar",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -33.0,
+      "y": -12.65,
+      "z": 46.73
+    },
+    "right": {
+      "x": 33.0,
+      "y": -12.65,
+      "z": 46.73
+    },
+    "center": {
+      "x": 0.0,
+      "y": -12.65,
+      "z": 46.73
+    }
+  },
+  "insula": {
+    "id": "insula",
+    "name": "Ínsula",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -37.14,
+      "y": 1.77,
+      "z": 0.43
+    },
+    "right": {
+      "x": 37.14,
+      "y": 1.77,
+      "z": 0.43
+    },
+    "center": {
+      "x": -0.0,
+      "y": 1.77,
+      "z": 0.43
+    }
+  },
+  "hippocampus": {
+    "id": "hippocampus",
+    "name": "Hipocampo",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -25.89,
+      "y": -22.49,
+      "z": -14.48
+    },
+    "right": {
+      "x": 25.89,
+      "y": -22.49,
+      "z": -14.48
+    },
+    "center": {
+      "x": 0.0,
+      "y": -22.49,
+      "z": -14.48
+    }
+  },
+  "amygdala": {
+    "id": "amygdala",
+    "name": "Amígdala",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -23.39,
+      "y": -4.42,
+      "z": -20.67
+    },
+    "right": {
+      "x": 23.39,
+      "y": -4.42,
+      "z": -20.67
+    },
+    "center": {
+      "x": 0.0,
+      "y": -4.42,
+      "z": -20.67
+    }
+  },
+  "thalamus": {
+    "id": "thalamus",
+    "name": "Tálamo",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -11.74,
+      "y": -18.1,
+      "z": 6.77
+    },
+    "right": {
+      "x": 11.74,
+      "y": -18.1,
+      "z": 6.77
+    },
+    "center": {
+      "x": -0.0,
+      "y": -18.1,
+      "z": 6.77
+    }
+  },
+  "lateral_ventricles": {
+    "id": "lateral_ventricles",
+    "name": "Ventrículos Laterais",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -16.32,
+      "y": -17.72,
+      "z": 11.21
+    },
+    "right": {
+      "x": 16.32,
+      "y": -17.72,
+      "z": 11.21
+    },
+    "center": {
+      "x": 0.0,
+      "y": -17.72,
+      "z": 11.21
+    }
+  },
+  "third_ventricle": {
+    "id": "third_ventricle",
+    "name": "Terceiro Ventrículo",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -1.03,
+      "y": -12.82,
+      "z": -0.52
+    },
+    "right": {
+      "x": 1.03,
+      "y": -12.82,
+      "z": -0.52
+    },
+    "center": {
+      "x": 0.0,
+      "y": -12.82,
+      "z": -0.52
+    }
+  },
+  "fourth_ventricle": {
+    "id": "fourth_ventricle",
+    "name": "Quarto Ventrículo e Aqueduto",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -2.91,
+      "y": -44.22,
+      "z": -31.2
+    },
+    "right": {
+      "x": 2.91,
+      "y": -44.22,
+      "z": -31.2
+    },
+    "center": {
+      "x": 0.0,
+      "y": -44.22,
+      "z": -31.2
+    }
+  },
+  "caudate": {
+    "id": "caudate",
+    "name": "Núcleo Caudado",
+    "atlas": "CIT168",
+    "left": {
+      "x": -14.55,
+      "y": 7.52,
+      "z": 8.65
+    },
+    "right": {
+      "x": 14.13,
+      "y": 9.16,
+      "z": 9.14
+    },
+    "center": {
+      "x": -0.21,
+      "y": 8.34,
+      "z": 8.89
+    }
+  },
+  "putamen": {
+    "id": "putamen",
+    "name": "Putâmen",
+    "atlas": "CIT168",
+    "left": {
+      "x": -25.96,
+      "y": 0.98,
+      "z": 0.43
+    },
+    "right": {
+      "x": 25.59,
+      "y": 2.47,
+      "z": 0.17
+    },
+    "center": {
+      "x": -0.19,
+      "y": 1.73,
+      "z": 0.3
+    }
+  },
+  "accumbens": {
+    "id": "accumbens",
+    "name": "Núcleo Accumbens",
+    "atlas": "CIT168",
+    "left": {
+      "x": -10.17,
+      "y": 8.3,
+      "z": -10.18
+    },
+    "right": {
+      "x": 9.52,
+      "y": 9.15,
+      "z": -9.83
+    },
+    "center": {
+      "x": -0.33,
+      "y": 8.72,
+      "z": -10.01
+    }
+  },
+  "gpe": {
+    "id": "gpe",
+    "name": "Globo Pálido Externo",
+    "atlas": "CIT168",
+    "left": {
+      "x": -19.36,
+      "y": -1.33,
+      "z": -0.41
+    },
+    "right": {
+      "x": 19.15,
+      "y": -0.12,
+      "z": -0.41
+    },
+    "center": {
+      "x": -0.11,
+      "y": -0.72,
+      "z": -0.41
+    }
+  },
+  "gpi": {
+    "id": "gpi",
+    "name": "Globo Pálido Interno",
+    "atlas": "CIT168",
+    "left": {
+      "x": -17.5,
+      "y": -5.15,
+      "z": -4.51
+    },
+    "right": {
+      "x": 17.12,
+      "y": -4.03,
+      "z": -4.49
+    },
+    "center": {
+      "x": -0.19,
+      "y": -4.59,
+      "z": -4.5
+    }
+  },
+  "vep": {
+    "id": "vep",
+    "name": "Pálido Ventral",
+    "atlas": "CIT168",
+    "left": {
+      "x": -12.1,
+      "y": 2.95,
+      "z": -9.16
+    },
+    "right": {
+      "x": 11.68,
+      "y": 4.12,
+      "z": -8.71
+    },
+    "center": {
+      "x": -0.21,
+      "y": 3.54,
+      "z": -8.93
+    }
+  },
+  "stn": {
+    "id": "stn",
+    "name": "Núcleo Subtalâmico",
+    "atlas": "CIT168",
+    "left": {
+      "x": -11.13,
+      "y": -12.82,
+      "z": -7.67
+    },
+    "right": {
+      "x": 10.75,
+      "y": -12.0,
+      "z": -7.81
+    },
+    "center": {
+      "x": -0.19,
+      "y": -12.41,
+      "z": -7.74
+    }
+  },
+  "snc": {
+    "id": "snc",
+    "name": "Substância Negra pars compacta",
+    "atlas": "CIT168",
+    "left": {
+      "x": -8.55,
+      "y": -19.3,
+      "z": -14.07
+    },
+    "right": {
+      "x": 8.33,
+      "y": -18.89,
+      "z": -13.99
+    },
+    "center": {
+      "x": -0.11,
+      "y": -19.09,
+      "z": -14.03
+    }
+  },
+  "snr": {
+    "id": "snr",
+    "name": "Substância Negra pars reticulata",
+    "atlas": "CIT168",
+    "left": {
+      "x": -10.17,
+      "y": -16.55,
+      "z": -13.51
+    },
+    "right": {
+      "x": 10.0,
+      "y": -16.08,
+      "z": -13.46
+    },
+    "center": {
+      "x": -0.09,
+      "y": -16.31,
+      "z": -13.48
+    }
+  },
+  "vta": {
+    "id": "vta",
+    "name": "Área Tegmentar Ventral",
+    "atlas": "CIT168",
+    "left": {
+      "x": -6.54,
+      "y": -18.74,
+      "z": -13.37
+    },
+    "right": {
+      "x": 6.21,
+      "y": -18.45,
+      "z": -13.5
+    },
+    "center": {
+      "x": -0.16,
+      "y": -18.6,
+      "z": -13.44
+    }
+  },
+  "exa": {
+    "id": "exa",
+    "name": "Amígdala Estendida",
+    "atlas": "CIT168",
+    "left": {
+      "x": -7.05,
+      "y": 2.98,
+      "z": -0.79
+    },
+    "right": {
+      "x": 6.65,
+      "y": 3.92,
+      "z": -0.6
+    },
+    "center": {
+      "x": -0.2,
+      "y": 3.45,
+      "z": -0.7
+    }
+  },
+  "hypothalamus": {
+    "id": "hypothalamus",
+    "name": "Hipotálamo",
+    "atlas": "CIT168",
+    "left": {
+      "x": -4.57,
+      "y": -3.37,
+      "z": -10.36
+    },
+    "right": {
+      "x": 4.17,
+      "y": -3.04,
+      "z": -10.15
+    },
+    "center": {
+      "x": -0.2,
+      "y": -3.21,
+      "z": -10.26
+    }
+  },
+  "raphe": {
+    "id": "raphe",
+    "name": "Núcleos da Rafe",
+    "atlas": "HarvardAAN",
+    "left": {
+      "x": -1.13,
+      "y": -33.37,
+      "z": -22.76
+    },
+    "right": {
+      "x": 1.03,
+      "y": -33.26,
+      "z": -19.65
+    },
+    "center": {
+      "x": -0.05,
+      "y": -33.32,
+      "z": -21.21
+    }
+  },
+  "lc": {
+    "id": "lc",
+    "name": "Locus Coeruleus",
+    "atlas": "HarvardAAN",
+    "left": {
+      "x": -5.81,
+      "y": -37.91,
+      "z": -28.34
+    },
+    "right": {
+      "x": 4.85,
+      "y": -37.66,
+      "z": -28.13
+    },
+    "center": {
+      "x": -0.48,
+      "y": -37.78,
+      "z": -28.24
+    }
+  },
+  "pag": {
+    "id": "pag",
+    "name": "Substância Cinzenta Periaquedutal",
+    "atlas": "HarvardAAN",
+    "left": {
+      "x": -1.81,
+      "y": -32.38,
+      "z": -10.19
+    },
+    "right": {
+      "x": 1.68,
+      "y": -32.58,
+      "z": -10.48
+    },
+    "center": {
+      "x": -0.07,
+      "y": -32.48,
+      "z": -10.34
+    }
+  },
+  "pituitary": {
+    "id": "pituitary",
+    "name": "Hipófise",
+    "atlas": "MNI152_2009c",
+    "left": {
+      "x": -1.87,
+      "y": 2.0,
+      "z": -26.5
+    },
+    "right": {
+      "x": 1.87,
+      "y": 2.0,
+      "z": -26.5
+    },
+    "center": {
+      "x": 0.0,
+      "y": 2.0,
+      "z": -26.5
+    }
+  }
+}

@@ -1,0 +1,105 @@
+================================================================================
+GUIA FUTURO (OPÇÃO A): COMO SUBSTITUIR AS IMAGENS DE RM PELA BASE 7T ULTRA-HD
+Dataset: Lüsebrink et al. (2021) — 250 µm (0,25 mm) isotrópico em 7 Tesla
+Fonte oficial: OpenNeuro ds003563 (CC0 / Domínio Público)
+================================================================================
+
+1. VISÃO GERAL E POR QUE A CONVERSÃO É NECESSÁRIA
+--------------------------------------------------------------------------------
+O Atlas Neuroanatômico 3D utiliza estritamente o espaço estereotáxico padrão
+MNI152 ICBM 2009c Asymmetrical (193 x 229 x 193 voxels a 1 mm, ou 385 x 457 x 385
+voxels a 0,5 mm, com origem RAS em [-96, -132, -78] mm).
+
+Já o dataset de 7 Tesla de Lüsebrink et al. (2021) — resolução nativa de 250 µm
+(0,25 mm) — foi adquirido a partir de um único indivíduo ("single-subject native space").
+Se carregado diretamente sem registro espacial, os sulcos, ventrículos e núcleos da
+base (como GPi/GPe, Núcleo Subtalâmico, Substância Negra e Núcleo Accumbens) NÃO
+coincidem com as malhas 3D de CerebrA + CIT168 nem com as vias animadas.
+
+Para usar o cérebro de 7T no futuro mantendo alinhamento milimétrico no site:
+  1) Baixar o volume T1 250 µm (e opcionalmente T2/T2* do mesmo sujeito) do OpenNeuro.
+  2) Registrar de forma não-linear (ANTsPy SyN) o volume nativo sobre o template
+     MNI152NLin2009bAsym 0,5 mm (já usado na Opção B atual).
+  3) Rodar o script `scripts/build_mri_slices.py` apontando para os NIfTIs registrados.
+
+
+2. PASSO 1 — DOWNLOAD DOS DADOS DO OPENNEURO (ds003563)
+--------------------------------------------------------------------------------
+Opção via CLI oficial do OpenNeuro (Node.js) ou via Python (`openneuro-py`):
+
+  pip install openneuro-py
+  python -c "import openneuro; openneuro.download(dataset='ds003563', target_dir='data/raw/lusebrink_7t')"
+
+Alternativamente, baixe manualmente em:
+  https://openneuro.org/datasets/ds003563
+
+Procure dentro de `data/raw/lusebrink_7t/` pelo volume T1w reconstruído de 0,25 mm
+(geralmente em `sub-01/anat/sub-01_acq-250um_T1w.nii.gz` ou arquivo equivalente
+descrito no README do dataset).
+* Nota sobre T2w: o foco principal do ds003563 é T1w ultra-alta resolução (MPRAGE 7T).
+  Caso não haja T2w de 250 µm equivalente no pacote, você pode manter o T2w MNI
+  0,5 mm atual como referência de hipossinal de ferro ou registrar um T2w compatível.
+
+
+3. PASSO 2 — REGISTRO NÃO-LINEAR PARA O ESPAÇO MNI152 2009b/c (ANTsPy)
+--------------------------------------------------------------------------------
+Instale o ANTsPy no ambiente virtual Python (`.venv`) do projeto:
+  .\.venv\Scripts\pip.exe install antspyx
+
+(Observação: em Windows, caso a compilação/wheel de `antspyx` exija WSL2/Linux,
+execute o bloco Python abaixo dentro do WSL2 Ubuntu e salve o arquivo `.nii.gz`
+resultante de volta em `data/raw/lusebrink_7t/`.)
+
+Exemplo de script de registro (`register_7t_to_mni.py`):
+
+```python
+import ants
+
+# 1. Carrega o template alvo 0,5 mm em espaço MNI152 2009b (já baixado em data/raw/mni2009b_05mm/)
+fixed = ants.image_read("data/raw/mni2009b_05mm/tpl-MNI152NLin2009bAsym_res-1_T1w.nii.gz")
+
+# 2. Carrega o volume 7T nativo (250 um)
+moving = ants.image_read("data/raw/lusebrink_7t/sub-01_acq-250um_T1w.nii.gz")
+
+# Opcional (recomendado): extrair máscara cerebral ou aplicar N4BiasFieldCorrection
+# no volume 7T para reduzir heterogeneidade de campo B1 típica de 7 Tesla:
+moving_n4 = ants.n4_bias_field_correction(moving)
+
+# 3. Registro não-linear SyN (Affine + Diffeomorphic)
+reg = ants.registration(
+    fixed=fixed,
+    moving=moving_n4,
+    type_of_transform="SyN",
+    verbose=True,
+)
+
+# 4. Salvar o resultado já alinhado à grade MNI 0,5 mm (385 x 457 x 385)
+ants.image_write(reg["warpedmovout"], "data/raw/lusebrink_7t/7T_T1w_in_MNI05mm.nii.gz")
+print("Concluído! Volume salvo em data/raw/lusebrink_7t/7T_T1w_in_MNI05mm.nii.gz")
+```
+
+Dica de qualidade: como 7T MPRAGE apresenta forte queda de sinal (bias field) nas
+regiões inferiores do lobo temporal/cerebelo, o passo `n4_bias_field_correction`
+antes do `SyN` melhora significativamente o encaixe anatômico e o contraste final.
+
+
+4. PASSO 3 — GERAR OS MOSAICOS WEBP PARA O SITE
+--------------------------------------------------------------------------------
+Depois de gerar `data/raw/lusebrink_7t/7T_T1w_in_MNI05mm.nii.gz`:
+
+1) Abra `scripts/build_mri_slices.py`.
+2) Na função de carregamento da imagem T1w (`t1_path`), substitua o caminho de
+   `tpl-MNI152NLin2009bAsym_res-1_T1w.nii.gz` pelo seu arquivo registrado
+   `data/raw/lusebrink_7t/7T_T1w_in_MNI05mm.nii.gz`.
+   (Se desejar 0,25 mm nativo no web viewer, mantenha atenção ao tamanho total
+   em `web/public/mri/` para não ultrapassar ~10-15 MB no GitHub Pages e ajuste
+   `TILES_PER_SHEET` para que cada folha WebP não exceda 4096 x 4096 px.)
+3) Execute novamente no terminal do projeto:
+     .\.venv\Scripts\python.exe scripts\build_mri_slices.py
+4) Recompile a aplicação web:
+     cd web
+     npm run build
+5) Nunca faça `git add` de arquivos `.nii.gz` em `data/raw/` (mantidos no `.gitignore`).
+   Apenas os mosaicos `.webp` finais e `mri_meta.json` em `web/public/mri/` devem
+   ser versionados para o GitHub Pages.
+================================================================================

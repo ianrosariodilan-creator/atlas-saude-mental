@@ -1,0 +1,539 @@
+{
+  "id": "tag_reels_ep01_synced",
+  "title": "TAG — Neurobiologia, Corte Axial e Farmacologia",
+  "submoduleId": "tag",
+  "fps": 30,
+  "durationSec": 136.05,
+  "audioFile": "./episodes/tag_narration.mp3",
+  "extraPathways": [
+    {
+      "name": "Saliência Interoceptiva (↑)",
+      "nodes": ["amygdala", "insula"],
+      "type": "glutamate_excitatory",
+      "activity": "hyper"
+    },
+    {
+      "name": "Controle Hipocampal Perdido (↓)",
+      "nodes": ["hippocampus", "hypothalamus"],
+      "type": "gaba_inhibitory",
+      "activity": "hypo"
+    },
+    {
+      "name": "Eixo HPA (CRF + AVP)",
+      "nodes": ["amygdala", "hypothalamus", "pituitary"],
+      "type": "hpa_endocrine",
+      "activity": "hyper"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "c1_essencia_clinica",
+      "startSec": 0,
+      "endSec": 23.0,
+      "layout": "3d-clean",
+      "badge": "TAG · ESSÊNCIA CLÍNICA",
+      "badgeTone": "default",
+      "title": "TAG: O Alarme que Não Desliga",
+      "cortexOpacity": 0.36,
+      "labelMode": "all",
+      "visibleStructures": ["amygdala", "vmpfc"],
+      "visiblePathways": ["Freio Frontolímbico (↓)"],
+      "camera": {
+        "fromPos": [-198, 66, -185],
+        "toPos": [-156, 50, -206],
+        "fromTarget": [0, -6, -8],
+        "toTarget": [0, -6, -8],
+        "arcHeight": 7
+      },
+      "subtitles": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.2,
+          "text": "Sabe quando você recebe uma mensagem dizendo *\"precisamos conversar\"*..."
+        },
+        {
+          "startSec": 4.2,
+          "endSec": 7.55,
+          "text": "...e a sua mente já cria **10 catástrofes** de uma vez?"
+        },
+        {
+          "startSec": 7.55,
+          "endSec": 11.0,
+          "text": "No **Transtorno de Ansiedade Generalizada**, o **TAG**,"
+        },
+        {
+          "startSec": 11.0,
+          "endSec": 17.05,
+          "text": "essa expectativa apreensiva dura **6 meses ou mais** pelo **DSM-5-TR**,"
+        },
+        {
+          "startSec": 17.05,
+          "endSec": 19.6,
+          "text": "ou **vários meses** pela **CID-11**,"
+        },
+        {
+          "startSec": 19.6,
+          "endSec": 23.0,
+          "text": "sempre alimentada pela **intolerância à incerteza**."
+        }
+      ]
+    },
+    {
+      "id": "c2_freio_frontolimbico",
+      "startSec": 23.0,
+      "endSec": 34.45,
+      "layout": "3d-clean",
+      "badge": "PASSO 1A · FREIO CORTICAL",
+      "badgeTone": "alert",
+      "title": "Falha do Freio Frontolímbico",
+      "cortexOpacity": 0.34,
+      "labelMode": "all",
+      "visibleStructures": ["vmpfc", "amygdala"],
+      "visiblePathways": ["Freio Frontolímbico (↓)"],
+      "camera": {
+        "fromPos": [-158, 44, -198],
+        "toPos": [-130, 32, -184],
+        "fromTarget": [-4, -4, -14],
+        "toTarget": [-4, -6, -12],
+        "arcHeight": 4
+      },
+      "subtitles": [
+        {
+          "startSec": 23.0,
+          "endSec": 27.7,
+          "text": "Neurobiologicamente, é como um carro descendo a ladeira com o **freio gasto**:"
+        },
+        {
+          "startSec": 27.7,
+          "endSec": 30.35,
+          "text": "o [[color:#0EA5E9|córtex pré-frontal ventromedial]]"
+        },
+        {
+          "startSec": 30.35,
+          "endSec": 34.45,
+          "text": "perde o tônus inibitório de [[color:#8B5CF6|GABA]] e falha em frear a [[color:#F43F5E|amígdala]]."
+        }
+      ]
+    },
+    {
+      "id": "c3_alca_preocupacao",
+      "startSec": 34.45,
+      "endSec": 46.35,
+      "layout": "3d-clean",
+      "badge": "PASSO 1B · RUMINAÇÃO",
+      "badgeTone": "alert",
+      "title": "Alça da Preocupação",
+      "cortexOpacity": 0.34,
+      "labelMode": "all",
+      "visibleStructures": ["dlpfc", "caudate", "thalamus"],
+      "visiblePathways": ["Alça da Preocupação"],
+      "camera": {
+        "fromPos": [-155, 76, -188],
+        "toPos": [-126, 94, -170],
+        "fromTarget": [0, 8, -10],
+        "toTarget": [0, 10, -8],
+        "arcHeight": 5
+      },
+      "subtitles": [
+        {
+          "startSec": 34.45,
+          "endSec": 38.0,
+          "text": "Ao mesmo tempo, o [[color:#38BDF8|córtex pré-frontal dorsolateral]]"
+        },
+        {
+          "startSec": 38.0,
+          "endSec": 42.2,
+          "text": "entra em um [[color:#EF4444|loop glutamatérgico]] com o [[color:#F59E0B|núcleo caudado]] e o [[color:#818CF8|tálamo]],"
+        },
+        {
+          "startSec": 42.2,
+          "endSec": 46.35,
+          "text": "mantendo aquela ruminação do *\"e se der errado?\"* sem fim."
+        }
+      ]
+    },
+    {
+      "id": "c4_amigdala_insula",
+      "startSec": 46.35,
+      "endSec": 57.0,
+      "layout": "3d-clean",
+      "badge": "PASSO 2A · SALIÊNCIA VISCERAL",
+      "badgeTone": "alert",
+      "title": "Amígdala e Ínsula Anterior",
+      "cortexOpacity": 0.34,
+      "labelMode": "all",
+      "visibleStructures": ["amygdala", "insula"],
+      "visiblePathways": ["Saliência Interoceptiva (↑)"],
+      "camera": {
+        "fromPos": [-168, 28, -142],
+        "toPos": [-184, 18, -116],
+        "fromTarget": [-6, -10, 2],
+        "toTarget": [-8, -10, 4],
+        "arcHeight": 4
+      },
+      "subtitles": [
+        {
+          "startSec": 46.35,
+          "endSec": 51.15,
+          "text": "Sem esse freio cortical, a [[color:#F43F5E|amígdala central]] dispara o alarme contínuo"
+        },
+        {
+          "startSec": 51.15,
+          "endSec": 57.0,
+          "text": "e a [[color:#14B8A6|ínsula anterior]] lê qualquer aperto no peito ou tensão muscular como um perigo real."
+        }
+      ]
+    },
+    {
+      "id": "c5_hipocampo_hpa",
+      "startSec": 57.0,
+      "endSec": 71.1,
+      "layout": "3d-clean",
+      "badge": "PASSO 2B · EIXO HPA & SIMPÁTICO",
+      "badgeTone": "alert",
+      "title": "Hipocampo, Eixo HPA e Simpático",
+      "cortexOpacity": 0.32,
+      "labelMode": "all",
+      "showBrainstem": true,
+      "visibleStructures": ["hippocampus", "hypothalamus", "pituitary", "lc"],
+      "visiblePathways": [
+        "Controle Hipocampal Perdido (↓)",
+        "Eixo HPA (CRF + AVP)",
+        "Projeção Noradrenérgica"
+      ],
+      "camera": {
+        "fromPos": [-165, 18, -135],
+        "toPos": [-142, 6, -160],
+        "fromTarget": [0, -16, 12],
+        "toTarget": [0, -18, 12],
+        "arcHeight": 4
+      },
+      "subtitles": [
+        {
+          "startSec": 57.0,
+          "endSec": 63.4,
+          "text": "O [[color:#A855F7|hipocampo]] perde a capacidade de suprimir o [[color:#EC4899|hipotálamo]], que libera **CRF** e **vasopressina** —"
+        },
+        {
+          "startSec": 63.4,
+          "endSec": 66.05,
+          "text": "elevando o **cortisol** pelo [[color:#EC4899|eixo HPA]]"
+        },
+        {
+          "startSec": 66.05,
+          "endSec": 71.1,
+          "text": "e disparando [[color:#10B981|noradrenalina]] a partir do [[color:#10B981|locus coeruleus]] pelo corpo todo."
+        }
+      ]
+    },
+    {
+      "id": "c6_rm_axial_inf_1",
+      "startSec": 71.1,
+      "endSec": 79.55,
+      "layout": "3d-mri",
+      "badge": "NEUROIMAGEM · CORTE AXIAL INFERIOR",
+      "badgeTone": "mri",
+      "title": "Lobo Temporal Medial (Z = -20 → -17 mm)",
+      "cortexOpacity": 0.36,
+      "labelMode": "all",
+      "visibleStructures": ["amygdala", "hippocampus"],
+      "visiblePathways": [],
+      "camera": {
+        "fromPos": [-155, 118, -145],
+        "toPos": [-142, 128, -135],
+        "fromTarget": [0, -16, 8],
+        "toTarget": [0, -15, 8],
+        "arcHeight": 0
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": -20,
+        "toMm": -17,
+        "cutStructures": false,
+        "brightness": 1.12,
+        "contrast": 1.18,
+        "highlightStructures": ["amygdala", "hippocampus"]
+      },
+      "subtitles": [
+        {
+          "startSec": 71.1,
+          "endSec": 74.62,
+          "text": "Na prova de neuroimagem, no **corte axial inferior**,"
+        },
+        {
+          "startSec": 74.62,
+          "endSec": 79.55,
+          "text": "procure a [[color:#F43F5E|amígdala]] ovoide sempre colada logo à frente da cabeça do [[color:#A855F7|hipocampo]];"
+        }
+      ]
+    },
+    {
+      "id": "c7_rm_axial_inf_2",
+      "startSec": 79.55,
+      "endSec": 86.55,
+      "layout": "3d-mri",
+      "badge": "NEUROIMAGEM · CORTE AXIAL INFERIOR",
+      "badgeTone": "mri",
+      "title": "Diencéfalo e 3º Ventrículo (Z = -13 → -10 mm)",
+      "cortexOpacity": 0.36,
+      "labelMode": "all",
+      "visibleStructures": ["hypothalamus", "third_ventricle"],
+      "visiblePathways": [],
+      "camera": {
+        "fromPos": [-142, 128, -135],
+        "toPos": [-130, 142, -125],
+        "fromTarget": [0, -8, 6],
+        "toTarget": [0, -6, 6],
+        "arcHeight": 0
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": -13,
+        "toMm": -10,
+        "cutStructures": false,
+        "brightness": 1.12,
+        "contrast": 1.18,
+        "highlightStructures": ["hypothalamus", "third_ventricle"]
+      },
+      "subtitles": [
+        {
+          "startSec": 79.55,
+          "endSec": 83.0,
+          "text": "e, subindo um pouco, localize o [[color:#EC4899|hipotálamo]]"
+        },
+        {
+          "startSec": 83.0,
+          "endSec": 86.55,
+          "text": "formando as paredes laterais e o assoalho do [[color:#22D3EE|terceiro ventrículo]]."
+        }
+      ]
+    },
+    {
+      "id": "c8a_rm_axial_vmpfc",
+      "startSec": 86.55,
+      "endSec": 93.65,
+      "layout": "3d-mri",
+      "badge": "NEUROIMAGEM · CORTE MÉDIO-SUPERIOR",
+      "badgeTone": "mri",
+      "title": "Polo Frontal Inferior: CPFvm",
+      "cortexOpacity": 0.36,
+      "labelMode": "all",
+      "visibleStructures": ["vmpfc"],
+      "visiblePathways": [],
+      "camera": {
+        "fromPos": [-135, 138, -140],
+        "toPos": [-130, 145, -135],
+        "fromTarget": [0, -14, -22],
+        "toTarget": [0, -14, -22],
+        "arcHeight": 0
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": -18,
+        "toMm": -15,
+        "cutStructures": false,
+        "brightness": 1.12,
+        "contrast": 1.18,
+        "highlightStructures": ["vmpfc"]
+      },
+      "subtitles": [
+        {
+          "startSec": 86.55,
+          "endSec": 88.6,
+          "text": "Já no **corte médio-superior**,"
+        },
+        {
+          "startSec": 88.6,
+          "endSec": 93.65,
+          "text": "veja o [[color:#0EA5E9|CPF ventromedial]] na face medial inferior do polo frontal,"
+        }
+      ]
+    },
+    {
+      "id": "c8b_rm_axial_insula",
+      "startSec": 93.65,
+      "endSec": 98.4,
+      "layout": "3d-mri",
+      "badge": "NEUROIMAGEM · CORTE MÉDIO-SUPERIOR",
+      "badgeTone": "mri",
+      "title": "Fissura de Sylvius: Ínsula Anterior",
+      "cortexOpacity": 0.36,
+      "labelMode": "all",
+      "visibleStructures": ["insula", "putamen", "caudate"],
+      "visiblePathways": [],
+      "camera": {
+        "fromPos": [-132, 152, -132],
+        "toPos": [-128, 160, -126],
+        "fromTarget": [0, 2, -2],
+        "toTarget": [0, 2, -2],
+        "arcHeight": 0
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": -1,
+        "toMm": 2,
+        "cutStructures": false,
+        "brightness": 1.12,
+        "contrast": 1.18,
+        "highlightStructures": ["insula", "putamen", "caudate"]
+      },
+      "subtitles": [
+        {
+          "startSec": 93.65,
+          "endSec": 98.4,
+          "text": "a [[color:#14B8A6|ínsula]] escondida lá no fundo da **fissura de Sylvius** ao lado do estriado,"
+        }
+      ]
+    },
+    {
+      "id": "c8c_rm_axial_dlpfc",
+      "startSec": 98.4,
+      "endSec": 102.3,
+      "layout": "3d-mri",
+      "badge": "NEUROIMAGEM · CORTE MÉDIO-SUPERIOR",
+      "badgeTone": "mri",
+      "title": "Convexidade Frontal Alta: CPFdl",
+      "cortexOpacity": 0.36,
+      "labelMode": "all",
+      "visibleStructures": ["dlpfc"],
+      "visiblePathways": [],
+      "camera": {
+        "fromPos": [-126, 175, -130],
+        "toPos": [-120, 185, -124],
+        "fromTarget": [0, 22, -18],
+        "toTarget": [0, 24, -18],
+        "arcHeight": 0
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": 25,
+        "toMm": 29,
+        "cutStructures": false,
+        "brightness": 1.12,
+        "contrast": 1.18,
+        "highlightStructures": ["dlpfc"]
+      },
+      "subtitles": [
+        {
+          "startSec": 98.4,
+          "endSec": 102.3,
+          "text": "e o [[color:#38BDF8|CPF dorsolateral]] na borda lateral alta."
+        }
+      ]
+    },
+    {
+      "id": "c9_farmaco_1linha",
+      "startSec": 102.3,
+      "endSec": 116.95,
+      "layout": "3d-clean",
+      "badge": "FARMACOLOGIA · 1ª LINHA",
+      "badgeTone": "pharma",
+      "title": "Via Monoaminérgica: ISRS e IRSN",
+      "cortexOpacity": 0.34,
+      "labelMode": "all",
+      "showBrainstem": true,
+      "interventionId": "isrs_irsn_tag",
+      "visibleStructures": ["raphe", "lc", "amygdala", "vmpfc", "dlpfc"],
+      "visiblePathways": [
+        "Projeção Serotoninérgica",
+        "Freio Frontolímbico (↓)",
+        "Projeção Noradrenérgica"
+      ],
+      "camera": {
+        "fromPos": [-174, 48, -166],
+        "toPos": [-144, 32, -184],
+        "fromTarget": [0, -10, -2],
+        "toTarget": [0, -10, -2],
+        "arcHeight": 6
+      },
+      "subtitles": [
+        {
+          "startSec": 102.3,
+          "endSec": 106.6,
+          "text": "Na clínica, como falta [[color:#3B82F6|serotonina]] e sobra [[color:#10B981|noradrenalina]],"
+        },
+        {
+          "startSec": 106.6,
+          "endSec": 110.9,
+          "text": "a primeira linha são os **ISRS** ou **IRSN**,"
+        },
+        {
+          "startSec": 110.9,
+          "endSec": 116.95,
+          "text": "que bloqueiam **SERT** e **NET** para devolver o freio pré-frontal em **4 a 8 semanas**."
+        }
+      ]
+    },
+    {
+      "id": "c10_ponte_bzd",
+      "startSec": 116.95,
+      "endSec": 131.45,
+      "layout": "3d-clean",
+      "badge": "PONTE AGUDA · BENZODIAZEPÍNICOS",
+      "badgeTone": "alert",
+      "title": "Benzodiazepínicos: Ação Rápida e Riscos",
+      "cortexOpacity": 0.34,
+      "labelMode": "all",
+      "interventionId": "bzd_tag",
+      "visibleStructures": ["amygdala", "vmpfc", "dlpfc"],
+      "visiblePathways": ["Freio Frontolímbico (↓)"],
+      "camera": {
+        "fromPos": [-150, 48, -182],
+        "toPos": [-178, 60, -164],
+        "fromTarget": [0, -4, -12],
+        "toTarget": [0, -6, -10],
+        "arcHeight": 5
+      },
+      "subtitles": [
+        {
+          "startSec": 116.95,
+          "endSec": 121.75,
+          "text": "E atenção: os **benzodiazepínicos** agem em minutos via **GABA-A**,"
+        },
+        {
+          "startSec": 121.75,
+          "endSec": 126.3,
+          "text": "mas devem ser usados só como **ponte curta de 2 a 4 semanas**,"
+        },
+        {
+          "startSec": 126.3,
+          "endSec": 131.45,
+          "text": "pelo risco de dependência e prejuízo cognitivo no [[color:#EF4444|CPF dorsolateral]]."
+        }
+      ]
+    },
+    {
+      "id": "c11_alternativas_seguras",
+      "startSec": 131.45,
+      "endSec": 136.05,
+      "layout": "3d-clean",
+      "badge": "ALTERNATIVAS SEGURAS",
+      "badgeTone": "pharma",
+      "title": "Pregabalina e Buspirona",
+      "cortexOpacity": 0.34,
+      "labelMode": "all",
+      "showBrainstem": true,
+      "interventionId": "isrs_irsn_tag",
+      "suppressAlerts": true,
+      "visibleStructures": ["raphe", "amygdala", "insula", "vmpfc"],
+      "visiblePathways": [
+        "Projeção Serotoninérgica",
+        "Freio Frontolímbico (↓)"
+      ],
+      "camera": {
+        "fromPos": [-178, 60, -164],
+        "toPos": [-162, 46, -182],
+        "fromTarget": [0, -8, -4],
+        "toTarget": [0, -8, -4],
+        "arcHeight": 3
+      },
+      "subtitles": [
+        {
+          "startSec": 131.45,
+          "endSec": 136.05,
+          "text": "Como alternativas seguras, temos ainda a **pregabalina** e a **buspirona**."
+        }
+      ]
+    }
+  ]
+}

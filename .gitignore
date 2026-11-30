@@ -1,0 +1,24 @@
+# Volumes médicos brutos (nunca subir para o GitHub)
+data/raw/
+*.nii
+*.nii.gz
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Node / Vite
+node_modules/
+web/node_modules/
+web/dist/
+.DS_Store
+
+# Variáveis de ambiente locais (nunca commitar chaves/segredos locais)
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example

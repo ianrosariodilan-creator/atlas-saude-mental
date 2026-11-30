@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atlas Neuroanatômico 3D — CEP Saúde Mental</title>
+  </head>
+  <body>
+    <div id="auth-screen" class="auth-screen"></div>
+
+    <div id="loading-overlay" class="loading-overlay" hidden>
+      <div class="loading-box">
+        <div class="spinner"></div>
+        <h2>Carregando Atlas Neuroanatômico 3D</h2>
+        <p>Decodificando malhas MNI152 2009c (Draco) e circuitos neurais...</p>
+      </div>
+    </div>
+
+    <div id="app-shell" class="app-shell" hidden>
+      <aside id="sidebar" class="sidebar"></aside>
+
+      <main class="viewport-wrap" id="viewport-wrap">
+        <div id="viewport">
+          <div id="overview-bottom-bar" class="overview-bottom-bar">
+            <button type="button" id="btn-ventricles-only" class="ventricles-toggle-btn">
+              <span class="ventricles-btn-dot"></span>
+              <span id="btn-ventricles-only-label">Ver Apenas Sistema Ventricular</span>
+            </button>
+          </div>
+        </div>
+        <div id="guided-tour-bar" class="guided-tour-bar" hidden></div>
+        <div id="mri-split-pane" class="mri-split-pane" hidden></div>
+        <div id="hover-tooltip" class="hover-tooltip" hidden></div>
+      </main>
+
+      <aside id="inspector" class="inspector"></aside>
+    </div>
+
+    <div id="credits-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="credits-title">
+        <div class="modal-header">
+          <h2 id="credits-title">Créditos & Fontes Neuroanatômicas</h2>
+          <button type="button" id="btn-close-credits" class="mini-btn">Fechar</button>
+        </div>
+        <div class="modal-body">
+          <p>
+            Todas as malhas 3D compartilham o espaço estereotáxico unificado <strong>MNI152 ICBM 2009c</strong>, integrando os seguintes atlas de referência aberta:
+          </p>
+          <div class="source-item">
+            <strong>CerebrA (Manera et al., 2020 — Licença CC0 1.0)</strong><br />
+            <em>Accurate non-linear registration of cortical and subcortical labelling from Mindboggle 101 to the symmetric MNI-ICBM2009c atlas.</em> Utilizado para a casca cortical em vidro, regiões pré-frontais, cíngulo, ínsula, hipocampo, amígdala, tálamo e tronco encefálico.
+          </div>
+          <div class="source-item">
+            <strong>CIT168 Reinforcement Learning Atlas v1.1.0 (Pauli, Nili &amp; Tyszka, 2018 — Licença CC BY 4.0)</strong><br />
+            <em>A high-resolution probabilistic in vivo atlas of human subcortical brain nuclei</em> (projeção <code>MNI152NLin2009cAsym</code>, limiar probabilístico p &gt; 0.25). Utilizado para estriado, pálido, núcleo subtalâmico, substância negra, VTA, amígdala estendida e hipotálamo.
+          </div>
+          <div class="source-item">
+            <strong>Harvard Ascending Arousal Network (AAN) v2.0 (Edlow et al. — Licença CC0 1.0)</strong><br />
+            Projeção <code>MNI152NLin2009cAsym</code> utilizada para os núcleos da rafe, locus coeruleus e substância cinzenta periaquedutal, complementada por âncora estereotáxica da hipófise em MNI152 2009c.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

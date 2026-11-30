@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>Atlas Neuroanatômico 3D — Reels Studio (Minimal)</title>
+  </head>
+  <body>
+    <div id="preview-shell" class="preview-shell">
+      <div id="reel-frame" class="reel-frame mode-3d-clean">
+        <!-- Minimal Progress Bar (Top Safe Zone) -->
+        <div class="reel-progress-track">
+          <div class="reel-progress-fill" id="reel-progress-fill"></div>
+        </div>
+
+        <!-- Clean Header (138px - 245px) -->
+        <header class="reel-header">
+          <div class="scene-kicker" id="scene-badge">TAG · CLÍNICA</div>
+          <h1 class="scene-title" id="scene-title">Carregando Atlas...</h1>
+        </header>
+
+        <!-- Wide 3D Atlas Viewport -->
+        <main class="reel-stage-3d" id="reel-stage-3d">
+          <div id="viewport-3d" class="viewport-3d"></div>
+        </main>
+
+        <!-- Clean Axial MRI Panel (visible only in mode-3d-mri) -->
+        <section id="mri-deck-wrap" class="mri-deck-wrap" hidden>
+          <div id="mri-split-pane" class="mri-split-pane"></div>
+          <div id="mri-structures-bar" class="mri-structures-bar"></div>
+        </section>
+
+        <!-- Single Direct Explanation Box (above Reels bottom dead-zone) -->
+        <section class="reel-subtitle-zone">
+          <div class="subtitle-card">
+            <p class="subtitle-text" id="subtitle-text"></p>
+          </div>
+        </section>
+
+        <!-- Bottom Safe Zone (1640px - 1920px): Kept empty for Instagram Reels UI -->
+        <footer class="reel-safe-bottom" aria-hidden="true"></footer>
+      </div>
+
+      <!-- Interactive Preview Controls (hidden during headless MP4 capture) -->
+      <aside id="preview-controls" class="preview-controls" hidden>
+        <button type="button" id="btn-play-pause" class="ctrl-btn">▶ Play</button>
+        <button type="button" id="btn-restart" class="ctrl-btn">↺ Início</button>
+        <input type="range" id="timeline-scrubber" min="0" max="64" step="0.033" value="0" />
+        <span id="time-readout" class="time-readout">00.0s / 64.0s</span>
+      </aside>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

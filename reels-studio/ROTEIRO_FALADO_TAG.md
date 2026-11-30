@@ -1,0 +1,16 @@
+# Roteiro Falado Sincronizado — Reels TAG (64 segundos)
+
+> **Dica de gravação:** Leia em ritmo conversacional e pausado (~145 palavras em 64s). O vídeo foi montado para que, a cada troca de bloco, apareça **somente** a estrutura e a via que você está apontando na voz.
+
+| Tempo | O que aparece na tela (Deixa Visual) | Fala Sugerida (Narração) |
+| :--- | :--- | :--- |
+| **00:00 – 00:07** | **Cérebro 3D limpo:** apenas `CPFvm`, `Amígdala` e `Freio Frontolímbico` fraco. | *"Sabe quando você recebe uma mensagem 'precisamos conversar' e sua mente já cria dez catástrofes? No **TAG**, essa expectativa apreensiva dura **6 meses ou mais** pelo DSM-5-TR — ou vários meses pela CID-11 — movida por intolerância à incerteza."* |
+| **00:07 – 00:13** | **Zoom anterior:** apenas `CPFvm` azul e `Amígdala` vermelha ligados pelo tracejado roxo. | *"Neurobiologicamente, é como um carro descendo a ladeira com o freio gasto: o **CPF ventromedial** perde tônus inibitório GABA e falha em frear a **Amígdala**."* |
+| **00:13 – 00:19** | **Troca limpa:** apaga Amígdala/CPFvm e acende só `CPFdl`, `Caudado` e `Tálamo` em loop vermelho. | *"Ao mesmo tempo, o **CPF dorsolateral** entra em loop glutamatérgico com **Caudado** e **Tálamo** — alimentando aquela ruminação do 'e se der errado?' sem fim."* |
+| **00:19 – 00:25** | **Zoom temporal/insular:** ficam só `Amígdala` + `Ínsula` ligadas em vermelho. | *"Sem freio, a **Amígdala central** dispara o alarme e a **Ínsula Anterior** lê qualquer aperto no peito ou tensão muscular como perigo real."* |
+| **00:25 – 00:32** | **Eixo profundo + tronco:** `Hipocampo`, `Hipotálamo`, `Hipófise` e `Locus Coeruleus` acesos. | *"O **Hipocampo** perde a supressão sobre o **Hipotálamo**, que libera CRF e AVP — subindo o **Cortisol** no eixo HPA e disparando **Noradrenalina** do Locus Coeruleus pelo corpo todo."* |
+| **00:32 – 00:38** | **RM Axial Inferior (`Z = -20 → -17 mm`):** só `Amígdala` e `Hipocampo`. | *"Na prova de neuroimagem, no **corte axial inferior**, ache a **Amígdala** ovoide sempre colada logo à frente da cabeça do **Hipocampo**."* |
+| **00:38 – 00:43** | **RM Axial (`Z = -13 → -10 mm`):** só `Hipotálamo` e `3º Ventrículo`. | *"Subindo um pouco, localize o **Hipotálamo** formando as paredes laterais e o assoalho do **3º ventrículo**."* |
+| **00:43 – 00:52** | **RM Médio-Superior (`Z = -18` → `+2` → `+29 mm`):** passa `CPFvm`, depois `Ínsula + Estriado`, depois `CPFdl`. | *"Já no **corte médio-superior**: **CPFvm** na face medial inferior do polo frontal, **Ínsula** escondida no fundo da fissura de Sylvius ao lado do estriado, e **CPFdl** lá na borda lateral alta."* |
+| **00:52 – 00:59** | **Simulador 1ª Linha:** `Rafe`, `LC`, `Amígdala` e `CPFvm` normalizando + alerta âmbar na Amígdala. | *"Na clínica, como falta **Serotonina** e sobra **Noradrenalina**, a 1ª linha são **ISRS ou IRSN** — bloqueando SERT/NET para devolver o freio pré-frontal em **4 a 8 semanas**."* |
+| **00:59 – 01:04** | **Simulador Ponte Aguda:** alerta vermelho pisca no `CPFdl` com `BZD`. | *"E atenção: **Benzodiazepínicos** agem em minutos via GABA-A, mas são só ponte de **2 a 4 semanas** pelo risco de dependência e prejuízo no CPFdl. Como alternativas, temos **Pregabalina** e **Buspirona**."* |

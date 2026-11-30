@@ -1,0 +1,21 @@
+{
+  "name": "atlas-saude-mental-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "copy-draco": "node ./scripts/copy-draco.mjs",
+    "predev": "npm run copy-draco",
+    "dev": "vite",
+    "prebuild": "npm run copy-draco",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}
