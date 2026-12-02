@@ -113,6 +113,7 @@ export class InspectorPanel {
       onClearPathwaySelection,
       onSelectSubstanceCompare,
       onSelectClusterTp,
+      onOpenExams,
     } = {}
   ) {
     this.rootEl = rootEl;
@@ -134,6 +135,7 @@ export class InspectorPanel {
     this.onClearPathwaySelection = onClearPathwaySelection;
     this.onSelectSubstanceCompare = onSelectSubstanceCompare;
     this.onSelectClusterTp = onSelectClusterTp;
+    this.onOpenExams = onOpenExams;
 
     this.showFreeOverview(null);
   }
@@ -157,6 +159,14 @@ export class InspectorPanel {
         >
           ${isStudyActive ? 'Estudo Ativo: Ligado' : 'Estudo Ativo (Sem Spoiler)'}
         </button>
+        <button
+          type="button"
+          id="btn-open-exams"
+          class="mode-btn mode-btn-exams"
+          title="Abrir Provas Objetivas e Simulados comentados deste problema ou de todos os problemas"
+        >
+          📝 Provas / Simulados
+        </button>
       </div>
     `;
   }
@@ -167,6 +177,9 @@ export class InspectorPanel {
     });
     this.rootEl.querySelector('#btn-toggle-study')?.addEventListener('click', () => {
       this.onToggleStudy?.();
+    });
+    this.rootEl.querySelector('#btn-open-exams')?.addEventListener('click', () => {
+      this.onOpenExams?.();
     });
   }
 

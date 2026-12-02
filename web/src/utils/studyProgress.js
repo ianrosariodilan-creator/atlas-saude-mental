@@ -13,10 +13,54 @@ let questionsSyncTimer = null;
 
 let state = createEmptyState();
 
+function normalizeExamsData(raw) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const rawAttempts = src.examAttempts && typeof src.examAttempts === 'object' ? src.examAttempts : {};
+  const examAttempts = {};
+
+  for (const [eid, entry] of Object.entries(rawAttempts)) {
+    if (!entry || typeof entry !== 'object') continue;
+    const answers = entry.answers && typeof entry.answers === 'object' ? { ...entry.answers } : {};
+    const eliminated = {};
+    if (entry.eliminated && typeof entry.eliminated === 'object') {
+      for (const [qid, letters] of Object.entries(entry.eliminated)) {
+        if (Array.isArray(letters) && letters.length > 0) {
+          eliminated[qid] = Array.from(new Set(letters.map((l) => String(l).toUpperCase())));
+        }
+      }
+    }
+    const rawScore = entry.lastScore && typeof entry.lastScore === 'object' ? entry.lastScore : null;
+    examAttempts[eid] = {
+      answers,
+      eliminated,
+      currentIndex: Math.max(0, Number(entry.currentIndex) || 0),
+      completed: Boolean(entry.completed),
+      lastScore: rawScore
+        ? {
+            correct: Number(rawScore.correct) || 0,
+            total: Number(rawScore.total) || 0,
+            percent: Number(rawScore.percent) || 0,
+            updatedAt: Number(rawScore.updatedAt) || 0,
+          }
+        : null,
+    };
+  }
+
+  const wrongQuestionIds = Array.isArray(src.wrongQuestionIds)
+    ? Array.from(new Set(src.wrongQuestionIds.filter((id) => typeof id === 'string' && id)))
+    : [];
+  const flaggedQuestionIds = Array.isArray(src.flaggedQuestionIds)
+    ? Array.from(new Set(src.flaggedQuestionIds.filter((id) => typeof id === 'string' && id)))
+    : [];
+
+  return { examAttempts, wrongQuestionIds, flaggedQuestionIds };
+}
+
 function createEmptyState() {
   return {
     activeStudy: {},
     questions: {},
+    examsData: normalizeExamsData(null),
     dirtyStudy: false,
     dirtyQuestions: false,
     updatedAtStudy: 0,
@@ -39,6 +83,7 @@ function readLocalCache(uid) {
     return {
       activeStudy: parsed.activeStudy && typeof parsed.activeStudy === 'object' ? parsed.activeStudy : {},
       questions: parsed.questions && typeof parsed.questions === 'object' ? parsed.questions : {},
+      examsData: normalizeExamsData(parsed.examsData),
       dirtyStudy: Boolean(parsed.dirtyStudy),
       dirtyQuestions: Boolean(parsed.dirtyQuestions),
       updatedAtStudy: Number(parsed.updatedAtStudy) || 0,
@@ -94,6 +139,7 @@ async function flushQuestionsToFirestore(uid = currentUid) {
   try {
     await setDoc(doc(db, 'users', uid, 'progress', 'questions'), {
       submodules: state.questions,
+      examsData: state.examsData,
       clientUpdatedAt: state.updatedAtQuestions,
       updatedAt: serverTimestamp(),
     });
@@ -210,10 +256,19 @@ export async function initUserProgress(uid, { onRemoteUpdate } = {}) {
   if (questionsRes.status === 'fulfilled') {
     const qSnap = questionsRes.value;
     if (qSnap.exists() && !state.dirtyQuestions) {
-      const remoteQuestions = qSnap.data()?.submodules;
+      const remoteData = qSnap.data() || {};
+      const remoteQuestions = remoteData.submodules;
+      let updatedAny = false;
       if (remoteQuestions && typeof remoteQuestions === 'object') {
         state.questions = remoteQuestions;
-        state.updatedAtQuestions = Number(qSnap.data()?.clientUpdatedAt) || Date.now();
+        updatedAny = true;
+      }
+      if (remoteData.examsData && typeof remoteData.examsData === 'object') {
+        state.examsData = normalizeExamsData(remoteData.examsData);
+        updatedAny = true;
+      }
+      if (updatedAny) {
+        state.updatedAtQuestions = Number(remoteData.clientUpdatedAt) || Date.now();
         writeLocalCache();
         changed = true;
       }
@@ -359,4 +414,184 @@ export function resetSubmoduleQuestions(subId) {
   const key = subId || 'free';
   delete state.questions[key];
   scheduleQuestionsSync();
+}
+
+// ---------------------------------------------------------------------------
+// Individual Exams, Error Notebook & Flagged Review API
+// ---------------------------------------------------------------------------
+
+function ensureExamAttemptRecord(examId) {
+  if (!state.examsData || typeof state.examsData !== 'object') {
+    state.examsData = normalizeExamsData(null);
+  }
+  if (!state.examsData.examAttempts[examId] || typeof state.examsData.examAttempts[examId] !== 'object') {
+    state.examsData.examAttempts[examId] = {
+      answers: {},
+      eliminated: {},
+      currentIndex: 0,
+      completed: false,
+      lastScore: null,
+    };
+  }
+  return state.examsData.examAttempts[examId];
+}
+
+export function getExamAttempt(examId) {
+  const entry = state.examsData?.examAttempts?.[examId];
+  if (!entry) {
+    return {
+      answers: {},
+      eliminated: {},
+      currentIndex: 0,
+      completed: false,
+      lastScore: null,
+    };
+  }
+  const eliminated = {};
+  for (const [qid, letters] of Object.entries(entry.eliminated || {})) {
+    eliminated[qid] = [...letters];
+  }
+  return {
+    answers: { ...(entry.answers || {}) },
+    eliminated,
+    currentIndex: Math.max(0, Number(entry.currentIndex) || 0),
+    completed: Boolean(entry.completed),
+    lastScore: entry.lastScore ? { ...entry.lastScore } : null,
+  };
+}
+
+export function setExamCurrentIndex(examId, index) {
+  if (!examId) return;
+  const entry = ensureExamAttemptRecord(examId);
+  entry.currentIndex = Math.max(0, Number(index) || 0);
+  scheduleQuestionsSync();
+}
+
+export function toggleExamEliminatedOption(examId, questionId, letter) {
+  const normLetter = String(letter || '').toUpperCase();
+  if (!examId || !questionId || !normLetter) return [];
+  const entry = ensureExamAttemptRecord(examId);
+  if (entry.answers?.[questionId]) {
+    return [...(entry.eliminated?.[questionId] || [])];
+  }
+  if (!entry.eliminated || typeof entry.eliminated !== 'object') {
+    entry.eliminated = {};
+  }
+  const current = Array.isArray(entry.eliminated[questionId])
+    ? [...entry.eliminated[questionId]]
+    : [];
+  const pos = current.indexOf(normLetter);
+  if (pos >= 0) {
+    current.splice(pos, 1);
+  } else {
+    current.push(normLetter);
+  }
+  if (current.length > 0) {
+    entry.eliminated[questionId] = current;
+  } else {
+    delete entry.eliminated[questionId];
+  }
+  scheduleQuestionsSync();
+  return [...current];
+}
+
+export function recordExamQuestionAnswer({
+  examId = null,
+  questionId,
+  selectedLetter,
+  isCorrect,
+  isDynamicSession = false,
+  removeWrongOnCorrect = true,
+}) {
+  if (!questionId) return { addedToWrong: false, removedFromWrong: false };
+  if (!state.examsData || typeof state.examsData !== 'object') {
+    state.examsData = normalizeExamsData(null);
+  }
+
+  if (examId && !isDynamicSession) {
+    const entry = ensureExamAttemptRecord(examId);
+    entry.answers[questionId] = String(selectedLetter || '').toUpperCase();
+  }
+
+  let addedToWrong = false;
+  let removedFromWrong = false;
+  const wrongList = state.examsData.wrongQuestionIds;
+  const existingIdx = wrongList.indexOf(questionId);
+
+  if (!isCorrect) {
+    if (existingIdx === -1) {
+      wrongList.push(questionId);
+      addedToWrong = true;
+    }
+  } else if (removeWrongOnCorrect && existingIdx !== -1) {
+    wrongList.splice(existingIdx, 1);
+    removedFromWrong = true;
+  }
+
+  scheduleQuestionsSync();
+  return { addedToWrong, removedFromWrong };
+}
+
+export function finalizeExamAttempt(examId, questions = []) {
+  if (!examId) return null;
+  const entry = ensureExamAttemptRecord(examId);
+  const total = Array.isArray(questions) ? questions.length : 0;
+  let correct = 0;
+  for (const q of questions) {
+    if (entry.answers?.[q.id] === q.correctOption) {
+      correct += 1;
+    }
+  }
+  const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+  entry.completed = true;
+  entry.lastScore = {
+    correct,
+    total,
+    percent,
+    updatedAt: Date.now(),
+  };
+  scheduleQuestionsSync();
+  return { ...entry.lastScore };
+}
+
+export function resetExamAttempt(examId) {
+  if (!examId) return;
+  const entry = ensureExamAttemptRecord(examId);
+  entry.answers = {};
+  entry.eliminated = {};
+  entry.currentIndex = 0;
+  entry.completed = false;
+  scheduleQuestionsSync();
+}
+
+export function getWrongQuestionIds() {
+  return [...(state.examsData?.wrongQuestionIds || [])];
+}
+
+export function getFlaggedQuestionIds() {
+  return [...(state.examsData?.flaggedQuestionIds || [])];
+}
+
+export function isQuestionFlagged(questionId) {
+  if (!questionId) return false;
+  return Boolean(state.examsData?.flaggedQuestionIds?.includes(questionId));
+}
+
+export function toggleQuestionFlag(questionId) {
+  if (!questionId) return false;
+  if (!state.examsData || typeof state.examsData !== 'object') {
+    state.examsData = normalizeExamsData(null);
+  }
+  const list = state.examsData.flaggedQuestionIds;
+  const idx = list.indexOf(questionId);
+  let flagged;
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    flagged = false;
+  } else {
+    list.push(questionId);
+    flagged = true;
+  }
+  scheduleQuestionsSync();
+  return flagged;
 }

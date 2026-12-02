@@ -3,12 +3,14 @@ import { AtlasViewer } from './viewer/AtlasViewer.js';
 import { Sidebar } from './ui/Sidebar.js';
 import { InspectorPanel } from './ui/InspectorPanel.js';
 import { GuidedTourBar } from './ui/GuidedTourBar.js';
+import { ExamOverlay } from './ui/ExamOverlay.js';
 import { LoginView } from './ui/LoginView.js';
 import { ACTIVITY_META } from './data/clinicalKnowledge.js';
 import { VENTRICULAR_IDS } from './viewer/materials.js';
 import { parseHashState, writeHashState } from './utils/urlState.js';
 import {
   clearUserProgressSession,
+  getWrongQuestionIds,
   initUserProgress,
   pickNextUnmasteredStructure,
   resetSubmoduleStudy,
@@ -45,6 +47,7 @@ function mountAtlasApp({ user, onLogout }) {
   const ventriclesOnlyLabelEl = document.getElementById('btn-ventricles-only-label');
   const creditsModalEl = document.getElementById('credits-modal');
   const closeCreditsBtn = document.getElementById('btn-close-credits');
+  const examOverlayEl = document.getElementById('exam-overlay');
 
   const uiAbort = new AbortController();
   const { signal } = uiAbort;
@@ -62,6 +65,7 @@ function mountAtlasApp({ user, onLogout }) {
   let loadedCentroids = null;
   let loadedGuidedStudy = null;
   let loadedPharmacology = null;
+  let loadedExamsBank = null;
   let sidebar = null;
   let mriUpdateSeq = 0;
 
@@ -599,7 +603,81 @@ function mountAtlasApp({ user, onLogout }) {
       if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
       syncUrl();
     },
+    onOpenExams: () => {
+      openExamsHub();
+    },
   });
+
+  function syncExamsBadge() {
+    sidebar?.updateExamsBadge({
+      wrongCount: getWrongQuestionIds().length,
+      totalExams: loadedExamsBank?.exams?.length || 12,
+    });
+  }
+
+  const examOverlay = new ExamOverlay(examOverlayEl, {
+    onViewIn3D: (question) => {
+      if (!question) return;
+      if (studyState.active) exitStudyMode();
+      if (guidedState.active) exitGuidedMode();
+
+      if (appState.drug) {
+        appState.drug = null;
+        interventionState.compareBasal = false;
+        interventionState.resetNotice = null;
+        applyInterventionState();
+      }
+      if (!viewer.layers.structures) {
+        viewer.setLayerVisible('structures', true);
+        const cb = sidebarEl.querySelector('#toggle-structures');
+        if (cb) cb.checked = true;
+      }
+      if (!viewer.layers.pathways) {
+        viewer.setLayerVisible('pathways', true);
+        const cb = sidebarEl.querySelector('#toggle-pathways');
+        if (cb) cb.checked = true;
+      }
+
+      const found = findSubmoduleById(question.focusSubmoduleId);
+      if (found) {
+        activeProblem = found.problem;
+        activeSubmodule = found.submodule;
+        appState.sub = found.submodule.id;
+        appState.ventriclesOnly = false;
+        appState.struct = null;
+        clearHoverTooltip();
+        viewer.setSubmodule(found.submodule, { animateCamera: false });
+        sidebar?.setActiveSubmoduleUI(found.problem.id, found.submodule);
+        syncOverviewBottomBar();
+        renderInspector(null);
+        if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
+      }
+
+      const sids = question.focusStructureIds || [];
+      const pws = question.focusPathwayName ? [question.focusPathwayName] : [];
+      viewer.setGuidedStepFocus({
+        structureIds: sids,
+        pathwayNames: pws,
+        cameraPreset: null,
+        animateCamera: false,
+      });
+      viewer.focusStructuresGroup(sids, { animate: true });
+      syncUrl();
+    },
+    onFocusSingleStructure: (sid) => {
+      if (!sid) return;
+      viewer.focusStructureById(sid, { select: false, animate: true });
+    },
+    onProgressChanged: () => {
+      syncExamsBadge();
+    },
+  });
+
+  function openExamsHub() {
+    if (studyState.active) exitStudyMode();
+    if (guidedState.active) exitGuidedMode();
+    examOverlay.openHub({ activeProblemId: activeProblem?.id || null });
+  }
 
   const viewer = new AtlasViewer(viewportEl, {
     onSelect: (userData) => {
@@ -897,12 +975,14 @@ function mountAtlasApp({ user, onLogout }) {
 
   async function start() {
     try {
-      const [{ problemsMap, centroids, guidedStudy, pharmacology }] = await Promise.all([
+      const [{ problemsMap, centroids, guidedStudy, pharmacology, examsBank }] = await Promise.all([
         viewer.load(),
         initUserProgress(user.uid, {
           onRemoteUpdate: () => {
-            if (!disposed && studyState.active) {
-              renderInspector();
+            if (!disposed) {
+              if (studyState.active) renderInspector();
+              syncExamsBadge();
+              examOverlay.refreshIfOpen();
             }
           },
         }),
@@ -913,10 +993,14 @@ function mountAtlasApp({ user, onLogout }) {
       loadedCentroids = centroids;
       loadedGuidedStudy = guidedStudy;
       loadedPharmacology = pharmacology;
+      loadedExamsBank = examsBank;
+
+      examOverlay.setData({ examsBank, problemsMap, centroids });
 
       sidebar = new Sidebar(sidebarEl, problemsMap, centroids, {
         userEmail: user.email || '',
         onLogout,
+        onOpenExams: () => openExamsHub(),
         onSelectFreeOverview: () => {
         if (guidedState.active) {
           guidedState.active = false;
@@ -1116,6 +1200,7 @@ function mountAtlasApp({ user, onLogout }) {
       });
 
       applyStateFromHash({ animateCamera: false });
+      syncExamsBadge();
 
       window.addEventListener(
         'hashchange',
@@ -1166,6 +1251,7 @@ function mountAtlasApp({ user, onLogout }) {
       fadeOutTimer = null;
     }
     uiAbort.abort();
+    examOverlay.dispose();
     guidedTourBar.dispose();
     mriSplitView.dispose();
     sidebar?.dispose();
@@ -1173,6 +1259,11 @@ function mountAtlasApp({ user, onLogout }) {
     mriDataLoader.disposeTextures();
 
     inspectorEl.innerHTML = '';
+    if (examOverlayEl) {
+      examOverlayEl.innerHTML = '';
+      examOverlayEl.hidden = true;
+      examOverlayEl.classList.remove('is-3d-peek');
+    }
     guidedBarEl.innerHTML = '';
     guidedBarEl.hidden = true;
     mriSplitPaneEl.innerHTML = '';

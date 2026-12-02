@@ -82,6 +82,7 @@ export class AtlasViewer {
     this.problemsMap = null;
     this.guidedStudy = null;
     this.pharmacology = null;
+    this.examsBank = null;
     this.activeSubmodule = null;
     this.activeIntervention = null;
     this.isComparingBasal = false;
@@ -214,23 +215,26 @@ export class AtlasViewer {
     const gltfLoader = new GLTFLoader();
     gltfLoader.setDRACOLoader(dracoLoader);
 
-    const [gltf, centroidsResp, problemsResp, guidedResp, pharmaResp] = await Promise.all([
+    const [gltf, centroidsResp, problemsResp, guidedResp, pharmaResp, examsResp] = await Promise.all([
       gltfLoader.loadAsync(resolveAsset('models/mental_health_atlas.glb')),
       fetch(resolveAsset('data/centroids.json')),
       fetch(resolveAsset('data/problems_map.json')),
       fetch(resolveAsset('data/guided_study.json')),
       fetch(resolveAsset('data/pharmacology.json')),
+      fetch(resolveAsset('data/exams_bank.json')),
     ]);
 
     if (!centroidsResp.ok) throw new Error(`Failed to load centroids.json (${centroidsResp.status})`);
     if (!problemsResp.ok) throw new Error(`Failed to load problems_map.json (${problemsResp.status})`);
     if (!guidedResp.ok) throw new Error(`Failed to load guided_study.json (${guidedResp.status})`);
     if (!pharmaResp.ok) throw new Error(`Failed to load pharmacology.json (${pharmaResp.status})`);
+    if (!examsResp.ok) throw new Error(`Failed to load exams_bank.json (${examsResp.status})`);
 
     this.centroids = await centroidsResp.json();
     this.problemsMap = await problemsResp.json();
     this.guidedStudy = await guidedResp.json();
     this.pharmacology = await pharmaResp.json();
+    this.examsBank = await examsResp.json();
 
     const structureMaterials = new Map();
 
@@ -284,6 +288,7 @@ export class AtlasViewer {
       centroids: this.centroids,
       guidedStudy: this.guidedStudy,
       pharmacology: this.pharmacology,
+      examsBank: this.examsBank,
     };
   }
 
@@ -707,6 +712,66 @@ export class AtlasViewer {
 
   selectStructureById(sid, hemi = null) {
     this.focusStructureById(sid, { hemi, select: true, animate: true });
+  }
+
+  /**
+   * Smoothly frame a group of structures (e.g. from an exam question's 3D focus).
+   */
+  focusStructuresGroup(structureIds = [], { animate = true } = {}) {
+    const validIds = Array.from(new Set(structureIds || [])).filter((sid) => this.centroids[sid]);
+    if (validIds.length === 0) {
+      if (this.activeSubmodule) {
+        this._frameSubmoduleGently();
+      }
+      return;
+    }
+    if (validIds.length === 1) {
+      this.focusStructureById(validIds[0], { select: false, animate });
+      return;
+    }
+
+    const preferredHemi = this.hemiFilter !== 'both' ? this.hemiFilter : 'right';
+    this.brainRootGroup.updateMatrixWorld(true);
+    const pts = [];
+    for (const sid of validIds) {
+      const entry = this.centroids[sid];
+      const anchor =
+        preferredHemi === 'left'
+          ? entry.left
+          : preferredHemi === 'right'
+          ? entry.right
+          : entry.center || entry.right;
+      if (anchor) {
+        pts.push(new THREE.Vector3(anchor.x, anchor.y, anchor.z).applyMatrix4(this.brainRootGroup.matrixWorld));
+      }
+    }
+    if (pts.length === 0) return;
+
+    const centerWorld = pts
+      .reduce((acc, p) => acc.add(p), new THREE.Vector3())
+      .divideScalar(pts.length);
+    let maxRadius = 0;
+    for (const p of pts) {
+      maxRadius = Math.max(maxRadius, p.distanceTo(centerWorld));
+    }
+
+    const dir = new THREE.Vector3().subVectors(this.camera.position, this.controls.target);
+    if (dir.lengthSq() < 1e-4) dir.set(-0.85, 0.35, -0.85);
+    dir.normalize();
+
+    const dist = THREE.MathUtils.clamp(maxRadius * 2.8 + 108, 128, 225) * this._guidedZoomScale;
+    const nextPos = new THREE.Vector3().addVectors(centerWorld, dir.multiplyScalar(dist));
+    const targetArr = [centerWorld.x, centerWorld.y, centerWorld.z];
+    const posArr = [nextPos.x, nextPos.y, nextPos.z];
+
+    if (animate) {
+      this._tweenTo(posArr, targetArr, 650);
+    } else {
+      this.cameraTween = null;
+      this.camera.position.set(...posArr);
+      this.controls.target.set(...targetArr);
+      this.controls.update();
+    }
   }
 
   selectPathwayByIndex(pathwayIndex) {

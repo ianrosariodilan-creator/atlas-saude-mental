@@ -86,6 +86,12 @@ export class Sidebar {
           />
           <div id="quick-search-results" class="quick-search-results" hidden></div>
         </div>
+
+        <button type="button" id="btn-sidebar-exams" class="sidebar-exams-btn">
+          <span class="sidebar-exams-icon">📝</span>
+          <span class="sidebar-exams-text">Provas / Simulados</span>
+          <span id="sidebar-exams-badge" class="sidebar-exams-badge">12 provas</span>
+        </button>
       </div>
 
       <div class="sidebar-scroll">
@@ -340,6 +346,10 @@ export class Sidebar {
 
     this.rootEl.querySelector('#btn-logout')?.addEventListener('click', () => {
       this.callbacks.onLogout?.();
+    });
+
+    this.rootEl.querySelector('#btn-sidebar-exams')?.addEventListener('click', () => {
+      this.callbacks.onOpenExams?.();
     });
 
     const freeBtn = this.rootEl.querySelector('#btn-free-overview');
@@ -681,6 +691,18 @@ export class Sidebar {
     this.rootEl.querySelectorAll('#pathway-legend .legend-item').forEach((btn) => {
       btn.classList.toggle('is-selected', Number(btn.dataset.pathwayIdx) === this.selectedPathwayIndex);
     });
+  }
+
+  updateExamsBadge({ wrongCount = 0, totalExams = 12 } = {}) {
+    const badge = this.rootEl.querySelector('#sidebar-exams-badge');
+    if (!badge) return;
+    if (wrongCount > 0) {
+      badge.textContent = `${wrongCount} erro${wrongCount > 1 ? 's' : ''}`;
+      badge.classList.add('has-errors');
+    } else {
+      badge.textContent = `${totalExams} provas`;
+      badge.classList.remove('has-errors');
+    }
   }
 
   dispose() {

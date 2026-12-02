@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MapeaTEA — Animação Educativa Full HD (52s)</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <main class="stage-wrapper" aria-label="Palco de gravação Full HD 1920x1080">
+      <div class="canvas-frame">
+        <canvas id="stage" width="1920" height="1080"></canvas>
+        <div id="loading-overlay" class="loading-overlay">
+          <div class="loading-card">
+            <div class="loading-spinner"></div>
+            <p id="loading-text">Carregando pranchas e roleta do MapeaTEA...</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Barra de controle externa à área de gravação do canvas (ocultável com tecla H) -->
+    <footer id="control-bar" class="control-bar" aria-label="Controles da animação e gravação">
+      <div class="controls-left">
+        <button id="btn-play" class="ctrl-btn primary" type="button" title="Reproduzir ou Pausar (Espaço)">
+          ▶ Reproduzir
+        </button>
+        <button id="btn-restart" class="ctrl-btn" type="button" title="Reiniciar (R)">
+          ↺ Reiniciar
+        </button>
+        <span id="time-display" class="time-display">00:00.0 / 00:52.0</span>
+        <span id="scene-badge" class="scene-badge">Cena 1/6</span>
+      </div>
+
+      <div class="controls-scrubber">
+        <input
+          id="scrubber"
+          type="range"
+          min="0"
+          max="52000"
+          step="16"
+          value="0"
+          aria-label="Linha do tempo em milissegundos"
+        />
+      </div>
+
+      <div class="controls-right">
+        <button id="btn-record" class="ctrl-btn record" type="button" title="Gravar 52s direto do canvas via MediaRecorder">
+          ● Gravar Vídeo (.mp4/.webm)
+        </button>
+        <span class="hint-key" title="Pressione H para ocultar ou mostrar esta barra">[H] Ocultar</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Fallback local origin-clean para funcionar tanto via HTTP quanto direto via file:// -->
+  <script src="./assets-fallback.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
