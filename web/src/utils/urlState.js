@@ -15,8 +15,16 @@ export function parseHashState() {
   const params = new URLSearchParams(raw);
   const state = {};
 
-  const sub = params.get('sub');
-  if (sub) state.sub = sub;
+  const subRaw = params.get('sub');
+  if (subRaw === 'antissocial') {
+    state.sub = 'outros_tp';
+    state.tp = 'antissocial';
+  } else if (subRaw) {
+    state.sub = subRaw;
+  }
+
+  const tp = params.get('tp');
+  if (tp && !state.tp) state.tp = tp;
 
   const viewRaw = params.get('view');
   if (viewRaw) {

@@ -1075,105 +1075,230 @@ SUBMODULE_CARD_DETAILS: dict[str, dict[str, dict[str, str]]] = {
     "borderline": {
         "amygdala": {
             "promptHint": "Núcleo límbico temporal cuja hiper-reatividade diante de rejeição social e gatilhos interpessoais dispara labilidade rápida e retorno lento ao basal.",
+            "alteration": "Hiperativação acentuada diante de sinais de ameaça ou rejeição social percebida, com retorno lento à linha de base emocional e menor acoplamento inibitório com o córtex pré-frontal.",
+            "everydayExample": 'Quando alguém demora horas para responder uma mensagem, o cérebro regulado pondera ("deve estar ocupado") e acalma o incômodo. No TPB, a amígdala dispara pânico de abandono ou raiva intensa imediata, mantendo a ativação alta por horas.',
+            "clinicalSymptoms": "Labilidade afetiva rápida e reativa a gatilhos interpessoais (diferente dos episódios autônomos do TAB), medo intenso de abandono real ou imaginado e agressividade impulsiva.",
+            "mediatorsAndFindings": "fMRI demonstra hiper-reatividade amigdaliana + falha top-down pré-frontal, com agressividade reativa modulada por níveis de testosterona de forma dependente do sexo; DBT fortalece o controle sobre esse eixo.",
             "disorderAlteration": "Hiperativação marcada diante de sinais emocionais e percepção de abandono, sustentando hipersensibilidade afetiva e agressividade impulsiva no TPB.",
             "biomarkerOrImaging": "fMRI mostra hiper-reatividade amigdaliana + menor acoplamento com CPF, modulada de forma dependente do sexo pela testosterona.",
         },
         "dlpfc": {
             "promptHint": "Região frontal lateral cuja hipoativação regulatória impede a reavaliação cognitiva e o controle executivo top-down em crises interpessoais.",
+            "alteration": "Hipoativação durante tarefas de regulação cognitiva das emoções, comprometendo o freio executivo top-down sobre a hiper-reatividade da amígdala e facilitando descontrole impulsivo sob estresse.",
+            "everydayExample": "Em uma discussão conjugal, o CPFdl reavalia o contexto antes de agir para evitar palavras ou atos destrutivos. No TPB em crise interpessoal, esse freio executivo sai do ar, abrindo espaço para explosões ou autolesão para aliviar a dor emocional.",
+            "clinicalSymptoms": "Dificuldade acentuada de modular a raiva intensa e controlar impulsos agudos (autolesão não suicida [NSSI], comportamento suicida recorrente, gastos e direção imprudentes).",
+            "mediatorsAndFindings": "Menor recrutamento frontal lateral em fMRI de reavaliação cognitiva; psicoterapias como DBT e TFP promovem melhora do controle executivo-emocional, enquanto benzodiazepínicos agravam a desinibição paradoxal (evitar BZD).",
             "disorderAlteration": "Hipoativação regulatória reduz o controle top-down sobre a reatividade límbica (via DLPFC/ACC ⊣ Amígdala), dificultando retorno emocional à linha de base.",
             "biomarkerOrImaging": "fMRI durante tarefas de reavaliação cognitiva mostra menor recrutamento frontal lateral em comparação a controles.",
         },
         "vmpfc": {
             "promptHint": "Face pré-frontal medial e ventral integrada à Rede em Modo Padrão (junto ao PCC) que sustenta estabilidade identitária, autoconceito e extinção afetiva.",
+            "alteration": "Desconexão frontolímbica e disfunção como polo anterior da Rede em Modo Padrão (DMN, eixo mPFC–córtex cingulado posterior [PCC]), prejudicando o processamento autorreferencial e a estabilidade identitária.",
+            "everydayExample": "Após um desentendimento pontual, uma pessoa sabe quem é e reconhece qualidades e defeitos no outro ao mesmo tempo. No TPB, a disfunção da DMN gera autoconceito fragmentado e visão polarizada em preto e branco (idealização vs. desvalorização).",
+            "clinicalSymptoms": "Perturbação grave e persistente da identidade, instabilidade marcada do senso de self/valores, relacionamentos instáveis e intensos e sentimento crônico de vazio.",
+            "mediatorsAndFindings": "Alterações da DMN (mPFC–PCC; nota anatômica: PCC e mPFC atuam em rede integrada autorreferencial) somadas à arquitetura poligênica do GWAS 2026 (Streit et al., Nature Genetics: 11 loci, 9 genes).",
             "disorderAlteration": "Desconexão frontolímbica e disfunção da DMN (mPFC–PCC) prejudicam o processamento autorreferencial/autobiográfico, gerando autoconceito fragmentado e vazio crônico.",
             "biomarkerOrImaging": "Alterações da DMN (mPFC–PCC) em fMRI de repouso + sobreposição genética no GWAS 2026 (Streit et al., Nature Genetics).",
         },
         "ofc": {
             "promptHint": "Superfície cortical basal lateral acima das órbitas associada à contenção de atos impulsivos, avaliação de consequências e aprendizagem de contingências interpessoais.",
+            "alteration": "Disfunção fronto-orbitofrontal lateral que reduz a ponderação afetiva de risco imediato e enfraquece a contenção de atos impulsivos diante de dor emocional aguda ou rejeição.",
+            "everydayExample": "Mesmo com raiva após um término ou crítica, o córtex orbitofrontal avalia consequências antes de quebrar algo ou enviar mensagens destrutivas. Na crise do TPB, a urgência emocional atropela esse filtro.",
+            "clinicalSymptoms": "Impulsividade em pelo menos duas áreas potencialmente autolesivas (gastos, sexo inseguro, uso de substâncias, compulsão alimentar, direção temerária) e instabilidade interpessoal.",
+            "mediatorsAndFindings": "Alteração de conectividade fronto-límbica e modulação dependente do sexo por testosterona na agressividade reativa; habilidades de tolerância ao mal-estar na DBT ajudam a recompor a pausa decisória.",
             "disorderAlteration": "Desregulação orbitofrontal lateral contribui para impulsividade aguda (NSSI, gastos, substâncias) diante de afeto negativo intenso.",
             "biomarkerOrImaging": "Conectividade fronto-estriatal alterada e modulação pela testosterona na agressividade reativa; DBT atua na restauração da regulação.",
         },
         "acc": {
             "promptHint": "Córtex medial em arco acima do corpo caloso que coordena regulação de conflito emocional junto à região executiva frontal lateral.",
+            "alteration": "Hipoativação regulatória na resolução de conflitos emocionais e desconexão com a amígdala, dificultando conter a dor afetiva diante de frustrações ou críticas interpessoais.",
+            "everydayExample": "Ao perceber que uma conversa está escalando para uma briga, o CCA ajuda a reconhecer o conflito e modular o tom. No TPB, a dor da rejeição ocupa todo o campo mental e impede o freio.",
+            "clinicalSymptoms": "Raiva inadequada e intensa ou dificuldade em controlá-la, crises interpessoais frequentes e sofrimento subjetivo intenso diante de separação.",
+            "mediatorsAndFindings": "Falha da alça fronto-cingulada (DLPFC/ACC ⊣ Amígdala) em neuroimagem funcional; sintomatologia aguda tende a remitir mais rápido ao longo de 10–16 anos que sintomas temperamentais (estudos MSAD/CLPS).",
             "disorderAlteration": "Hipoativação regulatória em tarefas emocionais e desconexão com a amígdala agravam a disfunção de dor emocional e conflito interpessoal.",
             "biomarkerOrImaging": "Neuroimagem funcional evidencia falha na modulação top-down fronto-cingulada sobre a amígdala.",
         },
         "hippocampus": {
             "promptHint": "Estrutura arquicortical temporal medial que contextualiza memórias autobiográficas e aplica retroalimentação negativa sobre o eixo do estresse.",
+            "alteration": "Redução volumétrica bilateral comprometendo a contextualização segura de memórias autobiográficas e enfraquecendo o feedback negativo sobre o eixo HHA em contextos de estresse precoce.",
+            "everydayExample": "Em situação de tensão atual, o hipocampo saudável diferencia o presente seguro de mágoas antigas. No TPB (sobretudo com história de trauma/ambiente invalidante), gatilhos atuais reativam memórias intrusivas e dissociação transitória.",
+            "clinicalSymptoms": "Sintomas dissociativos graves e transitórios ou ideação paranoide relacionada ao estresse (Critério 9), memórias emocionais intrusivas e alta comorbidade com TEPT (25–58%).",
+            "mediatorsAndFindings": "Atrofia volumétrica parcial ligada a hipercortisolismo e metilação de NR3C1 (porém trauma infantil não é condição necessária nem suficiente — o modelo é transacional entre temperamento herdado e ambiente).",
             "disorderAlteration": "Redução volumétrica compromete a memória contextual e o feedback negativo do estresse, favorecendo memórias intrusivas e hiperexcitabilidade.",
             "biomarkerOrImaging": "Morfometria estrutural confirma redução bilateral do volume hipocampal associada a trauma precoce e estresse crônico.",
         },
         "insula": {
             "promptHint": "Lobo cortical profundo oculto no sulco lateral que processa dor emocional, sensibilidade à rejeição e sinais viscerais de vazio ou angústia.",
+            "alteration": "Hiper-reatividade interoceptiva anterior diante de rejeição social e conflito afetivo, amplificando a vivência visceral de vazio, angústia e dor psíquica.",
+            "everydayExample": "Ser excluído de uma conversa gera incômodo social passageiro em controles. No TPB, a ínsula anterior dispara uma dor visceral quase física diante da menor percepção de exclusão.",
+            "clinicalSymptoms": "Sentimentos crônicos de vazio (sintoma temperamental de remissão mais lenta no MSAD), hipersensibilidade à rejeição, dissociação somatoforme e alívio paradoxal buscado via NSSI.",
+            "mediatorsAndFindings": "fMRI demonstra hiperativação da ínsula anterior em paradigmas de exclusão social (Cyberball); DBT e MBT treinam mentalização e regulação interoceptiva.",
             "disorderAlteration": "Hiper-reatividade interoceptiva anterior amplifica vivência subjetiva de rejeição social, dor afetiva e dissociação sob estresse.",
             "biomarkerOrImaging": "fMRI demonstra hiperativação insular durante paradigmas de exclusão social (Cyberball) no TPB.",
         },
         "accumbens": {
             "promptHint": "Núcleo ventral dos gânglios da base envolvido na busca impulsiva por alívio rápido e sensibilidade à recompensa interpessoal.",
+            "alteration": "Alteração no processamento de recompensa e alívio afetivo imediato, reforçando condutas impulsivas de regulação rápida do mal-estar e elevada vulnerabilidade a adicções.",
+            "everydayExample": "Quando surge tédio ou tristeza intensa, a maioria procura atividades saudáveis graduais. No TPB, a busca imediata de alívio ou estímulo no estriado ventral favorece álcool, drogas ou compras impulsivas.",
+            "clinicalSymptoms": "Altíssima comorbidade com Transtornos por Uso de Substâncias (~73% ao longo da vida no estudo NESARC), compulsões e impulsividade potencialmente autolesiva.",
+            "mediatorsAndFindings": "Sinalização dopaminérgica estriatal ventral e sobreposição poligênica compartilhada com TUS, TDAH e autolesão identificada no GWAS 2026 (Streit et al.).",
             "disorderAlteration": "Alterações na resposta estriatal ventral a recompensa e punição reforçam comportamentos impulsivos e alta comorbidade com TUS (~73% no NESARC).",
             "biomarkerOrImaging": "Sinalização estriatal alterada somada a fatores poligênicos compartilhados com TUS e autolesão (GWAS 2026).",
         },
         "exa": {
             "promptHint": "Sistema subcortical ligado ao estresse crônico e hipervigilância interpessoal prolongada após gatilhos traumáticos.",
+            "alteration": "Recrutamento sustentado dos circuitos de estresse e hipervigilância interpessoal pós-rejeição, alimentando estados prolongados de ansiedade, disforia e reatividade traumática.",
+            "everydayExample": "Após um conflito interpessoal resolvido, o alerta físico desliga. No TPB com sobreposição traumática, a amígdala estendida mantém o organismo em tensão basal crônica e expectativa de nova rejeição.",
+            "clinicalSymptoms": "Ansiedade comórbida (presente em até 90% dos pacientes), comorbidade com TEPT (25–58%), hipervigilância relacional e reatividade disfórica sustentada.",
+            "mediatorsAndFindings": "Mediadores de estresse (CRF/noradrenalina) acoplados ao eixo neuroendócrino; psicoterapias estruturadas (DBT, GPM, MBT, TFP) atuam reduzindo crises e busca por alívio disfuncional.",
             "disorderAlteration": "Recrutada em estados sustentados de angústia pós-rejeição e hiperexcitação traumática em comorbidade frequente com TEPT (25–58%).",
             "biomarkerOrImaging": "Acoplamento funcional alterado com o eixo neuroendócrino de estresse em ambientes invalidantes.",
         },
         "hypothalamus": {
             "promptHint": "Centro diencefálico que dispara CRF após estresse precoce crônico e ambientes invalidantes, mantendo hiperatividade neuroendócrina.",
+            "alteration": "Hiperativação do eixo HHA (com elevação de CRF) em parcela dos pacientes expostos a trauma infantil ou ambientes familiares invalidantes, alterando a curva fisiológica do cortisol.",
+            "everydayExample": "O hipotálamo calibra a resposta hormonal de acordo com a demanda do dia. No TPB marcado por estresse precoce, o sistema pode operar hiper-reativo ao acordar ou frente a estressores relacionais.",
+            "clinicalSymptoms": "Exaustão neuroendócrina ao estresse agudo, alterações de sono, irritabilidade disfórica e amplificação somática das crises de abandono.",
+            "mediatorsAndFindings": "Eixo HHA com alteração do cortisol ao despertar e metilação do gene NR3C1; nuance obrigatória: estresse precoce eleva risco, mas nasce da transação com temperamento herdado (~70% de herdabilidade latente).",
             "disorderAlteration": "Hiperativação persistente do eixo HHA secundária a adversidades infantis sustenta vulnerabilidade neuroendócrina ao estresse agudo.",
             "biomarkerOrImaging": "Alterações no cortisol ao despertar e metilação epigenética do receptor de glicocorticoides (NR3C1).",
         },
         "pituitary": {
             "promptHint": "Glândula endócrina selar que amplifica a resposta de ACTH e cortisol sob estresse precoce, elevando sobrecarga alostática.",
+            "alteration": "Secreção aumentada de ACTH em resposta ao estímulo hipotalâmico crônico e à resistência relativa ao feedback glicocorticoide em subgrupos com trauma precoce.",
+            "everydayExample": "Em estresse pontual, a hipófise modula o pulso hormonal e logo retorna ao basal. Sob ativação neuroendócrina persistente no TPB traumatizado, sustenta hipercortisolismo secundário e sobrecarga biológica.",
+            "clinicalSymptoms": "Sustenta vulnerabilidade somática ao estresse crônico e comorbidade com depressão (~82–85%) e TEPT.",
+            "mediatorsAndFindings": "Cortisol elevado secundário à ativação CRF → ACTH e metilação epigenética de NR3C1; sem fármaco específico para TPB, sendo a recuperação ligada ao vínculo psicoterápico seguro e estável.",
             "disorderAlteration": "Hiperestimulação pelo eixo HHA gera hipercortisolismo secundário e resposta alterada ao teste neuroendócrino em subgrupos traumatizados.",
             "biomarkerOrImaging": "Alteração na curva de cortisol ao despertar e associação com histórico de estresse precoce (sem ser condição necessária/suficiente).",
         },
         "raphe": {
             "promptHint": "Núcleos da linha média do tronco responsáveis pelo tônus serotoninérgico modulador de impulsividade, humor e agressividade reativa.",
+            "alteration": "Redução funcional da sinalização serotoninérgica nas projeções ascendentes pré-frontais e amigdalianas, enfraquecendo a contenção de impulsos autolesivos e reatividade agressiva.",
+            "everydayExample": "A serotonina ajuda a manter estabilidade de humor e pausa antes de reagir. Quando desregulada junto à falha pré-frontal no TPB, pequenas frustrações podem precipitar NSSI ou explosões interpessoais.",
+            "clinicalSymptoms": "Autolesão não suicida (NSSI), risco elevado de suicídio (exige rastreio sistemático SAFE-T / ASARI e manejo não punitivo), comorbidade com TDM (~82–85%) e ansiedade (até 90%).",
+            "mediatorsAndFindings": "Serotonina (5-HT) e DA na impulsividade (ocitocina permanece experimental); revisão Cochrane 2022 mostrou certeza muito baixa a baixa para fármacos — 1ª linha é psicoterapia (DBT/MBT/TFP/GPM) e APA 2023 exige regra em 3 etapas contra polifarmácia.",
             "disorderAlteration": "Redução funcional serotoninérgica contribui para irritabilidade, autolesão impulsiva e elevada comorbidade com depressão (~82–85%) e ansiedade (até 90%).",
             "biomarkerOrImaging": "Estudos PET/genéticos apontam menor síntese/ligação 5-HT pré-frontal; revisão Cochrane 2022 destaca psicoterapias (DBT/MBT/TFP/GPM) como 1ª linha.",
         },
     },
-    "antissocial": {
-        "ofc": {
-            "promptHint": "Superfície cortical basal lateral associada à avaliação de consequências futuras, atualização de punição e contenção de manipulação instrumental.",
-            "disorderAlteration": "Redução funcional e estrutural compromete avaliação de consequências morais, aprendizagem com punição e controle de impulsos.",
-            "biomarkerOrImaging": "Neuroimagem estrutural e fMRI mostram hipofunção orbitofrontal lateral em tarefas de decisão moral e risco.",
-        },
+    "outros_tp": {
         "vmpfc": {
-            "promptHint": "Território pré-frontal medial ventral essencial para marcadores somáticos, empatia afetiva e freio comportamental diante de sofrimento alheio.",
-            "disorderAlteration": "Desconexão com a amígdala prejudica marcadores somáticos antecipatórios e resposta afetiva de culpa ou remorso (em contraste com busca fria de ganho).",
-            "biomarkerOrImaging": "Hipoconectividade estrutural/funcional vmPFC–amígdala em DTI e fMRI; ausência de mecanismo cerebral único consensual entre os 10 TPs.",
+            "promptHint": "Território pré-frontal medial ventral que participa de marcadores afetivos, valoração moral e controle inibitório em múltiplos transtornos de personalidade.",
+            "alteration": "Opera de forma compartilhada entre os Clusters A, B e C na integração entre emoção, normas morais e ameaça social, porém em direções opostas conforme o diagnóstico (desconexão afetiva no Antissocial vs. hiper-regulação rígida/evitação ansiosa no Cluster C).",
+            "everydayExample": "No Cluster B (Antissocial), a desconexão CPFvm–amígdala enfraquece culpa e empatia moral diante de manipulação fria; no Cluster C (Evitativo/Dependente), a hipersensibilidade a crítica ou abandono trava a tomada de decisão autônoma.",
+            "clinicalSymptoms": "Manipulação sem remorso (Antissocial), ameaça ao estatuto/admiração (Narcisista), teatralidade superficial (Histriônico) ou submissão e medo de rejeição (Dependente/Evitativo).",
+            "mediatorsAndFindings": "Mecanismo compartilhado com forte variabilidade direcional (sem mecanismo único consensual); avaliação dimensional pela Secção III (AMPD) e CID-11 foca funcionamento do self e interpessoal.",
+            "disorderAlteration": "Desconexão ou modulação atípica entre CPFvm e amígdala muda de sentido conforme o cluster (frieza moral no Antissocial vs. insegurança social no Grupo C).",
+            "biomarkerOrImaging": "Achados de conectividade frontolímbica variam por perfil dimensional (AMPD / CID-11); herdabilidade geral dos TPs varia de 24% a 72%.",
+        },
+        "ofc": {
+            "promptHint": "Superfície cortical basal lateral associada à avaliação de consequências futuras, atualização de punição e rigidez comportamental.",
+            "alteration": "Regula o peso das consequências futuras, o risco social e o controle de frustração; apresenta prejuízo na atualização de punição no Antissocial e rigidez normativa egossintônica no TOCP.",
+            "everydayExample": "Enquanto no Antissocial o COF ignora punições futuras por ganho imediato, no TOCP (4,32% no Ocidente) o indivíduo impõe regras rígidas perfeccionistas mesmo perdendo prazo e eficiência.",
+            "clinicalSymptoms": "Desrespeito persistente a normas desde o TC prévio (Antissocial) versus perfeccionismo rígido, ordem e controle egossintônicos sem obsessões/compulsões focais (TOCP vs. TOC).",
+            "mediatorsAndFindings": "Neuroimagem sugere hipofunção orbitofrontal em decisões morais/risco (Antissocial) vs. controle rígido de erro/ordem (TOCP); TCC e Terapia do Esquema são base no Grupo C.",
+            "disorderAlteration": "Falha na atualização de consequências (Antissocial/Narcisista) ou controle rígido egossintônico (TOCP) refletindo direções opostas no mesmo eixo.",
+            "biomarkerOrImaging": "Diferenças de conectividade frontal ventral nos Clusters B e C; nenhum fármaco aprovado especificamente para TOCP ou TP Antissocial.",
+        },
+        "dlpfc": {
+            "promptHint": "Região frontal executiva ligada a flexibilidade cognitiva, planejamento motor/abstrato e vulnerabilidade do espectro esquizofrênico no Grupo A.",
+            "alteration": "Mostra perfis contrastantes entre clusters: vulnerabilidade executivo-cognitiva leve do espectro esquizofrênico no TP Esquizotípico (Cluster A) versus controle executivo excessivamente rígido e perfeccionista no TOCP (Cluster C).",
+            "everydayExample": "No Esquizotípico, o pensamento tende a associações excêntricas e mágicas sem psicose franca sustentada; no TOCP, o planejamento racional torna-se tão rígido em listas e detalhes que impede concluir a tarefa.",
+            "clinicalSymptoms": "Pensamento mágico, fala excêntrica e desconforto na proximidade (Esquizotípico — herdabilidade 72%) versus perfeccionismo egossintônico incapacitante (TOCP — arquitetura genética parcialmente distinta de Evitativo/Dependente).",
+            "mediatorsAndFindings": "Compartilhamento parcial de vulnerabilidade dopaminérgica/executiva com esquizofrenia no Esquizotípico vs. base psicoterapêutica (TCC / Terapia do Esquema) no Grupo C.",
+            "disorderAlteration": "Disfunção executiva compartilhada com espectro esquizofrênico (Esquizotípico) em contraste com hipercontrole executivo egossintônico (TOCP).",
+            "biomarkerOrImaging": "Esquizotípico possui a maior herdabilidade estimada do DSM-5 (72%) e comorbidade com psicose breve, esquizofreniforme e esquizofrenia.",
         },
         "acc": {
-            "promptHint": "Arco cortical medial responsável por monitoramento de conflito moral, empatia dolorosa e detecção de erro social.",
-            "disorderAlteration": "Resposta atenuada ao conflito emocional e ao sofrimento de terceiros diferencia o padrão frio-instrumental do transtorno borderline.",
-            "biomarkerOrImaging": "Menor ativação cingulada anterior diante de estímulos aversivos sociais em fMRI.",
+            "promptHint": "Arco cortical medial responsável por monitoramento de conflito moral, empatia e vigilância diante de crítica ou rejeição.",
+            "alteration": "Participa do monitoramento de conflito social e moral em direções distintas: resposta atenuada ao dano alheio no Antissocial versus hipermonitoramento de crítica, erro ou hostilidade no Paranoide, Evitativo e TOCP.",
+            "everydayExample": "Um comentário neutro pode passar despercebido no Esquizoide, acender suspeita imediata de má-fé no Paranoide (sem delírio fixo) ou desencadear autocrítica paralisante no Evitativo/TOCP.",
+            "clinicalSymptoms": "Desconfiança rígida e rancor (Paranoide), inibição por medo de crítica (Evitativo), rigidez de regras (TOCP) ou indiferença ao sofrimento alheio (Antissocial).",
+            "mediatorsAndFindings": "Rede fronto-cingulada compartilhada sem mecanismo único exclusivo; atenção à evolução clínica: sintomas de TP modulam-se por fatores genéticos e ambiente único não partilhado.",
+            "disorderAlteration": "Monitoramento reduzido de conflito moral (Antissocial) oposto ao hipermonitoramento defensivo/perfeccionista (Paranoide, Evitativo, TOCP).",
+            "biomarkerOrImaging": "Alterações cinguladas anteriores sobrepostas parcialmente a outros diagnósticos psiquiátricos (inclusive TPB).",
         },
         "amygdala": {
-            "promptHint": "Complexo nuclear temporal anterior cuja hiporresponsividade reduz medo condicionado, empatia e sensibilidade a sinais de punição.",
-            "disorderAlteration": "Baixa responsividade ao medo e empatia reduzida facilitam violação persistente dos direitos alheios desde o transtorno de conduta prévio.",
-            "biomarkerOrImaging": "fMRI demonstra resposta amigdaliana atenuada a faces de medo, distinguindo agressão fria sem remorso da reatividade borderline/narcisista.",
+            "promptHint": "Complexo nuclear temporal anterior que calibra medo, vigilância de ameaça social e ressonância afetiva em múltiplos direcionamentos.",
+            "alteration": "Exemplo paradigmático de que não existe mecanismo cerebral único: a amígdala tende à hiporresponsividade ao medo e sofrimento alheio no Antissocial, mas opera hipervigilante à ameaça ou rejeição no Paranoide, Evitativo e Dependente.",
+            "everydayExample": "No Paranoide, a amígdala lê hostilidade rígida em gestos comuns (sem paranoia apenas transitória de crise como no TPB); no Evitativo, dispara medo intenso de rejeição apesar do desejo de vínculo; no Antissocial, falha em sentir apreensão diante de risco ou dor alheia.",
+            "clinicalSymptoms": "Frieza sem remorso (Antissocial), desconfiança rígida e contra-ataques (Paranoide, h² 66%), medo intenso de crítica (Evitativo) ou ansiedade de separação com submissão passiva (Dependente, 0,78% no Ocidente).",
+            "mediatorsAndFindings": "O contraste bidirecional na amígdala comprova por que falamos em mecanismos compartilhados operantes em direções distintas — e que alterações límbicas descritas no TPB não são exclusivas dele.",
+            "disorderAlteration": "Polaridade bidirecional: hiporresponsiva ao medo/empatia no Antissocial versus hipervigilante à ameaça/rejeição no Paranoide, Evitativo e Dependente.",
+            "biomarkerOrImaging": "Base neurofuncional diferencial entre manipulação fria (Antissocial), suspeita rígida (Paranoide) e fobia social/esquiva (Evitativo).",
+        },
+        "hippocampus": {
+            "promptHint": "Estrutura arquicortical temporal medial ligada a memória contextual de ameaça, adaptação ao estresse e espectro cognitivo.",
+            "alteration": "Integra o processamento contextual de experiências sociais e a retroalimentação sobre o eixo HHA, participando da vulnerabilidade cognitivo-perceptiva (Esquizotípico) e da memória de rejeição ou estresse crônico (Cluster C).",
+            "everydayExample": "No Paranoide e no Esquizotípico, memórias sociais são codificadas com viés de suspeita ou significados excêntricos; no Evitativo, lembranças de humilhação reforçam a esquiva social contínua.",
+            "clinicalSymptoms": "Rancor persistente (Paranoide), distorções perceptivas sutis (Esquizotípico), esquiva generalizada de interações (Evitativo) e vulnerabilidade sob estresse ambiental.",
+            "mediatorsAndFindings": "Interage com o eixo HHA e fatores genéticos (ex.: 72% de herdabilidade no Esquizotípico e sobreposição genética direta entre TP Evitativo e Fobia Social, diferenciados pelo ambiente único).",
+            "disorderAlteration": "Participa da contextualização de estressores e de memórias socioemocionais nos Clusters A, B e C.",
+            "biomarkerOrImaging": "Acoplamento hipocampal com eixo HHA e redes córtico-estriatais conforme o perfil clínico.",
         },
         "insula": {
-            "promptHint": "Região cortical profunda no sulco lateral encarregada de ressonância empática visceral diante da dor e angústia alheias.",
-            "disorderAlteration": "Hipoativação insular anterior reduz a ressonância afetiva ao sofrimento de vítimas e o desconforto visceral frente a transgressões.",
-            "biomarkerOrImaging": "Menor resposta da ínsula anterior em paradigmas de empatia à dor e avaliação moral.",
+            "promptHint": "Região cortical profunda no sulco lateral encarregada de ressonância empática, interocepção e sensibilidade à avaliação social.",
+            "alteration": "Media a ressonância afetiva frente ao outro e a sensibilidade visceral ao estatuto social: reduzida na frieza empática do Antissocial/Narcisista e atenuada na distância afetiva do Esquizoide.",
+            "everydayExample": "Ao ver um colega constrangido ou magoado, a ínsula gera desconforto empático. No Narcisista (ferida central na ameaça ao estatuto) e no Antissocial, a empatia visceral cai; no Esquizoide, predomina indiferença afetiva genuína sem sofrimento pela solidão.",
+            "clinicalSymptoms": "Falta de empatia (Narcisista, h² 24%, e Antissocial, h² 38%), frieza emocional sem anseio por intimidade (Esquizoide, h² 55–59%) ou busca exagerada de aceitação/atenção.",
+            "mediatorsAndFindings": "Estudos de empatia à dor e avaliação interpessoal; no Narcisista, embora a literatura psicoterapêutica ainda seja escassa, estudo recente sugere benefício clínico com MBT.",
+            "disorderAlteration": "Hipoatividade empática (Antissocial/Narcisista) e baixa ressonância emocional social (Esquizoide) contrastam com hipersensibilidade social (Evitativo).",
+            "biomarkerOrImaging": "Modulação diferencial nos eixos de empatia, interocepção e resposta a crítica social.",
         },
         "accumbens": {
-            "promptHint": "Estação ventral dos gânglios da base hiper-responsiva à busca imediata de recompensa e gratificação de curto prazo.",
-            "disorderAlteration": "Hiper-reatividade antecipatória a ganhos imediatos impulsiona busca de sensações, impulsividade e alta comorbidade com TUS (53% álcool; 37% outras).",
-            "biomarkerOrImaging": "Hiperativação ventral estriatal na antecipação de recompensa imediata em fMRI e associação com distúrbios do sono (~50%).",
+            "promptHint": "Estação ventral dos gânglios da base que processa motivação social, recompensa imediata e reforço por atenção ou estatuto.",
+            "alteration": "Exibe perfis opostos de recompensa e saliência social: baixa motivação por recompensa social no Esquizoide, versus alta busca de recompensa imediata no Antissocial, busca contínua de atenção no Histriônico e busca de admiração no Narcisista.",
+            "everydayExample": "Um ambiente social cheio de gente quase não desperta interesse no Esquizoide; já no Histriônico (busca de atenção com teatralidade) ou no Antissocial (ganho imediato/substâncias), o sistema de recompensa direciona intensamente o comportamento.",
+            "clinicalSymptoms": "Ausência de desejo de proximidade (Esquizoide), busca teatral de atenção sem vazio crônico/NSSI grave (Histriônico), necessidade de admiração (Narcisista) e TUS comórbido no Antissocial (53% álcool; 37% outras drogas).",
+            "mediatorsAndFindings": "Dopamina mesolímbica (VTA → NAc); polimorfismos dopaminérgicos no Antissocial e distinção clara de recompensa social reduzida no Esquizoide (sem o anseio doloroso de vínculo do Evitativo).",
+            "disorderAlteration": "Saliência de recompensa reduzida no Esquizoide versus busca imediata/hedônica ou de atenção/estatuto no Grupo B.",
+            "biomarkerOrImaging": "Antissocial: forte associação com TUS (álcool 53%, outras drogas 37%) e distúrbios do sono (~50%).",
         },
         "vta": {
-            "promptHint": "Origem mesencefálica dopaminérgica que energiza a via mesolímbica de busca de recompensa imediata apesar de risco ou punição.",
-            "disorderAlteration": "Sinalização dopaminérgica aumentada para recompensas imediatas favorece comportamentos impulsivos e busca de estímulos.",
-            "biomarkerOrImaging": "Polimorfismos em vias dopaminérgicas interagem com herdabilidade estimada em ~38% e ambiente único não partilhado.",
+            "promptHint": "Origem mesencefálica dopaminérgica que energiza motivação social, busca de recompensas e vulnerabilidade cognitivo-perceptiva.",
+            "alteration": "Alimenta tanto a busca impulsiva de recompensa imediata (Grupo B — Antissocial/Histriônico) quanto a vulnerabilidade dopaminérgica compartilhada com o espectro esquizofrênico no TP Esquizotípico (Grupo A) e o desinteresse afiliativo no Esquizoide.",
+            "everydayExample": "No Esquizotípico, oscilações dopaminérgicas favorecem ideias de referência sutis e pensamento mágico sem psicose crônica plena; no Antissocial, impulsionam busca de sensações apesar de punições.",
+            "clinicalSymptoms": "Sintomas cognitivo-perceptivos leves e excentricidade (Esquizotípico), retraimento anedônico social (Esquizoide) ou impulsividade/TUS (Antissocial).",
+            "mediatorsAndFindings": "Via dopaminérgica mesolímbica/mesocortical e variação interindividual modulada por fatores genéticos + ambiente único não partilhado.",
+            "disorderAlteration": "Energização dopaminérgica elevada na busca de recompensa (Grupo B) e vulnerabilidade compartilhada de espectro no Esquizotípico (Grupo A).",
+            "biomarkerOrImaging": "Espectro dopaminérgico compartilhado no Esquizotípico (comorbidade com psicose breve, esquizofreniforme e esquizofrenia).",
         },
         "raphe": {
-            "promptHint": "Núcleos serotoninérgicos medianos do tronco cujo tônus alterado (e interação com gene MAOA/triptofano-hidroxilase) modula agressividade impulsiva.",
-            "disorderAlteration": "Disfunção 5-HT associada a variantes de MAOA e triptofano-hidroxilase amplifica impulsividade e desregulação agressiva.",
-            "biomarkerOrImaging": "Estudos genético-moleculares apontam polimorfismos em MAOA e vias serotoninérgicas/dopaminérgicas (AMPD/CID-11 avaliam traços dimensionais).",
+            "promptHint": "Núcleos serotoninérgicos medianos do tronco cujo tônus alterado (e variantes MAOA/5-HT) modula impulsividade, humor e ansiedade.",
+            "alteration": "Participa da modulação serotoninérgica transversal da impulsividade agressiva (Antissocial, em interação com polimorfismos de MAOA e triptofano-hidroxilase) e dos transtornos ansioso-depressivos altamente comórbidos no Cluster C.",
+            "everydayExample": "Enquanto no Antissocial a disfunção 5-HT/MAOA associa-se a impulsividade sem culpa, no Evitativo ou Dependente a ansiedade comórbida (sobreposta à Fobia Social) leva à retração ou submissão.",
+            "clinicalSymptoms": "Impulsividade agressiva (Antissocial), ansiedade social generalizada (Evitativo) e depressão/ansiedade comórbidas em múltiplos TPs.",
+            "mediatorsAndFindings": "Sem fármaco aprovado específico para nenhum TP (nem Antissocial nem TOCP); fármacos são usados apenas para comorbidades confirmadas (depressão, ansiedade/Fobia Social, TUS).",
+            "disorderAlteration": "Polimorfismos de 5-HT/MAOA na impulsividade (Grupo B) e vulnerabilidade afetiva/ansiosa compartilhada no Grupo C.",
+            "biomarkerOrImaging": "Estudos genético-moleculares no TP Antissocial (h² ~38%) e sobreposição clínica com Fobia Social e depressão no Cluster C.",
+        },
+        "lc": {
+            "promptHint": "Principal núcleo noradrenérgico do tronco encefálico regulando vigília, alerta de ameaça, resposta simpática e sono.",
+            "alteration": "Calibra o nível de vigilância e alerta autonômico: elevado frente a ameaças percebidas ou críticas (Paranoide, Evitativo, Dependente) e associado à alta prevalência de insônia e distúrbios do sono (~50%) observada no Grupo C e no TP Antissocial.",
+            "everydayExample": "No Paranoide, o sistema de alerta permanece em guarda constante interpretando intenções como hostis; no Evitativo, o alerta autonômico dispara diante de exposição social ou risco de rejeição.",
+            "clinicalSymptoms": "Hipervigilância relacional (Paranoide), ansiedade social e esquiva (Evitativo), insônia crônica (~50% no Grupo C e distúrbios do sono ~50% no Antissocial).",
+            "mediatorsAndFindings": "Noradrenalina (NA) e ativação simpática; manejo prioriza TCC no Cluster C e higiene do sono / abordagem de comorbidades sem benzodiazepínicos crônicos.",
+            "disorderAlteration": "Alerta autonômico aumentado na desconfiança e ansiedade social (Paranoide/Grupo C) e envolvimento nos distúrbios do sono (~50%).",
+            "biomarkerOrImaging": "Alta prevalência de distúrbios do sono/insônia (~50% no Grupo C e Antissocial) agravando disfunção interpessoal diurna.",
+        },
+        "hypothalamus": {
+            "promptHint": "Centro integrador do eixo HHA que coordena resposta neuroendócrina ao estresse crônico e ritmos neurovegetativos entre os Clusters A, B e C.",
+            "alteration": "Coordena o eixo de estresse neuroendócrino de modo heterogêneo: ativação persistente diante de ameaça social e ansiedade de separação (Paranoide, Evitativo, Dependente) versus menor reatividade autonômica/cortisol em perfis antissociais.",
+            "everydayExample": "Diante de separação ou perda de suporte, o paciente Dependente aciona alerta intenso e reage com submissão passiva para manter cuidado (ao contrário da raiva explosiva do TPB).",
+            "clinicalSymptoms": "Estresse somático e insônia no Grupo C, medo intenso de separação/insegurança (Dependente) e hipervigilância contínua (Paranoide).",
+            "mediatorsAndFindings": "Eixo CRF–ACTH–cortisol interagindo com ambiente único não partilhado; no Cluster A, Paranoide também associa-se clinicamente a IMC elevado e coocorrência com Grupo B.",
+            "disorderAlteration": "Heterogeneidade do eixo HHA entre hiper-reatividade ansiosa/de separação (Grupo C e Paranoide) e menor ativação aversiva (Antissocial).",
+            "biomarkerOrImaging": "Associações epidemiológicas incluem insônia ~50% (Grupo C / Antissocial) e associação de Paranoide com IMC elevado.",
+        },
+        "pituitary": {
+            "promptHint": "Glândula endócrina efetora do eixo HHA que traduz comandos hipotalâmicos em secreção de ACTH e cortisol durante estresse interpessoal.",
+            "alteration": "Efetora neuroendócrina das diferenças de reatividade ao estresse entre clusters, respondendo de forma exacerbada em transtornos marcados por apreensão social (Evitativo/Dependente) e hipervigilância paranoide.",
+            "everydayExample": "Enquanto estressores interpessoais crônicos mantêm carga neuroendócrina elevada no Evitativo e no Dependente, o manejo psicoterápico focado no funcionamento do self e interpessoal (AMPD / CID-11) reduz a sobrecarga.",
+            "clinicalSymptoms": "Vulnerabilidade crônica ao estresse interpessoal, ansiedade somática e alta prevalência clínica (qualquer TP: 7,8% global / 12,16% no Ocidente, >24% na atenção primária e ≥40% em serviços especializados).",
+            "mediatorsAndFindings": "Eixo HHA (ACTH/cortisol) como via adaptativa comum sem especificidade diagnóstica isolada — reforçando que os achados neurobiológicos são compartilhados entre diagnósticos e orientam avaliação dimensional.",
+            "disorderAlteration": "Resposta neuroendócrina HHA proporcional ao grau de ameaça social e ansiedade de separação ou rejeição em cada TP.",
+            "biomarkerOrImaging": "Prevalência comunitária: Cluster C ~5,0% (TOCP 4,32%; Dependente 0,78%), Cluster A ~3,8%, Cluster B ~2,8%.",
         },
     },
 }
@@ -1247,6 +1372,140 @@ SUBSTANCE_COMPARISON_TUS: dict[str, Any] = {
             "synapseMechanism": "Agonismo parcial 5-HT2A (mimetiza a serotonina em circuitos corticais, modulando percepção sem a mesma via compulsiva clássica de DA).",
             "acuteIntoxication": "Ilusões perceptivas, sinestesia, distorção temporal/sensorial e risco de psicose aguda induzida.",
             "withdrawalAndEmergencies": "Sem síndrome de abstinência reconhecida no DSM-5. Complicação: Transtorno Perceptivo Persistente por Alucinógenos (flashbacks / HPPD) e quadros psicóticos agudos.",
+        },
+    ],
+}
+
+
+CLUSTER_COMPARISON_OUTROS_TP: dict[str, Any] = {
+    "methodologicalNote": "Nota metodológica: falamos em mecanismos neurofisiológicos compartilhados (e nunca em neurofisiologia generalizada). Não existe um mecanismo cerebral único para todos os Transtornos de Personalidade: os mesmos sistemas operam em direções opostas ou distintas em cada diagnóstico, e muitas alterações descritas no TP Borderline não são exclusivas dele.",
+    "clusters": [
+        {
+            "id": "cluster_a",
+            "label": "Cluster A · Excêntrico / Estranho",
+            "prevalence": "3,8%",
+            "colorClass": "cluster-a",
+            "disorders": [
+                {
+                    "id": "paranoide",
+                    "name": "TP Paranoide",
+                    "shortName": "Paranoide",
+                    "highlightStructures": ["amygdala", "vmpfc", "ofc", "acc"],
+                    "highlightPathways": ["Controle Frontolímbico e Regulação Emocional"],
+                    "systemsLabel": "Amígdala, CPFvm/COF e CCA (vigilância rígida de ameaça)",
+                    "clinicalCore": "Desconfiança rígida e invasiva de que os outros exploram, enganam ou prejudicam; guarda rancor persistente e reage com contra-ataques rápidos.",
+                    "keyDifferential": "Sem delírios fixos bizarros ou sistematizados do Transtorno Delirante / Esquizofrenia; desconfiança rígida e estável (diferente da paranoia transitória reativa ao estresse no TPB).",
+                    "heritabilityAndManagement": "Herdabilidade estimada em 66%; agregação familiar intragrupo A e associação com IMC elevado e coocorrência com Grupo B.",
+                },
+                {
+                    "id": "esquizoide",
+                    "name": "TP Esquizoide",
+                    "shortName": "Esquizoide",
+                    "highlightStructures": ["accumbens", "vta", "insula", "vmpfc", "ofc"],
+                    "highlightPathways": ["Recompensa e Processamento Social"],
+                    "systemsLabel": "Núcleo Accumbens, VTA, Ínsula e CPFvm/COF (baixa saliência social/recompensa)",
+                    "clinicalCore": "Distanciamento social persistente, faixa emocional restrita/fria e ausência genuína de desejo de intimidade ou elogios.",
+                    "keyDifferential": "Diferente do TP Evitativo: o Esquizoide não sofre nem anseia dolorosamente por aceitação; diferente do Esquizotípico: não apresenta distorções perceptivas ou pensamento mágico.",
+                    "heritabilityAndManagement": "Herdabilidade de 55% a 59%; retraimento por desinteresse afetivo genuíno (sem necessidade de forçar socialização invasiva fora das demandas funcionais do paciente).",
+                },
+                {
+                    "id": "esquizotipico",
+                    "name": "TP Esquizotípico",
+                    "shortName": "Esquizotípico",
+                    "highlightStructures": ["dlpfc", "vta", "accumbens", "hippocampus"],
+                    "highlightPathways": ["Recompensa e Processamento Social", "Controle Frontolímbico e Regulação Emocional"],
+                    "systemsLabel": "CPFdl, VTA, Núcleo Accumbens e Hipocampo (espectro dopaminérgico/cognitivo)",
+                    "clinicalCore": "Desconforto agudo em relações próximas acompanhado de pensamento mágico/excêntrico, ideias de referência e alterações perceptivas sutis.",
+                    "keyDifferential": "Pertence ao espectro esquizofrênico sem atingir psicose franca sustentada (diferencia-se de Esquizofrenia pelo não preenchimento de fase ativa psicótica contínua).",
+                    "heritabilityAndManagement": "Herdabilidade de 72% (a maior entre os TP do DSM-5); forte comorbidade com transtorno psicótico breve, esquizofreniforme, esquizofrenia e TUS.",
+                },
+            ],
+        },
+        {
+            "id": "cluster_b",
+            "label": "Cluster B · Dramático / Errático",
+            "prevalence": "2,8%",
+            "colorClass": "cluster-b",
+            "disorders": [
+                {
+                    "id": "antissocial",
+                    "name": "TP Antissocial",
+                    "shortName": "Antissocial",
+                    "highlightStructures": ["vmpfc", "ofc", "amygdala", "insula", "accumbens", "vta", "raphe"],
+                    "highlightPathways": [
+                        "Controle Frontolímbico e Regulação Emocional",
+                        "Recompensa e Processamento Social",
+                        "Sistemas Monoaminérgicos (5-HT / NA)",
+                    ],
+                    "systemsLabel": "COF/CPFvm, Amígdala, Ínsula, NAc/VTA e Rafe (empatia ↓, recompensa ↑, MAOA/5-HT)",
+                    "clinicalCore": "Padrão invasivo de violação de direitos desde a adolescência (pré-requisito: Transtorno de Conduta antes dos 15 anos), manipulação fria, impulsividade e ausência de remorso.",
+                    "keyDifferential": "Vs. TPB: sem pânico de abandono, vazio crônico nem busca desesperada de vínculo; diferencia-se também do Narcisista (ferida por estatuto) pela exploração instrumental fria.",
+                    "heritabilityAndManagement": "Herdabilidade ~38%; comorbidade altíssima com TUS (53% álcool, 37% outras drogas) e distúrbios do sono (~50%). Sem fármaco específico (tratar comorbidades).",
+                },
+                {
+                    "id": "histrionico",
+                    "name": "TP Histriônico",
+                    "shortName": "Histriônico",
+                    "highlightStructures": ["amygdala", "accumbens", "vmpfc", "ofc"],
+                    "highlightPathways": ["Recompensa e Processamento Social", "Controle Frontolímbico e Regulação Emocional"],
+                    "systemsLabel": "Amígdala, Núcleo Accumbens e CPFvm/COF (reatividade emocional e reforço social)",
+                    "clinicalCore": "Emotividade excessiva e busca incessante de atenção, com teatralidade, sugestionabilidade e afeto rapidamente mutável e superficial.",
+                    "keyDifferential": "Vs. TPB: embora busque atenção e aprovação, não apresenta colapso identitário grave, vazio crônico profundo nem autolesão (NSSI) recorrente.",
+                    "heritabilityAndManagement": "Herdabilidade de 31% em entrevistas (0,63 em modelos latentes); alta coocorrência intragrupo B e abordagem centrada em psicoterapia.",
+                },
+                {
+                    "id": "narcisista",
+                    "name": "TP Narcisista",
+                    "shortName": "Narcisista",
+                    "highlightStructures": ["vmpfc", "ofc", "insula", "amygdala", "accumbens"],
+                    "highlightPathways": ["Recompensa e Processamento Social", "Controle Frontolímbico e Regulação Emocional"],
+                    "systemsLabel": "CPFvm/COF, Ínsula, Amígdala e NAc (empatia reduzida e regulação de status)",
+                    "clinicalCore": "Grandiosidade (em fantasia ou comportamento), necessidade constante de admiração, falta de empatia e hipersensibilidade defensiva a críticas.",
+                    "keyDifferential": "Vs. TPB: a ferida nuclear decorre da ameaça ao estatuto/autoimagem grandiosa (não sentir-se admirado ou especial), e não do pânico de abandono.",
+                    "heritabilityAndManagement": "Herdabilidade de 24%; literatura psicoterapêutica ainda escassa, mas estudo recente aponta possível benefício clínico com Terapia Baseada em Mentalização (MBT).",
+                },
+            ],
+        },
+        {
+            "id": "cluster_c",
+            "label": "Cluster C · Ansioso / Medroso",
+            "prevalence": "5,0%",
+            "colorClass": "cluster-c",
+            "disorders": [
+                {
+                    "id": "evitativo",
+                    "name": "TP Evitativo",
+                    "shortName": "Evitativo",
+                    "highlightStructures": ["amygdala", "vmpfc", "ofc", "acc", "hypothalamus", "pituitary"],
+                    "highlightPathways": ["Controle Frontolímbico e Regulação Emocional", "Eixo HHA e Resposta ao Estresse"],
+                    "systemsLabel": "Amígdala, CPFvm/COF, CCA e Eixo HHA (ameaça social e estresse)",
+                    "clinicalCore": "Inibição social generalizada, sentimentos profundos de inadequação e hipersensibilidade à avaliação negativa ou rejeição, gerando grande sofrimento.",
+                    "keyDifferential": "Deseja vínculo humano (diferente do Esquizoide) e evita aproximação por medo de humilhação em vez de buscar cuidado contínuo submisso (diferente do Dependente).",
+                    "heritabilityAndManagement": "Forte sobreposição genética com Fobia Social (vulnerabilidade comum modulada pelo ambiente único); insônia ~50% no Grupo C. 1ª linha: TCC.",
+                },
+                {
+                    "id": "dependente",
+                    "name": "TP Dependente",
+                    "shortName": "Dependente",
+                    "highlightStructures": ["amygdala", "vmpfc", "ofc", "hypothalamus", "pituitary"],
+                    "highlightPathways": ["Eixo HHA e Resposta ao Estresse", "Controle Frontolímbico e Regulação Emocional"],
+                    "systemsLabel": "Amígdala, CPFvm/COF e Eixo HHA (ansiedade de separação e estresse)",
+                    "clinicalCore": "Necessidade generalizada e excessiva de ser cuidado, gerando comportamento submisso/apegado, insegurança extrema e incapacidade de decidir sozinho.",
+                    "keyDifferential": "Vs. TPB: ambos temem separação ou abandono, mas o TP Dependente responde com submissão passiva e concordância, não com raiva explosiva nem vazio agressivo.",
+                    "heritabilityAndManagement": "Menos frequente no Ocidente (~0,78% na comunidade); elevada comorbidade com depressão, transtornos ansiosos e traços evitativos.",
+                },
+                {
+                    "id": "tocp",
+                    "name": "TP Obsessivo-Compulsivo (TOCP)",
+                    "shortName": "TOCP",
+                    "highlightStructures": ["vmpfc", "ofc", "dlpfc", "acc", "insula"],
+                    "highlightPathways": ["Controle Frontolímbico e Regulação Emocional"],
+                    "systemsLabel": "CPFvm/COF, CPFdl, CCA e Ínsula (controle executivo rígido e monitoramento)",
+                    "clinicalCore": "Preocupação generalizada com ordem, perfeccionismo, controle mental/interpessoal e teimosia às custas da flexibilidade, abertura e eficiência.",
+                    "keyDifferential": "Vs. TOC: traços rígidos no TOCP são egossintônicos (o indivíduo os vê como corretos e admiráveis), sem obsessões intrusivas angustiantes nem rituais compulsivos focais egodistônicos.",
+                    "heritabilityAndManagement": "Mais prevalente no Ocidente (4,32% na comunidade); arquitetura genética parcialmente distinta do Evitativo/Dependente. Base em TCC e Terapia do Esquema (sem fármaco específico).",
+                },
+            ],
         },
     ],
 }
@@ -2240,107 +2499,226 @@ GUIDED_STEPS: dict[str, list[dict[str, Any]]] = {
     "borderline": [
         {
             "stepNumber": 1,
-            "title": "Disconectividade Frontolímbica (Falha Top-Down)",
-            "badge": "Eixo Fisiopatológico Central",
-            "highlightStructures": ["amygdala", "dlpfc", "acc", "vmpfc", "ofc"],
+            "title": "Disconectividade Frontolímbica: Amígdala Hiperativa vs. Falha do Freio Pré-Frontal",
+            "badge": "Falha Top-Down · TPB",
+            "highlightStructures": ["amygdala", "dlpfc", "vmpfc", "ofc", "acc"],
             "highlightPathways": [
                 "Controle Top-Down DLPFC/ACC ⊣ Amígdala (↓)",
                 "Desconexão Frontolímbica (↑ Reatividade)",
             ],
             "cameraPreset": {"pos": [-142, 42, -165], "target": [0, 0, -14]},
-            "narration": "O eixo neurobiológico mais replicado no TPB combina hiperativação da amígdala diante de estímulos emocionais e sinais de rejeição social com hipoativação regulatória do DLPFC e do ACC (e falha afetiva do vmPFC/OFC). Essa falha inibitória top-down gera hipersensibilidade afetiva, labilidade rápida, retorno lento à linha de base e agressividade impulsiva.",
-            "keyTakeaway": "TPB ≠ TAB: a labilidade afetiva no TPB é rápida e reativa a gatilhos interpessoais (medo de abandono), não episódios maníacos autônomos.",
+            "keyPoints": [
+                "O eixo neurobiológico mais replicado no TPB combina hiperativação da amígdala diante de ameaça ou rejeição social com hipoativação regulatória do CPFdl (DLPFC), CCA (ACC) e CPFvm/COF (falha top-down).",
+                "Diferente das viradas de humor autônomas do TAB, a labilidade afetiva do TPB é rápida, reativa a gatilhos interpessoais (medo de abandono) e apresenta retorno lento à linha de base.",
+            ],
+            "mechanism": "Em equilíbrio, o córtex pré-frontal dorsolateral, o cingulado anterior e o setor ventromedial/orbitofrontal exercem controle top-down para contextualizar ameaças sociais e frear a amígdala. No TPB, esse acoplamento inibitório falha: a amígdala dispara com intensidade exagerada e demora para desligar após qualquer sinal de rejeição, crítica ou distanciamento.",
+            "everydayExample": 'Quando alguém demora algumas horas para responder uma mensagem, um cérebro regulado sente leve incômodo, mas o CPF contextualiza ("deve estar ocupado no trabalho") e encerra o alerta. No TPB, o freio falha: a amígdala interpreta o silêncio como abandono iminente, disparando pânico, raiva intensa ou esforços frenéticos para evitar rejeição, com retorno muito lento ao equilíbrio.',
+            "symptomLinks": [
+                {
+                    "mediator": "Falha DLPFC/ACC/COF ⊣ Amígdala + Retorno Lento ao Basal",
+                    "effect": "Gera labilidade afetiva rápida e reativa a gatilhos interpessoais, esforços desesperados para evitar abandono, raiva intensa e hipersensibilidade afetiva (distinção-chave frente ao TAB).",
+                },
+                {
+                    "mediator": "Agressividade Impulsiva e Modulação por Testosterona",
+                    "effect": "Impulsos de raiva e agressividade reativa no TPB mostram modulação dependente do sexo pela testosterona sobre o eixo CPF–amígdala.",
+                },
+            ],
+            "narration": "A hiperativação da amígdala diante de rejeição social associada à hipoativação regulatória do DLPFC, ACC e CPFvm/COF sustenta labilidade rápida, pânico de abandono e retorno lento à linha de base.",
+            "keyTakeaway": "Amígdala hiperativa + falha top-down CPF/ACC = labilidade reativa (≠ episódios autônomos do TAB).",
         },
         {
             "stepNumber": 2,
-            "title": "Hipocampo e Rede em Modo Padrão (DMN)",
-            "badge": "Memória e Autoconceito",
-            "highlightStructures": ["hippocampus", "vmpfc", "acc", "insula"],
+            "title": "Hipocampo, Ínsula e Rede em Modo Padrão (DMN): Vazio, Identidade e Ruminação",
+            "badge": "DMN, Vazio e Identidade",
+            "highlightStructures": ["hippocampus", "vmpfc", "ofc", "acc", "insula"],
             "highlightPathways": ["Desconexão Frontolímbica (↑ Reatividade)"],
             "cameraPreset": {"pos": [-134, 24, -142], "target": [0, -6, -8]},
-            "narration": "A redução do volume hipocampal compromete a memória contextual e a retroalimentação negativa sobre o estresse, favorecendo memórias intrusivas e hiperexcitabilidade. Em paralelo, a disfunção da Rede em Modo Padrão (DMN — especialmente córtex pré-frontal medial e córtex cingulado posterior, PCC) prejudica o processamento autorreferencial e autobiográfico, sustentando autoconceito fragmentado e ruminação negativa.",
-            "keyTakeaway": "Nota anatômica: o PCC integra a DMN junto ao mPFC; a alteração nessa rede sustenta o vazio crônico e a instabilidade identitária.",
+            "keyPoints": [
+                "A redução volumétrica do hipocampo (memória contextual e feedback do estresse) soma-se à disfunção da Rede em Modo Padrão (DMN: CPF medial e córtex cingulado posterior — PCC) e da ínsula anterior.",
+                "Esse conjunto sustenta autoconceito fragmentado, visão polarizada em preto e branco, sentimento crônico de vazio e dissociação transitória sob estresse.",
+            ],
+            "mechanism": "O hipocampo contextualiza memórias autobiográficas, a ínsula anterior processa dor emocional/rejeição visceral e a DMN (cujo núcleo integra o CPF medial [mPFC] e o córtex cingulado posterior [PCC] — nota anatômica: embora o PCC fique fora da seleção principal subcortical, integra funcionalmente essa rede) organiza o senso contínuo de identidade. No TPB, a integração entre memória contextual, autoimagem e interocepção falha sob estresse agudo.",
+            "everydayExample": "Após uma discussão pontual com um amigo, uma pessoa mantém noção estável de quem é e de que o vínculo continua existindo apesar do desacordo. No TPB, a disfunção da DMN e do hipocampo faz a imagem de si e do outro oscilar bruscamente entre idealização e desvalorização total, despertando sentimento crônico de vazio, memórias dolorosas intrusivas ou sensação de desligamento da realidade (dissociação).",
+            "symptomLinks": [
+                {
+                    "mediator": "Disfunção DMN (mPFC–PCC) + Redução Hipocampal",
+                    "effect": 'Sustenta perturbação persistente da identidade, instabilidade relacional ("preto e branco"), ruminação negativa e memórias emocionais intrusivas.',
+                },
+                {
+                    "mediator": "Ínsula Anterior Hiper-reativa",
+                    "effect": "Amplifica a percepção de exclusão social e dor afetiva visceral, alimentando o sentimento crônico de vazio e episódios dissociativos transitórios sob estresse agudo.",
+                },
+            ],
+            "narration": "Redução hipocampal, ínsula hiper-reativa e disfunção da Rede em Modo Padrão (DMN: mPFC–PCC) sustentam vazio crônico, instabilidade identitária e dissociação transitória sob estresse.",
+            "keyTakeaway": "DMN (mPFC–PCC) + hipocampo + ínsula = vazio crônico, visão polarizada e dissociação reativa.",
         },
         {
             "stepNumber": 3,
-            "title": "Eixo HHA, Epigenética (NR3C1) e Trauma Precoce",
-            "badge": "Neuroendócrino e Ambiente",
+            "title": "Eixo HHA, Epigenética (NR3C1), Trauma Precoce e Genética (GWAS 2026)",
+            "badge": "HHA, Epigenética e GWAS",
             "highlightStructures": ["amygdala", "hippocampus", "hypothalamus", "pituitary", "exa"],
             "highlightPathways": ["Eixo HHA / Trauma Precoce"],
             "cameraPreset": {"pos": [-112, -2, -98], "target": [0, -16, 4]},
-            "narration": "Estresse precoce crônico, trauma infantil e ambientes familiares invalidantes associam-se à hiperativação do eixo HHA, hipercortisolismo secundário, alteração do cortisol ao despertar e metilação epigenética do receptor de glicocorticoides (NR3C1). Contudo, a adversidade infantil eleva o risco populacional sem ser condição necessária nem suficiente.",
-            "keyTakeaway": "Etiopatogenia transacional: interação contínua entre temperamento herdado (↑neuroticismo, ↓amabilidade/conscienciosidade) e ambiente.",
+            "keyPoints": [
+                "Estresse precoce, trauma infantil e ambientes familiares invalidantes associam-se à hiperativação do eixo HHA, alteração do cortisol ao despertar, hipercortisolismo secundário e metilação do gene NR3C1 (receptor de glicocorticoides).",
+                "Nuance científica obrigatória: adversidade infantil aumenta o risco, mas não é condição necessária nem suficiente — o TPB nasce da transação entre temperamento herdado (herdabilidade latente ~70%) e ambiente único.",
+            ],
+            "mechanism": "Sob trauma precoce ou invalidação crônica, a amígdala e a amígdala estendida (EXA) estimulam continuamente hipotálamo (CRF) e hipófise (ACTH), induzindo alterações epigenéticas (como metilação do NR3C1) no controle glicocorticoide. Entretanto, o desenvolvimento do TPB segue modelo transacional entre vulnerabilidade biológica herdada (↑ neuroticismo, ↓ amabilidade e conscienciosidade) e ambiente único não partilhado.",
+            "everydayExample": "Duas pessoas expostas ao mesmo ambiente difícil respondem de modos muito diferentes — e indivíduos sem história de abuso grave também podem desenvolver TPB quando há alta sensibilidade temperamental herdada interagindo com desajuste afetivo no ambiente.",
+            "symptomLinks": [
+                {
+                    "mediator": "Eixo HHA + Metilação de NR3C1 + Temperamento (Herdabilidade Latente ~70%)",
+                    "effect": "Modula a sensibilidade basal ao estresse e explica por que trauma e ambiente invalidante operam em interação contínua, sem determinismo linear.",
+                },
+                {
+                    "mediator": "GWAS 2026 (Streit et al., Nature Genetics)",
+                    "effect": "Identificou 11 loci e 9 genes associados ao TPB (sobreposição genética com TEPT, TDM, TDAH, comportamento antissocial e autolesão); escores poligênicos explicam fração pequena da variância e não têm uso diagnóstico/preditivo individual.",
+                },
+            ],
+            "narration": "O eixo HHA (NR3C1 / cortisol ao despertar) integra a vulnerabilidade ao estresse em um modelo transacional com herdabilidade latente ~70% e achados poligênicos (GWAS 2026: 11 loci, sem uso preditivo individual).",
+            "keyTakeaway": "Trauma eleva risco sem ser necessário/suficiente; modelo transacional + GWAS 2026 (11 loci).",
         },
         {
             "stepNumber": 4,
-            "title": "Arquitetura Poligênica (GWAS 2026) e Modulação Hormonal",
-            "badge": "Genética e Biomarcadores",
-            "highlightStructures": ["amygdala", "dlpfc", "vmpfc", "ofc", "accumbens", "raphe"],
-            "highlightPathways": ["Controle Top-Down DLPFC/ACC ⊣ Amígdala (↓)"],
-            "cameraPreset": {"pos": [-148, 30, -150], "target": [0, -8, -4]},
-            "narration": "A herdabilidade latente do TPB atinge ~70%, com predomínio de fatores genéticos e ambiente único não partilhado. O GWAS de 2026 (Streit et al., Nature Genetics; ~13 mil casos) identificou 11 loci e 9 genes candidatos com sobreposição genética com TEPT, depressão, TDAH, comportamento antissocial e autolesão; níveis elevados de testosterona modulam a conectividade CPF–amígdala na agressividade reativa, enquanto a ocitocina permanece experimental.",
-            "keyTakeaway": "Escores poligênicos explicam pequena fração da variância individual e não servem para diagnóstico clínico isolado.",
-        },
-        {
-            "stepNumber": 5,
-            "title": "Comorbidades, Terapêutica (1ª Linha) e Prognóstico (MSAD/CLPS)",
-            "badge": "Clínica e Evolução Longitudinal",
-            "highlightStructures": ["amygdala", "dlpfc", "vmpfc", "ofc", "acc", "hippocampus", "insula", "accumbens"],
+            "title": "Monoaminas, Comorbidades, Psicoterapia (1ª Linha) e Prognóstico (MSAD / CLPS)",
+            "badge": "Clínica, DBT e Prognóstico",
+            "highlightStructures": ["raphe", "accumbens", "dlpfc", "amygdala", "vmpfc", "ofc"],
             "highlightPathways": [
-                "Desconexão Frontolímbica (↑ Reatividade)",
-                "Eixo HHA / Trauma Precoce",
+                "Modulação Monoaminérgica e Impulsividade",
+                "Controle Top-Down DLPFC/ACC ⊣ Amígdala (↓)",
             ],
-            "cameraPreset": {"pos": [-158, 48, -162], "target": [0, -4, -10]},
-            "narration": "Comorbidades são regra (depressão ~82–85%, ansiedade até 90%, TEPT 25–58%, TUS ~73% no NESARC, outro TP ~50%). Psicoterapias estruturadas (DBT, MBT, TFP, GPM) são a 1ª linha; não há fármaco aprovado pela FDA e a revisão Cochrane 2022 mostrou certeza muito baixa a baixa em desfechos primários (evitar benzodiazepínicos). No MSAD, a remissão sintomática ultrapassa 90% em 10–16 anos, mas a recuperação funcional plena é mais restrita (50–60% no MSAD; 21% no CLPS).",
-            "keyTakeaway": "Sintomas agudos (impulsividade, NSSI) remetem mais rápido do que sintomas temperamentais (vazio, raiva interna, medo de abandono).",
+            "cameraPreset": {"pos": [-148, 30, -150], "target": [0, -8, -4]},
+            "keyPoints": [
+                "Comorbidades são regra (depressão ~82–85%, ansiedade até 90%, TEPT 25–58%, TUS ~73% no NESARC, outro TP ~50%). 1ª linha terapêutica = psicoterapias estruturadas (DBT, MBT, TFP, GPM).",
+                "Sem fármaco aprovado pela FDA (Cochrane 2022: certeza muito baixa a baixa; regra APA 2023 em 3 etapas; evitar benzodiazepínicos); nos estudos MSAD/CLPS, remissão sintomática >90% em 10–16 anos, porém recuperação funcional mais lenta (21%–60%).",
+            ],
+            "mechanism": "A redução funcional serotoninérgica (rafe) e a desregulação estriatal ventral (accumbens) contribuem para impulsividade aguda, NSSI e abuso de substâncias (enquanto a ocitocina segue apenas como alvo experimental sem via consensual). Psicoterapias estruturadas fortalecem diretamente a mentalização e o freio executivo pré-frontal, promovendo melhora clínica duradoura sem dependência de polifarmácia.",
+            "everydayExample": "Ao atender um paciente que praticou autolesão após rejeição interpessoal, a conduta baseada em evidências oferece acolhimento não punitivo, rastreia risco de suicídio (SAFE-T / ASARI) e encaminha para DBT/GPM em vez de prescrever benzodiazepínico ou somar múltiplos psicofármacos crônicos sem alvo definido.",
+            "symptomLinks": [
+                {
+                    "mediator": "Regra APA 2023 (3 Etapas) + Cochrane 2022 + Alerta BZD",
+                    "effect": "1ª linha = DBT, MBT, TFP ou GPM; se usar fármaco para alvo agudo limitado ou comorbidade (TDM/TEPT), revisar diagnóstico, limitar tempo e planejar desprescrição (tapering). Evitar benzodiazepínicos (risco de desinibição paradoxal e NSSI).",
+                },
+                {
+                    "mediator": "Prognóstico Longitudinal (MSAD e CLPS) + SAFE-T / ASARI",
+                    "effect": "Remissão sintomática ultrapassa 90% em 10–16 anos (sintomas agudos como NSSI/impulsividade remetem mais rápido do que os temperamentais como vazio/medo de abandono); recuperação funcional fica em 50–60% (MSAD) e 21% (CLPS).",
+                },
+            ],
+            "narration": "Serotonina/dopamina modulam impulsividade e TUS (~73%), mas o tratamento de 1ª linha é psicoterapia estruturada (DBT/MBT/TFP/GPM) com segurança contra polifarmácia/BZD e remissão sintomática >90% no longo prazo.",
+            "keyTakeaway": "1ª linha = DBT/MBT/TFP/GPM (sem fármaco FDA; evitar BZD); MSAD >90% remissão sintomática.",
         },
     ],
-    "antissocial": [
+    "outros_tp": [
         {
             "stepNumber": 1,
-            "title": "Disfunção Pré-Frontal–Límbica e Decisão Moral",
-            "badge": "Circuito OFC/vmPFC ↔ Amígdala",
-            "highlightStructures": ["ofc", "vmpfc", "acc", "amygdala", "insula"],
-            "highlightPathways": ["Disfunção COF/CPFvm ↔ Amígdala"],
-            "cameraPreset": {"pos": [-128, 20, -162], "target": [0, -6, -16]},
-            "narration": "A redução funcional e estrutural no eixo orbitofrontal lateral/ventromedial–amígdala–ínsula anterior associa-se a baixa responsividade ao medo, empatia reduzida e falha na avaliação de consequências morais. Vale lembrar que a neurobiologia dos TP é mais estudada no TPB, não havendo um mecanismo cerebral único consensual para todos os dez transtornos.",
-            "keyTakeaway": "No TP Antissocial há desrespeito persistente aos direitos alheios desde a adolescência (transtorno de conduta prévio) e ausência de culpa ou remorso.",
+            "title": "Circuitos Frontolímbicos e Controle Inibitório (O Mesmo Eixo em Direções Opostas)",
+            "badge": "Frontolímbico · Direções",
+            "highlightStructures": ["dlpfc", "vmpfc", "ofc", "acc", "amygdala"],
+            "highlightPathways": ["Controle Frontolímbico e Regulação Emocional"],
+            "cameraPreset": {"pos": [-140, 32, -162], "target": [0, -4, -14]},
+            "keyPoints": [
+                "Não existe um mecanismo cerebral único consensual para todos os 10 TP: utilizamos o termo preciso mecanismos neurofisiológicos compartilhados (muitas alterações vistas no TPB também não são exclusivas dele).",
+                "O mesmo eixo frontolímbico (CPF ↔ Amígdala) opera em direções opostas: hiporreatividade afetiva no Antissocial, hipervigilância de ameaça no Paranoide, sensibilidade à crítica no Evitativo e controle rígido no TOCP.",
+            ],
+            "mechanism": "O córtex pré-frontal (CPFvm/COF, CPFdl e CCA) e a amígdala compõem uma malha adaptativa comum de regulação emocional e decisão social. Em vez de um defeito único linear, cada transtorno desloca o ponto de equilíbrio em uma direção distinta: desligamento moral/afetivo diante de medo e sofrimento alheio (Antissocial) versus hiper-monitoramento defensivo e rigidez executiva (Paranoide, Evitativo e TOCP).",
+            "everydayExample": "Imagine receber uma crítica silenciosa ou um olhar sério em uma reunião: no Antissocial, há pouca apreensão moral ou empática frente ao impacto nos outros; no Paranoide, acende suspeita rígida de complô; no Evitativo, dispara vergonha e esquiva dolorosa; no TOCP, gera hipercorreção obsessiva por perfeição.",
+            "symptomLinks": [
+                {
+                    "mediator": "Direções Distintas do Eixo CPF ↔ Amígdala",
+                    "effect": "Separa frieza instrumental sem remorso (Antissocial) de hipervigilância hostil rígida (Paranoide), medo doloroso de rejeição (Evitativo) e rigidez perfeccionista egossintônica (TOCP).",
+                },
+                {
+                    "mediator": "Nota Metodológica Essencial",
+                    "effect": "Alterações descritas em estudos do TPB (como conectividade frontolímbica) são frequentemente compartilhadas entre vários TPs e outros transtornos psiquiátricos, exigindo análise clínica contextual.",
+                },
+            ],
+            "narration": "O eixo CPF (CPFvm/COF, CPFdl, CCA) ↔ Amígdala participa dos diferentes TPs em direções clínicas e neurofuncionais opostas — ilustrando mecanismos neurofisiológicos compartilhados sem mecanismo único exclusivo.",
+            "keyTakeaway": "Mecanismos compartilhados (nunca generalizados): mesmo eixo CPF–Amígdala opera em direções opostas.",
         },
         {
             "stepNumber": 2,
-            "title": "Busca de Recompensa, Impulsividade e Modulação 5-HT/DA (MAOA)",
-            "badge": "Genética e Monoaminas",
-            "highlightStructures": ["vta", "accumbens", "ofc", "vmpfc", "raphe", "amygdala"],
+            "title": "Sistemas Monoaminérgicos, Recompensa e Processamento Social",
+            "badge": "5-HT, DA e Vínculo Social",
+            "highlightStructures": ["raphe", "lc", "vta", "accumbens", "insula", "vmpfc", "ofc"],
             "highlightPathways": [
-                "Busca de Recompensa Imediata",
-                "Modulação Serotoninérgica / MAOA (↓)",
+                "Sistemas Monoaminérgicos (5-HT / NA)",
+                "Recompensa e Processamento Social",
             ],
-            "cameraPreset": {"pos": [-122, 8, -108], "target": [0, -14, 6]},
-            "narration": "A herdabilidade estimada do TP Antissocial em entrevistas é de ~38%, com influência de ambiente único não partilhado. Investigações genéticas associam polimorfismos do gene MAOA e vias dopaminérgicas e serotoninérgicas (como triptofano-hidroxilase) a impulsividade, agressividade e busca imediata de recompensa no estriado ventral.",
-            "keyTakeaway": "Alta comorbidade com TUS (53% em álcool e 37% em outras substâncias) e distúrbios do sono (~50%).",
+            "cameraPreset": {"pos": [-126, 16, -124], "target": [0, -10, -2]},
+            "keyPoints": [
+                "Polimorfismos de MAOA e vias 5-HT/DA (núcleos da rafe e VTA → núcleo accumbens) associam-se à impulsividade e busca imediata de recompensa no Grupo B (especialmente TP Antissocial).",
+                "No Grupo A, o TP Esquizotípico compartilha vulnerabilidade dopaminérgica/cognitivo-perceptiva com o espectro esquizofrênico, enquanto o Esquizoide (desinteresse genuíno) opõe-se ao Evitativo (desejo sofrido de vínculo).",
+            ],
+            "mechanism": "Os sistemas monoaminérgicos (serotonina na rafe e noradrenalina no locus coeruleus) e o circuito dopaminérgico/interoceptivo social (VTA → núcleo accumbens e ínsula) regulam impulsividade, saliência afiliativa e percepção afetiva. Alterações moleculares nesses sistemas ajudam a explicar contrastes profundos de busca de atenção/recompensa (Grupo B), retraimento afetivo (Esquizoide) e experiências perceptivas excêntricas (Esquizotípico).",
+            "everydayExample": "Um sábado sem convites sociais traz alívio e tranquilidade ao paciente Esquizoide (baixo valor hedônico na interação, sem sofrimento), mas gera solidão intensa e dor emocional no Evitativo (que deseja aceitação, porém paralisa pelo medo de crítica).",
+            "symptomLinks": [
+                {
+                    "mediator": "MAOA + 5-HT / DA (Grupo B) vs. Espectro Dopaminérgico (Esquizotípico)",
+                    "effect": "Impulsiona busca de recompensa e altíssima comorbidade com TUS no Antissocial (53% álcool, 37% outras drogas) versus pensamento mágico e vulnerabilidade psicótica no Esquizotípico (h² 72%).",
+                },
+                {
+                    "mediator": "Processamento Afetivo e Manejo Terapêutico",
+                    "effect": "Sem fármaco aprovado específico para nenhum desses TPs: usar farmacoterapia apenas para comorbidades (depressão, Fobia Social, TUS, sono ~50%); TCC/Esquema destacam-se no Grupo C e MBT tem evidência inicial no Narcisista.",
+                },
+            ],
+            "narration": "Vias 5-HT/NA (MAOA), DA (VTA → NAc) e ínsula modulam impulsividade/TUS no Cluster B, espectro perceptivo no Esquizotípico e a oposição clínica entre Esquizoide e Evitativo.",
+            "keyTakeaway": "Esquizoide (sem desejo) ≠ Evitativo (deseja vínculo); Antissocial liga-se a MAOA/DA e TUS.",
         },
         {
             "stepNumber": 3,
-            "title": "Diagnóstico Diferencial dentro do Grupo B (Antissocial vs. TPB, Narcisista e Histriônico)",
-            "badge": "Diferencial do Cluster B",
-            "highlightStructures": ["ofc", "vmpfc", "amygdala", "insula", "accumbens"],
-            "highlightPathways": [
-                "Disfunção COF/CPFvm ↔ Amígdala",
-                "Busca de Recompensa Imediata",
+            "title": "Eixo HHA, Estresse, Herdabilidade e Virada Dimensional (AMPD e CID-11)",
+            "badge": "Herdabilidade, AMPD e CID-11",
+            "highlightStructures": ["amygdala", "hippocampus", "hypothalamus", "pituitary"],
+            "highlightPathways": ["Eixo HHA e Resposta ao Estresse"],
+            "cameraPreset": {"pos": [-116, 4, -104], "target": [0, -14, 4]},
+            "keyPoints": [
+                "Todos os 10 TPs exibem herdabilidade estimada entre 24% e 72% (entrevistas), combinando fatores genéticos e ambiente único não partilhado, além de resposta adaptativa heterogênea ao estresse pelo eixo HHA.",
+                "Evolução diagnóstica: da classificação categórica da Secção II do DSM-5 (Clusters A, B e C) para os modelos dimensionais AMPD (Secção III do DSM-5) e CID-11 (gravidade do self e funcionamento interpessoal).",
             ],
-            "cameraPreset": {"pos": [0, 14, -205], "target": [0, -8, -16]},
-            "narration": "Embora partilhe impulsividade e agressividade com o TPB, o TP Antissocial distingue-se pela manipulação instrumental fria, ausência de remorso e falta de procura desesperada por vínculo/pânico de abandono. Já no Narcisista a vulnerabilidade centra-se na ameaça ao estatuto/admiração, e no Histriônico predomina teatralidade na busca de atenção sem o vazio crônico e automutilação graves do TPB.",
-            "keyTakeaway": "Pista de prova: medo de abandono (TPB) vs. ameaça ao estatuto (Narcisista) vs. exploração fria sem remorso (Antissocial).",
+            "mechanism": "O eixo HHA (amígdala, hipocampo, hipotálamo e hipófise) adapta continuamente o organismo aos estressores sociais e à perda de suporte (por exemplo, ansiedade de separação no Dependente ou hipervigilância no Paranoide). Como categorias isoladas muitas vezes apresentam sobreposição elevada (~50% de outro TP associado e prevalência comunitária global de 7,8%, chegando a ≥40% em serviços especializados), os manuais contemporâneos convergem para dimensões de personalidade.",
+            "everydayExample": "Em vez de depender apenas de caixas rígidas onde o mesmo paciente preenche critérios de dois ou três transtornos distintos, a Secção III (AMPD) do DSM-5 e a CID-11 avaliam quão comprometidos estão identidade, autodireção, empatia e intimidade (funcionamento do self e interpessoal) somados aos traços patológicos.",
+            "symptomLinks": [
+                {
+                    "mediator": "Herdabilidade (24% a 72%) + Prevalência por Cluster",
+                    "effect": "Na comunidade ocidental, Cluster C é o mais comum (5,0% — TOCP 4,32%; Dependente 0,78%), seguido por Cluster A (3,8%) e Cluster B (2,8%); prevalência sobe para >24% na atenção primária e ≥40% em serviços especializados.",
+                },
+                {
+                    "mediator": "Transição DSM-5 (AMPD Secção III) e CID-11",
+                    "effect": "Integra traços e gravidade dimensional do funcionamento do self e interpessoal, superando limites artificiais entre categorias sobrepostas.",
+                },
+            ],
+            "narration": "Herdabilidade modesta a alta (24–72%), ambiente único, adaptação crônica do eixo HHA e alta prevalência clínica justificam a virada dimensional do AMPD (DSM-5 Secção III) e da CID-11.",
+            "keyTakeaway": "Herdabilidade 24–72% + eixo HHA; Secção II (Clusters A/B/C) → AMPD e CID-11 dimensional.",
         },
         {
             "stepNumber": 4,
-            "title": "Panorama Classificatório: Grupos A, B e C, Modelo Alternativo (AMPD) e CID-11",
-            "badge": "Visão Integrada DSM-5 / CID-11",
-            "highlightStructures": ["ofc", "vmpfc", "acc", "amygdala", "insula", "accumbens", "vta"],
-            "highlightPathways": ["Disfunção COF/CPFvm ↔ Amígdala"],
+            "title": "Particularidades por Grupo e Diagnóstico Diferencial (Seletor dos 9 TP)",
+            "badge": "Clusters A, B e C · 9 TP",
+            "hasClusterSelector": True,
+            "highlightStructures": ["vmpfc", "ofc", "acc", "amygdala", "insula", "accumbens", "vta"],
+            "highlightPathways": [
+                "Controle Frontolímbico e Regulação Emocional",
+                "Recompensa e Processamento Social",
+            ],
             "cameraPreset": {"pos": [-155, 52, -155], "target": [0, -6, -8]},
-            "narration": "O DSM-5 distribui 10 TP em Grupo A (Paranoide, Esquizoide, Esquizotípico — espectro esquizofrênico), Grupo B (Antissocial, Borderline, Histriônico, Narcisista) e Grupo C (Evitativo, Dependente, TOCP egossintônico — mais prevalente na comunidade, 5,0%, sendo TOCP 4,32% o mais comum no Ocidente). A Secção III (AMPD) e a CID-11 avançam para a avaliação dimensional do funcionamento do self/interpessoal e gravidade.",
-            "keyTakeaway": "Prevalência global comunitária de qualquer TP: 7,8% (12,16% no Ocidente), superando 24% na atenção primária e ≥40% em serviços especializados.",
+            "keyPoints": [
+                "Compare nos 9 botões abaixo (Clusters A, B e C) o núcleo clínico, o diagnóstico diferencial frente ao TPB, os circuitos mais implicados no 3D e os dados de herdabilidade e manejo.",
+                "Pistas clássicas de diferencial: desconfiança rígida (Paranoide), sem anseio de vínculo (Esquizoide), pensamento mágico (Esquizotípico), exploração sem remorso (Antissocial), ameaça ao estatuto (Narcisista), teatralidade (Histriônico), medo de crítica desejando vínculo (Evitativo), submissão passiva (Dependente) e controle egossintônico (TOCP).",
+            ],
+            "mechanism": "Cada grupo reúne padrões fenotípicos que recrutam com pesos próprios os quatro macro-sistemas compartilhados: vigilância corticolímbica ou vulnerabilidade de espectro esquizofrênico no Cluster A; recompensa imediata, empatia e estatuto/atenção no Cluster B; e apreensão social, eixo HHA e perfeccionismo egossintônico no Cluster C.",
+            "everydayExample": "Ao distinguir TPB de outros diagnósticos de consultório: se o conflito gira em torno de ser especial e receber admiração, pense em Narcisista; se há manipulação fria sem remorso após TC prévio, em Antissocial; se o medo de perda gera submissão passiva e não explosão, em Dependente; se o perfeccionismo é valorizado pelo paciente sem rituais egodistônicos, em TOCP.",
+            "symptomLinks": [
+                {
+                    "mediator": "Clusters A (3,8%), B (2,8%) e C (5,0%)",
+                    "effect": "Selecione qualquer um dos 9 botões abaixo (ou no painel direito ao explorar livremente) para iluminar no modelo 3D as estruturas e macro-vias predominantes daquele TP.",
+                },
+                {
+                    "mediator": "Manejo Clínico Baseado em Evidências",
+                    "effect": "Psicoterapia como pilar central (TCC e Terapia do Esquema no Grupo C; MBT em estudo promissor no Narcisista; cuidado longitudinal em rede e tratamento restrito a comorbidades no Antissocial e demais TPs).",
+                },
+            ],
+            "narration": "Os 9 demais Transtornos de Personalidade dos Clusters A, B e C distribuem-se diferencialmente sobre os 4 macro-sistemas compartilhados, com pistas diagnósticas precisas frente ao TPB.",
+            "keyTakeaway": "Compare os 9 TP abaixo por Cluster A, B e C e observe seus alvos predominantes no 3D.",
         },
     ],
 }
@@ -2388,18 +2766,17 @@ def build_and_validate() -> None:
                         f"Spoiler leak '{term}' in {sid_sub}.{st_id} promptHint: {prompt_hint}"
                     )
 
-                if sid_sub in ("tag", "toc", "tdm", "tab", "recompensa_craving", "esquizofrenia", "catatonia", "tei_tod", "tc"):
-                    for step in steps:
-                        assert isinstance(step.get("keyPoints"), list) and len(step["keyPoints"]) >= 2, (
-                            f"Missing keyPoints in {sid_sub} step {step.get('stepNumber')}"
+                for step in steps:
+                    assert isinstance(step.get("keyPoints"), list) and len(step["keyPoints"]) >= 2, (
+                        f"Missing keyPoints in {sid_sub} step {step.get('stepNumber')}"
+                    )
+                    for k in ("mechanism", "everydayExample"):
+                        assert isinstance(step.get(k), str) and step[k].strip(), (
+                            f"Missing {k} in {sid_sub} step {step.get('stepNumber')}"
                         )
-                        for k in ("mechanism", "everydayExample"):
-                            assert isinstance(step.get(k), str) and step[k].strip(), (
-                                f"Missing {k} in {sid_sub} step {step.get('stepNumber')}"
-                            )
-                        assert isinstance(step.get("symptomLinks"), list) and len(step["symptomLinks"]) >= 1, (
-                            f"Missing symptomLinks in {sid_sub} step {step.get('stepNumber')}"
-                        )
+                    assert isinstance(step.get("symptomLinks"), list) and len(step["symptomLinks"]) >= 1, (
+                        f"Missing symptomLinks in {sid_sub} step {step.get('stepNumber')}"
+                    )
 
                 card_entry: dict[str, Any] = {
                     "promptHint": prompt_hint,
@@ -2415,10 +2792,9 @@ def build_and_validate() -> None:
                     ),
                 }
                 for ctx_key in ("alteration", "everydayExample", "clinicalSymptoms", "mediatorsAndFindings"):
-                    if ctx_key in override:
-                        card_entry[ctx_key] = override[ctx_key]
-                    elif sid_sub in ("tag", "toc", "tdm", "tab", "recompensa_craving", "esquizofrenia", "catatonia", "tei_tod", "tc"):
+                    if ctx_key not in override:
                         raise AssertionError(f"Missing required contextual field '{ctx_key}' in {sid_sub}.{st_id}")
+                    card_entry[ctx_key] = override[ctx_key]
                 if st_id == "vmpfc":
                     card_entry["methodologicalNote"] = VMPFC_METHODOLOGICAL_NOTE
                 cards[st_id] = card_entry
@@ -2441,6 +2817,21 @@ def build_and_validate() -> None:
                             f"Invalid substance pathway '{pw_name}' in {subst['id']}"
                         )
                 sub_payload["substanceComparison"] = SUBSTANCE_COMPARISON_TUS
+            elif sid_sub == "outros_tp":
+                disorders_all = [
+                    d for cl in CLUSTER_COMPARISON_OUTROS_TP["clusters"] for d in cl["disorders"]
+                ]
+                assert len(disorders_all) == 9, f"Expected 9 disorders in outros_tp, got {len(disorders_all)}"
+                for tp in disorders_all:
+                    for st_id in tp["highlightStructures"]:
+                        assert st_id in valid_sids and st_id in sub_structures, (
+                            f"Invalid TP structure '{st_id}' in {tp['id']}"
+                        )
+                    for pw_name in tp["highlightPathways"]:
+                        assert pw_name in pathway_names, (
+                            f"Invalid TP pathway '{pw_name}' in {tp['id']}"
+                        )
+                sub_payload["clusterComparison"] = CLUSTER_COMPARISON_OUTROS_TP
 
             submodules_out[sid_sub] = sub_payload
 

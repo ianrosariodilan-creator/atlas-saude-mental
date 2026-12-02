@@ -2678,3 +2678,192 @@ input[type='range'] {
   border-color: rgba(248, 113, 113, 0.55);
   background: rgba(127, 29, 29, 0.35);
 }
+
+
+/* =========================================================
+   Problema 6 (Demais TP — Mecanismos Compartilhados + 9 TP)
+   ========================================================= */
+
+.tp-methodological-banner {
+  margin-bottom: 10px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: rgba(88, 28, 135, 0.2);
+  color: #e9d5ff;
+  font-size: 11.5px;
+  line-height: 1.48;
+}
+
+.guided-sec-clusters {
+  border-top: 1px dashed rgba(168, 85, 247, 0.26);
+  padding-top: 10px;
+}
+
+.cluster-compare-panel.is-above-structure {
+  border-left: 3px solid rgba(168, 85, 247, 0.72);
+  padding-left: 11px;
+}
+
+.tp-selector-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-clusters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tp-cluster-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tp-cluster-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+}
+
+.tp-cluster-label.cluster-a {
+  color: #93c5fd;
+}
+
+.tp-cluster-label.cluster-b {
+  color: #fca5a5;
+}
+
+.tp-cluster-label.cluster-c {
+  color: #fcd34d;
+}
+
+.tp-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tp-pill {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.8);
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tp-pill:hover {
+  border-color: rgba(192, 132, 252, 0.65);
+  color: #f8fafc;
+}
+
+.tp-pill.is-active {
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(56, 189, 248, 0.24));
+  border-color: #c084fc;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.28);
+}
+
+.tp-selector-hint {
+  margin: 0;
+  font-size: 11.5px;
+  color: #94a3b8;
+  line-height: 1.45;
+}
+
+.tp-detail-card {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(192, 132, 252, 0.26);
+  border-radius: 8px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+
+.tp-detail-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #e9d5ff;
+}
+
+.tp-cluster-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  color: #cbd5e1;
+}
+
+.tp-cluster-badge.cluster-a {
+  background: rgba(59, 130, 246, 0.2);
+  color: #bfdbfe;
+}
+
+.tp-cluster-badge.cluster-b {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fecaca;
+}
+
+.tp-cluster-badge.cluster-c {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+}
+
+.tp-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tp-detail-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tp-detail-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #d8b4fe;
+}
+
+.tp-detail-row p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.48;
+  color: #e2e8f0;
+}
+
+.tp-detail-alert {
+  padding-top: 6px;
+  border-top: 1px dashed rgba(245, 158, 11, 0.3);
+}
+
+.tp-detail-alert .tp-detail-label {
+  color: #fbbf24;
+}

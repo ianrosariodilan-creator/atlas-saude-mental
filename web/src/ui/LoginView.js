@@ -63,6 +63,8 @@ export class LoginView {
         <div class="auth-notice-banner" role="alert">
           <strong>Configuração do Firebase pendente:</strong> defina as variáveis
           <code>${escapeHtml(missingFirebaseEnvVars.join(', '))}</code> em <code>web/.env</code>.
+          <br />
+          <span>Modo de verificação liberado: insira seu <strong>usuário específico</strong> e <strong>senha de verificação</strong> abaixo para acessar o Atlas 3D.</span>
         </div>`
       : '';
 
@@ -80,7 +82,7 @@ export class LoginView {
         </div>`
       : '<div id="login-error" class="auth-error-box" hidden></div>';
 
-    const disabledAttr = !isFirebaseConfigured || this.submitting ? 'disabled' : '';
+    const disabledAttr = this.submitting ? 'disabled' : '';
 
     this.rootEl.innerHTML = `
       <div class="auth-card">
@@ -96,13 +98,13 @@ export class LoginView {
 
         <form id="login-form" class="auth-form" novalidate>
           <label class="auth-field">
-            <span>E-mail</span>
+            <span>E-mail ou Usuário</span>
             <input
-              type="email"
+              type="text"
               id="login-email"
               name="email"
-              autocomplete="email"
-              placeholder="seu.email@instituicao.edu.br"
+              autocomplete="username"
+              placeholder="seu.email@instituicao.edu.br ou usuário"
               value="${escapeHtml(this.lastEmail)}"
               required
               ${disabledAttr}
@@ -148,13 +150,13 @@ export class LoginView {
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (!isFirebaseConfigured || this.submitting) return;
+      if (this.submitting) return;
 
       const email = emailInput.value.trim();
       const password = passwordInput.value;
 
       if (!email || !password) {
-        this.error = 'Preencha e-mail e senha para continuar.';
+        this.error = 'Preencha o usuário/e-mail e a senha para continuar.';
         if (errorEl) {
           errorEl.textContent = this.error;
           errorEl.hidden = false;

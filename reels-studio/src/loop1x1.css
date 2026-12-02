@@ -1,0 +1,152 @@
+:root {
+  --bg-canvas: #070b14;
+  --font-sans: 'Inter', 'Segoe UI', Roboto, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #03050a;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.is-headless {
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+.preview-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+}
+
+body.is-headless .preview-shell {
+  display: block;
+  padding: 0;
+  width: 1080px;
+  height: 1080px;
+}
+
+.loop-frame {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 46%, rgba(14, 165, 233, 0.11) 0%, rgba(7, 11, 20, 0) 62%),
+    var(--bg-canvas);
+  flex-shrink: 0;
+  transform-origin: center center;
+}
+
+body:not(.is-headless) .loop-frame {
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.75);
+}
+
+.viewport-1x1 {
+  position: absolute;
+  inset: 0;
+  width: 1080px;
+  height: 1080px;
+}
+
+.label-overlay-root {
+  display: none !important;
+}
+
+.brand-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.brand-pill {
+  padding: 10px 26px;
+  border-radius: 999px;
+  background: rgba(11, 18, 34, 0.82);
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.6);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #f8fafc;
+}
+
+.brand-prefix {
+  color: #7dd3fc;
+}
+
+.brand-sep {
+  color: rgba(148, 163, 184, 0.75);
+  margin: 0 2px;
+}
+
+.brand-author {
+  color: #ffffff;
+}
+
+/* Interactive Preview Controls */
+.preview-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  z-index: 50;
+}
+
+.preview-controls[hidden] {
+  display: none;
+}
+
+.ctrl-btn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: rgba(14, 165, 233, 0.2);
+  color: #f8fafc;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#timeline-scrubber {
+  width: 280px;
+  accent-color: #38bdf8;
+}
+
+.time-readout {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7dd3fc;
+  font-variant-numeric: tabular-nums;
+  min-width: 44px;
+  text-align: right;
+}

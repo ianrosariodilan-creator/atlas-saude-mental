@@ -9,8 +9,14 @@ import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from 'firebase/fires
 import { auth, db, isFirebaseConfigured, missingFirebaseEnvVars } from './firebase.js';
 
 export const SESSION_STORAGE_KEY = 'atlas_active_session_id';
+export const LOCAL_PREVIEW_SESSION_KEY = 'atlas_local_preview_session';
 export const SINGLE_SESSION_KICK_MESSAGE =
   'Esta conta foi acessada em outro dispositivo. Apenas um aparelho por vez é permitido.';
+
+const PREVIEW_LOGIN_ENABLED =
+  String(import.meta.env.VITE_PREVIEW_LOGIN_ENABLED ?? 'true').toLowerCase() !== 'false';
+const PREVIEW_LOGIN_USER = String(import.meta.env.VITE_PREVIEW_LOGIN_USER || 'dilan').trim();
+const PREVIEW_LOGIN_PASS = String(import.meta.env.VITE_PREVIEW_LOGIN_PASS || 'atlas2026');
 
 function generateSessionId() {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -46,6 +52,8 @@ export function formatAuthError(err) {
       return 'Falha de conexão com o servidor de autenticação. Verifique sua internet.';
     case 'permission-denied':
       return 'Permissão negada ao validar sessão no Firestore. Verifique as regras de segurança.';
+    case 'auth/firebase-not-configured':
+      return 'Firebase não configurado neste ambiente. Utilize o usuário e a senha de verificação local ou configure o arquivo web/.env.';
     default:
       return err?.message || 'Não foi possível autenticar. Tente novamente.';
   }
@@ -55,8 +63,44 @@ let unsubscribeSessionSnapshot = null;
 let unsubscribeAuthListener = null;
 let isLoginFlowInProgress = false;
 let isHandlingSignOut = false;
+let isLocalPreviewActive = false;
 let activeUid = null;
 let controllerCallbacks = null;
+
+function readLocalPreviewSession() {
+  if (!PREVIEW_LOGIN_ENABLED) return null;
+  try {
+    const raw = window.sessionStorage.getItem(LOCAL_PREVIEW_SESSION_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || !parsed.uid || !parsed.isLocalPreview) {
+      return null;
+    }
+    return {
+      uid: String(parsed.uid),
+      email: String(parsed.email || `${PREVIEW_LOGIN_USER} (verificação local)`),
+      isLocalPreview: true,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function clearLocalPreviewSession() {
+  try {
+    window.sessionStorage.removeItem(LOCAL_PREVIEW_SESSION_KEY);
+  } catch {
+    // Ignore sessionStorage restrictions
+  }
+}
+
+function matchesPreviewCredentials(identifier, password) {
+  if (!PREVIEW_LOGIN_ENABLED || !PREVIEW_LOGIN_USER) return false;
+  return (
+    String(identifier || '').trim().toLowerCase() === PREVIEW_LOGIN_USER.toLowerCase() &&
+    String(password || '') === PREVIEW_LOGIN_PASS
+  );
+}
 
 function stopSessionWatch() {
   if (unsubscribeSessionSnapshot) {
@@ -118,14 +162,34 @@ function startSessionWatch(uid, expectedSessionId) {
  * Authenticate with email/password, register a unique activeSessionId in `users/{uid}`,
  * and enforce single-device session locking via real-time `onSnapshot`.
  */
-export async function loginWithSingleSession(email, password) {
-  if (!isFirebaseConfigured || !auth || !db) {
-    throw new Error(
-      `Configuração do Firebase ausente (${missingFirebaseEnvVars.join(', ')}).`
-    );
+export async function loginWithSingleSession(identifier, password) {
+  if (matchesPreviewCredentials(identifier, password)) {
+    stopSessionWatch();
+    const localUser = {
+      uid: 'local-preview-dilan',
+      email: `${PREVIEW_LOGIN_USER} (verificação local)`,
+      isLocalPreview: true,
+    };
+    try {
+      window.sessionStorage.setItem(LOCAL_PREVIEW_SESSION_KEY, JSON.stringify(localUser));
+    } catch {
+      // Ignore sessionStorage restrictions
+    }
+    isLocalPreviewActive = true;
+    activeUid = localUser.uid;
+    await controllerCallbacks?.onAuthenticated?.(localUser);
+    return { user: localUser, sessionId: 'local-preview' };
   }
 
-  const trimmedEmail = String(email || '').trim();
+  if (!isFirebaseConfigured || !auth || !db) {
+    const err = new Error(
+      `Configuração do Firebase ausente (${missingFirebaseEnvVars.join(', ')}).`
+    );
+    err.code = 'auth/firebase-not-configured';
+    throw err;
+  }
+
+  const trimmedEmail = String(identifier || '').trim();
   isLoginFlowInProgress = true;
 
   try {
@@ -160,6 +224,8 @@ export async function loginWithSingleSession(email, password) {
       throw writeErr;
     }
 
+    clearLocalPreviewSession();
+    isLocalPreviewActive = false;
     activeUid = user.uid;
     startSessionWatch(user.uid, sessionId);
     await controllerCallbacks?.onAuthenticated?.(user);
@@ -178,6 +244,8 @@ export async function logoutSingleSession() {
   isHandlingSignOut = true;
   try {
     stopSessionWatch();
+    clearLocalPreviewSession();
+    isLocalPreviewActive = false;
     try {
       window.sessionStorage.removeItem(SESSION_STORAGE_KEY);
     } catch {
@@ -206,9 +274,19 @@ export function initAuthController({ onCheckingChange, onAuthenticated, onUnauth
     unsubscribeAuthListener = null;
   }
 
-  if (!isFirebaseConfigured || !auth || !db) {
+  const cachedPreviewUser = readLocalPreviewSession();
+  if (cachedPreviewUser) {
+    isLocalPreviewActive = true;
+    activeUid = cachedPreviewUser.uid;
     onCheckingChange?.(false);
-    void onUnauthenticated?.({ notice: null });
+    void onAuthenticated?.(cachedPreviewUser);
+  }
+
+  if (!isFirebaseConfigured || !auth || !db) {
+    if (!cachedPreviewUser) {
+      onCheckingChange?.(false);
+      void onUnauthenticated?.({ notice: null });
+    }
     return {
       login: loginWithSingleSession,
       logout: logoutSingleSession,
@@ -219,10 +297,12 @@ export function initAuthController({ onCheckingChange, onAuthenticated, onUnauth
     };
   }
 
-  onCheckingChange?.(true);
+  if (!cachedPreviewUser) {
+    onCheckingChange?.(true);
+  }
 
   unsubscribeAuthListener = onAuthStateChanged(auth, async (user) => {
-    if (isLoginFlowInProgress || isHandlingSignOut) {
+    if (isLocalPreviewActive || isLoginFlowInProgress || isHandlingSignOut) {
       onCheckingChange?.(false);
       return;
     }

@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "render:tag": "node ./scripts/render-reel.mjs ./episodes/tag.json",
+    "render:loop": "node ./scripts/render-loop-1x1.mjs",
     "render": "node ./scripts/render-reel.mjs"
   },
   "devDependencies": {

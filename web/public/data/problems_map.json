@@ -538,11 +538,11 @@
     },
     {
       "id": "p6_personalidade",
-      "title": "Problema 6 — Personalidade (Borderline e Antissocial)",
+      "title": "Problema 6 — Transtornos de Personalidade",
       "submodules": [
         {
           "id": "borderline",
-          "label": "TP Borderline (Cluster B)",
+          "label": "TP Borderline (Abordagem Neurobiológica Aprofundada)",
           "structures": [
             "amygdala",
             "dlpfc",
@@ -588,53 +588,83 @@
               ],
               "type": "hpa_endocrine",
               "activity": "hyper"
+            },
+            {
+              "name": "Modulação Monoaminérgica e Impulsividade",
+              "nodes": [
+                "raphe",
+                "accumbens",
+                "vmpfc",
+                "amygdala"
+              ],
+              "type": "serotonin",
+              "activity": "hypo"
             }
           ]
         },
         {
-          "id": "antissocial",
-          "label": "TP Antissocial (Cluster B)",
+          "id": "outros_tp",
+          "label": "Demais TP (Mecanismos Compartilhados — Clusters A, B e C)",
           "structures": [
-            "ofc",
             "vmpfc",
+            "ofc",
+            "dlpfc",
             "acc",
             "amygdala",
+            "hippocampus",
             "insula",
             "accumbens",
             "vta",
-            "raphe"
+            "raphe",
+            "lc",
+            "hypothalamus",
+            "pituitary"
           ],
           "pathways": [
             {
-              "name": "Disfunção COF/CPFvm ↔ Amígdala",
+              "name": "Controle Frontolímbico e Regulação Emocional",
               "nodes": [
-                "ofc",
+                "dlpfc",
                 "vmpfc",
-                "amygdala",
-                "insula"
+                "ofc",
+                "acc",
+                "amygdala"
               ],
               "type": "gaba_inhibitory",
               "activity": "hypo"
             },
             {
-              "name": "Busca de Recompensa Imediata",
-              "nodes": [
-                "vta",
-                "accumbens"
-              ],
-              "type": "dopamine",
-              "activity": "hyper"
-            },
-            {
-              "name": "Modulação Serotoninérgica / MAOA (↓)",
+              "name": "Sistemas Monoaminérgicos (5-HT / NA)",
               "nodes": [
                 "raphe",
+                "lc",
                 "vmpfc",
-                "ofc",
                 "amygdala"
               ],
               "type": "serotonin",
               "activity": "hypo"
+            },
+            {
+              "name": "Recompensa e Processamento Social",
+              "nodes": [
+                "vta",
+                "accumbens",
+                "vmpfc",
+                "insula"
+              ],
+              "type": "dopamine",
+              "activity": "normal"
+            },
+            {
+              "name": "Eixo HHA e Resposta ao Estresse",
+              "nodes": [
+                "amygdala",
+                "hippocampus",
+                "hypothalamus",
+                "pituitary"
+              ],
+              "type": "hpa_endocrine",
+              "activity": "hyper"
             }
           ]
         }

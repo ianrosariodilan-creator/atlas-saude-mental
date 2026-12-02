@@ -14,6 +14,11 @@ import {
   renderMousePartyCompactBtn,
   renderSubstanceComparisonHtml,
 } from './substanceCompareWidget.js';
+import {
+  bindClusterTpEvents,
+  findClusterTpById,
+  renderClusterTpSelectorHtml,
+} from './clusterTpWidget.js';
 
 const VENTRICULAR_FALLBACK_NAMES = {
   lateral_ventricles: 'Ventrículos Laterais',
@@ -40,7 +45,7 @@ const SHORT_DISORDER_TITLE = {
   tei_tod: 'TOD e TEI',
   tc: 'Transtorno de Conduta',
   borderline: 'TP Borderline',
-  antissocial: 'TP Antissocial',
+  outros_tp: 'Demais TP (Clusters A, B e C)',
 };
 
 const DISORDER_ROLE_HEADING = {
@@ -54,7 +59,7 @@ const DISORDER_ROLE_HEADING = {
   tei_tod: 'Papel no TOD e TEI',
   tc: 'Papel no Transtorno de Conduta',
   borderline: 'Papel no TP Borderline',
-  antissocial: 'Papel no TP Antissocial',
+  outros_tp: 'Papel Compartilhado entre os Demais TP',
 };
 
 const DISORDER_EXAMPLE_SUBLABEL = {
@@ -68,7 +73,7 @@ const DISORDER_EXAMPLE_SUBLABEL = {
   tei_tod: 'Normal vs. no TOD/TEI (Exemplo)',
   tc: 'Normal vs. no TC (Exemplo)',
   borderline: 'Normal vs. no TPB (Exemplo)',
-  antissocial: 'Normal vs. no TP Antissocial (Exemplo)',
+  outros_tp: 'Como Varia por Cluster (Exemplo Comparativo)',
 };
 
 function getShortDisorderTitle(submodule) {
@@ -107,6 +112,7 @@ export class InspectorPanel {
       onBackToDrugCard,
       onClearPathwaySelection,
       onSelectSubstanceCompare,
+      onSelectClusterTp,
     } = {}
   ) {
     this.rootEl = rootEl;
@@ -127,6 +133,7 @@ export class InspectorPanel {
     this.onBackToDrugCard = onBackToDrugCard;
     this.onClearPathwaySelection = onClearPathwaySelection;
     this.onSelectSubstanceCompare = onSelectSubstanceCompare;
+    this.onSelectClusterTp = onSelectClusterTp;
 
     this.showFreeOverview(null);
   }
@@ -540,6 +547,7 @@ export class InspectorPanel {
       isStudyActive = false,
       guidedStudy = null,
       selectedSubstanceId = null,
+      selectedTpId = null,
       interventions = [],
       activeIntervention = null,
       isComparingBasal = false,
@@ -574,6 +582,21 @@ export class InspectorPanel {
             ${renderSubstanceComparisonHtml(substanceComparison, selectedSubstanceId, {
               showClearBtn: Boolean(selectedSubstanceId),
               fallbackFirst: false,
+            })}
+          </div>
+        `
+        : '';
+
+    const clusterComparison = guidedStudy?.submodules?.[submodule.id]?.clusterComparison || null;
+    const clusterCompareHtml =
+      submodule.id === 'outros_tp' && clusterComparison
+        ? `
+          <div class="info-block cluster-compare-panel" id="inspector-cluster-compare">
+            <h3>Comparador dos 9 TP (Clusters A, B e C)</h3>
+            ${renderClusterTpSelectorHtml(clusterComparison, selectedTpId, {
+              showClearBtn: Boolean(selectedTpId),
+              fallbackFirst: false,
+              includeMethodologicalNote: true,
             })}
           </div>
         `
@@ -622,6 +645,7 @@ export class InspectorPanel {
         ${simulatorHtml}
         ${clinicalCardHtml}
         ${substanceCompareHtml}
+        ${clusterCompareHtml}
         ${lowerContentHtml}
       </div>
     `;
@@ -640,6 +664,25 @@ export class InspectorPanel {
       },
       onClearSubstance: () => {
         this.onSelectSubstanceCompare?.(null);
+      },
+    });
+    this._bindClusterCompareEvents(clusterComparison, selectedTpId);
+  }
+
+  _bindClusterCompareEvents(clusterComparison, selectedTpId) {
+    const containerEl = this.rootEl.querySelector('#inspector-cluster-compare');
+    if (!containerEl || !clusterComparison) return;
+    bindClusterTpEvents(containerEl, {
+      onSelectTp: (tpId) => {
+        if (selectedTpId === tpId) {
+          this.onSelectClusterTp?.(null);
+          return;
+        }
+        const match = findClusterTpById(clusterComparison, tpId);
+        this.onSelectClusterTp?.(match?.disorder || null);
+      },
+      onClearTp: () => {
+        this.onSelectClusterTp?.(null);
       },
     });
   }
@@ -878,6 +921,7 @@ export class InspectorPanel {
       ventriclesOnly = false,
       guidedStudy = null,
       selectedSubstanceId = null,
+      selectedTpId = null,
       interventions = [],
       activeIntervention = null,
       isComparingBasal = false,
@@ -891,6 +935,7 @@ export class InspectorPanel {
           isStudyActive,
           guidedStudy,
           selectedSubstanceId,
+          selectedTpId,
           interventions,
           activeIntervention,
           isComparingBasal,
@@ -1062,6 +1107,23 @@ export class InspectorPanel {
           </div>`
         : '';
 
+    const subClusterComparison =
+      activeSubmodule?.id === 'outros_tp'
+        ? guidedStudy?.submodules?.outros_tp?.clusterComparison || null
+        : null;
+    const clusterCompareAboveHtml = subClusterComparison
+      ? `
+        <div class="info-block cluster-compare-panel is-above-structure" id="inspector-cluster-compare">
+          <h3>Comparador dos 9 TP (Clusters A, B e C)</h3>
+          ${renderClusterTpSelectorHtml(subClusterComparison, selectedTpId, {
+            showClearBtn: Boolean(selectedTpId),
+            fallbackFirst: false,
+            includeMethodologicalNote: true,
+          })}
+        </div>
+      `
+      : '';
+
     this.rootEl.innerHTML = `
       ${this._renderModeBar({ hasSubmodule, isGuidedActive, isStudyActive })}
       <div class="inspector-header">
@@ -1077,6 +1139,7 @@ export class InspectorPanel {
           <h3>Função Fisiológica Normal</h3>
           <p>${data.summary}</p>
         </div>
+        ${clusterCompareAboveHtml}
         ${clinicalOrDisorderHtml}
         ${
           data.methodologicalNote
@@ -1097,5 +1160,6 @@ export class InspectorPanel {
     this._bindInteractiveChips();
     this._bindVentricularToggle();
     this._bindSimulatorControls();
+    this._bindClusterCompareEvents(subClusterComparison, selectedTpId);
   }
 }

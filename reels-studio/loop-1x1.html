@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
+    <title>NeuroAtlas-DilanRosario — Loop 1:1 Exploded View</title>
+  </head>
+  <body>
+    <div id="preview-shell" class="preview-shell">
+      <div id="loop-frame" class="loop-frame">
+        <div id="viewport-1x1" class="viewport-1x1"></div>
+        <div class="brand-footer" id="brand-footer">
+          <span class="brand-pill" id="brand-text">NeuroAtlas-DilanRosario</span>
+        </div>
+      </div>
+
+      <aside id="preview-controls" class="preview-controls" hidden>
+        <button type="button" id="btn-play-pause" class="ctrl-btn">⏸ Pausar</button>
+        <input type="range" id="timeline-scrubber" min="0" max="1" step="0.005" value="0" />
+        <span id="time-readout" class="time-readout">0%</span>
+      </aside>
+    </div>
+
+    <script type="module" src="./src/loop1x1.js"></script>
+  </body>
+</html>

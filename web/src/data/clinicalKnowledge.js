@@ -285,11 +285,11 @@ export const SUBMODULE_KNOWLEDGE = {
     clinical:
       'Psicoterapias estruturadas (DBT, MBT, TFP, GPM) são a 1ª linha; não há fármaco aprovado pela FDA e a revisão Cochrane 2022 mostrou evidência muito baixa a baixa em desfechos primários (evitar benzodiazepínicos). Remissão sintomática >90% no MSAD em 10–16 anos, com recuperação funcional de 50–60% (MSAD) e 21% (CLPS).',
   },
-  antissocial: {
+  outros_tp: {
     pathophysiology:
-      'No TP Antissocial (herdabilidade ~38%), alterações funcionais e estruturais no eixo OFC lateral / vmPFC ↔ Amígdala ↔ Ínsula anterior reduzem resposta ao medo e empatia moral, associadas a polimorfismos de MAOA, 5-HT/DA (Rafe) e busca imediata de recompensa (VTA → NAc); alta comorbidade com TUS (53% álcool; 37% outras) e sono (~50%).',
+      'Mecanismos neurofisiológicos compartilhados entre os demais Transtornos de Personalidade (Clusters A, B e C) envolvem quatro macro-sistemas (frontolímbico, monoaminas 5-HT/NA, recompensa/processamento social e eixo HHA), operando em direções distintas conforme o diagnóstico — não há um mecanismo cerebral único consensual para todos os TPs (herdabilidade entre 24% e 72%).',
     clinical:
-      'Diferenciar manipulação instrumental fria sem remorso (Antissocial) do medo de abandono (TPB), ameaça ao estatuto (Narcisista) e teatralidade por atenção (Histriônico). Secção III (AMPD) do DSM-5 e CID-11 avaliam dimensionalmente funcionamento do self/interpessoal e gravidade.',
+      'Diferenciar os 9 TPs por núcleo clínico, diferencial com TPB e evolução dimensional DSM-5 Secção III (AMPD) / CID-11. Sem fármaco aprovado específico; TCC/Terapia do Esquema no Grupo C, MBT em estudo no Narcisista e farmacoterapia restrita a comorbidades confirmadas (ex.: TUS, depressão, ansiedade/Fobia Social).',
   },
 };
 

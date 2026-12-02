@@ -85,6 +85,10 @@ function mountAtlasApp({ user, onLogout }) {
     selectedSubstanceId: null,
   };
 
+  const clusterState = {
+    selectedTpId: null,
+  };
+
   const appState = {
     sub: 'free',
     ventriclesOnly: false,
@@ -230,6 +234,7 @@ function mountAtlasApp({ user, onLogout }) {
       ventriclesOnly: appState.ventriclesOnly,
       guidedStudy: loadedGuidedStudy,
       selectedSubstanceId: tusState.selectedSubstanceId,
+      selectedTpId: clusterState.selectedTpId,
       interventions: activeSubmodule ? getSubmoduleInterventions(activeSubmodule.id) : [],
       activeIntervention: getActiveIntervention(),
       isComparingBasal: interventionState.compareBasal,
@@ -242,8 +247,9 @@ function mountAtlasApp({ user, onLogout }) {
     if (guidedState.active) {
       exitGuidedMode();
     }
-    if (tusState.selectedSubstanceId) {
+    if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
       tusState.selectedSubstanceId = null;
+      clusterState.selectedTpId = null;
       viewer.clearGuidedStepFocus();
     }
     clearInterventionForExclusiveMode('Estudo Ativo (Sem Spoiler)');
@@ -296,6 +302,15 @@ function mountAtlasApp({ user, onLogout }) {
         animateCamera: false,
       });
     },
+    onClusterTpHighlight: (tp) => {
+      if (!tp) return;
+      viewer.setGuidedStepFocus({
+        structureIds: tp.highlightStructures || [],
+        pathwayNames: tp.highlightPathways || [],
+        cameraPreset: null,
+        animateCamera: false,
+      });
+    },
     onLayoutChange: ({ active, expanded, heightPx, adjustZoom }) => {
       viewportWrapEl.classList.toggle('has-guided-card', Boolean(active && expanded));
       viewer.setGuidedViewportObstruction(heightPx, {
@@ -337,6 +352,7 @@ function mountAtlasApp({ user, onLogout }) {
     };
 
     tusState.selectedSubstanceId = null;
+    clusterState.selectedTpId = null;
     guidedState.active = true;
     renderInspector(null);
     guidedTourBar.open({
@@ -345,6 +361,7 @@ function mountAtlasApp({ user, onLogout }) {
       steps: subGuide.guidedSteps || [],
       preparationNotice: subGuide.preparationNotice,
       substanceComparison: subGuide.substanceComparison || null,
+      clusterComparison: subGuide.clusterComparison || null,
     });
   }
 
@@ -460,6 +477,7 @@ function mountAtlasApp({ user, onLogout }) {
       }
 
       tusState.selectedSubstanceId = null;
+      clusterState.selectedTpId = null;
       viewer.clearGuidedStepFocus();
       appState.drug = drugIdOrNull || null;
       appState.struct = null;
@@ -494,6 +512,7 @@ function mountAtlasApp({ user, onLogout }) {
           if (cb) cb.checked = true;
         }
         tusState.selectedSubstanceId = subOrNull.id;
+        clusterState.selectedTpId = null;
         appState.struct = null;
         viewer.selectedObject = null;
         sidebar?.setSelectedPathwayUI(null);
@@ -505,6 +524,46 @@ function mountAtlasApp({ user, onLogout }) {
         });
       } else {
         tusState.selectedSubstanceId = null;
+        viewer.clearGuidedStepFocus();
+      }
+      renderInspector(null);
+    },
+    onSelectClusterTp: (tpOrNull) => {
+      if (!activeSubmodule || studyState.active) return;
+      if (guidedState.active) {
+        exitGuidedMode();
+      }
+      if (appState.drug) {
+        appState.drug = null;
+        interventionState.compareBasal = false;
+        interventionState.resetNotice = null;
+        applyInterventionState();
+        syncUrl();
+      }
+      if (tpOrNull) {
+        if (!viewer.layers.structures) {
+          viewer.setLayerVisible('structures', true);
+          const cb = sidebarEl.querySelector('#toggle-structures');
+          if (cb) cb.checked = true;
+        }
+        if (!viewer.layers.pathways) {
+          viewer.setLayerVisible('pathways', true);
+          const cb = sidebarEl.querySelector('#toggle-pathways');
+          if (cb) cb.checked = true;
+        }
+        clusterState.selectedTpId = tpOrNull.id;
+        tusState.selectedSubstanceId = null;
+        appState.struct = null;
+        viewer.selectedObject = null;
+        sidebar?.setSelectedPathwayUI(null);
+        viewer.setGuidedStepFocus({
+          structureIds: tpOrNull.highlightStructures || [],
+          pathwayNames: tpOrNull.highlightPathways || [],
+          cameraPreset: null,
+          animateCamera: false,
+        });
+      } else {
+        clusterState.selectedTpId = null;
         viewer.clearGuidedStepFocus();
       }
       renderInspector(null);
@@ -562,8 +621,12 @@ function mountAtlasApp({ user, onLogout }) {
         return;
       }
 
-      if (tusState.selectedSubstanceId && (!userData || userData.kind === 'pathway')) {
+      if (
+        (tusState.selectedSubstanceId || clusterState.selectedTpId) &&
+        (!userData || userData.kind === 'pathway')
+      ) {
         tusState.selectedSubstanceId = null;
+        clusterState.selectedTpId = null;
         viewer.clearGuidedStepFocus();
       }
       if (userData?.kind === 'structure') {
@@ -722,8 +785,9 @@ function mountAtlasApp({ user, onLogout }) {
       guidedState.active = false;
       guidedTourBar.close(false);
     }
-    if (tusState.selectedSubstanceId) {
+    if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
       tusState.selectedSubstanceId = null;
+      clusterState.selectedTpId = null;
       viewer.clearGuidedStepFocus();
     }
 
@@ -759,6 +823,29 @@ function mountAtlasApp({ user, onLogout }) {
       appState.drug = validDrug;
       sidebar?.setActiveSubmoduleUI(found.problem.id, found.submodule);
       applyInterventionState();
+      if (
+        found.submodule.id === 'outros_tp' &&
+        parsed.tp &&
+        !studyState.active &&
+        !guidedState.active &&
+        !validDrug
+      ) {
+        const clusters = loadedGuidedStudy?.submodules?.outros_tp?.clusterComparison?.clusters || [];
+        let matchedTp = null;
+        for (const cl of clusters) {
+          matchedTp = (cl.disorders || []).find((d) => d.id === parsed.tp) || null;
+          if (matchedTp) break;
+        }
+        if (matchedTp) {
+          clusterState.selectedTpId = matchedTp.id;
+          viewer.setGuidedStepFocus({
+            structureIds: matchedTp.highlightStructures || [],
+            pathwayNames: matchedTp.highlightPathways || [],
+            cameraPreset: null,
+            animateCamera: false,
+          });
+        }
+      }
     } else {
       activeProblem = null;
       activeSubmodule = null;
@@ -835,8 +922,9 @@ function mountAtlasApp({ user, onLogout }) {
           guidedState.active = false;
           guidedTourBar.close(false);
         }
-        if (tusState.selectedSubstanceId) {
+        if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
           tusState.selectedSubstanceId = null;
+          clusterState.selectedTpId = null;
           viewer.clearGuidedStepFocus();
         }
         activeProblem = null;
@@ -862,8 +950,9 @@ function mountAtlasApp({ user, onLogout }) {
           guidedState.active = false;
           guidedTourBar.close(false);
         }
-        if (tusState.selectedSubstanceId) {
+        if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
           tusState.selectedSubstanceId = null;
+          clusterState.selectedTpId = null;
           viewer.clearGuidedStepFocus();
         }
         activeProblem = problem;

@@ -1123,43 +1123,49 @@
         }
       ]
     },
-    "antissocial": {
+    "outros_tp": {
       "interventions": [
         {
-          "id": "comorbidades_antissocial",
-          "name": "Manejo de Comorbidades (Sem Fármaco Específico)",
+          "id": "comorbidades_outros_tp",
+          "name": "Manejo Direcionado a Comorbidades (Sem Fármaco Específico para TP)",
           "classLabel": "Adjuvante · Restrito a Comorbidades",
           "statusType": "adjunct",
           "primaryTargets": [
             "ofc",
             "vmpfc",
             "accumbens",
-            "raphe"
+            "raphe",
+            "amygdala"
           ],
           "pathwayEffects": [
             {
-              "pathwayName": "Busca de Recompensa Imediata",
+              "pathwayName": "Recompensa e Processamento Social",
               "newActivity": "normal",
-              "effectLabel": "Modulação indireta ao tratar TUS comórbido (álcool 53%, outras drogas 37%)"
+              "effectLabel": "Modulação indireta ao tratar TUS comórbido (no Antissocial: álcool 53%, outras drogas 37%)"
             },
             {
-              "pathwayName": "Modulação Serotoninérgica / MAOA (↓)",
+              "pathwayName": "Sistemas Monoaminérgicos (5-HT / NA)",
               "newActivity": "normal",
-              "effectLabel": "Modulação indireta quando há depressão, ansiedade ou impulsividade comórbida"
+              "effectLabel": "Apoio sintomático quando há Fobia Social (sobreposta ao Evitativo), TDM ou ansiedade confirmada"
+            },
+            {
+              "pathwayName": "Eixo HHA e Resposta ao Estresse",
+              "newActivity": "normal",
+              "effectLabel": "Atenuação indireta da hipervigilância e insônia (~50% no Grupo C) em associação psicoterápica"
             }
           ],
           "adverseAlerts": [
             {
               "structureId": "vmpfc",
               "severity": "warning",
-              "title": "Nenhum medicamento aprovado para TP Antissocial (nem TOCP/demais TP)",
-              "detail": "Restringir farmacoterapia exclusivamente a comorbidades confirmadas (TUS: álcool 53%, outras drogas 37%; depressão; ansiedade; insônia ~50%), evitando benzodiazepínicos (risco de abuso/desvio/desinibição) e polifarmácia."
+              "title": "Nenhum medicamento aprovado para TP Antissocial, TOCP ou demais TPs",
+              "detail": "Base terapêutica é psicoterápica (TCC / Terapia do Esquema no Grupo C, como Evitativo e TOCP; MBT promissora em estudo para Narcisista). Restringir fármacos a comorbidades confirmadas (TUS, depressão, ansiedade/Fobia Social), evitando benzodiazepínicos e polifarmácia."
             }
           ],
-          "mechanism": "Não há alvo farmacológico modificador da doença para traços antissociais nucleares ou ausência de remorso; o tratamento direcionado de transtornos comórbidos atua indiretamente sobre busca de recompensa (TUS) e tônus serotoninérgico/afetivo.",
-          "dosingAndLatency": "Priorizar rastreio sistemático e manejo integrado de TUS (ex.: naltrexona/acamprosato conforme substância), risco de violência/reincidência e transtornos depressivos/ansiosos associados, avaliando funcionamento do self/interpessoal (Secção III/AMPD do DSM-5 e CID-11).",
-          "monitoringAndInteractions": "Rigorosa atenção ao risco de desvio, uso indevido ou associação perigosa com álcool/substâncias ilícitas ao prescrever qualquer psicotrópico controlado.",
-          "susRenameNote": "SUS / RENAME 2024: Manejo articulado entre UBS, CAPS e CAPS AD para comorbidades confirmadas (TUS e transtornos do humor/ansiedade)."
+          "mechanism": "Não existe psicofármaco modificador da estrutura de personalidade nos Clusters A, B ou C; o manejo farmacológico atua exclusivamente em comorbidades de eixo clínico (TUS, depressão, transtornos de ansiedade e distúrbios do sono).",
+          "dosingAndLatency": "Priorizar TCC e Terapia do Esquema nos transtornos do Cluster C (Evitativo e TOCP) e rastrear sistematicamente comorbidades no Cluster B/A (ex.: TUS, risco psicótico transitório no Esquizotípico e sono ~50%), utilizando a avaliação dimensional (AMPD Secção III / CID-11).",
+          "monitoringAndInteractions": "Rigorosa vigilância ao risco de desvio, abuso ou associação perigosa com álcool/drogas no Cluster B, e evitar benzodiazepínicos prolongados na ansiedade crônica do Cluster C.",
+          "susRenameNote": "SUS / RENAME 2024: Cuidado longitudinal articulado entre UBS, CAPS e CAPS AD para comorbidades confirmadas (TUS, TDM e transtornos ansiosos)."
         }
       ]
     }

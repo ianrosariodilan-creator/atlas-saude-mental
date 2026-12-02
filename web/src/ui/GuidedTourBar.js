@@ -2,6 +2,12 @@ import {
   bindSubstanceComparisonEvents,
   renderSubstanceComparisonHtml,
 } from './substanceCompareWidget.js';
+import {
+  bindClusterTpEvents,
+  findClusterTpById,
+  renderClusterMethodologicalNoteHtml,
+  renderClusterTpSelectorHtml,
+} from './clusterTpWidget.js';
 
 const SHORT_DISORDER_NAMES = {
   tag: 'TAG',
@@ -14,7 +20,7 @@ const SHORT_DISORDER_NAMES = {
   tei_tod: 'TOD/TEI',
   tc: 'TC',
   borderline: 'TPB',
-  antissocial: 'TP Antissocial',
+  outros_tp: 'Demais TP',
 };
 
 function deriveShortDisorderName(submoduleId, submoduleLabel) {
@@ -26,12 +32,22 @@ function deriveShortDisorderName(submoduleId, submoduleLabel) {
 }
 
 export class GuidedTourBar {
-  constructor(rootEl, { onStepChange, onExit, onLayoutChange, onSubstanceHighlight } = {}) {
+  constructor(
+    rootEl,
+    {
+      onStepChange,
+      onExit,
+      onLayoutChange,
+      onSubstanceHighlight,
+      onClusterTpHighlight,
+    } = {}
+  ) {
     this.rootEl = rootEl;
     this.onStepChange = onStepChange;
     this.onExit = onExit;
     this.onLayoutChange = onLayoutChange;
     this.onSubstanceHighlight = onSubstanceHighlight;
+    this.onClusterTpHighlight = onClusterTpHighlight;
 
     this.active = false;
     this.isCollapsed = false;
@@ -42,6 +58,8 @@ export class GuidedTourBar {
     this.preparationNotice = null;
     this.substanceComparison = null;
     this.selectedSubstanceId = null;
+    this.clusterComparison = null;
+    this.selectedTpId = null;
     this.currentIndex = 0;
     this.isPlaying = false;
     this._playTimer = null;
@@ -105,6 +123,7 @@ export class GuidedTourBar {
     steps = [],
     preparationNotice = null,
     substanceComparison = null,
+    clusterComparison = null,
   }) {
     this.stopAutoplay();
     this.active = true;
@@ -116,6 +135,8 @@ export class GuidedTourBar {
     this.preparationNotice = preparationNotice;
     this.substanceComparison = substanceComparison || null;
     this.selectedSubstanceId = substanceComparison?.substances?.[0]?.id || null;
+    this.clusterComparison = clusterComparison || null;
+    this.selectedTpId = clusterComparison?.clusters?.[0]?.disorders?.[0]?.id || null;
     this.currentIndex = 0;
     this.rootEl.hidden = false;
 
@@ -139,6 +160,8 @@ export class GuidedTourBar {
     this.steps = [];
     this.substanceComparison = null;
     this.selectedSubstanceId = null;
+    this.clusterComparison = null;
+    this.selectedTpId = null;
     this.rootEl.hidden = true;
     this.rootEl.innerHTML = '';
     this.onLayoutChange?.({ active: false, expanded: false, heightPx: 0, adjustZoom: true });
@@ -303,10 +326,16 @@ export class GuidedTourBar {
         const hasSubstances = Boolean(
           step.hasSubstanceSelector && this.substanceComparison?.substances?.length
         );
+        const hasClusters = Boolean(
+          step.hasClusterSelector && this.clusterComparison?.clusters?.length
+        );
         const pills = [
           { id: 'guided-sec-keypoints', label: '🎯 Pontos-Chave' },
           ...(hasSubstances
             ? [{ id: 'guided-sec-substances', label: '🧪 6 Substâncias · Mouse Party' }]
+            : []),
+          ...(hasClusters
+            ? [{ id: 'guided-sec-clusters', label: '🧩 9 TP (Clusters A, B, C)' }]
             : []),
           { id: 'guided-sec-circuit', label: 'Circuito' },
           { id: 'guided-sec-example', label: `Normal vs. ${this.shortDisorderName}` },
@@ -324,6 +353,10 @@ export class GuidedTourBar {
         `;
 
         const keyPointsHtml = step.keyPoints.map((pt) => `<li>${pt}</li>`).join('');
+        const openingMethodNoteHtml =
+          this.currentIndex === 0 && !hasClusters && this.clusterComparison?.methodologicalNote
+            ? renderClusterMethodologicalNoteHtml(this.clusterComparison)
+            : '';
         const substanceSectionHtml = hasSubstances
           ? `
             <section id="guided-sec-substances" class="guided-sec guided-sec-substances">
@@ -331,6 +364,18 @@ export class GuidedTourBar {
               <div id="guided-substance-mount">
                 ${renderSubstanceComparisonHtml(this.substanceComparison, this.selectedSubstanceId, {
                   fallbackFirst: true,
+                })}
+              </div>
+            </section>`
+          : '';
+        const clusterSectionHtml = hasClusters
+          ? `
+            <section id="guided-sec-clusters" class="guided-sec guided-sec-clusters">
+              <h4>🧩 Seletor Comparativo — 9 Transtornos por Cluster (A, B, C)</h4>
+              <div id="guided-cluster-mount">
+                ${renderClusterTpSelectorHtml(this.clusterComparison, this.selectedTpId, {
+                  fallbackFirst: true,
+                  includeMethodologicalNote: true,
                 })}
               </div>
             </section>`
@@ -347,11 +392,13 @@ export class GuidedTourBar {
 
         bodyHtml = `
           <div class="guided-scroll-body" id="guided-scroll-body">
+            ${openingMethodNoteHtml}
             <section id="guided-sec-keypoints" class="guided-sec guided-sec-keypoints">
               <h4>🎯 Pontos-Chave</h4>
               <ul>${keyPointsHtml}</ul>
             </section>
             ${substanceSectionHtml}
+            ${clusterSectionHtml}
             <section id="guided-sec-circuit" class="guided-sec">
               <h4>Entenda o Circuito</h4>
               <p>${step.mechanism}</p>
@@ -495,6 +542,7 @@ export class GuidedTourBar {
         this._manualScrollUntil = 0;
       }
       this._bindSubstanceSection();
+      this._bindClusterSection();
       this._bindScrollSpy();
     }
   }
@@ -514,6 +562,28 @@ export class GuidedTourBar {
         );
         this._bindSubstanceSection();
         this.onSubstanceHighlight?.(sub);
+        requestAnimationFrame(() => {
+          this._notifyLayout({ adjustZoom: false });
+        });
+      },
+    });
+  }
+
+  _bindClusterSection() {
+    const mountEl = this.rootEl.querySelector('#guided-cluster-mount');
+    if (!mountEl || !this.clusterComparison) return;
+    bindClusterTpEvents(mountEl, {
+      onSelectTp: (tpId) => {
+        const match = findClusterTpById(this.clusterComparison, tpId);
+        if (!match) return;
+        this.selectedTpId = match.disorder.id;
+        mountEl.innerHTML = renderClusterTpSelectorHtml(
+          this.clusterComparison,
+          this.selectedTpId,
+          { fallbackFirst: true, includeMethodologicalNote: true }
+        );
+        this._bindClusterSection();
+        this.onClusterTpHighlight?.(match.disorder);
         requestAnimationFrame(() => {
           this._notifyLayout({ adjustZoom: false });
         });
