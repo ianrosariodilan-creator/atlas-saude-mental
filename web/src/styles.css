@@ -30,11 +30,86 @@ body {
 }
 
 .app-shell {
+  --sidebar-w: 332px;
+  --inspector-w: 340px;
   display: grid;
-  grid-template-columns: 332px 1fr 340px;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--inspector-w);
   width: 100vw;
   height: 100vh;
   position: relative;
+}
+
+.app-shell.is-left-collapsed {
+  --sidebar-w: 0px;
+}
+
+.app-shell.is-right-collapsed {
+  --inspector-w: 0px;
+}
+
+.app-shell.is-left-collapsed .sidebar {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-right: none;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.app-shell.is-right-collapsed .inspector {
+  width: 0;
+  min-width: 0;
+  overflow: hidden;
+  border-left: none;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.side-panel-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 26;
+  width: 20px;
+  height: 54px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 20, 36, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.34);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.side-panel-toggle.is-left {
+  left: 0;
+  border-left: none;
+  border-radius: 0 8px 8px 0;
+}
+
+.side-panel-toggle.is-right {
+  right: 0;
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+}
+
+.side-panel-toggle:hover {
+  background: rgba(14, 165, 233, 0.28);
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #ffffff;
+}
+
+.side-panel-toggle.is-collapsed {
+  background: rgba(13, 20, 36, 0.94);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #7dd3fc;
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.25);
 }
 
 .sidebar,
@@ -724,13 +799,13 @@ input[type='range'] {
 }
 
 .mri-orient-left {
-  left: 8px;
+  left: 26px;
   top: 50%;
   transform: translateY(-50%);
 }
 
 .mri-orient-right {
-  right: 8px;
+  right: 26px;
   top: 50%;
   transform: translateY(-50%);
 }
@@ -1176,7 +1251,8 @@ input[type='range'] {
 
 @media (max-width: 1120px) {
   .app-shell {
-    grid-template-columns: 280px 1fr 290px;
+    --sidebar-w: 280px;
+    --inspector-w: 290px;
   }
 }
 
@@ -2069,6 +2145,192 @@ input[type='range'] {
   font-size: 14.5px;
   line-height: 1.35;
   color: #fff;
+}
+
+/* Camada Neuroquímica & Trilha Didática em 4 Etapas (dentro da seção de Medicamentos) */
+.nt-dysreg-details {
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  border-radius: 9px;
+  background: rgba(9, 15, 29, 0.78);
+  padding: 7px 9px;
+}
+
+.nt-dysreg-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #bae6fd;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.nt-dysreg-summary::after {
+  content: '▸';
+  font-size: 10px;
+  color: var(--text-secondary);
+  transition: transform 0.15s ease;
+}
+
+.nt-dysreg-details[open] > .nt-dysreg-summary::after {
+  transform: rotate(90deg);
+}
+
+.nt-dysreg-count {
+  margin-left: auto;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.nt-dysreg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.nt-dysreg-item {
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.84);
+  padding: 7px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nt-dysreg-item.nt-dir-hyper {
+  border-left: 3px solid #f87171;
+}
+
+.nt-dysreg-item.nt-dir-hypo {
+  border-left: 3px solid #60a5fa;
+}
+
+.nt-dysreg-item.nt-dir-dysregulated {
+  border-left: 3px solid #fbbf24;
+}
+
+.nt-dysreg-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.nt-code-badge {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.18);
+  color: #f8fafc;
+}
+
+.nt-name {
+  font-size: 11.5px;
+  color: #f8fafc;
+}
+
+.nt-dir-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.25;
+}
+
+.nt-dir-badge.nt-dir-hyper {
+  background: rgba(239, 68, 68, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+.nt-dir-badge.nt-dir-hypo {
+  background: rgba(59, 130, 246, 0.22);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #bfdbfe;
+}
+
+.nt-dir-badge.nt-dir-dysregulated {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+}
+
+.nt-circuit-role,
+.nt-clinical-manifest {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+.nt-circuit-role strong,
+.nt-clinical-manifest strong {
+  color: #e2e8f0;
+}
+
+.pharma-didactic-track {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pharma-step-item {
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(15, 23, 42, 0.78);
+  padding: 7px 9px;
+}
+
+.pharma-step-label {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #7dd3fc;
+  margin-bottom: 3px;
+}
+
+.pharma-step-val {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+
+.pharma-step-item.is-clinical-function {
+  border-color: rgba(16, 185, 129, 0.48);
+  background: linear-gradient(155deg, rgba(6, 78, 59, 0.34), rgba(14, 116, 144, 0.2));
+}
+
+.pharma-step-item.is-clinical-function .pharma-step-label {
+  color: #6ee7b7;
+}
+
+.pharma-step-item.is-clinical-function .pharma-step-val {
+  color: #f8fafc;
+}
+
+.pharma-step-item.is-caution-function {
+  border-color: rgba(248, 113, 113, 0.55);
+  background: rgba(127, 29, 29, 0.28);
+}
+
+.pharma-step-item.is-caution-function .pharma-step-label {
+  color: #fca5a5;
+}
+
+.pharma-step-item.is-caution-function .pharma-step-val {
+  color: #fee2e2;
 }
 
 .pharma-compare-banner {

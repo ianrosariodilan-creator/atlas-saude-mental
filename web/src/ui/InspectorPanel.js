@@ -136,6 +136,7 @@ export class InspectorPanel {
     this.onSelectSubstanceCompare = onSelectSubstanceCompare;
     this.onSelectClusterTp = onSelectClusterTp;
     this.onOpenExams = onOpenExams;
+    this._isDysregOpen = true;
 
     this.showFreeOverview(null);
   }
@@ -313,13 +314,54 @@ export class InspectorPanel {
     this._bindSimulatorControls();
   }
 
+  _renderNeurotransmitterDysregulation(dysregulationList = []) {
+    if (!Array.isArray(dysregulationList) || dysregulationList.length === 0) return '';
+
+    const dirMeta = {
+      hyper: { arrow: '↑', cls: 'nt-dir-hyper' },
+      hypo: { arrow: '↓', cls: 'nt-dir-hypo' },
+      dysregulated: { arrow: '⇅', cls: 'nt-dir-dysregulated' },
+    };
+
+    const itemsHtml = dysregulationList
+      .map((item) => {
+        const meta = dirMeta[item.direction] || dirMeta.dysregulated;
+        return `
+          <div class="nt-dysreg-item ${meta.cls}">
+            <div class="nt-dysreg-top">
+              <span class="nt-code-badge">${item.code}</span>
+              <strong class="nt-name">${item.nt}</strong>
+              <span class="nt-dir-badge ${meta.cls}">${meta.arrow} ${item.directionLabel}</span>
+            </div>
+            <p class="nt-circuit-role"><strong>Circuito:</strong> ${item.circuitAndRole}</p>
+            <p class="nt-clinical-manifest"><strong>Clínica:</strong> ${item.clinicalManifestation}</p>
+          </div>
+        `;
+      })
+      .join('');
+
+    return `
+      <details class="nt-dysreg-details" ${this._isDysregOpen ? 'open' : ''}>
+        <summary class="nt-dysreg-summary">
+          <span>Desregulação Neuroquímica no Transtorno</span>
+          <span class="nt-dysreg-count">${dysregulationList.length} NT</span>
+        </summary>
+        <div class="nt-dysreg-list">${itemsHtml}</div>
+      </details>
+    `;
+  }
+
   _renderInterventionSimulator({
     interventions = [],
+    neurotransmitterDysregulation = [],
     activeIntervention = null,
     isComparingBasal = false,
     resetNotice = null,
+    isStudyActive = false,
   }) {
-    if (!Array.isArray(interventions) || interventions.length === 0) return '';
+    if (isStudyActive || !Array.isArray(interventions) || interventions.length === 0) return '';
+
+    const dysregHtml = this._renderNeurotransmitterDysregulation(neurotransmitterDysregulation);
 
     const drugPills = interventions
       .map((item) => {
@@ -376,6 +418,7 @@ export class InspectorPanel {
               : '<span class="pharma-status-tag status-basal">Estado Basal</span>'
           }
         </div>
+        ${dysregHtml}
         <div class="drug-pill-list">
           <button
             type="button"
@@ -393,8 +436,14 @@ export class InspectorPanel {
     `;
   }
 
-  _renderInterventionClinicalCard(intervention, submodule, centroids, isComparingBasal) {
-    if (!intervention) return '';
+  _renderInterventionClinicalCard(
+    intervention,
+    submodule,
+    centroids,
+    isComparingBasal,
+    { isStudyActive = false } = {}
+  ) {
+    if (!intervention || isStudyActive) return '';
 
     const pathwayEffectsHtml = (intervention.pathwayEffects || [])
       .map((pe) => {
@@ -461,6 +510,33 @@ export class InspectorPanel {
           <h3>${intervention.name}</h3>
         </div>
 
+        <div class="pharma-didactic-track" aria-label="Raciocínio Terapêutico em 4 Etapas">
+          <div class="pharma-step-item">
+            <div class="pharma-step-label">1 · Neurotransmissores Modulados</div>
+            <div class="pharma-step-val">${intervention.neurotransmittersModulated || '—'}</div>
+          </div>
+          <div class="pharma-step-item">
+            <div class="pharma-step-label">2 · Receptor / Transportador-Alvo</div>
+            <div class="pharma-step-val">${intervention.targetReceptors || '—'}</div>
+          </div>
+          <div class="pharma-step-item ${
+            intervention.statusType === 'caution_avoid'
+              ? 'is-caution-function'
+              : 'is-clinical-function'
+          }">
+            <div class="pharma-step-label">${
+              intervention.statusType === 'caution_avoid'
+                ? '3 · Por que Evitar neste Transtorno'
+                : '3 · Função de Tomar neste Transtorno'
+            }</div>
+            <div class="pharma-step-val">${intervention.clinicalFunctionInDisorder || '—'}</div>
+          </div>
+          <div class="pharma-step-item">
+            <div class="pharma-step-label">4 · Janela de Resposta e Remissão</div>
+            <div class="pharma-step-val">${intervention.remissionWindow || '—'}</div>
+          </div>
+        </div>
+
         <div class="info-block">
           <h3>Mecanismo &amp; Ação nos Circuitos</h3>
           <p>${intervention.mechanism}</p>
@@ -506,6 +582,13 @@ export class InspectorPanel {
   }
 
   _bindSimulatorControls() {
+    const dysregEl = this.rootEl.querySelector('.nt-dysreg-details');
+    if (dysregEl) {
+      dysregEl.addEventListener('toggle', () => {
+        this._isDysregOpen = dysregEl.open;
+      });
+    }
+
     this.rootEl.querySelectorAll('.drug-pill[data-drug-id]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const drugId = btn.dataset.drugId || null;
@@ -562,6 +645,7 @@ export class InspectorPanel {
       selectedSubstanceId = null,
       selectedTpId = null,
       interventions = [],
+      neurotransmitterDysregulation = [],
       activeIntervention = null,
       isComparingBasal = false,
       resetNotice = null,
@@ -577,13 +661,21 @@ export class InspectorPanel {
 
     const simulatorHtml = this._renderInterventionSimulator({
       interventions,
+      neurotransmitterDysregulation,
       activeIntervention,
       isComparingBasal,
       resetNotice,
+      isStudyActive,
     });
 
     const clinicalCardHtml = activeIntervention
-      ? this._renderInterventionClinicalCard(activeIntervention, submodule, centroids, isComparingBasal)
+      ? this._renderInterventionClinicalCard(
+          activeIntervention,
+          submodule,
+          centroids,
+          isComparingBasal,
+          { isStudyActive }
+        )
       : '';
 
     const substanceComparison = guidedStudy?.submodules?.[submodule.id]?.substanceComparison || null;
@@ -936,6 +1028,7 @@ export class InspectorPanel {
       selectedSubstanceId = null,
       selectedTpId = null,
       interventions = [],
+      neurotransmitterDysregulation = [],
       activeIntervention = null,
       isComparingBasal = false,
       resetNotice = null,
@@ -950,6 +1043,7 @@ export class InspectorPanel {
           selectedSubstanceId,
           selectedTpId,
           interventions,
+          neurotransmitterDysregulation,
           activeIntervention,
           isComparingBasal,
           resetNotice,

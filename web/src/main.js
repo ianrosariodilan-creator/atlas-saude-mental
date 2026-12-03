@@ -48,6 +48,8 @@ function mountAtlasApp({ user, onLogout }) {
   const creditsModalEl = document.getElementById('credits-modal');
   const closeCreditsBtn = document.getElementById('btn-close-credits');
   const examOverlayEl = document.getElementById('exam-overlay');
+  const toggleLeftPanelBtn = document.getElementById('btn-toggle-left-panel');
+  const toggleRightPanelBtn = document.getElementById('btn-toggle-right-panel');
 
   const uiAbort = new AbortController();
   const { signal } = uiAbort;
@@ -72,6 +74,62 @@ function mountAtlasApp({ user, onLogout }) {
   const guidedState = {
     active: false,
   };
+
+  const panelState = {
+    leftCollapsed: false,
+    rightCollapsed: false,
+    savedBeforeGuided: null,
+  };
+
+  function applyPanelCollapseUI() {
+    appShellEl.classList.toggle('is-left-collapsed', panelState.leftCollapsed);
+    appShellEl.classList.toggle('is-right-collapsed', panelState.rightCollapsed);
+
+    if (toggleLeftPanelBtn) {
+      toggleLeftPanelBtn.textContent = panelState.leftCollapsed ? '▶' : '◀';
+      toggleLeftPanelBtn.classList.toggle('is-collapsed', panelState.leftCollapsed);
+      toggleLeftPanelBtn.setAttribute('aria-expanded', String(!panelState.leftCollapsed));
+      toggleLeftPanelBtn.title = panelState.leftCollapsed
+        ? 'Abrir aba esquerda'
+        : 'Retrair aba esquerda';
+    }
+    if (toggleRightPanelBtn) {
+      toggleRightPanelBtn.textContent = panelState.rightCollapsed ? '◀' : '▶';
+      toggleRightPanelBtn.classList.toggle('is-collapsed', panelState.rightCollapsed);
+      toggleRightPanelBtn.setAttribute('aria-expanded', String(!panelState.rightCollapsed));
+      toggleRightPanelBtn.title = panelState.rightCollapsed
+        ? 'Abrir aba direita'
+        : 'Retrair aba direita';
+    }
+  }
+
+  function restorePanelsAfterGuided() {
+    if (!panelState.savedBeforeGuided) return;
+    panelState.leftCollapsed = panelState.savedBeforeGuided.leftCollapsed;
+    panelState.rightCollapsed = panelState.savedBeforeGuided.rightCollapsed;
+    panelState.savedBeforeGuided = null;
+    applyPanelCollapseUI();
+  }
+
+  applyPanelCollapseUI();
+
+  toggleLeftPanelBtn?.addEventListener(
+    'click',
+    () => {
+      panelState.leftCollapsed = !panelState.leftCollapsed;
+      applyPanelCollapseUI();
+    },
+    { signal }
+  );
+
+  toggleRightPanelBtn?.addEventListener(
+    'click',
+    () => {
+      panelState.rightCollapsed = !panelState.rightCollapsed;
+      applyPanelCollapseUI();
+    },
+    { signal }
+  );
 
   const studyState = {
     active: false,
@@ -195,6 +253,11 @@ function mountAtlasApp({ user, onLogout }) {
     return loadedPharmacology.submodules[subId].interventions || [];
   }
 
+  function getSubmoduleDysregulation(subId = activeSubmodule?.id) {
+    if (!subId || !loadedPharmacology?.submodules?.[subId]) return [];
+    return loadedPharmacology.submodules[subId].neurotransmitterDysregulation || [];
+  }
+
   function getActiveIntervention() {
     if (!activeSubmodule || !appState.drug) return null;
     return getSubmoduleInterventions(activeSubmodule.id).find((item) => item.id === appState.drug) || null;
@@ -240,6 +303,9 @@ function mountAtlasApp({ user, onLogout }) {
       selectedSubstanceId: tusState.selectedSubstanceId,
       selectedTpId: clusterState.selectedTpId,
       interventions: activeSubmodule ? getSubmoduleInterventions(activeSubmodule.id) : [],
+      neurotransmitterDysregulation: activeSubmodule
+        ? getSubmoduleDysregulation(activeSubmodule.id)
+        : [],
       activeIntervention: getActiveIntervention(),
       isComparingBasal: interventionState.compareBasal,
       resetNotice: interventionState.resetNotice,
@@ -324,6 +390,7 @@ function mountAtlasApp({ user, onLogout }) {
     },
     onExit: () => {
       guidedState.active = false;
+      restorePanelsAfterGuided();
       viewportWrapEl.classList.remove('has-guided-card');
       viewer.setGuidedViewportObstruction(0, { expanded: false, adjustZoom: true });
       viewer.clearGuidedStepFocus();
@@ -337,6 +404,16 @@ function mountAtlasApp({ user, onLogout }) {
       exitStudyMode();
     }
     clearInterventionForExclusiveMode('Aula Guiada');
+
+    if (!panelState.savedBeforeGuided) {
+      panelState.savedBeforeGuided = {
+        leftCollapsed: panelState.leftCollapsed,
+        rightCollapsed: panelState.rightCollapsed,
+      };
+    }
+    panelState.leftCollapsed = true;
+    panelState.rightCollapsed = true;
+    applyPanelCollapseUI();
 
     // Ensure structures & pathways layers are enabled during guided lesson
     if (!viewer.layers.structures) {
@@ -372,6 +449,7 @@ function mountAtlasApp({ user, onLogout }) {
   function exitGuidedMode() {
     if (!guidedState.active) return;
     guidedState.active = false;
+    restorePanelsAfterGuided();
     guidedTourBar.close(false);
     viewer.clearGuidedStepFocus();
     renderInspector(viewer.selectedObject?.userData || null);
@@ -869,6 +947,7 @@ function mountAtlasApp({ user, onLogout }) {
 
     if (guidedState.active) {
       guidedState.active = false;
+      restorePanelsAfterGuided();
       guidedTourBar.close(false);
     }
     if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
@@ -1012,6 +1091,7 @@ function mountAtlasApp({ user, onLogout }) {
         onSelectFreeOverview: () => {
         if (guidedState.active) {
           guidedState.active = false;
+          restorePanelsAfterGuided();
           guidedTourBar.close(false);
         }
         if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
@@ -1040,6 +1120,7 @@ function mountAtlasApp({ user, onLogout }) {
       onSelectSubmodule: (problem, submodule) => {
         if (guidedState.active) {
           guidedState.active = false;
+          restorePanelsAfterGuided();
           guidedTourBar.close(false);
         }
         if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
@@ -1280,6 +1361,7 @@ function mountAtlasApp({ user, onLogout }) {
     hoverTooltipEl.textContent = '';
     creditsModalEl.hidden = true;
     viewportWrapEl.classList.remove('is-mri-split', 'has-guided-card', 'has-overview-bar');
+    appShellEl.classList.remove('is-left-collapsed', 'is-right-collapsed');
     loadingEl.classList.remove('fade-out');
     loadingEl.hidden = true;
     appShellEl.hidden = true;
