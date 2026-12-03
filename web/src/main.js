@@ -611,7 +611,7 @@ function mountAtlasApp({ user, onLogout }) {
   function syncExamsBadge() {
     sidebar?.updateExamsBadge({
       wrongCount: getWrongQuestionIds().length,
-      totalExams: loadedExamsBank?.exams?.length || 12,
+      totalExams: loadedExamsBank?.exams?.length || 19,
     });
   }
 
@@ -653,8 +653,16 @@ function mountAtlasApp({ user, onLogout }) {
         if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
       }
 
-      const sids = question.focusStructureIds || [];
+      let sids = Array.isArray(question.focusStructureIds) ? [...question.focusStructureIds] : [];
       const pws = question.focusPathwayName ? [question.focusPathwayName] : [];
+      if (sids.length === 0 && question.focusPathwayName && found?.submodule?.pathways) {
+        const matchedPw = found.submodule.pathways.find(
+          (pw) => pw.name === question.focusPathwayName
+        );
+        if (matchedPw?.nodes?.length) {
+          sids = [...matchedPw.nodes];
+        }
+      }
       viewer.setGuidedStepFocus({
         structureIds: sids,
         pathwayNames: pws,

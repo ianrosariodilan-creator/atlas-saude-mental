@@ -7,59 +7,178 @@ const SYNC_DEBOUNCE_MS = 350;
 
 let currentUid = null;
 let remoteUpdateCallback = null;
-let onlineListenerBound = false;
+let lifecycleListenersBound = false;
 let studySyncTimer = null;
 let questionsSyncTimer = null;
+let hydratedRemoteStudy = false;
+let hydratedRemoteQuestions = false;
 
 let state = createEmptyState();
 
-function normalizeExamsData(raw) {
+function normalizeStatusTimestamps(rawStatuses, rawTimestamps, fallbackTs = 0) {
+  const out = {};
+  if (!rawStatuses || typeof rawStatuses !== 'object') return out;
+  for (const [subId, subMap] of Object.entries(rawStatuses)) {
+    if (!subMap || typeof subMap !== 'object') continue;
+    out[subId] = {};
+    const tsSub = rawTimestamps?.[subId];
+    for (const sid of Object.keys(subMap)) {
+      const ts = Number(tsSub?.[sid]);
+      out[subId][sid] = Number.isFinite(ts) && ts > 0 ? ts : fallbackTs;
+    }
+  }
+  return out;
+}
+
+function normalizeResetMap(rawReset) {
+  const out = {};
+  if (!rawReset || typeof rawReset !== 'object') return out;
+  for (const [key, val] of Object.entries(rawReset)) {
+    const num = Number(val);
+    if (Number.isFinite(num) && num > 0) {
+      out[key] = num;
+    }
+  }
+  return out;
+}
+
+function normalizeExamAttempt(entry, fallbackUpdatedAt = 0) {
+  const src = entry && typeof entry === 'object' ? entry : {};
+  const entryUpdatedAt = Math.max(0, Number(src.updatedAt) || fallbackUpdatedAt || 0);
+  const resetAt = Math.max(0, Number(src.resetAt) || 0);
+
+  const rawAnswers = src.answers && typeof src.answers === 'object' ? src.answers : {};
+  const rawAnswerTs =
+    src.answerTimestamps && typeof src.answerTimestamps === 'object' ? src.answerTimestamps : {};
+  const answers = {};
+  const answerTimestamps = {};
+  for (const [qid, letter] of Object.entries(rawAnswers)) {
+    if (!qid || !letter) continue;
+    answers[qid] = String(letter).toUpperCase();
+    const ts = Number(rawAnswerTs[qid]);
+    answerTimestamps[qid] =
+      Number.isFinite(ts) && ts > 0 ? ts : entryUpdatedAt > 0 ? entryUpdatedAt : 1;
+  }
+
+  const eliminated = {};
+  if (src.eliminated && typeof src.eliminated === 'object') {
+    for (const [qid, letters] of Object.entries(src.eliminated)) {
+      if (Array.isArray(letters) && letters.length > 0) {
+        eliminated[qid] = Array.from(new Set(letters.map((l) => String(l).toUpperCase())));
+      }
+    }
+  }
+
+  const rawScore = src.lastScore && typeof src.lastScore === 'object' ? src.lastScore : null;
+  const lastScore = rawScore
+    ? {
+        correct: Number(rawScore.correct) || 0,
+        total: Number(rawScore.total) || 0,
+        percent: Number(rawScore.percent) || 0,
+        updatedAt: Math.max(0, Number(rawScore.updatedAt) || entryUpdatedAt || 0),
+      }
+    : null;
+
+  return {
+    answers,
+    answerTimestamps,
+    eliminated,
+    currentIndex: Math.max(0, Number(src.currentIndex) || 0),
+    completed: Boolean(src.completed),
+    updatedAt: entryUpdatedAt,
+    resetAt,
+    lastScore,
+  };
+}
+
+function normalizeMetaBooleanMap(rawMeta, legacyArray, booleanKey, fallbackTs = 1) {
+  const meta = {};
+  if (rawMeta && typeof rawMeta === 'object') {
+    for (const [qid, item] of Object.entries(rawMeta)) {
+      if (!qid || !item || typeof item !== 'object') continue;
+      meta[qid] = {
+        [booleanKey]: Boolean(item[booleanKey]),
+        updatedAt: Math.max(1, Number(item.updatedAt) || fallbackTs || 1),
+      };
+    }
+  }
+  if (Array.isArray(legacyArray)) {
+    for (const qid of legacyArray) {
+      if (typeof qid === 'string' && qid && !meta[qid]) {
+        meta[qid] = {
+          [booleanKey]: true,
+          updatedAt: Math.max(1, fallbackTs || 1),
+        };
+      }
+    }
+  }
+  return meta;
+}
+
+function deriveIdsFromMeta(meta, booleanKey, preferredOrder = []) {
+  const seen = new Set();
+  const ordered = [];
+  for (const qid of preferredOrder) {
+    if (typeof qid === 'string' && meta[qid]?.[booleanKey] && !seen.has(qid)) {
+      seen.add(qid);
+      ordered.push(qid);
+    }
+  }
+  for (const [qid, entry] of Object.entries(meta)) {
+    if (entry?.[booleanKey] && !seen.has(qid)) {
+      seen.add(qid);
+      ordered.push(qid);
+    }
+  }
+  return ordered;
+}
+
+function normalizeExamsData(raw, fallbackDocUpdatedAt = 0) {
   const src = raw && typeof raw === 'object' ? raw : {};
-  const rawAttempts = src.examAttempts && typeof src.examAttempts === 'object' ? src.examAttempts : {};
+  const rawAttempts =
+    src.examAttempts && typeof src.examAttempts === 'object' ? src.examAttempts : {};
   const examAttempts = {};
 
   for (const [eid, entry] of Object.entries(rawAttempts)) {
     if (!entry || typeof entry !== 'object') continue;
-    const answers = entry.answers && typeof entry.answers === 'object' ? { ...entry.answers } : {};
-    const eliminated = {};
-    if (entry.eliminated && typeof entry.eliminated === 'object') {
-      for (const [qid, letters] of Object.entries(entry.eliminated)) {
-        if (Array.isArray(letters) && letters.length > 0) {
-          eliminated[qid] = Array.from(new Set(letters.map((l) => String(l).toUpperCase())));
-        }
-      }
-    }
-    const rawScore = entry.lastScore && typeof entry.lastScore === 'object' ? entry.lastScore : null;
-    examAttempts[eid] = {
-      answers,
-      eliminated,
-      currentIndex: Math.max(0, Number(entry.currentIndex) || 0),
-      completed: Boolean(entry.completed),
-      lastScore: rawScore
-        ? {
-            correct: Number(rawScore.correct) || 0,
-            total: Number(rawScore.total) || 0,
-            percent: Number(rawScore.percent) || 0,
-            updatedAt: Number(rawScore.updatedAt) || 0,
-          }
-        : null,
-    };
+    examAttempts[eid] = normalizeExamAttempt(entry, fallbackDocUpdatedAt);
   }
 
-  const wrongQuestionIds = Array.isArray(src.wrongQuestionIds)
-    ? Array.from(new Set(src.wrongQuestionIds.filter((id) => typeof id === 'string' && id)))
-    : [];
-  const flaggedQuestionIds = Array.isArray(src.flaggedQuestionIds)
-    ? Array.from(new Set(src.flaggedQuestionIds.filter((id) => typeof id === 'string' && id)))
-    : [];
+  const legacyWrong = Array.isArray(src.wrongQuestionIds) ? src.wrongQuestionIds : [];
+  const legacyFlagged = Array.isArray(src.flaggedQuestionIds) ? src.flaggedQuestionIds : [];
 
-  return { examAttempts, wrongQuestionIds, flaggedQuestionIds };
+  const wrongMeta = normalizeMetaBooleanMap(
+    src.wrongMeta,
+    legacyWrong,
+    'wrong',
+    fallbackDocUpdatedAt || 1
+  );
+  const flagMeta = normalizeMetaBooleanMap(
+    src.flagMeta,
+    legacyFlagged,
+    'flagged',
+    fallbackDocUpdatedAt || 1
+  );
+
+  const wrongQuestionIds = deriveIdsFromMeta(wrongMeta, 'wrong', legacyWrong);
+  const flaggedQuestionIds = deriveIdsFromMeta(flagMeta, 'flagged', legacyFlagged);
+
+  return {
+    examAttempts,
+    wrongMeta,
+    flagMeta,
+    wrongQuestionIds,
+    flaggedQuestionIds,
+  };
 }
 
 function createEmptyState() {
   return {
     activeStudy: {},
+    activeStudyTimestamps: {},
+    activeStudyResetAt: {},
     questions: {},
+    questionsResetAt: {},
     examsData: normalizeExamsData(null),
     dirtyStudy: false,
     dirtyQuestions: false,
@@ -80,14 +199,25 @@ function readLocalCache(uid) {
     if (!raw) return createEmptyState();
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return createEmptyState();
+    const updatedAtStudy = Number(parsed.updatedAtStudy) || 0;
+    const updatedAtQuestions = Number(parsed.updatedAtQuestions) || 0;
+    const activeStudy =
+      parsed.activeStudy && typeof parsed.activeStudy === 'object' ? parsed.activeStudy : {};
     return {
-      activeStudy: parsed.activeStudy && typeof parsed.activeStudy === 'object' ? parsed.activeStudy : {},
+      activeStudy,
+      activeStudyTimestamps: normalizeStatusTimestamps(
+        activeStudy,
+        parsed.activeStudyTimestamps,
+        updatedAtStudy || 1
+      ),
+      activeStudyResetAt: normalizeResetMap(parsed.activeStudyResetAt),
       questions: parsed.questions && typeof parsed.questions === 'object' ? parsed.questions : {},
-      examsData: normalizeExamsData(parsed.examsData),
+      questionsResetAt: normalizeResetMap(parsed.questionsResetAt),
+      examsData: normalizeExamsData(parsed.examsData, updatedAtQuestions),
       dirtyStudy: Boolean(parsed.dirtyStudy),
       dirtyQuestions: Boolean(parsed.dirtyQuestions),
-      updatedAtStudy: Number(parsed.updatedAtStudy) || 0,
-      updatedAtQuestions: Number(parsed.updatedAtQuestions) || 0,
+      updatedAtStudy,
+      updatedAtQuestions,
     };
   } catch {
     return createEmptyState();
@@ -116,45 +246,431 @@ function readLegacyLocalStudy() {
   }
 }
 
+function stableStringify(obj) {
+  return JSON.stringify(obj, (_k, v) => {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const sorted = {};
+      for (const key of Object.keys(v).sort()) {
+        sorted[key] = v[key];
+      }
+      return sorted;
+    }
+    return v;
+  });
+}
+
+function pickNewerScore(scoreA, scoreB) {
+  if (!scoreA && !scoreB) return null;
+  if (!scoreA) return { ...scoreB };
+  if (!scoreB) return { ...scoreA };
+  const tsA = Number(scoreA.updatedAt) || 0;
+  const tsB = Number(scoreB.updatedAt) || 0;
+  if (tsA !== tsB) {
+    return tsA > tsB ? { ...scoreA } : { ...scoreB };
+  }
+  const covA = (Number(scoreA.total) || 0) * 1000 + (Number(scoreA.correct) || 0);
+  const covB = (Number(scoreB.total) || 0) * 1000 + (Number(scoreB.correct) || 0);
+  return covA >= covB ? { ...scoreA } : { ...scoreB };
+}
+
+function mergeExamAttempt(localRaw, remoteRaw, localDocTs = 0, remoteDocTs = 0) {
+  if (!localRaw && !remoteRaw) return null;
+  if (!localRaw) return normalizeExamAttempt(remoteRaw, remoteDocTs);
+  if (!remoteRaw) return normalizeExamAttempt(localRaw, localDocTs);
+
+  const loc = normalizeExamAttempt(localRaw, localDocTs);
+  const rem = normalizeExamAttempt(remoteRaw, remoteDocTs);
+
+  const locUpdated = loc.updatedAt || 0;
+  const remUpdated = rem.updatedAt || 0;
+  const locReset = loc.resetAt || 0;
+  const remReset = rem.resetAt || 0;
+
+  // An explicit user "Refazer Prova" on a specific exam resets ONLY that exam if strictly newer than remote activity
+  if (locReset > remUpdated && locReset >= remReset) {
+    return {
+      ...loc,
+      lastScore: pickNewerScore(loc.lastScore, rem.lastScore),
+    };
+  }
+  if (remReset > locUpdated && remReset > locReset) {
+    return {
+      ...rem,
+      lastScore: pickNewerScore(loc.lastScore, rem.lastScore),
+    };
+  }
+
+  const maxReset = Math.max(locReset, remReset);
+  const answers = {};
+  const answerTimestamps = {};
+  const allQids = new Set([...Object.keys(rem.answers), ...Object.keys(loc.answers)]);
+
+  for (const qid of allQids) {
+    const hasLoc = Object.prototype.hasOwnProperty.call(loc.answers, qid);
+    const hasRem = Object.prototype.hasOwnProperty.call(rem.answers, qid);
+    const tsLoc = Number(loc.answerTimestamps[qid]) || locUpdated || 1;
+    const tsRem = Number(rem.answerTimestamps[qid]) || remUpdated || 1;
+
+    if (hasLoc && hasRem) {
+      if (tsLoc >= tsRem) {
+        answers[qid] = loc.answers[qid];
+        answerTimestamps[qid] = tsLoc;
+      } else {
+        answers[qid] = rem.answers[qid];
+        answerTimestamps[qid] = tsRem;
+      }
+    } else if (hasLoc) {
+      if (maxReset === 0 || tsLoc >= maxReset || locUpdated >= maxReset) {
+        answers[qid] = loc.answers[qid];
+        answerTimestamps[qid] = tsLoc;
+      }
+    } else if (hasRem) {
+      if (maxReset === 0 || tsRem >= maxReset || remUpdated >= maxReset) {
+        answers[qid] = rem.answers[qid];
+        answerTimestamps[qid] = tsRem;
+      }
+    }
+  }
+
+  const eliminated = {};
+  const elimQids = new Set([...Object.keys(rem.eliminated), ...Object.keys(loc.eliminated)]);
+  for (const qid of elimQids) {
+    const combined = Array.from(
+      new Set([...(rem.eliminated[qid] || []), ...(loc.eliminated[qid] || [])])
+    );
+    if (combined.length > 0) {
+      eliminated[qid] = combined;
+    }
+  }
+
+  return {
+    answers,
+    answerTimestamps,
+    eliminated,
+    currentIndex: locUpdated >= remUpdated ? loc.currentIndex : rem.currentIndex,
+    completed: Boolean(loc.completed || rem.completed),
+    updatedAt: Math.max(locUpdated, remUpdated),
+    resetAt: maxReset,
+    lastScore: pickNewerScore(loc.lastScore, rem.lastScore),
+  };
+}
+
+function mergeMetaBooleanMaps(locMeta, remMeta, booleanKey) {
+  const merged = {};
+  const allQids = new Set([...Object.keys(remMeta || {}), ...Object.keys(locMeta || {})]);
+  for (const qid of allQids) {
+    const l = locMeta?.[qid] || null;
+    const r = remMeta?.[qid] || null;
+    if (l && r) {
+      merged[qid] = (l.updatedAt || 0) >= (r.updatedAt || 0) ? { ...l } : { ...r };
+    } else if (l) {
+      merged[qid] = { ...l };
+    } else if (r) {
+      merged[qid] = { ...r };
+    }
+  }
+  const ids = deriveIdsFromMeta(merged, booleanKey);
+  return { meta: merged, ids };
+}
+
+/**
+ * Pure non-destructive merge between local `activeStudy` state and remote Firestore doc.
+ * Preserves mastered/review statuses across submodules without overwriting remote data.
+ */
+export function mergeStudyData(localState, remoteDoc) {
+  const locSubmodules =
+    localState?.activeStudy && typeof localState.activeStudy === 'object'
+      ? localState.activeStudy
+      : {};
+  const locTsDoc = Number(localState?.updatedAtStudy) || 0;
+  const locTsMap = normalizeStatusTimestamps(
+    locSubmodules,
+    localState?.activeStudyTimestamps,
+    locTsDoc || 1
+  );
+  const locReset = normalizeResetMap(localState?.activeStudyResetAt);
+
+  const remExists = Boolean(remoteDoc && typeof remoteDoc === 'object');
+  const remSubmodules =
+    remExists && remoteDoc.submodules && typeof remoteDoc.submodules === 'object'
+      ? remoteDoc.submodules
+      : {};
+  const remTsDoc = remExists ? Number(remoteDoc.clientUpdatedAt) || 1 : 0;
+  const remTsMap = normalizeStatusTimestamps(
+    remSubmodules,
+    remoteDoc?.submoduleTimestamps,
+    remTsDoc
+  );
+  const remReset = normalizeResetMap(remoteDoc?.submodulesResetAt);
+
+  const mergedSubmodules = {};
+  const mergedTimestamps = {};
+  const mergedResetAt = {};
+
+  const allSubIds = new Set([...Object.keys(remSubmodules), ...Object.keys(locSubmodules)]);
+  for (const subId of allSubIds) {
+    const lReset = locReset[subId] || 0;
+    const rReset = remReset[subId] || 0;
+    const maxReset = Math.max(lReset, rReset);
+    if (maxReset > 0) mergedResetAt[subId] = maxReset;
+
+    const lSub = locSubmodules[subId] || {};
+    const rSub = remSubmodules[subId] || {};
+    const lSubTs = locTsMap[subId] || {};
+    const rSubTs = remTsMap[subId] || {};
+    const allSids = new Set([...Object.keys(rSub), ...Object.keys(lSub)]);
+
+    const outSub = {};
+    const outTs = {};
+    for (const sid of allSids) {
+      const hasL = Object.prototype.hasOwnProperty.call(lSub, sid);
+      const hasR = Object.prototype.hasOwnProperty.call(rSub, sid);
+      const tsL = lSubTs[sid] || locTsDoc || 1;
+      const tsR = rSubTs[sid] || remTsDoc || 1;
+
+      if (hasL && hasR) {
+        if (maxReset > 0 && Math.max(tsL, tsR) < maxReset) continue;
+        if (tsL >= tsR) {
+          outSub[sid] = lSub[sid];
+          outTs[sid] = tsL;
+        } else {
+          outSub[sid] = rSub[sid];
+          outTs[sid] = tsR;
+        }
+      } else if (hasL) {
+        if (maxReset === 0 || tsL >= maxReset) {
+          outSub[sid] = lSub[sid];
+          outTs[sid] = tsL;
+        }
+      } else if (hasR) {
+        if (maxReset === 0 || tsR >= maxReset) {
+          outSub[sid] = rSub[sid];
+          outTs[sid] = tsR;
+        }
+      }
+    }
+    if (Object.keys(outSub).length > 0) {
+      mergedSubmodules[subId] = outSub;
+      mergedTimestamps[subId] = outTs;
+    }
+  }
+
+  const changedFromLocal =
+    stableStringify(mergedSubmodules) !== stableStringify(locSubmodules);
+  const needsRemoteWrite =
+    !remExists ||
+    stableStringify(mergedSubmodules) !== stableStringify(remSubmodules);
+
+  return {
+    activeStudy: mergedSubmodules,
+    activeStudyTimestamps: mergedTimestamps,
+    activeStudyResetAt: mergedResetAt,
+    updatedAtStudy: Math.max(locTsDoc, remTsDoc),
+    changedFromLocal,
+    needsRemoteWrite,
+  };
+}
+
+/**
+ * Pure non-destructive merge between local `questions` + `examsData` state and remote Firestore doc.
+ * Preserves all existing examAttempts, submodule quick questions, errors, and flags across updates.
+ */
+export function mergeQuestionsDocData(localState, remoteDoc) {
+  const locQuestions =
+    localState?.questions && typeof localState.questions === 'object' ? localState.questions : {};
+  const locQReset = normalizeResetMap(localState?.questionsResetAt);
+  const locTsDoc = Number(localState?.updatedAtQuestions) || 0;
+  const locExams = normalizeExamsData(localState?.examsData, locTsDoc);
+
+  const remExists = Boolean(remoteDoc && typeof remoteDoc === 'object');
+  const remQuestions =
+    remExists && remoteDoc.submodules && typeof remoteDoc.submodules === 'object'
+      ? remoteDoc.submodules
+      : {};
+  const remQReset = normalizeResetMap(remoteDoc?.submodulesResetAt);
+  const remTsDoc = remExists ? Number(remoteDoc.clientUpdatedAt) || 1 : 0;
+  const remExams = normalizeExamsData(remoteDoc?.examsData, remTsDoc);
+
+  const mergedQuestions = {};
+  const mergedQuestionsResetAt = {};
+  const allSubIds = new Set([...Object.keys(remQuestions), ...Object.keys(locQuestions)]);
+  for (const subId of allSubIds) {
+    const maxReset = Math.max(locQReset[subId] || 0, remQReset[subId] || 0);
+    if (maxReset > 0) mergedQuestionsResetAt[subId] = maxReset;
+
+    const lSub = locQuestions[subId] || {};
+    const rSub = remQuestions[subId] || {};
+    const allQids = new Set([...Object.keys(rSub), ...Object.keys(lSub)]);
+    const outSub = {};
+
+    for (const qid of allQids) {
+      const lEntry = lSub[qid] || null;
+      const rEntry = rSub[qid] || null;
+      const lAt = Number(lEntry?.answeredAt) || locTsDoc || 1;
+      const rAt = Number(rEntry?.answeredAt) || remTsDoc || 1;
+      if (lEntry && rEntry) {
+        if (maxReset > 0 && Math.max(lAt, rAt) < maxReset) continue;
+        outSub[qid] = lAt >= rAt ? { ...lEntry } : { ...rEntry };
+      } else if (lEntry) {
+        if (maxReset === 0 || lAt >= maxReset) outSub[qid] = { ...lEntry };
+      } else if (rEntry) {
+        if (maxReset === 0 || rAt >= maxReset) outSub[qid] = { ...rEntry };
+      }
+    }
+    if (Object.keys(outSub).length > 0) {
+      mergedQuestions[subId] = outSub;
+    }
+  }
+
+  const mergedAttempts = {};
+  const allExamIds = new Set([
+    ...Object.keys(remExams.examAttempts),
+    ...Object.keys(locExams.examAttempts),
+  ]);
+  for (const eid of allExamIds) {
+    const merged = mergeExamAttempt(
+      locExams.examAttempts[eid] || null,
+      remExams.examAttempts[eid] || null,
+      locTsDoc,
+      remTsDoc
+    );
+    if (merged) mergedAttempts[eid] = merged;
+  }
+
+  const { meta: mergedWrongMeta, ids: mergedWrongIds } = mergeMetaBooleanMaps(
+    locExams.wrongMeta,
+    remExams.wrongMeta,
+    'wrong'
+  );
+  const { meta: mergedFlagMeta, ids: mergedFlagIds } = mergeMetaBooleanMaps(
+    locExams.flagMeta,
+    remExams.flagMeta,
+    'flagged'
+  );
+
+  const mergedExamsData = {
+    examAttempts: mergedAttempts,
+    wrongMeta: mergedWrongMeta,
+    flagMeta: mergedFlagMeta,
+    wrongQuestionIds: mergedWrongIds,
+    flaggedQuestionIds: mergedFlagIds,
+  };
+
+  const changedFromLocal =
+    stableStringify(mergedQuestions) !== stableStringify(locQuestions) ||
+    stableStringify(mergedExamsData) !== stableStringify(locExams);
+
+  const needsRemoteWrite =
+    !remExists ||
+    stableStringify(mergedQuestions) !== stableStringify(remQuestions) ||
+    stableStringify(mergedExamsData) !== stableStringify(remExams);
+
+  return {
+    questions: mergedQuestions,
+    questionsResetAt: mergedQuestionsResetAt,
+    examsData: mergedExamsData,
+    updatedAtQuestions: Math.max(locTsDoc, remTsDoc),
+    changedFromLocal,
+    needsRemoteWrite,
+  };
+}
+
 async function flushStudyToFirestore(uid = currentUid) {
   if (!uid || !db || uid !== currentUid) return;
+  const studyRef = doc(db, 'users', uid, 'progress', 'activeStudy');
   try {
-    await setDoc(doc(db, 'users', uid, 'progress', 'activeStudy'), {
-      submodules: state.activeStudy,
-      clientUpdatedAt: state.updatedAtStudy,
-      updatedAt: serverTimestamp(),
-    });
+    // Strict read-before-write guard: never push unmerged local state if remote hasn't been read yet
+    if (!hydratedRemoteStudy) {
+      const snap = await getDoc(studyRef);
+      if (uid !== currentUid) return;
+      if (snap.exists()) {
+        const merged = mergeStudyData(state, snap.data());
+        state.activeStudy = merged.activeStudy;
+        state.activeStudyTimestamps = merged.activeStudyTimestamps;
+        state.activeStudyResetAt = merged.activeStudyResetAt;
+        state.updatedAtStudy = Math.max(state.updatedAtStudy, merged.updatedAtStudy);
+        writeLocalCache();
+        if (merged.changedFromLocal) remoteUpdateCallback?.();
+      }
+      hydratedRemoteStudy = true;
+    }
+
+    const sentAt = state.updatedAtStudy;
+    await setDoc(
+      studyRef,
+      {
+        submodules: state.activeStudy,
+        submoduleTimestamps: state.activeStudyTimestamps,
+        submodulesResetAt: state.activeStudyResetAt,
+        clientUpdatedAt: state.updatedAtStudy,
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
     if (uid === currentUid) {
-      state.dirtyStudy = false;
+      if (state.updatedAtStudy === sentAt) {
+        state.dirtyStudy = false;
+      }
       writeLocalCache();
     }
   } catch (err) {
-    // Keep dirtyStudy=true in localStorage fallback so it retries on reconnect
-    console.warn('Fallback local ativo para Estudo Ativo (sem conexão com Firestore):', err?.message || err);
+    console.warn(
+      'Fallback local ativo para Estudo Ativo (sem conexão com Firestore):',
+      err?.message || err
+    );
   }
 }
 
 async function flushQuestionsToFirestore(uid = currentUid) {
   if (!uid || !db || uid !== currentUid) return;
+  const questionsRef = doc(db, 'users', uid, 'progress', 'questions');
   try {
-    await setDoc(doc(db, 'users', uid, 'progress', 'questions'), {
-      submodules: state.questions,
-      examsData: state.examsData,
-      clientUpdatedAt: state.updatedAtQuestions,
-      updatedAt: serverTimestamp(),
-    });
+    // Strict read-before-write guard: never overwrite Firestore if initial remote read did not succeed
+    if (!hydratedRemoteQuestions) {
+      const qSnap = await getDoc(questionsRef);
+      if (uid !== currentUid) return;
+      if (qSnap.exists()) {
+        const merged = mergeQuestionsDocData(state, qSnap.data());
+        state.questions = merged.questions;
+        state.questionsResetAt = merged.questionsResetAt;
+        state.examsData = merged.examsData;
+        state.updatedAtQuestions = Math.max(state.updatedAtQuestions, merged.updatedAtQuestions);
+        writeLocalCache();
+        if (merged.changedFromLocal) remoteUpdateCallback?.();
+      }
+      hydratedRemoteQuestions = true;
+    }
+
+    const sentAt = state.updatedAtQuestions;
+    await setDoc(
+      questionsRef,
+      {
+        submodules: state.questions,
+        submodulesResetAt: state.questionsResetAt,
+        examsData: state.examsData,
+        clientUpdatedAt: state.updatedAtQuestions,
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
     if (uid === currentUid) {
-      state.dirtyQuestions = false;
+      if (state.updatedAtQuestions === sentAt) {
+        state.dirtyQuestions = false;
+      }
       writeLocalCache();
     }
   } catch (err) {
-    console.warn('Fallback local ativo para Questões (sem conexão com Firestore):', err?.message || err);
+    console.warn(
+      'Fallback local ativo para Questões (sem conexão com Firestore):',
+      err?.message || err
+    );
   }
 }
 
 function scheduleStudySync() {
+  const now = Date.now();
   state.dirtyStudy = true;
-  state.updatedAtStudy = Date.now();
+  state.updatedAtStudy = Math.max(state.updatedAtStudy + 1, now);
   writeLocalCache();
 
   if (!currentUid || !db) return;
@@ -169,8 +685,9 @@ function scheduleStudySync() {
 }
 
 function scheduleQuestionsSync() {
+  const now = Date.now();
   state.dirtyQuestions = true;
-  state.updatedAtQuestions = Date.now();
+  state.updatedAtQuestions = Math.max(state.updatedAtQuestions + 1, now);
   writeLocalCache();
 
   if (!currentUid || !db) return;
@@ -184,7 +701,7 @@ function scheduleQuestionsSync() {
   }, SYNC_DEBOUNCE_MS);
 }
 
-function handleOnlineFlush() {
+function handleFlushPending() {
   if (!currentUid || !db) return;
   if (state.dirtyStudy) {
     void flushStudyToFirestore(currentUid);
@@ -194,9 +711,15 @@ function handleOnlineFlush() {
   }
 }
 
+function handleVisibilityChange() {
+  if (document.visibilityState === 'hidden') {
+    handleFlushPending();
+  }
+}
+
 /**
- * Load user progress from local fallback cache and hydrate/sync with
- * Firestore `users/{uid}/progress/{activeStudy,questions}`.
+ * Load user progress from local fallback cache and perform non-destructive
+ * read-before-write merge with Firestore `users/{uid}/progress/{activeStudy,questions}`.
  */
 export async function initUserProgress(uid, { onRemoteUpdate } = {}) {
   clearUserProgressSession();
@@ -206,78 +729,95 @@ export async function initUserProgress(uid, { onRemoteUpdate } = {}) {
   remoteUpdateCallback = onRemoteUpdate || null;
   state = readLocalCache(uid);
 
-  if (!onlineListenerBound) {
-    window.addEventListener('online', handleOnlineFlush);
-    onlineListenerBound = true;
+  if (!lifecycleListenersBound) {
+    window.addEventListener('online', handleFlushPending);
+    window.addEventListener('pagehide', handleFlushPending);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    lifecycleListenersBound = true;
   }
 
   if (!db) return;
 
-  // Push any pending offline mutations before reading remote state
-  if (state.dirtyStudy) {
-    await flushStudyToFirestore(uid);
-  }
-  if (state.dirtyQuestions) {
-    await flushQuestionsToFirestore(uid);
-  }
-
-  if (uid !== currentUid) return;
-
   const studyRef = doc(db, 'users', uid, 'progress', 'activeStudy');
   const questionsRef = doc(db, 'users', uid, 'progress', 'questions');
-  const [studyRes, questionsRes] = await Promise.allSettled([getDoc(studyRef), getDoc(questionsRef)]);
+  // ALWAYS read Firestore first before any write so existing progress is never clobbered
+  const [studyRes, questionsRes] = await Promise.allSettled([
+    getDoc(studyRef),
+    getDoc(questionsRef),
+  ]);
 
   if (uid !== currentUid) return;
 
   let changed = false;
 
   if (studyRes.status === 'fulfilled') {
+    hydratedRemoteStudy = true;
     const snap = studyRes.value;
-    if (snap.exists() && !state.dirtyStudy) {
-      const remoteSubmodules = snap.data()?.submodules;
-      if (remoteSubmodules && typeof remoteSubmodules === 'object') {
-        state.activeStudy = remoteSubmodules;
-        state.updatedAtStudy = Number(snap.data()?.clientUpdatedAt) || Date.now();
-        writeLocalCache();
-        changed = true;
-      }
-    } else if (!snap.exists() && Object.keys(state.activeStudy).length === 0) {
+    const remoteData = snap.exists() ? snap.data() : null;
+
+    if (!remoteData && Object.keys(state.activeStudy).length === 0) {
       const legacy = readLegacyLocalStudy();
       if (legacy) {
         state.activeStudy = legacy;
-        scheduleStudySync();
+        state.activeStudyTimestamps = normalizeStatusTimestamps(legacy, null, Date.now());
+        state.dirtyStudy = true;
+        state.updatedAtStudy = Date.now();
         changed = true;
       }
     }
+
+    const merged = mergeStudyData(state, remoteData);
+    state.activeStudy = merged.activeStudy;
+    state.activeStudyTimestamps = merged.activeStudyTimestamps;
+    state.activeStudyResetAt = merged.activeStudyResetAt;
+    state.updatedAtStudy = Math.max(state.updatedAtStudy, merged.updatedAtStudy);
+    writeLocalCache();
+    if (merged.changedFromLocal) changed = true;
+
+    if ((state.dirtyStudy || merged.needsRemoteWrite) && Object.keys(state.activeStudy).length > 0) {
+      await flushStudyToFirestore(uid);
+    } else if (!state.dirtyStudy && remoteData) {
+      writeLocalCache();
+    }
   } else {
-    console.warn('Falha ao ler Estudo Ativo no Firestore (usando fallback local):', studyRes.reason?.message || studyRes.reason);
+    console.warn(
+      'Falha ao ler Estudo Ativo no Firestore (mantendo cache local e aguardando leitura segura):',
+      studyRes.reason?.message || studyRes.reason
+    );
   }
+
+  if (uid !== currentUid) return;
 
   if (questionsRes.status === 'fulfilled') {
+    hydratedRemoteQuestions = true;
     const qSnap = questionsRes.value;
-    if (qSnap.exists() && !state.dirtyQuestions) {
-      const remoteData = qSnap.data() || {};
-      const remoteQuestions = remoteData.submodules;
-      let updatedAny = false;
-      if (remoteQuestions && typeof remoteQuestions === 'object') {
-        state.questions = remoteQuestions;
-        updatedAny = true;
-      }
-      if (remoteData.examsData && typeof remoteData.examsData === 'object') {
-        state.examsData = normalizeExamsData(remoteData.examsData);
-        updatedAny = true;
-      }
-      if (updatedAny) {
-        state.updatedAtQuestions = Number(remoteData.clientUpdatedAt) || Date.now();
-        writeLocalCache();
-        changed = true;
-      }
+    const remoteData = qSnap.exists() ? qSnap.data() : null;
+
+    const merged = mergeQuestionsDocData(state, remoteData);
+    state.questions = merged.questions;
+    state.questionsResetAt = merged.questionsResetAt;
+    state.examsData = merged.examsData;
+    state.updatedAtQuestions = Math.max(state.updatedAtQuestions, merged.updatedAtQuestions);
+    writeLocalCache();
+    if (merged.changedFromLocal) changed = true;
+
+    const hasAnyLocalQuestionData =
+      Object.keys(state.questions).length > 0 ||
+      Object.keys(state.examsData.examAttempts).length > 0 ||
+      state.examsData.wrongQuestionIds.length > 0 ||
+      state.examsData.flaggedQuestionIds.length > 0;
+
+    if (state.dirtyQuestions || (merged.needsRemoteWrite && hasAnyLocalQuestionData)) {
+      await flushQuestionsToFirestore(uid);
     }
   } else {
-    console.warn('Falha ao ler Questões no Firestore (usando fallback local):', questionsRes.reason?.message || questionsRes.reason);
+    console.warn(
+      'Falha ao ler Questões no Firestore (mantendo cache local e aguardando leitura segura):',
+      questionsRes.reason?.message || questionsRes.reason
+    );
   }
 
-  if (changed) {
+  if (changed && uid === currentUid) {
     remoteUpdateCallback?.();
   }
 }
@@ -294,10 +834,14 @@ export function clearUserProgressSession() {
     window.clearTimeout(questionsSyncTimer);
     questionsSyncTimer = null;
   }
-  if (onlineListenerBound) {
-    window.removeEventListener('online', handleOnlineFlush);
-    onlineListenerBound = false;
+  if (lifecycleListenersBound) {
+    window.removeEventListener('online', handleFlushPending);
+    window.removeEventListener('pagehide', handleFlushPending);
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    lifecycleListenersBound = false;
   }
+  hydratedRemoteStudy = false;
+  hydratedRemoteQuestions = false;
   currentUid = null;
   remoteUpdateCallback = null;
   state = createEmptyState();
@@ -314,13 +858,19 @@ export function getStructureStudyStatus(subId, structureId) {
 
 export function setStructureStudyStatus(subId, structureId, status) {
   const key = subId || 'free';
+  const now = Date.now();
   if (!state.activeStudy[key] || typeof state.activeStudy[key] !== 'object') {
     state.activeStudy[key] = {};
   }
+  if (!state.activeStudyTimestamps[key] || typeof state.activeStudyTimestamps[key] !== 'object') {
+    state.activeStudyTimestamps[key] = {};
+  }
   if (status === 'dominei' || status === 'revisar') {
     state.activeStudy[key][structureId] = status;
+    state.activeStudyTimestamps[key][structureId] = now;
   } else {
     delete state.activeStudy[key][structureId];
+    state.activeStudyTimestamps[key][structureId] = now;
   }
   scheduleStudySync();
 }
@@ -364,6 +914,8 @@ export function pickNextUnmasteredStructure(subId, structureIds = [], currentSid
 export function resetSubmoduleStudy(subId) {
   const key = subId || 'free';
   delete state.activeStudy[key];
+  delete state.activeStudyTimestamps[key];
+  state.activeStudyResetAt[key] = Date.now();
   scheduleStudySync();
 }
 
@@ -413,6 +965,7 @@ export function getSubmoduleQuestionStats(subId, questionIds = []) {
 export function resetSubmoduleQuestions(subId) {
   const key = subId || 'free';
   delete state.questions[key];
+  state.questionsResetAt[key] = Date.now();
   scheduleQuestionsSync();
 }
 
@@ -424,16 +977,41 @@ function ensureExamAttemptRecord(examId) {
   if (!state.examsData || typeof state.examsData !== 'object') {
     state.examsData = normalizeExamsData(null);
   }
-  if (!state.examsData.examAttempts[examId] || typeof state.examsData.examAttempts[examId] !== 'object') {
+  if (
+    !state.examsData.examAttempts[examId] ||
+    typeof state.examsData.examAttempts[examId] !== 'object'
+  ) {
     state.examsData.examAttempts[examId] = {
       answers: {},
+      answerTimestamps: {},
       eliminated: {},
       currentIndex: 0,
       completed: false,
+      updatedAt: 0,
+      resetAt: 0,
       lastScore: null,
     };
   }
+  if (
+    !state.examsData.examAttempts[examId].answerTimestamps ||
+    typeof state.examsData.examAttempts[examId].answerTimestamps !== 'object'
+  ) {
+    state.examsData.examAttempts[examId].answerTimestamps = {};
+  }
   return state.examsData.examAttempts[examId];
+}
+
+function syncDerivedExamLists() {
+  state.examsData.wrongQuestionIds = deriveIdsFromMeta(
+    state.examsData.wrongMeta,
+    'wrong',
+    state.examsData.wrongQuestionIds
+  );
+  state.examsData.flaggedQuestionIds = deriveIdsFromMeta(
+    state.examsData.flagMeta,
+    'flagged',
+    state.examsData.flaggedQuestionIds
+  );
 }
 
 export function getExamAttempt(examId) {
@@ -464,6 +1042,7 @@ export function setExamCurrentIndex(examId, index) {
   if (!examId) return;
   const entry = ensureExamAttemptRecord(examId);
   entry.currentIndex = Math.max(0, Number(index) || 0);
+  entry.updatedAt = Math.max(entry.updatedAt + 1, Date.now());
   scheduleQuestionsSync();
 }
 
@@ -491,6 +1070,7 @@ export function toggleExamEliminatedOption(examId, questionId, letter) {
   } else {
     delete entry.eliminated[questionId];
   }
+  entry.updatedAt = Math.max(entry.updatedAt + 1, Date.now());
   scheduleQuestionsSync();
   return [...current];
 }
@@ -508,9 +1088,12 @@ export function recordExamQuestionAnswer({
     state.examsData = normalizeExamsData(null);
   }
 
+  const now = Date.now();
   if (examId && !isDynamicSession) {
     const entry = ensureExamAttemptRecord(examId);
     entry.answers[questionId] = String(selectedLetter || '').toUpperCase();
+    entry.answerTimestamps[questionId] = now;
+    entry.updatedAt = Math.max(entry.updatedAt + 1, now);
   }
 
   let addedToWrong = false;
@@ -519,15 +1102,20 @@ export function recordExamQuestionAnswer({
   const existingIdx = wrongList.indexOf(questionId);
 
   if (!isCorrect) {
+    state.examsData.wrongMeta[questionId] = { wrong: true, updatedAt: now };
     if (existingIdx === -1) {
       wrongList.push(questionId);
       addedToWrong = true;
     }
-  } else if (removeWrongOnCorrect && existingIdx !== -1) {
-    wrongList.splice(existingIdx, 1);
-    removedFromWrong = true;
+  } else if (removeWrongOnCorrect && (existingIdx !== -1 || state.examsData.wrongMeta[questionId]?.wrong)) {
+    state.examsData.wrongMeta[questionId] = { wrong: false, updatedAt: now };
+    if (existingIdx !== -1) {
+      wrongList.splice(existingIdx, 1);
+      removedFromWrong = true;
+    }
   }
 
+  syncDerivedExamLists();
   scheduleQuestionsSync();
   return { addedToWrong, removedFromWrong };
 }
@@ -535,6 +1123,7 @@ export function recordExamQuestionAnswer({
 export function finalizeExamAttempt(examId, questions = []) {
   if (!examId) return null;
   const entry = ensureExamAttemptRecord(examId);
+  const now = Date.now();
   const total = Array.isArray(questions) ? questions.length : 0;
   let correct = 0;
   for (const q of questions) {
@@ -544,11 +1133,12 @@ export function finalizeExamAttempt(examId, questions = []) {
   }
   const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
   entry.completed = true;
+  entry.updatedAt = Math.max(entry.updatedAt + 1, now);
   entry.lastScore = {
     correct,
     total,
     percent,
-    updatedAt: Date.now(),
+    updatedAt: now,
   };
   scheduleQuestionsSync();
   return { ...entry.lastScore };
@@ -557,10 +1147,14 @@ export function finalizeExamAttempt(examId, questions = []) {
 export function resetExamAttempt(examId) {
   if (!examId) return;
   const entry = ensureExamAttemptRecord(examId);
+  const now = Math.max(entry.updatedAt + 1, Date.now());
   entry.answers = {};
+  entry.answerTimestamps = {};
   entry.eliminated = {};
   entry.currentIndex = 0;
   entry.completed = false;
+  entry.resetAt = now;
+  entry.updatedAt = now;
   scheduleQuestionsSync();
 }
 
@@ -582,6 +1176,7 @@ export function toggleQuestionFlag(questionId) {
   if (!state.examsData || typeof state.examsData !== 'object') {
     state.examsData = normalizeExamsData(null);
   }
+  const now = Date.now();
   const list = state.examsData.flaggedQuestionIds;
   const idx = list.indexOf(questionId);
   let flagged;
@@ -592,6 +1187,8 @@ export function toggleQuestionFlag(questionId) {
     list.push(questionId);
     flagged = true;
   }
+  state.examsData.flagMeta[questionId] = { flagged, updatedAt: now };
+  syncDerivedExamLists();
   scheduleQuestionsSync();
   return flagged;
 }

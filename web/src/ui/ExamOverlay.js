@@ -49,6 +49,7 @@ export class ExamOverlay {
     this.mode = 'hub'; // 'hub' | 'runner' | 'results'
     this.activeProblemId = null;
     this.scopeFilter = 'all';
+    this.trackFilter = 'all';
     this.session = null;
     this.resultsFilter = 'all';
 
@@ -89,6 +90,7 @@ export class ExamOverlay {
   openHub({ activeProblemId = null } = {}) {
     this.activeProblemId = activeProblemId || null;
     this.scopeFilter = activeProblemId || 'all';
+    this.trackFilter = 'all';
     this.isOpen = true;
     this.is3dPeek = false;
     this.mode = 'hub';
@@ -139,14 +141,51 @@ export class ExamOverlay {
     return (this.problemsMap?.problems || []).find((p) => p.id === problemId) || null;
   }
 
-  _filterQuestionIdsByScope(qids, scopeId) {
+  _getTrackUi(track, count3d = 0) {
+    switch (track) {
+      case 'neuro':
+        return {
+          cardClass: 'track-neuro',
+          badge: `Neurofisiologia · ${count3d} no 3D`,
+          kicker: 'Neurofisiologia',
+          filterLabel: 'Neurofisiologia',
+        };
+      case 'manejo':
+        return {
+          cardClass: 'track-manejo',
+          badge: count3d > 0 ? `Manejo Clínico · ${count3d} no 3D` : 'Manejo Clínico',
+          kicker: 'Manejo Clínico',
+          filterLabel: 'Manejo Clínico',
+        };
+      case 'intoxicacao_abstinencia':
+        return {
+          cardClass: 'track-tox',
+          badge:
+            count3d > 0
+              ? `Intoxicação & Abstinência · ${count3d} no 3D`
+              : 'Intoxicação & Abstinência',
+          kicker: 'Intoxicação e Abstinência',
+          filterLabel: 'Intoxicação & Abstinência',
+        };
+      case 'geral':
+      default:
+        return {
+          cardClass: 'track-geral',
+          badge: count3d > 0 ? `Geral · Tutoria · ${count3d} no 3D` : 'Geral · Tutoria',
+          kicker: 'Geral · Tutoria',
+          filterLabel: 'Geral',
+        };
+    }
+  }
+
+  _filterQuestionIdsByScope(qids, scopeId, trackFilter = 'all') {
     const out = [];
     for (const qid of qids) {
       const entry = this.questionById.get(qid);
       if (!entry) continue;
-      if (scopeId === 'all' || entry.exam.problemId === scopeId) {
-        out.push(entry);
-      }
+      if (scopeId !== 'all' && entry.exam.problemId !== scopeId) continue;
+      if (trackFilter !== 'all' && entry.exam.track !== trackFilter) continue;
+      out.push(entry);
     }
     return out;
   }
@@ -362,17 +401,58 @@ export class ExamOverlay {
       )
       .join('');
 
-    const allWrongIds = getWrongQuestionIds();
-    const scopedWrongEntries = this._filterQuestionIdsByScope(allWrongIds, this.scopeFilter);
-    const allFlaggedIds = getFlaggedQuestionIds();
-    const scopedFlaggedEntries = this._filterQuestionIdsByScope(allFlaggedIds, this.scopeFilter);
+    const scopedExams =
+      this.scopeFilter === 'all' ? exams : exams.filter((e) => e.problemId === this.scopeFilter);
 
+    const trackDefs = [
+      { id: 'all', label: 'Todas as Trilhas' },
+      { id: 'geral', label: this._getTrackUi('geral').filterLabel },
+      { id: 'neuro', label: this._getTrackUi('neuro').filterLabel },
+      { id: 'manejo', label: this._getTrackUi('manejo').filterLabel },
+      { id: 'intoxicacao_abstinencia', label: this._getTrackUi('intoxicacao_abstinencia').filterLabel },
+    ];
+    const trackHtml = trackDefs
+      .map((td) => {
+        const totalInTrack =
+          td.id === 'all' ? exams.length : exams.filter((e) => e.track === td.id).length;
+        if (td.id !== 'all' && totalInTrack === 0) return '';
+        const count =
+          td.id === 'all'
+            ? scopedExams.length
+            : scopedExams.filter((e) => e.track === td.id).length;
+        return `
+          <button
+            type="button"
+            class="exam-track-pill ${this.trackFilter === td.id ? 'is-active' : ''} ${
+              count === 0 ? 'is-empty-scope' : ''
+            }"
+            data-track-id="${td.id}"
+            data-total-track="${totalInTrack}"
+          >${escapeHtml(td.label)} (${count})</button>
+        `;
+      })
+      .join('');
+
+    const allWrongIds = getWrongQuestionIds();
+    const scopedWrongEntries = this._filterQuestionIdsByScope(
+      allWrongIds,
+      this.scopeFilter,
+      this.trackFilter
+    );
+    const allFlaggedIds = getFlaggedQuestionIds();
+    const scopedFlaggedEntries = this._filterQuestionIdsByScope(
+      allFlaggedIds,
+      this.scopeFilter,
+      this.trackFilter
+    );
+
+    const isFiltered = this.scopeFilter !== 'all' || this.trackFilter !== 'all';
     const wrongScopeHint =
-      this.scopeFilter !== 'all' && allWrongIds.length > scopedWrongEntries.length
+      isFiltered && allWrongIds.length > scopedWrongEntries.length
         ? ` (${allWrongIds.length} no total geral)`
         : '';
     const flaggedScopeHint =
-      this.scopeFilter !== 'all' && allFlaggedIds.length > scopedFlaggedEntries.length
+      isFiltered && allFlaggedIds.length > scopedFlaggedEntries.length
         ? ` (${allFlaggedIds.length} no total geral)`
         : '';
 
@@ -433,7 +513,11 @@ export class ExamOverlay {
 
     const groupsHtml = visibleProblems
       .map((prob) => {
-        const probExams = exams.filter((e) => e.problemId === prob.id);
+        const probExams = exams.filter(
+          (e) =>
+            e.problemId === prob.id &&
+            (this.trackFilter === 'all' || e.track === this.trackFilter)
+        );
         if (probExams.length === 0) return '';
 
         const cardsHtml = probExams
@@ -445,10 +529,7 @@ export class ExamOverlay {
             const count3d = (exam.questions || []).filter(
               (q) => (q.focusStructureIds && q.focusStructureIds.length > 0) || q.focusPathwayName
             ).length;
-            const isNeuro = exam.track === 'neuro';
-            const trackBadge = isNeuro
-              ? `Neurofisiologia · ${count3d} no 3D`
-              : 'Geral · Tutoria';
+            const trackUi = this._getTrackUi(exam.track, count3d);
 
             const scoreHtml = attempt.lastScore
               ? `<span class="exam-score-pill">${attempt.lastScore.correct}/${attempt.lastScore.total} · ${attempt.lastScore.percent}%</span>`
@@ -469,9 +550,9 @@ export class ExamOverlay {
                 : '';
 
             return `
-              <article class="exam-card ${isNeuro ? 'track-neuro' : 'track-geral'}">
+              <article class="exam-card ${trackUi.cardClass}">
                 <div class="exam-card-top">
-                  <span class="exam-track-badge">${trackBadge}</span>
+                  <span class="exam-track-badge">${trackUi.badge}</span>
                   ${scoreHtml}
                 </div>
                 <h4>${escapeHtml(exam.title)}</h4>
@@ -526,6 +607,9 @@ export class ExamOverlay {
         <div class="exam-scope-bar" role="tablist" aria-label="Filtrar Provas por Problema">
           ${scopeHtml}
         </div>
+        <div class="exam-track-bar" role="tablist" aria-label="Filtrar Provas por Trilha">
+          ${trackHtml}
+        </div>
 
         <div class="exam-scroll-body">
           ${specialCardsHtml}
@@ -542,29 +626,53 @@ export class ExamOverlay {
       });
     });
 
+    this.rootEl.querySelectorAll('.exam-track-pill[data-track-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nextTrack = btn.dataset.trackId;
+        this.trackFilter = nextTrack;
+        if (nextTrack !== 'all' && this.scopeFilter !== 'all') {
+          const hasInScope = exams.some(
+            (e) => e.problemId === this.scopeFilter && e.track === nextTrack
+          );
+          if (!hasInScope) {
+            this.scopeFilter = 'all';
+          }
+        }
+        this._renderHub();
+      });
+    });
+
     this.rootEl.querySelector('#btn-start-wrong-notebook')?.addEventListener('click', () => {
-      const entries = this._filterQuestionIdsByScope(getWrongQuestionIds(), this.scopeFilter);
+      const entries = this._filterQuestionIdsByScope(
+        getWrongQuestionIds(),
+        this.scopeFilter,
+        this.trackFilter
+      );
       if (entries.length === 0) return;
       this._startDynamicSession({
         type: 'wrong_notebook',
         title: 'Caderno de Erros — Refazer Só as que Errei',
         subtitle:
           this.scopeFilter === 'all'
-            ? 'Todos os Problemas (P1–P6)'
+            ? `Todos os Problemas (P1–P${problems.length})`
             : this._getProblemMeta(this.scopeFilter)?.title || '',
         questions: entries.map((e) => e.question),
       });
     });
 
     this.rootEl.querySelector('#btn-start-flagged-review')?.addEventListener('click', () => {
-      const entries = this._filterQuestionIdsByScope(getFlaggedQuestionIds(), this.scopeFilter);
+      const entries = this._filterQuestionIdsByScope(
+        getFlaggedQuestionIds(),
+        this.scopeFilter,
+        this.trackFilter
+      );
       if (entries.length === 0) return;
       this._startDynamicSession({
         type: 'flagged_review',
         title: 'Marcadas para Revisão — Bandeirinha',
         subtitle:
           this.scopeFilter === 'all'
-            ? 'Todos os Problemas (P1–P6)'
+            ? `Todos os Problemas (P1–P${problems.length})`
             : this._getProblemMeta(this.scopeFilter)?.title || '',
         questions: entries.map((e) => e.question),
       });
@@ -620,9 +728,7 @@ export class ExamOverlay {
     const sourceMeta = this.questionById.get(q.id)?.exam;
     const trackText =
       s.type === 'exam'
-        ? s.track === 'neuro'
-          ? 'Neurofisiologia'
-          : 'Geral · Tutoria'
+        ? this._getTrackUi(s.track, 0).kicker
         : sourceMeta?.title || 'Revisão Dinâmica';
 
     const navDotsHtml = questions

@@ -90,7 +90,7 @@ export class Sidebar {
         <button type="button" id="btn-sidebar-exams" class="sidebar-exams-btn">
           <span class="sidebar-exams-icon">📝</span>
           <span class="sidebar-exams-text">Provas / Simulados</span>
-          <span id="sidebar-exams-badge" class="sidebar-exams-badge">12 provas</span>
+          <span id="sidebar-exams-badge" class="sidebar-exams-badge">19 provas</span>
         </button>
       </div>
 
@@ -693,7 +693,7 @@ export class Sidebar {
     });
   }
 
-  updateExamsBadge({ wrongCount = 0, totalExams = 12 } = {}) {
+  updateExamsBadge({ wrongCount = 0, totalExams = 19 } = {}) {
     const badge = this.rootEl.querySelector('#sidebar-exams-badge');
     if (!badge) return;
     if (wrongCount > 0) {

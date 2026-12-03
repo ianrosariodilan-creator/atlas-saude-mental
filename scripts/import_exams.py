@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Import Tutoria objective exam PDFs from `data/raw/simulados/`.
 
-Reads `p<1-6>_geral.pdf` and `p<1-6>_neuro.pdf` (extensible to future tracks),
+Reads `p<1-6>_geral.pdf`, `p<1-6>_neuro.pdf`, `p<1-6>_manejo.pdf`, and
+`p3_Intoxicação_Abstinência.pdf` (extensible to future tracks),
 extracts strictly PARTE I: QUESTÕES OBJETIVAS + GABARITO COMENTADO, strips headers,
 footers ("DILAN ROSARIO"), and watermark artifacts, auto-links 3D anatomical
 structures/pathways validated against `centroids.json` and `problems_map.json`,
@@ -15,6 +16,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -37,13 +39,32 @@ PROBLEM_BY_NUM: dict[int, tuple[str, str]] = {
     6: ("p6_personalidade", "Transtornos de Personalidade"),
 }
 
-TRACK_ORDER = {"geral": 0, "neuro": 1}
+TRACK_ORDER = {
+    "geral": 0,
+    "neuro": 1,
+    "manejo": 2,
+    "intoxicacao_abstinencia": 3,
+}
 TRACK_TITLE_PREFIX = {
     "geral": "Prova Geral",
     "neuro": "Prova de Neurofisiologia",
+    "manejo": "Prova de Manejo Clínico",
+    "intoxicacao_abstinencia": "Prova de Intoxicação e Abstinência",
 }
 
-FILE_PATTERN = re.compile(r"^p([1-6])_(geral|neuro)\.pdf$", re.IGNORECASE)
+FILE_PATTERN = re.compile(
+    r"^p([1-6])_(geral|neuro|manejo|intoxica[çc][ãa]o_abstin[êe]ncia)\.pdf$",
+    re.IGNORECASE,
+)
+
+
+def _canonical_track(raw_track: str) -> str:
+    """Normalize track tokens (including accented PDF filenames) into stable ASCII IDs."""
+    norm = unicodedata.normalize("NFKD", raw_track)
+    ascii_lc = "".join(ch for ch in norm if not unicodedata.combining(ch)).lower()
+    if ascii_lc.startswith("intoxicacao_abstinencia"):
+        return "intoxicacao_abstinencia"
+    return ascii_lc
 
 # Stray watermark / symbol lines to strip cleanly
 WATERMARK_TOKENS_RE = re.compile(r"(?:(?<=\s)|^)(?:σ|م|رم)(?=\s|$)")
@@ -371,6 +392,7 @@ def _extract_structures_and_pathway(
     match_text: str,
     valid_sids: set[str],
     pathway_names_by_sub: dict[str, list[str]],
+    pathway_nodes_by_sub: dict[str, dict[str, list[str]]],
 ) -> tuple[list[str], str | None]:
     """Detect relevant 3D mesh IDs and canonical pathway name for a question."""
     t = match_text.lower()
@@ -406,7 +428,10 @@ def _extract_structures_and_pathway(
     # Memory / limbic / subcortical / basal ganglia
     if re.search(r"hipocamp|giro\s+denteado", t):
         add_sid("hippocampus")
-    if re.search(r"\btálamo\b|talâmic|córtico-estriado-talâmico|cortico-estriado-talamo|\bcstc\b|\bcetc\b", t):
+    if re.search(
+        r"\btálamo\b|(?<!hipo)(?<!hipo-)(?<!sub)(?<!sub-)talâmic|córtico-estriado-talâmico|cortico-estriado-talamo|\bcstc\b|\bcetc\b",
+        t,
+    ):
         add_sid("thalamus")
     if "caudado" in t:
         add_sid("caudate")
@@ -587,6 +612,10 @@ def _extract_structures_and_pathway(
         elif "pré-frontal" in t or "amígdala" in t or "cingulado" in t or "fronto-estriat" in t:
             pick_pw("Controle Frontolímbico e Regulação Emocional")
 
+    if chosen_pw and not sids:
+        for node_sid in pathway_nodes_by_sub.get(focus_sub, {}).get(chosen_pw, []):
+            add_sid(node_sid)
+
     return sids, chosen_pw
 
 
@@ -594,13 +623,15 @@ def _parse_exam_pdf(
     pdf_path: Path,
     valid_sids: set[str],
     pathway_names_by_sub: dict[str, list[str]],
+    pathway_nodes_by_sub: dict[str, dict[str, list[str]]],
 ) -> tuple[dict[str, Any], list[str]]:
     """Parse one PDF exam file into an exam dict and list of warnings."""
-    m = FILE_PATTERN.match(pdf_path.name)
+    norm_name = unicodedata.normalize("NFC", pdf_path.name)
+    m = FILE_PATTERN.match(norm_name)
     if not m:
         raise ValueError(f"Nome de arquivo inesperado: {pdf_path.name}")
     prob_num = int(m.group(1))
-    track = m.group(2).lower()
+    track = _canonical_track(m.group(2))
     problem_id, short_prob = PROBLEM_BY_NUM[prob_num]
     exam_id = f"p{prob_num}_{track}"
 
@@ -670,7 +701,12 @@ def _parse_exam_pdf(
         link_source = " ".join([q_data["stem"], correct_text, pos_just]).strip()
         focus_sub = _infer_focus_submodule(problem_id, link_source.lower())
         focus_sids, focus_pw = _extract_structures_and_pathway(
-            problem_id, focus_sub, link_source, valid_sids, pathway_names_by_sub
+            problem_id,
+            focus_sub,
+            link_source,
+            valid_sids,
+            pathway_names_by_sub,
+            pathway_nodes_by_sub,
         )
 
         # Ensure any discursive leakage does not enter stem/options/justification
@@ -898,35 +934,52 @@ def main() -> None:
     valid_sids = set(centroids.keys()) - {"cortex_glass", "brainstem_ref"}
 
     pathway_names_by_sub: dict[str, list[str]] = {}
+    pathway_nodes_by_sub: dict[str, dict[str, list[str]]] = {}
     for prob in problems_map["problems"]:
         for sub in prob["submodules"]:
-            pathway_names_by_sub[sub["id"]] = [pw["name"] for pw in sub.get("pathways", [])]
+            pws = sub.get("pathways", [])
+            pathway_names_by_sub[sub["id"]] = [pw["name"] for pw in pws]
+            pathway_nodes_by_sub[sub["id"]] = {
+                pw["name"]: list(pw.get("nodes", [])) for pw in pws
+            }
 
-    pdf_files = [p for p in SIMULADOS_DIR.glob("*.pdf") if FILE_PATTERN.match(p.name)]
-    pdf_files.sort(
-        key=lambda p: (
-            int(FILE_PATTERN.match(p.name).group(1)),
-            TRACK_ORDER[FILE_PATTERN.match(p.name).group(2).lower()],
-        )
-    )
+    matched_files: list[tuple[int, int, Path]] = []
+    for p in SIMULADOS_DIR.glob("*.pdf"):
+        m = FILE_PATTERN.match(unicodedata.normalize("NFC", p.name))
+        if m:
+            prob_num = int(m.group(1))
+            track_key = _canonical_track(m.group(2))
+            matched_files.append((prob_num, TRACK_ORDER[track_key], p))
+
+    matched_files.sort(key=lambda item: (item[0], item[1], item[2].name))
+    pdf_files = [item[2] for item in matched_files]
 
     if not pdf_files:
-        raise FileNotFoundError(f"Nenhum PDF p<1-6>_(geral|neuro).pdf encontrado em {SIMULADOS_DIR}")
+        raise FileNotFoundError(
+            f"Nenhum PDF compatível (p<1-6>_(geral|neuro|manejo|intoxicação_abstinência).pdf) encontrado em {SIMULADOS_DIR}"
+        )
 
     exams: list[dict[str, Any]] = []
     warnings_by_exam: dict[str, list[str]] = {}
 
     for pdf_path in pdf_files:
-        exam_dict, warns = _parse_exam_pdf(pdf_path, valid_sids, pathway_names_by_sub)
+        exam_dict, warns = _parse_exam_pdf(
+            pdf_path, valid_sids, pathway_names_by_sub, pathway_nodes_by_sub
+        )
         exams.append(exam_dict)
         warnings_by_exam[exam_dict["id"]] = warns
 
     payload = {
-        "version": "1.0",
+        "version": "1.1",
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "tracksMeta": {
             "geral": {"label": "Prova Geral (Tutoria)", "shortLabel": "Geral"},
             "neuro": {"label": "Prova de Neurofisiologia", "shortLabel": "Neurofisiologia"},
+            "manejo": {"label": "Prova de Manejo Clínico", "shortLabel": "Manejo Clínico"},
+            "intoxicacao_abstinencia": {
+                "label": "Prova de Intoxicação e Abstinência",
+                "shortLabel": "Intoxicação & Abstinência",
+            },
         },
         "exams": exams,
     }
