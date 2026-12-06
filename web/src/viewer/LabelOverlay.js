@@ -9,6 +9,14 @@ const MIDLINE_STRUCTURES = new Set([
   'vmpfc',
   'third_ventricle',
   'fourth_ventricle',
+  'optic_chiasm',
+  'art_acoa',
+  'art_basilar',
+  'ven_sss',
+  'ven_ssi',
+  'ven_reto',
+  'ven_confluencia',
+  'ven_galeno',
 ]);
 
 /**
@@ -19,7 +27,7 @@ export class LabelOverlay {
   constructor(container) {
     this.container = container;
     this.mode = 'hover'; // 'hidden' | 'hover' | 'all'
-    this.studyState = { active: false, targetId: null, revealedName: null };
+    this.studyState = { active: false, targetId: null, revealedName: null, hideAllLabels: false };
     this.interventionAlerts = new Map(); // sid -> { severity, title }
     this.items = new Map(); // sid -> { sid, name, entry, badgeEl, lineEl, dotEl }
 
@@ -44,11 +52,12 @@ export class LabelOverlay {
     this.mode = mode;
   }
 
-  setStudyState({ active, targetId = null, revealedName = null } = {}) {
+  setStudyState({ active, targetId = null, revealedName = null, hideAllLabels = false } = {}) {
     this.studyState = {
       active: Boolean(active),
       targetId: targetId || null,
       revealedName: revealedName || null,
+      hideAllLabels: Boolean(hideAllLabels),
     };
     if (!this.studyState.active) {
       for (const item of this.items.values()) {
@@ -179,14 +188,22 @@ export class LabelOverlay {
 
       let show = false;
       if (this.studyState.active) {
-        show = Boolean(this.studyState.targetId && sid === this.studyState.targetId);
-        item.badgeEl.classList.remove('is-alert-warning', 'is-alert-danger');
-        item.lineEl.classList.remove('is-alert-warning', 'is-alert-danger');
-        item.dotEl.classList.remove('is-alert-warning', 'is-alert-danger');
-        if (show) {
-          const revealed = Boolean(this.studyState.revealedName);
-          item.badgeEl.textContent = revealed ? this.studyState.revealedName : '???';
-          item.badgeEl.classList.toggle('is-mystery', !revealed);
+        if (this.studyState.hideAllLabels) {
+          show = Boolean(this.studyState.revealedName && this.studyState.targetId && sid === this.studyState.targetId);
+          if (show) {
+            item.badgeEl.textContent = this.studyState.revealedName;
+            item.badgeEl.classList.remove('is-mystery');
+          }
+        } else {
+          show = Boolean(this.studyState.targetId && sid === this.studyState.targetId);
+          item.badgeEl.classList.remove('is-alert-warning', 'is-alert-danger');
+          item.lineEl.classList.remove('is-alert-warning', 'is-alert-danger');
+          item.dotEl.classList.remove('is-alert-warning', 'is-alert-danger');
+          if (show) {
+            const revealed = Boolean(this.studyState.revealedName);
+            item.badgeEl.textContent = revealed ? this.studyState.revealedName : '???';
+            item.badgeEl.classList.toggle('is-mystery', !revealed);
+          }
         }
       } else {
         item.badgeEl.classList.remove('is-mystery');

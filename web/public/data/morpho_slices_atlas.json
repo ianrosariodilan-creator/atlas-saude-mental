@@ -1,0 +1,3833 @@
+{
+  "meta": {
+    "source": "Atlas of the Human Brain — Horizontal Atlas (thehumanbrain.info)",
+    "totalSlices": 14,
+    "totalCuratedStructures": 53,
+    "locatorBands": [
+      5,
+      3,
+      5,
+      3,
+      4,
+      3,
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      4,
+      4,
+      3,
+      14
+    ],
+    "locatorLateralBands": [
+      6,
+      6,
+      7,
+      6,
+      7,
+      7,
+      6,
+      6,
+      7,
+      6,
+      6
+    ]
+  },
+  "slices": [
+    {
+      "id": 1,
+      "label": "Corte 01",
+      "title": "Corte Axial 1 (Prancha 1)",
+      "photo": "morpho_slices/slices/nmr10-01a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-01a.jpg",
+      "photoIcon": "./assets/icons/nmr10-01a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-01a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 0,
+        "height": 5,
+        "hasLateral": true,
+        "lateralIndex": 100
+      },
+      "markers": {
+        "SFG": [
+          {
+            "x": 164,
+            "y": 185,
+            "photoXPct": 40.052,
+            "diagramXPct": 42.932,
+            "yPct": 37.0
+          },
+          {
+            "x": 220,
+            "y": 189,
+            "photoXPct": 54.712,
+            "diagramXPct": 57.592,
+            "yPct": 37.8
+          }
+        ],
+        "PrG": [
+          {
+            "x": 217,
+            "y": 244,
+            "photoXPct": 53.927,
+            "diagramXPct": 56.806,
+            "yPct": 48.8
+          },
+          {
+            "x": 156,
+            "y": 247,
+            "photoXPct": 37.958,
+            "diagramXPct": 40.838,
+            "yPct": 49.4
+          }
+        ],
+        "PoG": [
+          {
+            "x": 227,
+            "y": 269,
+            "photoXPct": 56.545,
+            "diagramXPct": 59.424,
+            "yPct": 53.8
+          },
+          {
+            "x": 164,
+            "y": 283,
+            "photoXPct": 40.052,
+            "diagramXPct": 42.932,
+            "yPct": 56.6
+          }
+        ],
+        "SPL": [
+          {
+            "x": 148,
+            "y": 308,
+            "photoXPct": 35.864,
+            "diagramXPct": 38.743,
+            "yPct": 61.6
+          },
+          {
+            "x": 226,
+            "y": 316,
+            "photoXPct": 56.283,
+            "diagramXPct": 59.162,
+            "yPct": 63.2
+          },
+          {
+            "x": 217,
+            "y": 292,
+            "photoXPct": 53.927,
+            "diagramXPct": 56.806,
+            "yPct": 58.4
+          },
+          {
+            "x": 123,
+            "y": 327,
+            "photoXPct": 29.319,
+            "diagramXPct": 32.199,
+            "yPct": 65.4
+          }
+        ],
+        "MFG": [
+          {
+            "x": 128,
+            "y": 197,
+            "photoXPct": 30.628,
+            "diagramXPct": 33.508,
+            "yPct": 39.4
+          }
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "label": "Corte 02",
+      "title": "Corte Axial 2 (Prancha 2)",
+      "photo": "morpho_slices/slices/nmr10-02a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-02a.jpg",
+      "photoIcon": "./assets/icons/nmr10-02a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-02a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 5,
+        "height": 3,
+        "hasLateral": true,
+        "lateralIndex": 101
+      },
+      "markers": {
+        "SFG": [
+          {
+            "x": 168,
+            "y": 174,
+            "photoXPct": 41.099,
+            "diagramXPct": 43.979,
+            "yPct": 34.8
+          },
+          {
+            "x": 231,
+            "y": 195,
+            "photoXPct": 57.592,
+            "diagramXPct": 60.471,
+            "yPct": 39.0
+          }
+        ],
+        "MFG": [
+          {
+            "x": 126,
+            "y": 191,
+            "photoXPct": 30.105,
+            "diagramXPct": 32.984,
+            "yPct": 38.2
+          },
+          {
+            "x": 263,
+            "y": 219,
+            "photoXPct": 65.969,
+            "diagramXPct": 68.848,
+            "yPct": 43.8
+          }
+        ],
+        "PrG": [
+          {
+            "x": 279,
+            "y": 253,
+            "photoXPct": 70.157,
+            "diagramXPct": 73.037,
+            "yPct": 50.6
+          },
+          {
+            "x": 118,
+            "y": 239,
+            "photoXPct": 28.01,
+            "diagramXPct": 30.89,
+            "yPct": 47.8
+          }
+        ],
+        "PoG": [
+          {
+            "x": 277,
+            "y": 276,
+            "photoXPct": 69.634,
+            "diagramXPct": 72.513,
+            "yPct": 55.2
+          },
+          {
+            "x": 93,
+            "y": 257,
+            "photoXPct": 21.466,
+            "diagramXPct": 24.346,
+            "yPct": 51.4
+          }
+        ],
+        "SPL": [
+          {
+            "x": 112,
+            "y": 311,
+            "photoXPct": 26.44,
+            "diagramXPct": 29.319,
+            "yPct": 62.2
+          },
+          {
+            "x": 249,
+            "y": 328,
+            "photoXPct": 62.304,
+            "diagramXPct": 65.183,
+            "yPct": 65.6
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "label": "Corte 03",
+      "title": "Corte Axial 3 (Prancha 3)",
+      "photo": "morpho_slices/slices/nmr10-03a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-03a.jpg",
+      "photoIcon": "./assets/icons/nmr10-03a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-03a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 8,
+        "height": 5,
+        "hasLateral": true,
+        "lateralIndex": 102
+      },
+      "markers": {
+        "SFG": [
+          {
+            "x": 146,
+            "y": 132,
+            "photoXPct": 35.34,
+            "diagramXPct": 38.22,
+            "yPct": 26.4
+          },
+          {
+            "x": 212,
+            "y": 201,
+            "photoXPct": 52.618,
+            "diagramXPct": 55.497,
+            "yPct": 40.2
+          }
+        ],
+        "MFG": [
+          {
+            "x": 260,
+            "y": 157,
+            "photoXPct": 65.183,
+            "diagramXPct": 68.063,
+            "yPct": 31.4
+          },
+          {
+            "x": 97,
+            "y": 166,
+            "photoXPct": 22.513,
+            "diagramXPct": 25.393,
+            "yPct": 33.2
+          }
+        ],
+        "PrG": [
+          {
+            "x": 310,
+            "y": 233,
+            "photoXPct": 78.272,
+            "diagramXPct": 81.152,
+            "yPct": 46.6
+          },
+          {
+            "x": 80,
+            "y": 232,
+            "photoXPct": 18.063,
+            "diagramXPct": 20.942,
+            "yPct": 46.4
+          }
+        ],
+        "PoG": [
+          {
+            "x": 71,
+            "y": 259,
+            "photoXPct": 15.707,
+            "diagramXPct": 18.586,
+            "yPct": 51.8
+          },
+          {
+            "x": 310,
+            "y": 268,
+            "photoXPct": 78.272,
+            "diagramXPct": 81.152,
+            "yPct": 53.6
+          }
+        ],
+        "SMG": [
+          {
+            "x": 320,
+            "y": 297,
+            "photoXPct": 80.89,
+            "diagramXPct": 83.77,
+            "yPct": 59.4
+          },
+          {
+            "x": 74,
+            "y": 324,
+            "photoXPct": 16.492,
+            "diagramXPct": 19.372,
+            "yPct": 64.8
+          }
+        ],
+        "SPL": [
+          {
+            "x": 69,
+            "y": 288,
+            "photoXPct": 15.183,
+            "diagramXPct": 18.063,
+            "yPct": 57.6
+          },
+          {
+            "x": 246,
+            "y": 316,
+            "photoXPct": 61.518,
+            "diagramXPct": 64.398,
+            "yPct": 63.2
+          },
+          {
+            "x": 175,
+            "y": 376,
+            "photoXPct": 42.932,
+            "diagramXPct": 45.812,
+            "yPct": 75.2
+          }
+        ],
+        "OcG": [
+          {
+            "x": 146,
+            "y": 384,
+            "photoXPct": 35.34,
+            "diagramXPct": 38.22,
+            "yPct": 76.8
+          },
+          {
+            "x": 240,
+            "y": 368,
+            "photoXPct": 59.948,
+            "diagramXPct": 62.827,
+            "yPct": 73.6
+          }
+        ],
+        "AnG": [
+          {
+            "x": 106,
+            "y": 354,
+            "photoXPct": 24.869,
+            "diagramXPct": 27.749,
+            "yPct": 70.8
+          },
+          {
+            "x": 292,
+            "y": 326,
+            "photoXPct": 73.56,
+            "diagramXPct": 76.44,
+            "yPct": 65.2
+          }
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "label": "Corte 04",
+      "title": "Corte Axial 4 (Prancha 4)",
+      "photo": "morpho_slices/slices/nmr10-04a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-04a.jpg",
+      "photoIcon": "./assets/icons/nmr10-04a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-04a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 13,
+        "height": 3,
+        "hasLateral": true,
+        "lateralIndex": 103
+      },
+      "markers": {
+        "AnG": [
+          {
+            "x": 98,
+            "y": 355,
+            "photoXPct": 22.775,
+            "diagramXPct": 25.654,
+            "yPct": 71.0
+          },
+          {
+            "x": 292,
+            "y": 349,
+            "photoXPct": 73.56,
+            "diagramXPct": 76.44,
+            "yPct": 69.8
+          }
+        ],
+        "CG": [
+          {
+            "x": 181,
+            "y": 212,
+            "photoXPct": 44.503,
+            "diagramXPct": 47.382,
+            "yPct": 42.4
+          },
+          {
+            "x": 201,
+            "y": 236,
+            "photoXPct": 49.738,
+            "diagramXPct": 52.618,
+            "yPct": 47.2
+          }
+        ],
+        "IFG": [
+          {
+            "x": 310,
+            "y": 213,
+            "photoXPct": 78.272,
+            "diagramXPct": 81.152,
+            "yPct": 42.6
+          }
+        ],
+        "PrG": [
+          {
+            "x": 287,
+            "y": 244,
+            "photoXPct": 72.251,
+            "diagramXPct": 75.131,
+            "yPct": 48.8
+          },
+          {
+            "x": 83,
+            "y": 200,
+            "photoXPct": 18.848,
+            "diagramXPct": 21.728,
+            "yPct": 40.0
+          }
+        ],
+        "IPL": [
+          {
+            "x": 273,
+            "y": 318,
+            "photoXPct": 68.586,
+            "diagramXPct": 71.466,
+            "yPct": 63.6
+          },
+          {
+            "x": 263,
+            "y": 373,
+            "photoXPct": 65.969,
+            "diagramXPct": 68.848,
+            "yPct": 74.6
+          }
+        ],
+        "MFG": [
+          {
+            "x": 273,
+            "y": 152,
+            "photoXPct": 68.586,
+            "diagramXPct": 71.466,
+            "yPct": 30.4
+          },
+          {
+            "x": 105,
+            "y": 152,
+            "photoXPct": 24.607,
+            "diagramXPct": 27.487,
+            "yPct": 30.4
+          }
+        ],
+        "OcG": [
+          {
+            "x": 217,
+            "y": 388,
+            "photoXPct": 53.927,
+            "diagramXPct": 56.806,
+            "yPct": 77.6
+          },
+          {
+            "x": 137,
+            "y": 384,
+            "photoXPct": 32.984,
+            "diagramXPct": 35.864,
+            "yPct": 76.8
+          }
+        ],
+        "PoG": [
+          {
+            "x": 322,
+            "y": 249,
+            "photoXPct": 81.414,
+            "diagramXPct": 84.293,
+            "yPct": 49.8
+          },
+          {
+            "x": 72,
+            "y": 252,
+            "photoXPct": 15.969,
+            "diagramXPct": 18.848,
+            "yPct": 50.4
+          }
+        ],
+        "SFG": [
+          {
+            "x": 206,
+            "y": 101,
+            "photoXPct": 51.047,
+            "diagramXPct": 53.927,
+            "yPct": 20.2
+          },
+          {
+            "x": 201,
+            "y": 170,
+            "photoXPct": 49.738,
+            "diagramXPct": 52.618,
+            "yPct": 34.0
+          },
+          {
+            "x": 180,
+            "y": 160,
+            "photoXPct": 44.241,
+            "diagramXPct": 47.12,
+            "yPct": 32.0
+          }
+        ],
+        "SMG": [
+          {
+            "x": 326,
+            "y": 266,
+            "photoXPct": 82.461,
+            "diagramXPct": 85.34,
+            "yPct": 53.2
+          },
+          {
+            "x": 77,
+            "y": 330,
+            "photoXPct": 17.277,
+            "diagramXPct": 20.157,
+            "yPct": 66.0
+          }
+        ],
+        "STG": [
+          {
+            "x": 59,
+            "y": 295,
+            "photoXPct": 12.565,
+            "diagramXPct": 15.445,
+            "yPct": 59.0
+          }
+        ],
+        "SPL": [
+          {
+            "x": 56,
+            "y": 257,
+            "photoXPct": 11.78,
+            "diagramXPct": 14.66,
+            "yPct": 51.4
+          },
+          {
+            "x": 277,
+            "y": 303,
+            "photoXPct": 69.634,
+            "diagramXPct": 72.513,
+            "yPct": 60.6
+          }
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "label": "Corte 05",
+      "title": "Corte Axial 5 (Prancha 5)",
+      "photo": "morpho_slices/slices/nmr10-05a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-05a.jpg",
+      "photoIcon": "./assets/icons/nmr10-05a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-05a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 16,
+        "height": 4,
+        "hasLateral": true,
+        "lateralIndex": 104
+      },
+      "markers": {
+        "AnG": [
+          {
+            "x": 68,
+            "y": 334,
+            "photoXPct": 14.921,
+            "diagramXPct": 17.801,
+            "yPct": 66.8
+          },
+          {
+            "x": 290,
+            "y": 356,
+            "photoXPct": 73.037,
+            "diagramXPct": 75.916,
+            "yPct": 71.2
+          }
+        ],
+        "CG": [
+          {
+            "x": 205,
+            "y": 172,
+            "photoXPct": 50.785,
+            "diagramXPct": 53.665,
+            "yPct": 34.4
+          },
+          {
+            "x": 177,
+            "y": 179,
+            "photoXPct": 43.455,
+            "diagramXPct": 46.335,
+            "yPct": 35.8
+          },
+          {
+            "x": 200,
+            "y": 282,
+            "photoXPct": 49.476,
+            "diagramXPct": 52.356,
+            "yPct": 56.4
+          },
+          {
+            "x": 181,
+            "y": 282,
+            "photoXPct": 44.503,
+            "diagramXPct": 47.382,
+            "yPct": 56.4
+          }
+        ],
+        "IFGOp": [
+          {
+            "x": 93,
+            "y": 187,
+            "photoXPct": 21.466,
+            "diagramXPct": 24.346,
+            "yPct": 37.4
+          },
+          {
+            "x": 300,
+            "y": 200,
+            "photoXPct": 75.654,
+            "diagramXPct": 78.534,
+            "yPct": 40.0
+          }
+        ],
+        "IFGTr": [
+          {
+            "x": 301,
+            "y": 173,
+            "photoXPct": 75.916,
+            "diagramXPct": 78.796,
+            "yPct": 34.6
+          },
+          {
+            "x": 78,
+            "y": 164,
+            "photoXPct": 17.539,
+            "diagramXPct": 20.419,
+            "yPct": 32.8
+          }
+        ],
+        "IPL": [
+          {
+            "x": 272,
+            "y": 367,
+            "photoXPct": 68.325,
+            "diagramXPct": 71.204,
+            "yPct": 73.4
+          },
+          {
+            "x": 99,
+            "y": 367,
+            "photoXPct": 23.037,
+            "diagramXPct": 25.916,
+            "yPct": 73.4
+          }
+        ],
+        "LV": [
+          {
+            "x": 155,
+            "y": 252,
+            "photoXPct": 37.696,
+            "diagramXPct": 40.576,
+            "yPct": 50.4
+          },
+          {
+            "x": 226,
+            "y": 255,
+            "photoXPct": 56.283,
+            "diagramXPct": 59.162,
+            "yPct": 51.0
+          }
+        ],
+        "MFG": [
+          {
+            "x": 122,
+            "y": 111,
+            "photoXPct": 29.058,
+            "diagramXPct": 31.937,
+            "yPct": 22.2
+          },
+          {
+            "x": 253,
+            "y": 152,
+            "photoXPct": 63.351,
+            "diagramXPct": 66.23,
+            "yPct": 30.4
+          }
+        ],
+        "MTG": [
+          {
+            "x": 79,
+            "y": 363,
+            "photoXPct": 17.801,
+            "diagramXPct": 20.681,
+            "yPct": 72.6
+          }
+        ],
+        "OcG": [
+          {
+            "x": 214,
+            "y": 401,
+            "photoXPct": 53.141,
+            "diagramXPct": 56.021,
+            "yPct": 80.2
+          },
+          {
+            "x": 130,
+            "y": 409,
+            "photoXPct": 31.152,
+            "diagramXPct": 34.031,
+            "yPct": 81.8
+          },
+          {
+            "x": 158,
+            "y": 359,
+            "photoXPct": 38.482,
+            "diagramXPct": 41.361,
+            "yPct": 71.8
+          }
+        ],
+        "PoG": [
+          {
+            "x": 61,
+            "y": 226,
+            "photoXPct": 13.089,
+            "diagramXPct": 15.969,
+            "yPct": 45.2
+          },
+          {
+            "x": 322,
+            "y": 258,
+            "photoXPct": 81.414,
+            "diagramXPct": 84.293,
+            "yPct": 51.6
+          }
+        ],
+        "PrG": [
+          {
+            "x": 320,
+            "y": 228,
+            "photoXPct": 80.89,
+            "diagramXPct": 83.77,
+            "yPct": 45.6
+          },
+          {
+            "x": 103,
+            "y": 209,
+            "photoXPct": 24.084,
+            "diagramXPct": 26.963,
+            "yPct": 41.8
+          }
+        ],
+        "SFG": [
+          {
+            "x": 178,
+            "y": 138,
+            "photoXPct": 43.717,
+            "diagramXPct": 46.597,
+            "yPct": 27.6
+          },
+          {
+            "x": 217,
+            "y": 100,
+            "photoXPct": 53.927,
+            "diagramXPct": 56.806,
+            "yPct": 20.0
+          }
+        ],
+        "SMG": [
+          {
+            "x": 75,
+            "y": 278,
+            "photoXPct": 16.754,
+            "diagramXPct": 19.634,
+            "yPct": 55.6
+          },
+          {
+            "x": 323,
+            "y": 295,
+            "photoXPct": 81.675,
+            "diagramXPct": 84.555,
+            "yPct": 59.0
+          }
+        ],
+        "SPL": [
+          {
+            "x": 205,
+            "y": 342,
+            "photoXPct": 50.785,
+            "diagramXPct": 53.665,
+            "yPct": 68.4
+          },
+          {
+            "x": 180,
+            "y": 342,
+            "photoXPct": 44.241,
+            "diagramXPct": 47.12,
+            "yPct": 68.4
+          }
+        ],
+        "STG": [
+          {
+            "x": 57,
+            "y": 309,
+            "photoXPct": 12.042,
+            "diagramXPct": 14.921,
+            "yPct": 61.8
+          }
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "label": "Corte 06",
+      "title": "Corte Axial 6 (Prancha 6)",
+      "photo": "morpho_slices/slices/nmr10-06a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-06a.jpg",
+      "photoIcon": "./assets/icons/nmr10-06a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-06a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 20,
+        "height": 3,
+        "hasLateral": true,
+        "lateralIndex": 105
+      },
+      "markers": {
+        "3V": [
+          {
+            "x": 189,
+            "y": 267,
+            "photoXPct": 46.597,
+            "diagramXPct": 49.476,
+            "yPct": 53.4
+          }
+        ],
+        "CG": [
+          {
+            "x": 178,
+            "y": 136,
+            "photoXPct": 43.717,
+            "diagramXPct": 46.597,
+            "yPct": 27.2
+          },
+          {
+            "x": 196,
+            "y": 134,
+            "photoXPct": 48.429,
+            "diagramXPct": 51.309,
+            "yPct": 26.8
+          },
+          {
+            "x": 181,
+            "y": 308,
+            "photoXPct": 44.503,
+            "diagramXPct": 47.382,
+            "yPct": 61.6
+          },
+          {
+            "x": 197,
+            "y": 319,
+            "photoXPct": 48.691,
+            "diagramXPct": 51.571,
+            "yPct": 63.8
+          }
+        ],
+        "FLV": [
+          {
+            "x": 155,
+            "y": 169,
+            "photoXPct": 37.696,
+            "diagramXPct": 40.576,
+            "yPct": 33.8
+          },
+          {
+            "x": 218,
+            "y": 174,
+            "photoXPct": 54.188,
+            "diagramXPct": 57.068,
+            "yPct": 34.8
+          }
+        ],
+        "fx": [
+          {
+            "x": 186,
+            "y": 235,
+            "photoXPct": 45.812,
+            "diagramXPct": 48.691,
+            "yPct": 47.0
+          }
+        ],
+        "gcc": [
+          {
+            "x": 189,
+            "y": 169,
+            "photoXPct": 46.597,
+            "diagramXPct": 49.476,
+            "yPct": 33.8
+          }
+        ],
+        "HCd": [
+          {
+            "x": 223,
+            "y": 200,
+            "photoXPct": 55.497,
+            "diagramXPct": 58.377,
+            "yPct": 40.0
+          },
+          {
+            "x": 154,
+            "y": 198,
+            "photoXPct": 37.435,
+            "diagramXPct": 40.314,
+            "yPct": 39.6
+          }
+        ],
+        "IFGOp": [
+          {
+            "x": 63,
+            "y": 176,
+            "photoXPct": 13.613,
+            "diagramXPct": 16.492,
+            "yPct": 35.2
+          },
+          {
+            "x": 310,
+            "y": 180,
+            "photoXPct": 78.272,
+            "diagramXPct": 81.152,
+            "yPct": 36.0
+          }
+        ],
+        "IFGTr": [
+          {
+            "x": 78,
+            "y": 135,
+            "photoXPct": 17.539,
+            "diagramXPct": 20.419,
+            "yPct": 27.0
+          },
+          {
+            "x": 278,
+            "y": 151,
+            "photoXPct": 69.895,
+            "diagramXPct": 72.775,
+            "yPct": 30.2
+          }
+        ],
+        "IFGOr": [
+          {
+            "x": 274,
+            "y": 118,
+            "photoXPct": 68.848,
+            "diagramXPct": 71.728,
+            "yPct": 23.6
+          }
+        ],
+        "Ins": [
+          {
+            "x": 263,
+            "y": 258,
+            "photoXPct": 65.969,
+            "diagramXPct": 68.848,
+            "yPct": 51.6
+          },
+          {
+            "x": 112,
+            "y": 228,
+            "photoXPct": 26.44,
+            "diagramXPct": 29.319,
+            "yPct": 45.6
+          }
+        ],
+        "MFG": [
+          {
+            "x": 109,
+            "y": 93,
+            "photoXPct": 25.654,
+            "diagramXPct": 28.534,
+            "yPct": 18.6
+          },
+          {
+            "x": 265,
+            "y": 98,
+            "photoXPct": 66.492,
+            "diagramXPct": 69.372,
+            "yPct": 19.6
+          }
+        ],
+        "SFG": [
+          {
+            "x": 209,
+            "y": 77,
+            "photoXPct": 51.832,
+            "diagramXPct": 54.712,
+            "yPct": 15.4
+          },
+          {
+            "x": 147,
+            "y": 84,
+            "photoXPct": 35.602,
+            "diagramXPct": 38.482,
+            "yPct": 16.8
+          }
+        ],
+        "MTG": [
+          {
+            "x": 61,
+            "y": 332,
+            "photoXPct": 13.089,
+            "diagramXPct": 15.969,
+            "yPct": 66.4
+          },
+          {
+            "x": 325,
+            "y": 336,
+            "photoXPct": 82.199,
+            "diagramXPct": 85.079,
+            "yPct": 67.2
+          }
+        ],
+        "OcG": [
+          {
+            "x": 101,
+            "y": 380,
+            "photoXPct": 23.56,
+            "diagramXPct": 26.44,
+            "yPct": 76.0
+          },
+          {
+            "x": 265,
+            "y": 390,
+            "photoXPct": 66.492,
+            "diagramXPct": 69.372,
+            "yPct": 78.0
+          },
+          {
+            "x": 139,
+            "y": 354,
+            "photoXPct": 33.508,
+            "diagramXPct": 36.387,
+            "yPct": 70.8
+          }
+        ],
+        "OLV": [
+          {
+            "x": 136,
+            "y": 297,
+            "photoXPct": 32.723,
+            "diagramXPct": 35.602,
+            "yPct": 59.4
+          },
+          {
+            "x": 241,
+            "y": 306,
+            "photoXPct": 60.209,
+            "diagramXPct": 63.089,
+            "yPct": 61.2
+          }
+        ],
+        "PoG": [
+          {
+            "x": 57,
+            "y": 216,
+            "photoXPct": 12.042,
+            "diagramXPct": 14.921,
+            "yPct": 43.2
+          },
+          {
+            "x": 334,
+            "y": 252,
+            "photoXPct": 84.555,
+            "diagramXPct": 87.435,
+            "yPct": 50.4
+          }
+        ],
+        "PrG": [
+          {
+            "x": 58,
+            "y": 190,
+            "photoXPct": 12.304,
+            "diagramXPct": 15.183,
+            "yPct": 38.0
+          },
+          {
+            "x": 320,
+            "y": 208,
+            "photoXPct": 80.89,
+            "diagramXPct": 83.77,
+            "yPct": 41.6
+          }
+        ],
+        "PTe": [
+          {
+            "x": 76,
+            "y": 282,
+            "photoXPct": 17.016,
+            "diagramXPct": 19.895,
+            "yPct": 56.4
+          },
+          {
+            "x": 293,
+            "y": 290,
+            "photoXPct": 73.822,
+            "diagramXPct": 76.702,
+            "yPct": 58.0
+          }
+        ],
+        "TTG": [
+          {
+            "x": 109,
+            "y": 277,
+            "photoXPct": 25.654,
+            "diagramXPct": 28.534,
+            "yPct": 55.4
+          },
+          {
+            "x": 262,
+            "y": 280,
+            "photoXPct": 65.707,
+            "diagramXPct": 68.586,
+            "yPct": 56.0
+          }
+        ],
+        "SMG": [
+          {
+            "x": 64,
+            "y": 260,
+            "photoXPct": 13.874,
+            "diagramXPct": 16.754,
+            "yPct": 52.0
+          },
+          {
+            "x": 307,
+            "y": 283,
+            "photoXPct": 77.487,
+            "diagramXPct": 80.366,
+            "yPct": 56.6
+          }
+        ],
+        "st": [
+          {
+            "x": 230,
+            "y": 278,
+            "photoXPct": 57.33,
+            "diagramXPct": 60.209,
+            "yPct": 55.6
+          }
+        ],
+        "STG": [
+          {
+            "x": 56,
+            "y": 313,
+            "photoXPct": 11.78,
+            "diagramXPct": 14.66,
+            "yPct": 62.6
+          },
+          {
+            "x": 325,
+            "y": 317,
+            "photoXPct": 82.199,
+            "diagramXPct": 85.079,
+            "yPct": 63.4
+          }
+        ],
+        "TCd": [
+          {
+            "x": 242,
+            "y": 289,
+            "photoXPct": 60.471,
+            "diagramXPct": 63.351,
+            "yPct": 57.8
+          }
+        ],
+        "Th": [
+          {
+            "x": 157,
+            "y": 255,
+            "photoXPct": 38.22,
+            "diagramXPct": 41.099,
+            "yPct": 51.0
+          },
+          {
+            "x": 214,
+            "y": 253,
+            "photoXPct": 53.141,
+            "diagramXPct": 56.021,
+            "yPct": 50.6
+          }
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "label": "Corte 07",
+      "title": "Corte Axial 7 (Prancha 7)",
+      "photo": "morpho_slices/slices/nmr10-07a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-07a.jpg",
+      "photoIcon": "./assets/icons/nmr10-07a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-07a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 23,
+        "height": 4,
+        "hasLateral": true,
+        "lateralIndex": 106
+      },
+      "markers": {
+        "3V": [
+          {
+            "x": 190,
+            "y": 223,
+            "photoXPct": 46.859,
+            "diagramXPct": 49.738,
+            "yPct": 44.6
+          }
+        ],
+        "aic": [
+          {
+            "x": 223,
+            "y": 203,
+            "photoXPct": 55.497,
+            "diagramXPct": 58.377,
+            "yPct": 40.6
+          }
+        ],
+        "ATh": [
+          {
+            "x": 177,
+            "y": 226,
+            "photoXPct": 43.455,
+            "diagramXPct": 46.335,
+            "yPct": 45.2
+          }
+        ],
+        "CG": [
+          {
+            "x": 180,
+            "y": 126,
+            "photoXPct": 44.241,
+            "diagramXPct": 47.12,
+            "yPct": 25.2
+          },
+          {
+            "x": 196,
+            "y": 132,
+            "photoXPct": 48.429,
+            "diagramXPct": 51.309,
+            "yPct": 26.4
+          },
+          {
+            "x": 214,
+            "y": 306,
+            "photoXPct": 53.141,
+            "diagramXPct": 56.021,
+            "yPct": 61.2
+          },
+          {
+            "x": 176,
+            "y": 301,
+            "photoXPct": 43.194,
+            "diagramXPct": 46.073,
+            "yPct": 60.2
+          }
+        ],
+        "Cl": [
+          {
+            "x": 131,
+            "y": 177,
+            "photoXPct": 31.414,
+            "diagramXPct": 34.293,
+            "yPct": 35.4
+          },
+          {
+            "x": 253,
+            "y": 192,
+            "photoXPct": 63.351,
+            "diagramXPct": 66.23,
+            "yPct": 38.4
+          }
+        ],
+        "fi": [
+          {
+            "x": 245,
+            "y": 291,
+            "photoXPct": 61.257,
+            "diagramXPct": 64.136,
+            "yPct": 58.2
+          }
+        ],
+        "FLV": [
+          {
+            "x": 179,
+            "y": 175,
+            "photoXPct": 43.979,
+            "diagramXPct": 46.859,
+            "yPct": 35.0
+          },
+          {
+            "x": 211,
+            "y": 165,
+            "photoXPct": 52.356,
+            "diagramXPct": 55.236,
+            "yPct": 33.0
+          }
+        ],
+        "fx": [
+          {
+            "x": 191,
+            "y": 193,
+            "photoXPct": 47.12,
+            "diagramXPct": 50.0,
+            "yPct": 38.6
+          }
+        ],
+        "gcc": [
+          {
+            "x": 192,
+            "y": 164,
+            "photoXPct": 47.382,
+            "diagramXPct": 50.262,
+            "yPct": 32.8
+          }
+        ],
+        "GP": [
+          {
+            "x": 234,
+            "y": 219,
+            "photoXPct": 58.377,
+            "diagramXPct": 61.257,
+            "yPct": 43.8
+          },
+          {
+            "x": 147,
+            "y": 215,
+            "photoXPct": 35.602,
+            "diagramXPct": 38.482,
+            "yPct": 43.0
+          }
+        ],
+        "HCd": [
+          {
+            "x": 161,
+            "y": 178,
+            "photoXPct": 39.267,
+            "diagramXPct": 42.147,
+            "yPct": 35.6
+          },
+          {
+            "x": 221,
+            "y": 183,
+            "photoXPct": 54.974,
+            "diagramXPct": 57.853,
+            "yPct": 36.6
+          }
+        ],
+        "Hi": [
+          {
+            "x": 246,
+            "y": 301,
+            "photoXPct": 61.518,
+            "diagramXPct": 64.398,
+            "yPct": 60.2
+          },
+          {
+            "x": 132,
+            "y": 293,
+            "photoXPct": 31.675,
+            "diagramXPct": 34.555,
+            "yPct": 58.6
+          }
+        ],
+        "IFGOr": [
+          {
+            "x": 286,
+            "y": 115,
+            "photoXPct": 71.99,
+            "diagramXPct": 74.869,
+            "yPct": 23.0
+          },
+          {
+            "x": 87,
+            "y": 115,
+            "photoXPct": 19.895,
+            "diagramXPct": 22.775,
+            "yPct": 23.0
+          }
+        ],
+        "IFGTr": [
+          {
+            "x": 309,
+            "y": 145,
+            "photoXPct": 78.01,
+            "diagramXPct": 80.89,
+            "yPct": 29.0
+          },
+          {
+            "x": 93,
+            "y": 150,
+            "photoXPct": 21.466,
+            "diagramXPct": 24.346,
+            "yPct": 30.0
+          }
+        ],
+        "IFGOp": [
+          {
+            "x": 298,
+            "y": 173,
+            "photoXPct": 75.131,
+            "diagramXPct": 78.01,
+            "yPct": 34.6
+          },
+          {
+            "x": 78,
+            "y": 159,
+            "photoXPct": 17.539,
+            "diagramXPct": 20.419,
+            "yPct": 31.8
+          }
+        ],
+        "Ins": [
+          {
+            "x": 107,
+            "y": 202,
+            "photoXPct": 25.131,
+            "diagramXPct": 28.01,
+            "yPct": 40.4
+          },
+          {
+            "x": 273,
+            "y": 221,
+            "photoXPct": 68.586,
+            "diagramXPct": 71.466,
+            "yPct": 44.2
+          }
+        ],
+        "ITG": [
+          {
+            "x": 285,
+            "y": 346,
+            "photoXPct": 71.728,
+            "diagramXPct": 74.607,
+            "yPct": 69.2
+          },
+          {
+            "x": 86,
+            "y": 333,
+            "photoXPct": 19.634,
+            "diagramXPct": 22.513,
+            "yPct": 66.6
+          }
+        ],
+        "MFG": [
+          {
+            "x": 120,
+            "y": 96,
+            "photoXPct": 28.534,
+            "diagramXPct": 31.414,
+            "yPct": 19.2
+          },
+          {
+            "x": 253,
+            "y": 96,
+            "photoXPct": 63.351,
+            "diagramXPct": 66.23,
+            "yPct": 19.2
+          }
+        ],
+        "MTG": [
+          {
+            "x": 320,
+            "y": 307,
+            "photoXPct": 80.89,
+            "diagramXPct": 83.77,
+            "yPct": 61.4
+          },
+          {
+            "x": 78,
+            "y": 283,
+            "photoXPct": 17.539,
+            "diagramXPct": 20.419,
+            "yPct": 56.6
+          }
+        ],
+        "OcG": [
+          {
+            "x": 95,
+            "y": 378,
+            "photoXPct": 21.99,
+            "diagramXPct": 24.869,
+            "yPct": 75.6
+          },
+          {
+            "x": 163,
+            "y": 339,
+            "photoXPct": 39.791,
+            "diagramXPct": 42.67,
+            "yPct": 67.8
+          },
+          {
+            "x": 247,
+            "y": 346,
+            "photoXPct": 61.78,
+            "diagramXPct": 64.66,
+            "yPct": 69.2
+          },
+          {
+            "x": 287,
+            "y": 378,
+            "photoXPct": 72.251,
+            "diagramXPct": 75.131,
+            "yPct": 75.6
+          }
+        ],
+        "OLV": [
+          {
+            "x": 260,
+            "y": 320,
+            "photoXPct": 65.183,
+            "diagramXPct": 68.063,
+            "yPct": 64.0
+          },
+          {
+            "x": 120,
+            "y": 311,
+            "photoXPct": 28.534,
+            "diagramXPct": 31.414,
+            "yPct": 62.2
+          }
+        ],
+        "PHG": [
+          {
+            "x": 230,
+            "y": 298,
+            "photoXPct": 57.33,
+            "diagramXPct": 60.209,
+            "yPct": 59.6
+          },
+          {
+            "x": 151,
+            "y": 291,
+            "photoXPct": 36.649,
+            "diagramXPct": 39.529,
+            "yPct": 58.2
+          }
+        ],
+        "PoG": [
+          {
+            "x": 323,
+            "y": 219,
+            "photoXPct": 81.675,
+            "diagramXPct": 84.555,
+            "yPct": 43.8
+          },
+          {
+            "x": 73,
+            "y": 197,
+            "photoXPct": 16.23,
+            "diagramXPct": 19.11,
+            "yPct": 39.4
+          }
+        ],
+        "PrG": [
+          {
+            "x": 312,
+            "y": 200,
+            "photoXPct": 78.796,
+            "diagramXPct": 81.675,
+            "yPct": 40.0
+          },
+          {
+            "x": 105,
+            "y": 173,
+            "photoXPct": 24.607,
+            "diagramXPct": 27.487,
+            "yPct": 34.6
+          }
+        ],
+        "PTe": [
+          {
+            "x": 82,
+            "y": 231,
+            "photoXPct": 18.586,
+            "diagramXPct": 21.466,
+            "yPct": 46.2
+          }
+        ],
+        "Pu": [
+          {
+            "x": 249,
+            "y": 218,
+            "photoXPct": 62.304,
+            "diagramXPct": 65.183,
+            "yPct": 43.6
+          },
+          {
+            "x": 135,
+            "y": 202,
+            "photoXPct": 32.461,
+            "diagramXPct": 35.34,
+            "yPct": 40.4
+          }
+        ],
+        "Pul": [
+          {
+            "x": 226,
+            "y": 282,
+            "photoXPct": 56.283,
+            "diagramXPct": 59.162,
+            "yPct": 56.4
+          },
+          {
+            "x": 154,
+            "y": 277,
+            "photoXPct": 37.435,
+            "diagramXPct": 40.314,
+            "yPct": 55.4
+          }
+        ],
+        "SFG": [
+          {
+            "x": 178,
+            "y": 97,
+            "photoXPct": 43.717,
+            "diagramXPct": 46.597,
+            "yPct": 19.4
+          },
+          {
+            "x": 222,
+            "y": 78,
+            "photoXPct": 55.236,
+            "diagramXPct": 58.115,
+            "yPct": 15.6
+          }
+        ],
+        "st": [
+          {
+            "x": 254,
+            "y": 289,
+            "photoXPct": 63.613,
+            "diagramXPct": 66.492,
+            "yPct": 57.8
+          }
+        ],
+        "STG": [
+          {
+            "x": 50,
+            "y": 272,
+            "photoXPct": 10.209,
+            "diagramXPct": 13.089,
+            "yPct": 54.4
+          },
+          {
+            "x": 336,
+            "y": 283,
+            "photoXPct": 85.079,
+            "diagramXPct": 87.958,
+            "yPct": 56.6
+          }
+        ],
+        "TCd": [
+          {
+            "x": 259,
+            "y": 292,
+            "photoXPct": 64.921,
+            "diagramXPct": 67.801,
+            "yPct": 58.4
+          }
+        ],
+        "Th": [
+          {
+            "x": 169,
+            "y": 248,
+            "photoXPct": 41.361,
+            "diagramXPct": 44.241,
+            "yPct": 49.6
+          },
+          {
+            "x": 214,
+            "y": 249,
+            "photoXPct": 53.141,
+            "diagramXPct": 56.021,
+            "yPct": 49.8
+          }
+        ],
+        "TTG": [
+          {
+            "x": 294,
+            "y": 247,
+            "photoXPct": 74.084,
+            "diagramXPct": 76.963,
+            "yPct": 49.4
+          },
+          {
+            "x": 77,
+            "y": 254,
+            "photoXPct": 17.277,
+            "diagramXPct": 20.157,
+            "yPct": 50.8
+          }
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "label": "Corte 08",
+      "title": "Corte Axial 8 (Prancha 8)",
+      "photo": "morpho_slices/slices/nmr10-08a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-08a.jpg",
+      "photoIcon": "./assets/icons/nmr10-08a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-08a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 27,
+        "height": 4,
+        "hasLateral": true,
+        "lateralIndex": 107
+      },
+      "markers": {
+        "3V": [
+          {
+            "x": 192,
+            "y": 223,
+            "photoXPct": 47.382,
+            "diagramXPct": 50.262,
+            "yPct": 44.6
+          }
+        ],
+        "Aq": [
+          {
+            "x": 190,
+            "y": 296,
+            "photoXPct": 46.859,
+            "diagramXPct": 49.738,
+            "yPct": 59.2
+          }
+        ],
+        "CG": [
+          {
+            "x": 184,
+            "y": 159,
+            "photoXPct": 45.288,
+            "diagramXPct": 48.168,
+            "yPct": 31.8
+          },
+          {
+            "x": 201,
+            "y": 174,
+            "photoXPct": 49.738,
+            "diagramXPct": 52.618,
+            "yPct": 34.8
+          }
+        ],
+        "Cl": [
+          {
+            "x": 247,
+            "y": 209,
+            "photoXPct": 61.78,
+            "diagramXPct": 64.66,
+            "yPct": 41.8
+          },
+          {
+            "x": 133,
+            "y": 210,
+            "photoXPct": 31.937,
+            "diagramXPct": 34.817,
+            "yPct": 42.0
+          }
+        ],
+        "cp": [
+          {
+            "x": 158,
+            "y": 255,
+            "photoXPct": 38.482,
+            "diagramXPct": 41.361,
+            "yPct": 51.0
+          },
+          {
+            "x": 224,
+            "y": 255,
+            "photoXPct": 55.759,
+            "diagramXPct": 58.639,
+            "yPct": 51.0
+          }
+        ],
+        "DG": [
+          {
+            "x": 121,
+            "y": 274,
+            "photoXPct": 28.796,
+            "diagramXPct": 31.675,
+            "yPct": 54.8
+          },
+          {
+            "x": 260,
+            "y": 281,
+            "photoXPct": 65.183,
+            "diagramXPct": 68.063,
+            "yPct": 56.2
+          }
+        ],
+        "Ent": [
+          {
+            "x": 229,
+            "y": 290,
+            "photoXPct": 57.068,
+            "diagramXPct": 59.948,
+            "yPct": 58.0
+          },
+          {
+            "x": 149,
+            "y": 280,
+            "photoXPct": 36.126,
+            "diagramXPct": 39.005,
+            "yPct": 56.0
+          }
+        ],
+        "fi": [
+          {
+            "x": 132,
+            "y": 265,
+            "photoXPct": 31.675,
+            "diagramXPct": 34.555,
+            "yPct": 53.0
+          },
+          {
+            "x": 247,
+            "y": 271,
+            "photoXPct": 61.78,
+            "diagramXPct": 64.66,
+            "yPct": 54.2
+          }
+        ],
+        "FStr": [
+          {
+            "x": 230,
+            "y": 206,
+            "photoXPct": 57.33,
+            "diagramXPct": 60.209,
+            "yPct": 41.2
+          }
+        ],
+        "Hi": [
+          {
+            "x": 267,
+            "y": 289,
+            "photoXPct": 67.016,
+            "diagramXPct": 69.895,
+            "yPct": 57.8
+          },
+          {
+            "x": 116,
+            "y": 284,
+            "photoXPct": 27.487,
+            "diagramXPct": 30.366,
+            "yPct": 56.8
+          }
+        ],
+        "Hy": [
+          {
+            "x": 202,
+            "y": 233,
+            "photoXPct": 50.0,
+            "diagramXPct": 52.88,
+            "yPct": 46.6
+          },
+          {
+            "x": 185,
+            "y": 231,
+            "photoXPct": 45.55,
+            "diagramXPct": 48.429,
+            "yPct": 46.2
+          }
+        ],
+        "IFG": [
+          {
+            "x": 289,
+            "y": 126,
+            "photoXPct": 72.775,
+            "diagramXPct": 75.654,
+            "yPct": 25.2
+          },
+          {
+            "x": 91,
+            "y": 133,
+            "photoXPct": 20.942,
+            "diagramXPct": 23.822,
+            "yPct": 26.6
+          }
+        ],
+        "IFGOp": [
+          {
+            "x": 271,
+            "y": 175,
+            "photoXPct": 68.063,
+            "diagramXPct": 70.942,
+            "yPct": 35.0
+          },
+          {
+            "x": 112,
+            "y": 172,
+            "photoXPct": 26.44,
+            "diagramXPct": 29.319,
+            "yPct": 34.4
+          }
+        ],
+        "Ins": [
+          {
+            "x": 275,
+            "y": 198,
+            "photoXPct": 69.11,
+            "diagramXPct": 71.99,
+            "yPct": 39.6
+          },
+          {
+            "x": 117,
+            "y": 200,
+            "photoXPct": 27.749,
+            "diagramXPct": 30.628,
+            "yPct": 40.0
+          }
+        ],
+        "ITG": [
+          {
+            "x": 84,
+            "y": 368,
+            "photoXPct": 19.11,
+            "diagramXPct": 21.99,
+            "yPct": 73.6
+          },
+          {
+            "x": 320,
+            "y": 356,
+            "photoXPct": 80.89,
+            "diagramXPct": 83.77,
+            "yPct": 71.2
+          }
+        ],
+        "MB": [
+          {
+            "x": 198,
+            "y": 241,
+            "photoXPct": 48.953,
+            "diagramXPct": 51.832,
+            "yPct": 48.2
+          },
+          {
+            "x": 187,
+            "y": 240,
+            "photoXPct": 46.073,
+            "diagramXPct": 48.953,
+            "yPct": 48.0
+          }
+        ],
+        "MTG": [
+          {
+            "x": 318,
+            "y": 264,
+            "photoXPct": 80.366,
+            "diagramXPct": 83.246,
+            "yPct": 52.8
+          },
+          {
+            "x": 59,
+            "y": 240,
+            "photoXPct": 12.565,
+            "diagramXPct": 15.445,
+            "yPct": 48.0
+          }
+        ],
+        "OcG": [
+          {
+            "x": 117,
+            "y": 327,
+            "photoXPct": 27.749,
+            "diagramXPct": 30.628,
+            "yPct": 65.4
+          },
+          {
+            "x": 277,
+            "y": 398,
+            "photoXPct": 69.634,
+            "diagramXPct": 72.513,
+            "yPct": 79.6
+          },
+          {
+            "x": 248,
+            "y": 358,
+            "photoXPct": 62.042,
+            "diagramXPct": 64.921,
+            "yPct": 71.6
+          },
+          {
+            "x": 264,
+            "y": 367,
+            "photoXPct": 66.23,
+            "diagramXPct": 69.11,
+            "yPct": 73.4
+          }
+        ],
+        "OrG": [
+          {
+            "x": 137,
+            "y": 95,
+            "photoXPct": 32.984,
+            "diagramXPct": 35.864,
+            "yPct": 19.0
+          },
+          {
+            "x": 259,
+            "y": 125,
+            "photoXPct": 64.921,
+            "diagramXPct": 67.801,
+            "yPct": 25.0
+          },
+          {
+            "x": 146,
+            "y": 169,
+            "photoXPct": 35.34,
+            "diagramXPct": 38.22,
+            "yPct": 33.8
+          }
+        ],
+        "PHG": [
+          {
+            "x": 126,
+            "y": 298,
+            "photoXPct": 30.105,
+            "diagramXPct": 32.984,
+            "yPct": 59.6
+          },
+          {
+            "x": 239,
+            "y": 309,
+            "photoXPct": 59.686,
+            "diagramXPct": 62.565,
+            "yPct": 61.8
+          }
+        ],
+        "PTe": [
+          {
+            "x": 92,
+            "y": 182,
+            "photoXPct": 21.204,
+            "diagramXPct": 24.084,
+            "yPct": 36.4
+          }
+        ],
+        "STG": [
+          {
+            "x": 247,
+            "y": 285,
+            "photoXPct": 61.78,
+            "diagramXPct": 64.66,
+            "yPct": 57.0
+          },
+          {
+            "x": 132,
+            "y": 279,
+            "photoXPct": 31.675,
+            "diagramXPct": 34.555,
+            "yPct": 55.8
+          },
+          {
+            "x": 320,
+            "y": 222,
+            "photoXPct": 80.89,
+            "diagramXPct": 83.77,
+            "yPct": 44.4
+          },
+          {
+            "x": 74,
+            "y": 222,
+            "photoXPct": 16.492,
+            "diagramXPct": 19.372,
+            "yPct": 44.4
+          }
+        ],
+        "SN": [
+          {
+            "x": 173,
+            "y": 255,
+            "photoXPct": 42.408,
+            "diagramXPct": 45.288,
+            "yPct": 51.0
+          },
+          {
+            "x": 212,
+            "y": 260,
+            "photoXPct": 52.618,
+            "diagramXPct": 55.497,
+            "yPct": 52.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "label": "Corte 09",
+      "title": "Corte Axial 9 (Prancha 9)",
+      "photo": "morpho_slices/slices/nmr10-09a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-09a.jpg",
+      "photoIcon": "./assets/icons/nmr10-09a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-09a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 31,
+        "height": 3,
+        "hasLateral": true,
+        "lateralIndex": 108
+      },
+      "markers": {
+        "Amg": [
+          {
+            "x": 249,
+            "y": 231,
+            "photoXPct": 62.304,
+            "diagramXPct": 65.183,
+            "yPct": 46.2
+          },
+          {
+            "x": 133,
+            "y": 229,
+            "photoXPct": 31.937,
+            "diagramXPct": 34.817,
+            "yPct": 45.8
+          }
+        ],
+        "Ent": [
+          {
+            "x": 138,
+            "y": 264,
+            "photoXPct": 33.246,
+            "diagramXPct": 36.126,
+            "yPct": 52.8
+          },
+          {
+            "x": 238,
+            "y": 259,
+            "photoXPct": 59.424,
+            "diagramXPct": 62.304,
+            "yPct": 51.8
+          }
+        ],
+        "Hi": [
+          {
+            "x": 244,
+            "y": 244,
+            "photoXPct": 60.995,
+            "diagramXPct": 63.874,
+            "yPct": 48.8
+          },
+          {
+            "x": 135,
+            "y": 242,
+            "photoXPct": 32.461,
+            "diagramXPct": 35.34,
+            "yPct": 48.4
+          }
+        ],
+        "ITG": [
+          {
+            "x": 67,
+            "y": 255,
+            "photoXPct": 14.66,
+            "diagramXPct": 17.539,
+            "yPct": 51.0
+          },
+          {
+            "x": 331,
+            "y": 279,
+            "photoXPct": 83.77,
+            "diagramXPct": 86.649,
+            "yPct": 55.8
+          }
+        ],
+        "MTG": [
+          {
+            "x": 311,
+            "y": 228,
+            "photoXPct": 78.534,
+            "diagramXPct": 81.414,
+            "yPct": 45.6
+          },
+          {
+            "x": 76,
+            "y": 205,
+            "photoXPct": 17.016,
+            "diagramXPct": 19.895,
+            "yPct": 41.0
+          }
+        ],
+        "OrG": [
+          {
+            "x": 167,
+            "y": 102,
+            "photoXPct": 40.838,
+            "diagramXPct": 43.717,
+            "yPct": 20.4
+          },
+          {
+            "x": 208,
+            "y": 114,
+            "photoXPct": 51.571,
+            "diagramXPct": 54.45,
+            "yPct": 22.8
+          }
+        ],
+        "Pons": [
+          {
+            "x": 192,
+            "y": 268,
+            "photoXPct": 47.382,
+            "diagramXPct": 50.262,
+            "yPct": 53.6
+          }
+        ],
+        "SG": [
+          {
+            "x": 180,
+            "y": 117,
+            "photoXPct": 44.241,
+            "diagramXPct": 47.12,
+            "yPct": 23.4
+          },
+          {
+            "x": 195,
+            "y": 119,
+            "photoXPct": 48.168,
+            "diagramXPct": 51.047,
+            "yPct": 23.8
+          }
+        ],
+        "TLV": [
+          {
+            "x": 120,
+            "y": 238,
+            "photoXPct": 28.534,
+            "diagramXPct": 31.414,
+            "yPct": 47.6
+          },
+          {
+            "x": 260,
+            "y": 243,
+            "photoXPct": 65.183,
+            "diagramXPct": 68.063,
+            "yPct": 48.6
+          }
+        ],
+        "TmP": [
+          {
+            "x": 278,
+            "y": 179,
+            "photoXPct": 69.895,
+            "diagramXPct": 72.775,
+            "yPct": 35.8
+          },
+          {
+            "x": 109,
+            "y": 175,
+            "photoXPct": 25.654,
+            "diagramXPct": 28.534,
+            "yPct": 35.0
+          }
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "label": "Corte 10",
+      "title": "Corte Axial 10 (Prancha 10)",
+      "photo": "morpho_slices/slices/nmr10-10a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-10a.jpg",
+      "photoIcon": "./assets/icons/nmr10-10a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-10a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 34,
+        "height": 4,
+        "hasLateral": true,
+        "lateralIndex": 109
+      },
+      "markers": {}
+    },
+    {
+      "id": 11,
+      "label": "Corte 11",
+      "title": "Corte Axial 11 (Prancha 11)",
+      "photo": "morpho_slices/slices/nmr10-11a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-11a.jpg",
+      "photoIcon": "./assets/icons/nmr10-11a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-11a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 38,
+        "height": 3,
+        "hasLateral": true,
+        "lateralIndex": 110
+      },
+      "markers": {}
+    },
+    {
+      "id": 12,
+      "label": "Corte 12",
+      "title": "Corte Axial 12 (Prancha 12)",
+      "photo": "morpho_slices/slices/nmr10-12a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-12a.jpg",
+      "photoIcon": "./assets/icons/nmr10-12a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-12a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 41,
+        "height": 4,
+        "hasLateral": false,
+        "lateralIndex": null
+      },
+      "markers": {}
+    },
+    {
+      "id": 13,
+      "label": "Corte 13",
+      "title": "Corte Axial 13 (Prancha 13)",
+      "photo": "morpho_slices/slices/nmr10-13a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-13a.jpg",
+      "photoIcon": "./assets/icons/nmr10-13a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-13a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 45,
+        "height": 4,
+        "hasLateral": false,
+        "lateralIndex": null
+      },
+      "markers": {}
+    },
+    {
+      "id": 14,
+      "label": "Corte 14",
+      "title": "Corte Axial 14 (Prancha 14)",
+      "photo": "morpho_slices/slices/nmr10-14a.jpg",
+      "diagram": "morpho_slices/slices/nmr10z-14a.jpg",
+      "photoIcon": "./assets/icons/nmr10-14a_ico.jpg",
+      "diagramIcon": "./assets/icons/nmr10z-14a_ico.jpg",
+      "width": 382,
+      "height": 500,
+      "locator": {
+        "y": 49,
+        "height": 4,
+        "hasLateral": false,
+        "lateralIndex": null
+      },
+      "markers": {}
+    }
+  ],
+  "structures": {
+    "STG": {
+      "abk": "STG",
+      "namePt": "Giro temporal superior",
+      "nameEn": "superior temporal gyrus",
+      "region": "Lobo temporal",
+      "color": "rgb(53,168,168)",
+      "plates": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "MTG": {
+      "abk": "MTG",
+      "namePt": "Giro temporal médio",
+      "nameEn": "middle temporal gyrus",
+      "region": "Lobo temporal",
+      "color": "rgb(83,18,132)",
+      "plates": [
+        5,
+        6,
+        7,
+        8,
+        9
+      ]
+    },
+    "ITG": {
+      "abk": "ITG",
+      "namePt": "Giro temporal inferior",
+      "nameEn": "inferior temporal gyrus",
+      "region": "Lobo temporal",
+      "color": "rgb(162,151,199)",
+      "plates": [
+        7,
+        8,
+        9
+      ]
+    },
+    "TTG": {
+      "abk": "TTG",
+      "namePt": "Giro temporal transverso (Heschl)",
+      "nameEn": "transverse temporal gyrus",
+      "region": "Lobo temporal",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "PTe": {
+      "abk": "PTe",
+      "namePt": "Plano temporal",
+      "nameEn": "planum temporale",
+      "region": "Lobo temporal",
+      "color": "rgb(96,213,233)",
+      "plates": [
+        6,
+        7,
+        8
+      ]
+    },
+    "TmP": {
+      "abk": "TmP",
+      "namePt": "Polo temporal",
+      "nameEn": "temporal pole",
+      "region": "Lobo temporal medial",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        9
+      ]
+    },
+    "SFG": {
+      "abk": "SFG",
+      "namePt": "Giro frontal superior (inclui CPFdl/CPFm)",
+      "nameEn": "superior frontal gyrus",
+      "region": "Lobo frontal",
+      "color": "rgb(192,63,255)",
+      "plates": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "MFG": {
+      "abk": "MFG",
+      "namePt": "Giro frontal médio (CPFdl)",
+      "nameEn": "middle frontal gyrus",
+      "region": "Lobo frontal",
+      "color": "rgb(255,127,228)",
+      "plates": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "IFG": {
+      "abk": "IFG",
+      "namePt": "Giro frontal inferior",
+      "nameEn": "inferior frontal gyrus",
+      "region": "Lobo frontal",
+      "color": "rgb(220,90,30)",
+      "plates": [
+        4,
+        8
+      ]
+    },
+    "IFGOp": {
+      "abk": "IFGOp",
+      "namePt": "Giro frontal inferior — parte opercular",
+      "nameEn": "inferior frontal gyrus, opercular part",
+      "region": "Lobo frontal",
+      "color": "rgb(249,180,125)",
+      "plates": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "IFGTr": {
+      "abk": "IFGTr",
+      "namePt": "Giro frontal inferior — parte triangular",
+      "nameEn": "inferior frontal gyrus, triangular part",
+      "region": "Lobo frontal",
+      "color": "rgb(208,226,231)",
+      "plates": [
+        5,
+        6,
+        7
+      ]
+    },
+    "IFGOr": {
+      "abk": "IFGOr",
+      "namePt": "Giro frontal inferior — parte orbital",
+      "nameEn": "inferior frontal gyrus, orbital part",
+      "region": "Lobo frontal",
+      "color": "rgb(255,240,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "OrG": {
+      "abk": "OrG",
+      "namePt": "Giros orbitais (córtex orbitofrontal)",
+      "nameEn": "orbital gyri",
+      "region": "Lobo frontal basal",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8,
+        9
+      ]
+    },
+    "SG": {
+      "abk": "SG",
+      "namePt": "Giro reto (porção ventromedial/CPFvm)",
+      "nameEn": "straight gyrus",
+      "region": "Lobo frontal medial",
+      "color": "rgb(140,60,10)",
+      "plates": [
+        9
+      ]
+    },
+    "PrG": {
+      "abk": "PrG",
+      "namePt": "Giro pré-central (córtex motor primário)",
+      "nameEn": "precentral gyrus",
+      "region": "Lobo frontal",
+      "color": "rgb(247,87,64)",
+      "plates": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "CG": {
+      "abk": "CG",
+      "namePt": "Giro do cíngulo",
+      "nameEn": "cingulate gyrus",
+      "region": "Sistema límbico",
+      "color": "rgb(255,0,255)",
+      "plates": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "Ins": {
+      "abk": "Ins",
+      "namePt": "Ínsula (lobo insular)",
+      "nameEn": "insula",
+      "region": "Rede de saliência",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7,
+        8
+      ]
+    },
+    "Hi": {
+      "abk": "Hi",
+      "namePt": "Hipocampo",
+      "nameEn": "hippocampus",
+      "region": "Lobo temporal medial",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7,
+        8,
+        9
+      ]
+    },
+    "DG": {
+      "abk": "DG",
+      "namePt": "Giro denteado (hipocampo)",
+      "nameEn": "dentate gyrus",
+      "region": "Lobo temporal medial",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8
+      ]
+    },
+    "fi": {
+      "abk": "fi",
+      "namePt": "Fímbria do hipocampo",
+      "nameEn": "fimbria of the hippocampus",
+      "region": "Lobo temporal medial",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7,
+        8
+      ]
+    },
+    "Ent": {
+      "abk": "Ent",
+      "namePt": "Córtex entorrinal",
+      "nameEn": "entorhinal cortex",
+      "region": "Lobo temporal medial",
+      "color": "rgb(191,228,230)",
+      "plates": [
+        8,
+        9
+      ]
+    },
+    "PHG": {
+      "abk": "PHG",
+      "namePt": "Giro para-hipocampal",
+      "nameEn": "parahippocampal gyrus",
+      "region": "Lobo temporal medial",
+      "color": "rgb(107,243,247)",
+      "plates": [
+        7,
+        8
+      ]
+    },
+    "Amg": {
+      "abk": "Amg",
+      "namePt": "Amígdala (corpo amigdaloide)",
+      "nameEn": "amygdala",
+      "region": "Sistema límbico",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        9
+      ]
+    },
+    "LV": {
+      "abk": "LV",
+      "namePt": "Ventrículo lateral",
+      "nameEn": "lateral ventricle",
+      "region": "Sistema ventricular",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        5
+      ]
+    },
+    "FLV": {
+      "abk": "FLV",
+      "namePt": "Corno frontal (anterior) do ventrículo lateral",
+      "nameEn": "frontal horn of lateral ventricle",
+      "region": "Sistema ventricular",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "OLV": {
+      "abk": "OLV",
+      "namePt": "Corno occipital (posterior) do ventrículo lateral",
+      "nameEn": "occipital horn of lateral ventricle",
+      "region": "Sistema ventricular",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "TLV": {
+      "abk": "TLV",
+      "namePt": "Corno temporal (inferior) do ventrículo lateral",
+      "nameEn": "temporal horn of lateral ventricle",
+      "region": "Sistema ventricular",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        9
+      ]
+    },
+    "3V": {
+      "abk": "3V",
+      "namePt": "Terceiro ventrículo",
+      "nameEn": "third ventricle",
+      "region": "Sistema ventricular",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7,
+        8
+      ]
+    },
+    "Aq": {
+      "abk": "Aq",
+      "namePt": "Aqueduto cerebral (Sylvius / referência PAG)",
+      "nameEn": "cerebral aqueduct (Sylvius)",
+      "region": "Mesencéfalo",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8
+      ]
+    },
+    "HCd": {
+      "abk": "HCd",
+      "namePt": "Cabeça do núcleo caudado",
+      "nameEn": "head of caudate nucleus",
+      "region": "Núcleos da base (Estriado)",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "TCd": {
+      "abk": "TCd",
+      "namePt": "Cauda do núcleo caudado",
+      "nameEn": "tail of caudate nucleus",
+      "region": "Núcleos da base (Estriado)",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "Pu": {
+      "abk": "Pu",
+      "namePt": "Putâmen",
+      "nameEn": "putamen",
+      "region": "Núcleos da base (Estriado)",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7
+      ]
+    },
+    "GP": {
+      "abk": "GP",
+      "namePt": "Globo pálido",
+      "nameEn": "globus pallidus",
+      "region": "Núcleos da base",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7
+      ]
+    },
+    "FStr": {
+      "abk": "FStr",
+      "namePt": "Fundo do estriado (área do núcleo accumbens)",
+      "nameEn": "fundus striati",
+      "region": "Estriado ventral",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8
+      ]
+    },
+    "Th": {
+      "abk": "Th",
+      "namePt": "Tálamo",
+      "nameEn": "thalamus",
+      "region": "Diencéfalo",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "ATh": {
+      "abk": "ATh",
+      "namePt": "Núcleo anterior do tálamo",
+      "nameEn": "anterior thalamic nucleus",
+      "region": "Diencéfalo",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7
+      ]
+    },
+    "Pul": {
+      "abk": "Pul",
+      "namePt": "Pulvinar do tálamo",
+      "nameEn": "pulvinar",
+      "region": "Diencéfalo",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7
+      ]
+    },
+    "Hy": {
+      "abk": "Hy",
+      "namePt": "Hipotálamo",
+      "nameEn": "hypothalamus",
+      "region": "Diencéfalo / Eixo HPA",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8
+      ]
+    },
+    "MB": {
+      "abk": "MB",
+      "namePt": "Corpo mamilar",
+      "nameEn": "mamillary body",
+      "region": "Diencéfalo límbico",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8
+      ]
+    },
+    "SN": {
+      "abk": "SN",
+      "namePt": "Substância negra",
+      "nameEn": "substantia nigra",
+      "region": "Mesencéfalo",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8
+      ]
+    },
+    "cp": {
+      "abk": "cp",
+      "namePt": "Pedúnculo cerebral",
+      "nameEn": "cerebral peduncle",
+      "region": "Mesencéfalo",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        8
+      ]
+    },
+    "Pons": {
+      "abk": "Pons",
+      "namePt": "Ponte (abriga locus coeruleus e núcleos da rafe)",
+      "nameEn": "pons",
+      "region": "Tronco encefálico",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        9
+      ]
+    },
+    "Cl": {
+      "abk": "Cl",
+      "namePt": "Claustro",
+      "nameEn": "claustrum",
+      "region": "Telencéfalo profundo",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7,
+        8
+      ]
+    },
+    "aic": {
+      "abk": "aic",
+      "namePt": "Perna anterior da cápsula interna",
+      "nameEn": "anterior limb of internal capsule",
+      "region": "Substância branca (CSTC)",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        7
+      ]
+    },
+    "fx": {
+      "abk": "fx",
+      "namePt": "Fórnix",
+      "nameEn": "fornix",
+      "region": "Sistema límbico",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "st": {
+      "abk": "st",
+      "namePt": "Estria terminal",
+      "nameEn": "stria terminalis",
+      "region": "Conexão amígdala-BNST",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "gcc": {
+      "abk": "gcc",
+      "namePt": "Joelho do corpo caloso (marco do cíngulo anterior)",
+      "nameEn": "genu of the corpus callosum",
+      "region": "Comissura / Referência",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        6,
+        7
+      ]
+    },
+    "PoG": {
+      "abk": "PoG",
+      "namePt": "Giro pós-central (córtex somatossensorial primário)",
+      "nameEn": "postcentral gyrus",
+      "region": "Lobo parietal",
+      "color": "rgb(184,220,44)",
+      "plates": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "SPL": {
+      "abk": "SPL",
+      "namePt": "Lóbulo parietal superior",
+      "nameEn": "superior parietal lobule",
+      "region": "Lobo parietal",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "IPL": {
+      "abk": "IPL",
+      "namePt": "Lóbulo parietal inferior",
+      "nameEn": "inferior parietal lobule",
+      "region": "Lobo parietal",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        4,
+        5
+      ]
+    },
+    "SMG": {
+      "abk": "SMG",
+      "namePt": "Giro supramarginal",
+      "nameEn": "supramarginal gyrus",
+      "region": "Lobo parietal",
+      "color": "rgb(216,255,211)",
+      "plates": [
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "AnG": {
+      "abk": "AnG",
+      "namePt": "Giro angular",
+      "nameEn": "angular gyrus",
+      "region": "Lobo parietal",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        3,
+        4,
+        5
+      ]
+    },
+    "OcG": {
+      "abk": "OcG",
+      "namePt": "Giros occipitais",
+      "nameEn": "occipital gyri",
+      "region": "Lobo occipital",
+      "color": "rgb(255,205,0)",
+      "plates": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "disorders": [
+    {
+      "id": "esquizofrenia",
+      "group": "prova",
+      "name": "Esquizofrenia",
+      "shortName": "Esquizofrenia",
+      "color": "#e11d48",
+      "examFocus": "Giro temporal superior, giros frontais e ventrículos laterais",
+      "gabarito": {
+        "neurotransmissor": "Dopamina, glutamato e serotonina",
+        "classe": "Antipsicóticos típicos e atípicos",
+        "receptorAlvo": "Receptor D2 (e 5-HT2A)",
+        "periodoRemissao": "1 a 2 semanas para sintomas positivos; ensaio de 4 a 6 semanas",
+        "dicaProva": "Nos cortes axiais (especialmente pranchas 5 e 6), observar dilatação dos ventrículos laterais (LV/FLV/OLV), giro temporal superior (STG) e giros frontais (SFG/MFG/IFG)."
+      },
+      "structures": [
+        {
+          "abk": "STG",
+          "isExamHighlight": true,
+          "role": "Alucinações auditivas e alterações de linguagem/processamento temporal."
+        },
+        {
+          "abk": "SFG",
+          "isExamHighlight": true,
+          "role": "Hipofunção executiva e sintomas negativos/cognitivos (via mesocortical)."
+        },
+        {
+          "abk": "MFG",
+          "isExamHighlight": true,
+          "role": "Comprometimento da memória de trabalho no córtex pré-frontal dorsolateral."
+        },
+        {
+          "abk": "IFG",
+          "isExamHighlight": true,
+          "role": "Alterações frontais inferiores associadas à linguagem e controle inibitório."
+        },
+        {
+          "abk": "IFGOp",
+          "isExamHighlight": true,
+          "role": "Parte opercular do giro frontal inferior (área de Broca / controle executivo)."
+        },
+        {
+          "abk": "IFGTr",
+          "isExamHighlight": true,
+          "role": "Parte triangular do giro frontal inferior."
+        },
+        {
+          "abk": "IFGOr",
+          "isExamHighlight": true,
+          "role": "Parte orbital do giro frontal inferior."
+        },
+        {
+          "abk": "LV",
+          "isExamHighlight": true,
+          "role": "Alargamento ventricular é o achado morfológico mais replicado na esquizofrenia."
+        },
+        {
+          "abk": "FLV",
+          "isExamHighlight": true,
+          "role": "Corno frontal do ventrículo lateral (destaque direto na imagem da prova)."
+        },
+        {
+          "abk": "OLV",
+          "isExamHighlight": true,
+          "role": "Corno occipital do ventrículo lateral (alargamento ventricular)."
+        },
+        {
+          "abk": "TLV",
+          "isExamHighlight": true,
+          "role": "Corno temporal do ventrículo lateral adjacente ao lobo temporal medial."
+        },
+        {
+          "abk": "Ins",
+          "isExamHighlight": true,
+          "role": "Rede de saliência aberrante (atribuição anômala de relevância a estímulos)."
+        },
+        {
+          "abk": "HCd",
+          "isExamHighlight": false,
+          "role": "Estriado associativo (via nigroestriatal e alvos dopaminérgicos D2)."
+        },
+        {
+          "abk": "Pu",
+          "isExamHighlight": false,
+          "role": "Estriado dorsal envolvido no bloqueio D2 e efeitos extrapiramidais."
+        },
+        {
+          "abk": "FStr",
+          "isExamHighlight": false,
+          "role": "Estriado ventral / núcleo accumbens: hiperatividade dopaminérgica mesolímbica."
+        },
+        {
+          "abk": "Th",
+          "isExamHighlight": false,
+          "role": "Relé tálamo-cortical alterado na filtragem sensorial."
+        },
+        {
+          "abk": "Hi",
+          "isExamHighlight": false,
+          "role": "Hipocampo: hipofunção NMDA e desregulação glutamatérgica sobre a VTA."
+        },
+        {
+          "abk": "Amg",
+          "isExamHighlight": false,
+          "role": "Amígdala: processamento emocional e atribuição de ameaça/paranoia."
+        },
+        {
+          "abk": "SN",
+          "isExamHighlight": false,
+          "role": "Substância negra mesencefálica (origem da via nigroestriatal)."
+        },
+        {
+          "abk": "Hy",
+          "isExamHighlight": false,
+          "role": "Hipotálamo (eixo tuberoinfundibular / hiperprolactinemia por antagonismo D2)."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Giros orbitais / pré-frontal ventral."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto (região ventromedial pré-frontal)."
+        }
+      ]
+    },
+    {
+      "id": "toc",
+      "group": "prova",
+      "name": "Transtorno Obsessivo-Compulsivo (TOC)",
+      "shortName": "TOC",
+      "color": "#2563eb",
+      "examFocus": "Cabeça do núcleo caudado (circuito córtico-estriado-tálamo-cortical)",
+      "gabarito": {
+        "neurotransmissor": "Serotonina e glutamato",
+        "classe": "ISRS em dose alta e clomipramina",
+        "receptorAlvo": "Transportador de serotonina (SERT)",
+        "periodoRemissao": "8 a 12 semanas",
+        "dicaProva": "Nos cortes axiais (pranchas 6 e 7), localizar a cabeça do núcleo caudado (HCd) margeando o corno frontal (FLV), além do tálamo (Th) e giro do cíngulo (CG) na alça CSTC."
+      },
+      "structures": [
+        {
+          "abk": "HCd",
+          "isExamHighlight": true,
+          "role": "Núcleo central do circuito córtico-estriado-tálamo-cortical (CSTC) no TOC."
+        },
+        {
+          "abk": "Th",
+          "isExamHighlight": true,
+          "role": "Estação talâmica da alça direta hiperativa (córtex → caudado → pálido → tálamo)."
+        },
+        {
+          "abk": "CG",
+          "isExamHighlight": true,
+          "role": "Giro do cíngulo anterior: hipermonitoramento de erro, dúvida patológica e conflito."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Córtex orbitofrontal: detecção exagerada de erro/risco que alimenta obsessões."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto (porção medial orbitofrontal/ventromedial)."
+        },
+        {
+          "abk": "IFGOr",
+          "isExamHighlight": false,
+          "role": "Parte orbital do giro frontal inferior integrada à alça CSTC."
+        },
+        {
+          "abk": "IFGOp",
+          "isExamHighlight": false,
+          "role": "Parte opercular frontal (inibição de resposta)."
+        },
+        {
+          "abk": "IFGTr",
+          "isExamHighlight": false,
+          "role": "Parte triangular do giro frontal inferior."
+        },
+        {
+          "abk": "SFG",
+          "isExamHighlight": false,
+          "role": "Córtex pré-frontal dorsolateral/medial."
+        },
+        {
+          "abk": "Ins",
+          "isExamHighlight": false,
+          "role": "Ínsula: mediação visceral de nojo e sensação de incompletude."
+        },
+        {
+          "abk": "Pu",
+          "isExamHighlight": false,
+          "role": "Putâmen: automatização de rituais e hábitos motores compulsivos."
+        },
+        {
+          "abk": "GP",
+          "isExamHighlight": false,
+          "role": "Globo pálido (portão de saída inibitório na via direta/indireta do CSTC)."
+        },
+        {
+          "abk": "aic",
+          "isExamHighlight": false,
+          "role": "Perna anterior da cápsula interna (feixe de fibras fronto-talâmicas e fronto-estriatais)."
+        },
+        {
+          "abk": "TCd",
+          "isExamHighlight": false,
+          "role": "Cauda do núcleo caudado."
+        },
+        {
+          "abk": "ATh",
+          "isExamHighlight": false,
+          "role": "Núcleo anterior do tálamo."
+        },
+        {
+          "abk": "FStr",
+          "isExamHighlight": false,
+          "role": "Estriado ventral / núcleo accumbens."
+        },
+        {
+          "abk": "SN",
+          "isExamHighlight": false,
+          "role": "Substância negra (parte reticulada integra saída palidal/talâmica)."
+        },
+        {
+          "abk": "Amg",
+          "isExamHighlight": false,
+          "role": "Amígdala: ansiedade e medo condicionado ligados aos gatilhos obsessivos."
+        }
+      ]
+    },
+    {
+      "id": "tag",
+      "group": "prova",
+      "name": "Transtorno de Ansiedade Generalizada (TAG)",
+      "shortName": "TAG",
+      "color": "#059669",
+      "examFocus": "Ínsula (rede de saliência) e Giro do Cíngulo",
+      "gabarito": {
+        "neurotransmissor": "Serotonina, noradrenalina e GABA",
+        "classe": "ISRS e IRSN (benzodiazepínico só em curto prazo)",
+        "receptorAlvo": "SERT e NET; GABA-A (benzodiazepínicos)",
+        "periodoRemissao": "Benzodiazepínico: horas. ISRS e IRSN: 4 a 6 semanas",
+        "dicaProva": "O gabarito destaca a ínsula (Ins — oculta no sulco lateral nas pranchas 6, 7 e 8) e o giro do cíngulo (CG) como marcadores da rede de saliência e regulação emocional."
+      },
+      "structures": [
+        {
+          "abk": "Ins",
+          "isExamHighlight": true,
+          "role": "Centro da rede de saliência e interocepção autonômica (palpitações, falta de ar)."
+        },
+        {
+          "abk": "CG",
+          "isExamHighlight": true,
+          "role": "Regulação emocional e intolerância à incerteza (destacado no gabarito do TAG)."
+        },
+        {
+          "abk": "Amg",
+          "isExamHighlight": false,
+          "role": "Hiper-reatividade do núcleo central da amígdala diante de incertezas."
+        },
+        {
+          "abk": "SFG",
+          "isExamHighlight": false,
+          "role": "Córtex pré-frontal na alça da preocupação e controle top-down."
+        },
+        {
+          "abk": "MFG",
+          "isExamHighlight": false,
+          "role": "Giro frontal médio (CPFdl): ruminação ansiosa contínua."
+        },
+        {
+          "abk": "IFGOp",
+          "isExamHighlight": false,
+          "role": "Giro frontal inferior, parte opercular (próximo ao opérculo sobre a ínsula)."
+        },
+        {
+          "abk": "IFGOr",
+          "isExamHighlight": false,
+          "role": "Giro frontal inferior, parte orbital."
+        },
+        {
+          "abk": "IFGTr",
+          "isExamHighlight": false,
+          "role": "Giro frontal inferior, parte triangular."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Córtex orbitofrontal / avaliação de ameaça."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto (região CPFvm — falha do freio frontolímbico sobre a amígdala)."
+        },
+        {
+          "abk": "HCd",
+          "isExamHighlight": false,
+          "role": "Cabeça do núcleo caudado (alça córtico-estriato-talâmica da preocupação)."
+        },
+        {
+          "abk": "Th",
+          "isExamHighlight": false,
+          "role": "Tálamo (retransmissão da alça da preocupação)."
+        },
+        {
+          "abk": "Hi",
+          "isExamHighlight": false,
+          "role": "Hipocampo (perda de eficiência no feedback negativo do eixo HPA)."
+        },
+        {
+          "abk": "Hy",
+          "isExamHighlight": false,
+          "role": "Hipotálamo (núcleo paraventricular: ↑ CRF e AVP no estresse crônico)."
+        },
+        {
+          "abk": "3V",
+          "isExamHighlight": false,
+          "role": "Terceiro ventrículo (referência anatômica mediana entre tálamos e hipotálamo)."
+        },
+        {
+          "abk": "Pons",
+          "isExamHighlight": false,
+          "role": "Ponte (abriga o locus coeruleus, principal fonte de noradrenalina, e núcleos da rafe)."
+        },
+        {
+          "abk": "st",
+          "isExamHighlight": false,
+          "role": "Estria terminal (via entre amígdala e amígdala estendida/BNST)."
+        }
+      ]
+    },
+    {
+      "id": "tod_tei",
+      "group": "prova",
+      "name": "TOD e TEI (Juntos)",
+      "shortName": "TOD e TEI",
+      "color": "#d97706",
+      "examFocus": "Amígdala e região temporal medial",
+      "gabarito": {
+        "neurotransmissor": "Serotonina, dopamina e noradrenalina",
+        "classe": "TOD: psicoestimulante, tratando TDAH comórbido. TEI: ISRS e anticonvulsivantes",
+        "receptorAlvo": "DAT e NET (metilfenidato); SERT (fluoxetina)",
+        "periodoRemissao": "Metilfenidato: minutos a dias. ISRS e anticonvulsivantes: 2 a 4 semanas",
+        "dicaProva": "Prancha 9 mostra claramente o par de amígdalas (Amg) logo à frente do hipocampo (Hi) e polo temporal (TmP), além de Ent e PHG na região temporal medial."
+      },
+      "structures": [
+        {
+          "abk": "Amg",
+          "isExamHighlight": true,
+          "role": "Hiper-reatividade a ameaças percebidas e explosões de raiva impulsiva."
+        },
+        {
+          "abk": "Hi",
+          "isExamHighlight": true,
+          "role": "Região temporal medial (interface contextual e memória emocional)."
+        },
+        {
+          "abk": "Ent",
+          "isExamHighlight": true,
+          "role": "Córtex entorrinal na região temporal medial (entrada para o hipocampo)."
+        },
+        {
+          "abk": "PHG",
+          "isExamHighlight": true,
+          "role": "Giro para-hipocampal (região temporal medial)."
+        },
+        {
+          "abk": "TmP",
+          "isExamHighlight": true,
+          "role": "Polo temporal (ligação emocional e controle social/impulsos)."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto / CPFvm: falha no freio inibitório top-down sobre a amígdala."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Giros orbitais (avaliação de consequências e controle de impulsos)."
+        },
+        {
+          "abk": "IFGOr",
+          "isExamHighlight": false,
+          "role": "Giro frontal inferior, parte orbital (controle inibitório comportamental)."
+        },
+        {
+          "abk": "CG",
+          "isExamHighlight": false,
+          "role": "Giro do cíngulo (regulação afetiva CPFvm/CCA ↔ amígdala)."
+        },
+        {
+          "abk": "Ins",
+          "isExamHighlight": false,
+          "role": "Ínsula (processamento interoceptivo da raiva e frustração)."
+        },
+        {
+          "abk": "Aq",
+          "isExamHighlight": false,
+          "role": "Aqueduto cerebral (cercado pela PAG, efetora de respostas defensivas/luta)."
+        },
+        {
+          "abk": "FStr",
+          "isExamHighlight": false,
+          "role": "Estriado ventral / núcleo accumbens (processamento de recompensa/frustração)."
+        },
+        {
+          "abk": "st",
+          "isExamHighlight": false,
+          "role": "Estria terminal (eferência amigdaliana para resposta de ameaça sustentada)."
+        }
+      ]
+    },
+    {
+      "id": "depressao",
+      "group": "prova",
+      "name": "Depressão (TDM)",
+      "shortName": "Depressão",
+      "color": "#7c3aed",
+      "examFocus": "Hipocampo e giro do cíngulo",
+      "gabarito": {
+        "neurotransmissor": "Serotonina, noradrenalina, dopamina e glutamato",
+        "classe": "ISRS, IRSN e antidepressivos atípicos (esketamina na forma resistente)",
+        "receptorAlvo": "SERT e NET; autorreceptor 5-HT1A; NMDA (esketamina)",
+        "periodoRemissao": "Início em 2 a 4 semanas; remissão em 6 a 8 semanas",
+        "dicaProva": "Na imagem da prova (prancha 8 / níveis temporais mediais), o gabarito destaca o complexo hipocampal (Hi, DG, fi), o córtex entorrinal (Ent) e o giro do cíngulo (CG)."
+      },
+      "structures": [
+        {
+          "abk": "Hi",
+          "isExamHighlight": true,
+          "role": "Redução de volume/plasticidade (↓ BDNF) por hipercortisolemia crônica."
+        },
+        {
+          "abk": "DG",
+          "isExamHighlight": true,
+          "role": "Giro denteado do hipocampo (sítio de neurogênese adulta modulada por antidepressivos)."
+        },
+        {
+          "abk": "fi",
+          "isExamHighlight": true,
+          "role": "Fímbria do hipocampo (feixe de saída hipocampal rumo ao fórnix)."
+        },
+        {
+          "abk": "CG",
+          "isExamHighlight": true,
+          "role": "Giro do cíngulo (especialmente porção subgenual/anterior no afeto negativo e dor emocional)."
+        },
+        {
+          "abk": "Ent",
+          "isExamHighlight": true,
+          "role": "Córtex entorrinal (interface de memória com o hipocampo — destacado na prancha do gabarito)."
+        },
+        {
+          "abk": "Hy",
+          "isExamHighlight": false,
+          "role": "Hipotálamo (hiperatividade do eixo HHA e sintomas neurovegetativos: sono/apetite)."
+        },
+        {
+          "abk": "Cl",
+          "isExamHighlight": false,
+          "role": "Claustro (visível lateralmente ao putâmen/ínsula na prancha 8)."
+        },
+        {
+          "abk": "Amg",
+          "isExamHighlight": false,
+          "role": "Amígdala: viés atencional para estímulos negativos e tristeza sustentada."
+        },
+        {
+          "abk": "Ins",
+          "isExamHighlight": false,
+          "role": "Ínsula: percepção somática de fadiga, dor emocional e apatia."
+        },
+        {
+          "abk": "SFG",
+          "isExamHighlight": false,
+          "role": "Córtex pré-frontal dorsolateral/medial (hipoatividade executiva e lentificação)."
+        },
+        {
+          "abk": "MFG",
+          "isExamHighlight": false,
+          "role": "Giro frontal médio (CPFdl): prejuízo de atenção e tomada de decisão."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Giros orbitais (avaliação hedônica e ruminação)."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto (CPFvm / regulação límbica)."
+        },
+        {
+          "abk": "FStr",
+          "isExamHighlight": false,
+          "role": "Estriado ventral / núcleo accumbens (déficit dopaminérgico mesolímbico → anedonia)."
+        },
+        {
+          "abk": "HCd",
+          "isExamHighlight": false,
+          "role": "Cabeça do núcleo caudado."
+        },
+        {
+          "abk": "Th",
+          "isExamHighlight": false,
+          "role": "Tálamo."
+        },
+        {
+          "abk": "fx",
+          "isExamHighlight": false,
+          "role": "Fórnix (conexão hipocampo → corpos mamilares/hipotálamo)."
+        },
+        {
+          "abk": "MB",
+          "isExamHighlight": false,
+          "role": "Corpo mamilar (circuito de Papez)."
+        },
+        {
+          "abk": "Aq",
+          "isExamHighlight": false,
+          "role": "Aqueduto cerebral (região mesencefálica próxima aos núcleos da rafe)."
+        },
+        {
+          "abk": "3V",
+          "isExamHighlight": false,
+          "role": "Terceiro ventrículo."
+        }
+      ]
+    },
+    {
+      "id": "borderline",
+      "group": "prova",
+      "name": "Transtorno de Personalidade Borderline",
+      "shortName": "TP Borderline",
+      "color": "#0284c7",
+      "examFocus": "Giro do cíngulo anterior (região rostral diante do joelho do corpo caloso)",
+      "gabarito": {
+        "neurotransmissor": "Serotonina e dopamina (com glutamato e GABA)",
+        "classe": "Tratamento sintoma-dirigido: estabilizadores do humor, antipsicóticos em baixa dose e ISRS",
+        "receptorAlvo": "SERT, D2 e canais de sódio",
+        "periodoRemissao": "1 a 8 semanas conforme a classe; reavaliar em 8 a 12 semanas",
+        "dicaProva": "O gabarito circula o giro do cíngulo anterior (CG) na prancha axial (nível do joelho do corpo caloso — gcc, pranchas 6 e 7), acoplado à falha de freio sobre a amígdala."
+      },
+      "structures": [
+        {
+          "abk": "CG",
+          "isExamHighlight": true,
+          "role": "Giro do cíngulo anterior: desconexão frontolímbica e falha no controle emocional top-down."
+        },
+        {
+          "abk": "gcc",
+          "isExamHighlight": false,
+          "role": "Joelho do corpo caloso — marco anatômico imediatamente posterior ao cíngulo anterior na prancha 6."
+        },
+        {
+          "abk": "Amg",
+          "isExamHighlight": false,
+          "role": "Hiper-reatividade amigdaliana intensa diante de rejeição ou abandono percebido."
+        },
+        {
+          "abk": "Hi",
+          "isExamHighlight": false,
+          "role": "Hipocampo (vulnerabilidade ao estresse precoce e regulação do eixo HHA)."
+        },
+        {
+          "abk": "Ins",
+          "isExamHighlight": false,
+          "role": "Ínsula (dor emocional intensa, vazio crônico e sensibilidade à rejeição social)."
+        },
+        {
+          "abk": "SFG",
+          "isExamHighlight": false,
+          "role": "Córtex pré-frontal (controle cognitivo reduzido sob estresse afetivo)."
+        },
+        {
+          "abk": "MFG",
+          "isExamHighlight": false,
+          "role": "Giro frontal médio (CPFdl): menor modulação executiva sobre a amígdala."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Giros orbitais (impulsividade e avaliação de risco)."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto (CPFvm): desconexão inibitória sobre estruturas límbicas."
+        },
+        {
+          "abk": "IFGOr",
+          "isExamHighlight": false,
+          "role": "Parte orbital do giro frontal inferior."
+        },
+        {
+          "abk": "IFGTr",
+          "isExamHighlight": false,
+          "role": "Parte triangular do giro frontal inferior."
+        },
+        {
+          "abk": "Hy",
+          "isExamHighlight": false,
+          "role": "Hipotálamo (resposta neuroendócrina ao estresse)."
+        },
+        {
+          "abk": "FStr",
+          "isExamHighlight": false,
+          "role": "Estriado ventral / núcleo accumbens (impulsividade e busca de alívio imediato)."
+        },
+        {
+          "abk": "st",
+          "isExamHighlight": false,
+          "role": "Estria terminal."
+        }
+      ]
+    },
+    {
+      "id": "tab",
+      "group": "extra",
+      "name": "Transtorno Afetivo Bipolar (TAB)",
+      "shortName": "TAB",
+      "color": "#ea580c",
+      "examFocus": "Desconexão frontolímbica e circuito de recompensa",
+      "gabarito": {
+        "neurotransmissor": "Dopamina, glutamato, GABA e serotonina",
+        "classe": "Estabilizadores do humor (lítio, valproato) e antipsicóticos atípicos",
+        "receptorAlvo": "Vias intracelulares (GSK-3β/inositol), canais iônicos e D2/5-HT2A",
+        "periodoRemissao": "1 a 4 semanas para controle agudo da mania; manutenção contínua",
+        "dicaProva": "Módulo complementar do atlas: observe o eixo CPFvm/ACC (SG, CG) ↔ Amígdala (Amg) e estriado ventral (FStr)."
+      },
+      "structures": [
+        {
+          "abk": "CG",
+          "isExamHighlight": false,
+          "role": "Giro do cíngulo anterior (regulação do humor e alternância afetiva)."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto / CPFvm (desconexão frontolímbica)."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Giros orbitais (desinibição na mania e tomada de decisão)."
+        },
+        {
+          "abk": "Amg",
+          "isExamHighlight": false,
+          "role": "Amígdala (hiper-reatividade emocional)."
+        },
+        {
+          "abk": "Hi",
+          "isExamHighlight": false,
+          "role": "Hipocampo."
+        },
+        {
+          "abk": "FStr",
+          "isExamHighlight": false,
+          "role": "Estriado ventral / accumbens (hiperatividade de recompensa na mania)."
+        },
+        {
+          "abk": "HCd",
+          "isExamHighlight": false,
+          "role": "Cabeça do núcleo caudado."
+        },
+        {
+          "abk": "Hy",
+          "isExamHighlight": false,
+          "role": "Hipotálamo (ritmos circadianos e redução da necessidade de sono)."
+        }
+      ]
+    },
+    {
+      "id": "tus",
+      "group": "extra",
+      "name": "Uso de Substâncias (TUS / Adicção)",
+      "shortName": "TUS",
+      "color": "#0d9488",
+      "examFocus": "Recompensa ventral → hábito dorsal e fissura (craving)",
+      "gabarito": {
+        "neurotransmissor": "Dopamina, glutamato, GABA, opioides e noradrenalina",
+        "classe": "Depende da substância (naltrexona, acamprosato, bupropiona, TRN, etc.)",
+        "receptorAlvo": "Transportador de dopamina (DAT), receptores μ-opioide, nAChR e NMDA/GABA",
+        "periodoRemissao": "Variável conforme abstinência e prevenção de recaída",
+        "dicaProva": "Módulo complementar: transição do estriado ventral (FStr) para estriado dorsal (HCd/Pu) + ínsula/OFC no craving."
+      },
+      "structures": [
+        {
+          "abk": "FStr",
+          "isExamHighlight": false,
+          "role": "Fundo do estriado / núcleo accumbens (pico dopaminérgico de reforço agudo)."
+        },
+        {
+          "abk": "HCd",
+          "isExamHighlight": false,
+          "role": "Cabeça do caudado (migração para hábito compulsivo)."
+        },
+        {
+          "abk": "Pu",
+          "isExamHighlight": false,
+          "role": "Putâmen (hábitos motores automatizados de uso)."
+        },
+        {
+          "abk": "Ins",
+          "isExamHighlight": false,
+          "role": "Ínsula (fissura interoceptiva e gatilhos de abstinência)."
+        },
+        {
+          "abk": "OrG",
+          "isExamHighlight": false,
+          "role": "Giros orbitais (perda do valor de recompensas naturais e hipofrontalidade)."
+        },
+        {
+          "abk": "SG",
+          "isExamHighlight": false,
+          "role": "Giro reto / CPFvm."
+        },
+        {
+          "abk": "CG",
+          "isExamHighlight": false,
+          "role": "Giro do cíngulo (controle de conflito e fissura)."
+        },
+        {
+          "abk": "Amg",
+          "isExamHighlight": false,
+          "role": "Amígdala (memória emocional de gatilhos e estresse de abstinência)."
+        },
+        {
+          "abk": "Hi",
+          "isExamHighlight": false,
+          "role": "Hipocampo (memória contextual associada a locais/pessoas do uso)."
+        },
+        {
+          "abk": "Pons",
+          "isExamHighlight": false,
+          "role": "Ponte (locus coeruleus: hiperativação noradrenérgica na abstinência)."
+        }
+      ]
+    },
+    {
+      "id": "catatonia",
+      "group": "extra",
+      "name": "Catatonia",
+      "shortName": "Catatonia",
+      "color": "#64748b",
+      "examFocus": "Circuito motor frontal-subcortical (déficit GABA-A)",
+      "gabarito": {
+        "neurotransmissor": "GABA (déficit GABA-A) e glutamato",
+        "classe": "Benzodiazepínicos (lorazepam — teste diagnóstico e tratamento) e ECT",
+        "receptorAlvo": "Receptor GABA-A",
+        "periodoRemissao": "Horas (resposta ao lorazepam); dias em casos graves com ECT",
+        "dicaProva": "Módulo complementar: alça motora envolvendo córtex motor/pré-motor (PrG/SFG), putâmen (Pu), globo pálido (GP) e tálamo (Th)."
+      },
+      "structures": [
+        {
+          "abk": "PrG",
+          "isExamHighlight": false,
+          "role": "Giro pré-central (execução motora e acinesia/posturas mantidas)."
+        },
+        {
+          "abk": "SFG",
+          "isExamHighlight": false,
+          "role": "Giro frontal superior (inclui área motora suplementar medialmente)."
+        },
+        {
+          "abk": "CG",
+          "isExamHighlight": false,
+          "role": "Giro do cíngulo (iniciação motora e volição)."
+        },
+        {
+          "abk": "Pu",
+          "isExamHighlight": false,
+          "role": "Putâmen (alça motora dos núcleos da base)."
+        },
+        {
+          "abk": "GP",
+          "isExamHighlight": false,
+          "role": "Globo pálido (saída palidal sobre o tálamo)."
+        },
+        {
+          "abk": "Th",
+          "isExamHighlight": false,
+          "role": "Tálamo motor."
+        },
+        {
+          "abk": "HCd",
+          "isExamHighlight": false,
+          "role": "Cabeça do núcleo caudado."
+        }
+      ]
+    }
+  ]
+}

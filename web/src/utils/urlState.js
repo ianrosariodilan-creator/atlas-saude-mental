@@ -1,12 +1,14 @@
-const VALID_VIEWS = new Set(['anterolateral', 'frontal', 'left', 'right', 'superior', 'deep']);
+const VALID_VIEWS = new Set(['anterolateral', 'frontal', 'left', 'right', 'superior', 'deep', 'inferior_willis', 'cavernous_focus']);
 const VALID_HEMIS = new Set(['left', 'right', 'both']);
 const VALID_LABEL_MODES = new Set(['hidden', 'hover', 'all']);
 const VALID_MRI = new Set(['off', 't1', 't2']);
 const VALID_MRI_PLANES = new Set(['axial', 'coronal', 'sagittal']);
 const VALID_MRI_MODES = new Set(['split', 'overlay']);
+const VALID_MODES = new Set(['tutoria', 'morpho']);
+const VALID_MLAYERS = new Set(['willis', 'territories', 'venous', 'cavernous']);
 
 /**
- * Parse `#sub=esquizofrenia&view=lateral&hemi=both&labels=all&struct=stn&mri=t1&mriPlane=axial&mriMode=split&mriSlice=0`
+ * Parse `#sub=esquizofrenia&view=lateral...` or `#mode=morpho&msub=r1_especifico&mlayer=willis...`
  */
 export function parseHashState() {
   const raw = (window.location.hash || '').replace(/^#/, '');
@@ -14,6 +16,21 @@ export function parseHashState() {
 
   const params = new URLSearchParams(raw);
   const state = {};
+
+  const mode = params.get('mode');
+  if (mode && VALID_MODES.has(mode)) {
+    state.mode = mode;
+  }
+
+  const msub = params.get('msub');
+  if (msub) {
+    state.msub = msub;
+  }
+
+  const mlayer = params.get('mlayer');
+  if (mlayer && VALID_MLAYERS.has(mlayer)) {
+    state.mlayer = mlayer;
+  }
 
   const subRaw = params.get('sub');
   if (subRaw === 'antissocial') {
@@ -67,6 +84,9 @@ export function parseHashState() {
  * Write viewer state to URL hash cleanly without adding browser history noise.
  */
 export function writeHashState({
+  mode = 'tutoria',
+  msub = null,
+  mlayer = 'willis',
   sub,
   view,
   hemi,
@@ -80,13 +100,25 @@ export function writeHashState({
   ventriclesOnly,
 }) {
   const params = new URLSearchParams();
-  params.set('sub', sub || 'free');
-  if ((!sub || sub === 'free') && ventriclesOnly) {
-    params.set('ventricles', '1');
+  if (mode === 'morpho') {
+    params.set('mode', 'morpho');
+    params.set('msub', msub || 'free');
+    if (msub === 'r1_especifico' && mlayer && VALID_MLAYERS.has(mlayer)) {
+      params.set('mlayer', mlayer);
+    }
+    if (msub && msub !== 'free' && drug) {
+      params.set('drug', drug);
+    }
+  } else {
+    params.set('sub', sub || 'free');
+    if ((!sub || sub === 'free') && ventriclesOnly) {
+      params.set('ventricles', '1');
+    }
+    if (sub && sub !== 'free' && drug) {
+      params.set('drug', drug);
+    }
   }
-  if (sub && sub !== 'free' && drug) {
-    params.set('drug', drug);
-  }
+
   if (view && VALID_VIEWS.has(view)) {
     params.set('view', view === 'left' ? 'lateral' : view);
   }

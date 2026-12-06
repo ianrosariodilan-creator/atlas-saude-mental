@@ -172,6 +172,61 @@ function normalizeExamsData(raw, fallbackDocUpdatedAt = 0) {
   };
 }
 
+function normalizeMorphoPracticeData(raw, fallbackDocUpdatedAt = 0) {
+  const src = raw && typeof raw === 'object' ? raw : {};
+  const rawAttempts =
+    src.examAttempts && typeof src.examAttempts === 'object' ? src.examAttempts : {};
+  const examAttempts = {};
+
+  for (const [eid, entry] of Object.entries(rawAttempts)) {
+    if (!entry || typeof entry !== 'object') continue;
+    examAttempts[eid] = normalizeExamAttempt(entry, fallbackDocUpdatedAt);
+  }
+
+  const legacyWrong = Array.isArray(src.wrongQuestionIds) ? src.wrongQuestionIds : [];
+  const legacyFlagged = Array.isArray(src.flaggedQuestionIds) ? src.flaggedQuestionIds : [];
+  const legacyFcWrong = Array.isArray(src.flashcardWrongAbks) ? src.flashcardWrongAbks : [];
+  const legacyFcFlagged = Array.isArray(src.flashcardFlaggedAbks) ? src.flashcardFlaggedAbks : [];
+
+  const wrongMeta = normalizeMetaBooleanMap(
+    src.wrongMeta,
+    legacyWrong,
+    'wrong',
+    fallbackDocUpdatedAt || 1
+  );
+  const flagMeta = normalizeMetaBooleanMap(
+    src.flagMeta,
+    legacyFlagged,
+    'flagged',
+    fallbackDocUpdatedAt || 1
+  );
+  const flashcardWrongMeta = normalizeMetaBooleanMap(
+    src.flashcardWrongMeta,
+    legacyFcWrong,
+    'wrong',
+    fallbackDocUpdatedAt || 1
+  );
+  const flashcardFlagMeta = normalizeMetaBooleanMap(
+    src.flashcardFlagMeta,
+    legacyFcFlagged,
+    'flagged',
+    fallbackDocUpdatedAt || 1
+  );
+
+  return {
+    datasetVersion: typeof src.datasetVersion === 'string' ? src.datasetVersion : '',
+    examAttempts,
+    wrongMeta,
+    flagMeta,
+    wrongQuestionIds: deriveIdsFromMeta(wrongMeta, 'wrong', legacyWrong),
+    flaggedQuestionIds: deriveIdsFromMeta(flagMeta, 'flagged', legacyFlagged),
+    flashcardWrongMeta,
+    flashcardFlagMeta,
+    flashcardWrongAbks: deriveIdsFromMeta(flashcardWrongMeta, 'wrong', legacyFcWrong),
+    flashcardFlaggedAbks: deriveIdsFromMeta(flashcardFlagMeta, 'flagged', legacyFcFlagged),
+  };
+}
+
 function createEmptyState() {
   return {
     activeStudy: {},
@@ -180,6 +235,7 @@ function createEmptyState() {
     questions: {},
     questionsResetAt: {},
     examsData: normalizeExamsData(null),
+    morphoPractice: normalizeMorphoPracticeData(null),
     dirtyStudy: false,
     dirtyQuestions: false,
     updatedAtStudy: 0,
@@ -214,6 +270,7 @@ function readLocalCache(uid) {
       questions: parsed.questions && typeof parsed.questions === 'object' ? parsed.questions : {},
       questionsResetAt: normalizeResetMap(parsed.questionsResetAt),
       examsData: normalizeExamsData(parsed.examsData, updatedAtQuestions),
+      morphoPractice: normalizeMorphoPracticeData(parsed.morphoPractice, updatedAtQuestions),
       dirtyStudy: Boolean(parsed.dirtyStudy),
       dirtyQuestions: Boolean(parsed.dirtyQuestions),
       updatedAtStudy,
@@ -481,6 +538,7 @@ export function mergeQuestionsDocData(localState, remoteDoc) {
   const locQReset = normalizeResetMap(localState?.questionsResetAt);
   const locTsDoc = Number(localState?.updatedAtQuestions) || 0;
   const locExams = normalizeExamsData(localState?.examsData, locTsDoc);
+  const locMorpho = normalizeMorphoPracticeData(localState?.morphoPractice, locTsDoc);
 
   const remExists = Boolean(remoteDoc && typeof remoteDoc === 'object');
   const remQuestions =
@@ -490,6 +548,7 @@ export function mergeQuestionsDocData(localState, remoteDoc) {
   const remQReset = normalizeResetMap(remoteDoc?.submodulesResetAt);
   const remTsDoc = remExists ? Number(remoteDoc.clientUpdatedAt) || 1 : 0;
   const remExams = normalizeExamsData(remoteDoc?.examsData, remTsDoc);
+  const remMorpho = normalizeMorphoPracticeData(remoteDoc?.morphoPractice, remTsDoc);
 
   const mergedQuestions = {};
   const mergedQuestionsResetAt = {};
@@ -556,19 +615,77 @@ export function mergeQuestionsDocData(localState, remoteDoc) {
     flaggedQuestionIds: mergedFlagIds,
   };
 
+  // Merge isolated Morpho practice state
+  const mergedMorphoAttempts = {};
+  const allMorphoExamIds = new Set([
+    ...Object.keys(remMorpho.examAttempts),
+    ...Object.keys(locMorpho.examAttempts),
+  ]);
+  for (const eid of allMorphoExamIds) {
+    const merged = mergeExamAttempt(
+      locMorpho.examAttempts[eid] || null,
+      remMorpho.examAttempts[eid] || null,
+      locTsDoc,
+      remTsDoc
+    );
+    if (merged) mergedMorphoAttempts[eid] = merged;
+  }
+
+  const { meta: mergedMWrongMeta, ids: mergedMWrongIds } = mergeMetaBooleanMaps(
+    locMorpho.wrongMeta,
+    remMorpho.wrongMeta,
+    'wrong'
+  );
+  const { meta: mergedMFlagMeta, ids: mergedMFlagIds } = mergeMetaBooleanMaps(
+    locMorpho.flagMeta,
+    remMorpho.flagMeta,
+    'flagged'
+  );
+  const { meta: mergedMFcWrongMeta, ids: mergedMFcWrongAbks } = mergeMetaBooleanMaps(
+    locMorpho.flashcardWrongMeta,
+    remMorpho.flashcardWrongMeta,
+    'wrong'
+  );
+  const { meta: mergedMFcFlagMeta, ids: mergedMFcFlagAbks } = mergeMetaBooleanMaps(
+    locMorpho.flashcardFlagMeta,
+    remMorpho.flashcardFlagMeta,
+    'flagged'
+  );
+
+  const mergedMorphoDatasetVersion =
+    locTsDoc >= remTsDoc
+      ? locMorpho.datasetVersion || remMorpho.datasetVersion
+      : remMorpho.datasetVersion || locMorpho.datasetVersion;
+
+  const mergedMorphoPractice = {
+    datasetVersion: mergedMorphoDatasetVersion,
+    examAttempts: mergedMorphoAttempts,
+    wrongMeta: mergedMWrongMeta,
+    flagMeta: mergedMFlagMeta,
+    wrongQuestionIds: mergedMWrongIds,
+    flaggedQuestionIds: mergedMFlagIds,
+    flashcardWrongMeta: mergedMFcWrongMeta,
+    flashcardFlagMeta: mergedMFcFlagMeta,
+    flashcardWrongAbks: mergedMFcWrongAbks,
+    flashcardFlaggedAbks: mergedMFcFlagAbks,
+  };
+
   const changedFromLocal =
     stableStringify(mergedQuestions) !== stableStringify(locQuestions) ||
-    stableStringify(mergedExamsData) !== stableStringify(locExams);
+    stableStringify(mergedExamsData) !== stableStringify(locExams) ||
+    stableStringify(mergedMorphoPractice) !== stableStringify(locMorpho);
 
   const needsRemoteWrite =
     !remExists ||
     stableStringify(mergedQuestions) !== stableStringify(remQuestions) ||
-    stableStringify(mergedExamsData) !== stableStringify(remExams);
+    stableStringify(mergedExamsData) !== stableStringify(remExams) ||
+    stableStringify(mergedMorphoPractice) !== stableStringify(remMorpho);
 
   return {
     questions: mergedQuestions,
     questionsResetAt: mergedQuestionsResetAt,
     examsData: mergedExamsData,
+    morphoPractice: mergedMorphoPractice,
     updatedAtQuestions: Math.max(locTsDoc, remTsDoc),
     changedFromLocal,
     needsRemoteWrite,
@@ -634,6 +751,7 @@ async function flushQuestionsToFirestore(uid = currentUid) {
         state.questions = merged.questions;
         state.questionsResetAt = merged.questionsResetAt;
         state.examsData = merged.examsData;
+        state.morphoPractice = merged.morphoPractice;
         state.updatedAtQuestions = Math.max(state.updatedAtQuestions, merged.updatedAtQuestions);
         writeLocalCache();
         if (merged.changedFromLocal) remoteUpdateCallback?.();
@@ -648,6 +766,7 @@ async function flushQuestionsToFirestore(uid = currentUid) {
         submodules: state.questions,
         submodulesResetAt: state.questionsResetAt,
         examsData: state.examsData,
+        morphoPractice: state.morphoPractice,
         clientUpdatedAt: state.updatedAtQuestions,
         updatedAt: serverTimestamp(),
       },
@@ -797,6 +916,7 @@ export async function initUserProgress(uid, { onRemoteUpdate } = {}) {
     state.questions = merged.questions;
     state.questionsResetAt = merged.questionsResetAt;
     state.examsData = merged.examsData;
+    state.morphoPractice = merged.morphoPractice;
     state.updatedAtQuestions = Math.max(state.updatedAtQuestions, merged.updatedAtQuestions);
     writeLocalCache();
     if (merged.changedFromLocal) changed = true;
@@ -805,7 +925,12 @@ export async function initUserProgress(uid, { onRemoteUpdate } = {}) {
       Object.keys(state.questions).length > 0 ||
       Object.keys(state.examsData.examAttempts).length > 0 ||
       state.examsData.wrongQuestionIds.length > 0 ||
-      state.examsData.flaggedQuestionIds.length > 0;
+      state.examsData.flaggedQuestionIds.length > 0 ||
+      Object.keys(state.morphoPractice.examAttempts).length > 0 ||
+      state.morphoPractice.wrongQuestionIds.length > 0 ||
+      state.morphoPractice.flaggedQuestionIds.length > 0 ||
+      state.morphoPractice.flashcardWrongAbks.length > 0 ||
+      state.morphoPractice.flashcardFlaggedAbks.length > 0;
 
     if (state.dirtyQuestions || (merged.needsRemoteWrite && hasAnyLocalQuestionData)) {
       await flushQuestionsToFirestore(uid);
@@ -1191,4 +1316,306 @@ export function toggleQuestionFlag(questionId) {
   syncDerivedExamLists();
   scheduleQuestionsSync();
   return flagged;
+}
+
+// ---------------------------------------------------------------------------
+// Morpho Practice Progress (Simulados Morfo + 2 Modos de Flashcards)
+// ---------------------------------------------------------------------------
+
+function ensureMorphoState() {
+  if (!state.morphoPractice || typeof state.morphoPractice !== 'object') {
+    state.morphoPractice = normalizeMorphoPracticeData(null);
+  }
+  return state.morphoPractice;
+}
+
+function ensureMorphoAttemptRecord(examId) {
+  const mp = ensureMorphoState();
+  if (!mp.examAttempts[examId] || typeof mp.examAttempts[examId] !== 'object') {
+    mp.examAttempts[examId] = {
+      answers: {},
+      answerTimestamps: {},
+      eliminated: {},
+      currentIndex: 0,
+      completed: false,
+      updatedAt: 0,
+      resetAt: 0,
+      lastScore: null,
+    };
+  }
+  if (!mp.examAttempts[examId].answerTimestamps || typeof mp.examAttempts[examId].answerTimestamps !== 'object') {
+    mp.examAttempts[examId].answerTimestamps = {};
+  }
+  return mp.examAttempts[examId];
+}
+
+function syncDerivedMorphoLists() {
+  const mp = ensureMorphoState();
+  mp.wrongQuestionIds = deriveIdsFromMeta(mp.wrongMeta, 'wrong', mp.wrongQuestionIds);
+  mp.flaggedQuestionIds = deriveIdsFromMeta(mp.flagMeta, 'flagged', mp.flaggedQuestionIds);
+  mp.flashcardWrongAbks = deriveIdsFromMeta(mp.flashcardWrongMeta, 'wrong', mp.flashcardWrongAbks);
+  mp.flashcardFlaggedAbks = deriveIdsFromMeta(mp.flashcardFlagMeta, 'flagged', mp.flashcardFlaggedAbks);
+}
+
+export function syncMorphoDatasetVersion(datasetVersion) {
+  if (!datasetVersion) return false;
+  const mp = ensureMorphoState();
+  if (mp.datasetVersion === datasetVersion) return false;
+  const hadPreviousVersion = Boolean(mp.datasetVersion);
+  const hasStaleExamData =
+    Object.keys(mp.examAttempts).length > 0 ||
+    mp.wrongQuestionIds.length > 0 ||
+    mp.flaggedQuestionIds.length > 0;
+
+  mp.datasetVersion = String(datasetVersion);
+  if (hadPreviousVersion || hasStaleExamData) {
+    mp.examAttempts = {};
+    mp.wrongMeta = {};
+    mp.wrongQuestionIds = [];
+    scheduleQuestionsSync();
+  } else {
+    writeLocalCache();
+  }
+  return true;
+}
+
+export function getMorphoExamAttempt(examId) {
+  const mp = ensureMorphoState();
+  const entry = mp.examAttempts?.[examId];
+  if (!entry) {
+    return {
+      answers: {},
+      eliminated: {},
+      currentIndex: 0,
+      completed: false,
+      lastScore: null,
+    };
+  }
+  const eliminated = {};
+  for (const [qid, letters] of Object.entries(entry.eliminated || {})) {
+    eliminated[qid] = [...letters];
+  }
+  return {
+    answers: { ...(entry.answers || {}) },
+    eliminated,
+    currentIndex: Math.max(0, Number(entry.currentIndex) || 0),
+    completed: Boolean(entry.completed),
+    lastScore: entry.lastScore ? { ...entry.lastScore } : null,
+  };
+}
+
+export function setMorphoExamCurrentIndex(examId, index) {
+  if (!examId) return;
+  const entry = ensureMorphoAttemptRecord(examId);
+  entry.currentIndex = Math.max(0, Number(index) || 0);
+  entry.updatedAt = Math.max(entry.updatedAt + 1, Date.now());
+  scheduleQuestionsSync();
+}
+
+export function toggleMorphoExamEliminatedOption(examId, questionId, letter) {
+  const normLetter = String(letter || '').toUpperCase();
+  if (!examId || !questionId || !normLetter) return [];
+  const entry = ensureMorphoAttemptRecord(examId);
+  if (entry.answers?.[questionId]) {
+    return [...(entry.eliminated?.[questionId] || [])];
+  }
+  if (!entry.eliminated || typeof entry.eliminated !== 'object') {
+    entry.eliminated = {};
+  }
+  const current = Array.isArray(entry.eliminated[questionId])
+    ? [...entry.eliminated[questionId]]
+    : [];
+  const pos = current.indexOf(normLetter);
+  if (pos >= 0) {
+    current.splice(pos, 1);
+  } else {
+    current.push(normLetter);
+  }
+  if (current.length > 0) {
+    entry.eliminated[questionId] = current;
+  } else {
+    delete entry.eliminated[questionId];
+  }
+  entry.updatedAt = Math.max(entry.updatedAt + 1, Date.now());
+  scheduleQuestionsSync();
+  return [...current];
+}
+
+export function recordMorphoQuestionAnswer({
+  examId = null,
+  questionId,
+  answerValue,
+  isCorrect,
+  isDynamicSession = false,
+  removeWrongOnCorrect = true,
+}) {
+  if (!questionId) return { addedToWrong: false, removedFromWrong: false };
+  const mp = ensureMorphoState();
+  const now = Date.now();
+
+  if (examId && !isDynamicSession) {
+    const entry = ensureMorphoAttemptRecord(examId);
+    entry.answers[questionId] = String(answerValue || '').toUpperCase();
+    entry.answerTimestamps[questionId] = now;
+    entry.updatedAt = Math.max(entry.updatedAt + 1, now);
+  }
+
+  let addedToWrong = false;
+  let removedFromWrong = false;
+  const wrongList = mp.wrongQuestionIds;
+  const existingIdx = wrongList.indexOf(questionId);
+
+  if (!isCorrect) {
+    mp.wrongMeta[questionId] = { wrong: true, updatedAt: now };
+    if (existingIdx === -1) {
+      wrongList.push(questionId);
+      addedToWrong = true;
+    }
+  } else if (removeWrongOnCorrect && (existingIdx !== -1 || mp.wrongMeta[questionId]?.wrong)) {
+    mp.wrongMeta[questionId] = { wrong: false, updatedAt: now };
+    if (existingIdx !== -1) {
+      wrongList.splice(existingIdx, 1);
+      removedFromWrong = true;
+    }
+  }
+
+  syncDerivedMorphoLists();
+  scheduleQuestionsSync();
+  return { addedToWrong, removedFromWrong };
+}
+
+export function finalizeMorphoExamAttempt(examId, questions = []) {
+  if (!examId) return null;
+  const entry = ensureMorphoAttemptRecord(examId);
+  const now = Date.now();
+  const total = Array.isArray(questions) ? questions.length : 0;
+  let correct = 0;
+  for (const q of questions) {
+    const ans = entry.answers?.[q.id];
+    if (!ans) continue;
+    if (q.type === 'mental') {
+      if (ans === 'MENTAL_HIT') correct += 1;
+    } else if (ans === q.correctOption) {
+      correct += 1;
+    }
+  }
+  const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+  entry.completed = true;
+  entry.updatedAt = Math.max(entry.updatedAt + 1, now);
+  entry.lastScore = {
+    correct,
+    total,
+    percent,
+    updatedAt: now,
+  };
+  scheduleQuestionsSync();
+  return { ...entry.lastScore };
+}
+
+export function resetMorphoExamAttempt(examId) {
+  if (!examId) return;
+  const entry = ensureMorphoAttemptRecord(examId);
+  const now = Math.max(entry.updatedAt + 1, Date.now());
+  entry.answers = {};
+  entry.answerTimestamps = {};
+  entry.eliminated = {};
+  entry.currentIndex = 0;
+  entry.completed = false;
+  entry.resetAt = now;
+  entry.updatedAt = now;
+  scheduleQuestionsSync();
+}
+
+export function getMorphoWrongQuestionIds() {
+  return [...(ensureMorphoState().wrongQuestionIds || [])];
+}
+
+export function getMorphoFlaggedQuestionIds() {
+  return [...(ensureMorphoState().flaggedQuestionIds || [])];
+}
+
+export function isMorphoQuestionFlagged(questionId) {
+  if (!questionId) return false;
+  return Boolean(ensureMorphoState().flaggedQuestionIds?.includes(questionId));
+}
+
+export function toggleMorphoQuestionFlag(questionId) {
+  if (!questionId) return false;
+  const mp = ensureMorphoState();
+  const now = Date.now();
+  const list = mp.flaggedQuestionIds;
+  const idx = list.indexOf(questionId);
+  let flagged;
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    flagged = false;
+  } else {
+    list.push(questionId);
+    flagged = true;
+  }
+  mp.flagMeta[questionId] = { flagged, updatedAt: now };
+  syncDerivedMorphoLists();
+  scheduleQuestionsSync();
+  return flagged;
+}
+
+export function getMorphoFlashcardWrongAbks() {
+  return [...(ensureMorphoState().flashcardWrongAbks || [])];
+}
+
+export function getMorphoFlashcardFlaggedAbks() {
+  return [...(ensureMorphoState().flashcardFlaggedAbks || [])];
+}
+
+export function isMorphoFlashcardFlagged(abk) {
+  if (!abk) return false;
+  return Boolean(ensureMorphoState().flashcardFlaggedAbks?.includes(abk));
+}
+
+export function toggleMorphoFlashcardFlag(abk) {
+  if (!abk) return false;
+  const mp = ensureMorphoState();
+  const now = Date.now();
+  const list = mp.flashcardFlaggedAbks;
+  const idx = list.indexOf(abk);
+  let flagged;
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    flagged = false;
+  } else {
+    list.push(abk);
+    flagged = true;
+  }
+  mp.flashcardFlagMeta[abk] = { flagged, updatedAt: now };
+  syncDerivedMorphoLists();
+  scheduleQuestionsSync();
+  return flagged;
+}
+
+export function recordMorphoFlashcardOutcome(abk, isCorrect) {
+  if (!abk) return { addedToWrong: false, removedFromWrong: false };
+  const mp = ensureMorphoState();
+  const now = Date.now();
+  const list = mp.flashcardWrongAbks;
+  const idx = list.indexOf(abk);
+  let addedToWrong = false;
+  let removedFromWrong = false;
+
+  if (!isCorrect) {
+    mp.flashcardWrongMeta[abk] = { wrong: true, updatedAt: now };
+    if (idx === -1) {
+      list.push(abk);
+      addedToWrong = true;
+    }
+  } else if (idx !== -1 || mp.flashcardWrongMeta[abk]?.wrong) {
+    mp.flashcardWrongMeta[abk] = { wrong: false, updatedAt: now };
+    if (idx !== -1) {
+      list.splice(idx, 1);
+      removedFromWrong = true;
+    }
+  }
+
+  syncDerivedMorphoLists();
+  scheduleQuestionsSync();
+  return { addedToWrong, removedFromWrong };
 }

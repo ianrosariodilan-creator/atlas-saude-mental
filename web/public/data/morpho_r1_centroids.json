@@ -1,0 +1,202 @@
+{
+  "terr_aca": {
+    "id": "terr_aca",
+    "name": "Território Cerebral da ACA",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -10.35,
+      "y": 8.88,
+      "z": 33.21
+    },
+    "right": {
+      "x": 10.35,
+      "y": 8.88,
+      "z": 33.21
+    },
+    "center": {
+      "x": 0.0,
+      "y": 8.88,
+      "z": 33.21
+    }
+  },
+  "terr_acm": {
+    "id": "terr_acm",
+    "name": "Território Cerebral da ACM",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -42.07,
+      "y": -11.93,
+      "z": 18.11
+    },
+    "right": {
+      "x": 42.07,
+      "y": -11.93,
+      "z": 18.11
+    },
+    "center": {
+      "x": 0.0,
+      "y": -11.93,
+      "z": 18.11
+    }
+  },
+  "terr_acp": {
+    "id": "terr_acp",
+    "name": "Território Cerebral da ACP",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -26.32,
+      "y": -53.13,
+      "z": -6.21
+    },
+    "right": {
+      "x": 26.32,
+      "y": -53.13,
+      "z": -6.21
+    },
+    "center": {
+      "x": 0.0,
+      "y": -53.13,
+      "z": -6.21
+    }
+  },
+  "terr_mesencefalo": {
+    "id": "terr_mesencefalo",
+    "name": "Território do Mesencéfalo (ACP e Topo da Basilar)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -4.91,
+      "y": -30.14,
+      "z": -11.93
+    },
+    "right": {
+      "x": 4.91,
+      "y": -30.14,
+      "z": -11.93
+    },
+    "center": {
+      "x": 0.0,
+      "y": -30.14,
+      "z": -11.93
+    }
+  },
+  "terr_ponte": {
+    "id": "terr_ponte",
+    "name": "Território da Ponte (Basilar, AICA e SCA)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -7.57,
+      "y": -28.06,
+      "z": -32.94
+    },
+    "right": {
+      "x": 7.57,
+      "y": -28.06,
+      "z": -32.94
+    },
+    "center": {
+      "x": 0.0,
+      "y": -28.06,
+      "z": -32.94
+    }
+  },
+  "terr_bulbo": {
+    "id": "terr_bulbo",
+    "name": "Território do Bulbo (Vertebral, Espinhal Ant. e PICA)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -4.43,
+      "y": -39.58,
+      "z": -56.81
+    },
+    "right": {
+      "x": 4.38,
+      "y": -39.61,
+      "z": -56.87
+    },
+    "center": {
+      "x": -0.02,
+      "y": -39.6,
+      "z": -56.84
+    }
+  },
+  "terr_cerebelo_sca": {
+    "id": "terr_cerebelo_sca",
+    "name": "Território Cerebelar Superior (ACS / SCA)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -21.02,
+      "y": -61.83,
+      "z": -25.7
+    },
+    "right": {
+      "x": 21.02,
+      "y": -61.83,
+      "z": -25.7
+    },
+    "center": {
+      "x": -0.0,
+      "y": -61.83,
+      "z": -25.7
+    }
+  },
+  "terr_cerebelo_aica": {
+    "id": "terr_cerebelo_aica",
+    "name": "Território Cerebelar Anteroinferior (AICA)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -26.42,
+      "y": -48.28,
+      "z": -47.16
+    },
+    "right": {
+      "x": 26.42,
+      "y": -48.28,
+      "z": -47.16
+    },
+    "center": {
+      "x": 0.0,
+      "y": -48.28,
+      "z": -47.16
+    }
+  },
+  "terr_cerebelo_pica": {
+    "id": "terr_cerebelo_pica",
+    "name": "Território Cerebelar Posteroinferior (PICA)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -25.12,
+      "y": -69.2,
+      "z": -46.41
+    },
+    "right": {
+      "x": 25.11,
+      "y": -69.22,
+      "z": -46.41
+    },
+    "center": {
+      "x": -0.01,
+      "y": -69.21,
+      "z": -46.41
+    }
+  },
+  "optic_chiasm": {
+    "id": "optic_chiasm",
+    "name": "Quiasma e Tratos Ópticos",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -7.05,
+      "y": 3.19,
+      "z": -19.53
+    },
+    "right": {
+      "x": 7.05,
+      "y": 3.19,
+      "z": -19.53
+    },
+    "center": {
+      "x": 0.0,
+      "y": 3.19,
+      "z": -19.53
+    }
+  }
+}

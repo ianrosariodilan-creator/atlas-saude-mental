@@ -19,6 +19,10 @@ import {
   findClusterTpById,
   renderClusterTpSelectorHtml,
 } from './clusterTpWidget.js';
+import {
+  bindCavernousSinusEvents,
+  renderCavernousSinusWidgetHtml,
+} from './cavernousSinusWidget.js';
 
 const VENTRICULAR_FALLBACK_NAMES = {
   lateral_ventricles: 'Ventrículos Laterais',
@@ -46,6 +50,9 @@ const SHORT_DISORDER_TITLE = {
   tc: 'Transtorno de Conduta',
   borderline: 'TP Borderline',
   outros_tp: 'Demais TP (Clusters A, B e C)',
+  r1_especifico: 'Específico do Roteiro 1',
+  r1_toc: 'TOC (Roteiro 1)',
+  r1_tag: 'TAG (Roteiro 1)',
 };
 
 const DISORDER_ROLE_HEADING = {
@@ -60,6 +67,8 @@ const DISORDER_ROLE_HEADING = {
   tc: 'Papel no Transtorno de Conduta',
   borderline: 'Papel no TP Borderline',
   outros_tp: 'Papel Compartilhado entre os Demais TP',
+  r1_toc: 'Papel no TOC (Roteiro 1)',
+  r1_tag: 'Papel no TAG (Roteiro 1)',
 };
 
 const DISORDER_EXAMPLE_SUBLABEL = {
@@ -74,6 +83,8 @@ const DISORDER_EXAMPLE_SUBLABEL = {
   tc: 'Normal vs. no TC (Exemplo)',
   borderline: 'Normal vs. no TPB (Exemplo)',
   outros_tp: 'Como Varia por Cluster (Exemplo Comparativo)',
+  r1_toc: 'Normal vs. no TOC (Exemplo)',
+  r1_tag: 'Normal vs. no TAG (Exemplo)',
 };
 
 function getShortDisorderTitle(submodule) {
@@ -114,6 +125,12 @@ export class InspectorPanel {
       onSelectSubstanceCompare,
       onSelectClusterTp,
       onOpenExams,
+      onJumpToMriPreset,
+      onSelectAnxietySyndrome,
+      onSelectCavernousItem,
+      onSetMorphoSubmode,
+      onStudyChangeMode,
+      onStudyClick3dReveal,
     } = {}
   ) {
     this.rootEl = rootEl;
@@ -136,6 +153,12 @@ export class InspectorPanel {
     this.onSelectSubstanceCompare = onSelectSubstanceCompare;
     this.onSelectClusterTp = onSelectClusterTp;
     this.onOpenExams = onOpenExams;
+    this.onJumpToMriPreset = onJumpToMriPreset;
+    this.onSelectAnxietySyndrome = onSelectAnxietySyndrome;
+    this.onSelectCavernousItem = onSelectCavernousItem;
+    this.onSetMorphoSubmode = onSetMorphoSubmode;
+    this.onStudyChangeMode = onStudyChangeMode;
+    this.onStudyClick3dReveal = onStudyClick3dReveal;
     this._isDysregOpen = true;
 
     this.showFreeOverview(null);
@@ -634,6 +657,311 @@ export class InspectorPanel {
     });
   }
 
+  _getMorphoDisplayName(submodule, sid, centroids) {
+    return (
+      submodule?.structureNameOverrides?.[sid] ||
+      centroids?.[sid]?.name ||
+      sid
+    );
+  }
+
+  _findMorphoCatalogItem(submodule, sid) {
+    if (!submodule) return null;
+    const lists = [
+      submodule.arterialVessels || [],
+      submodule.vascularTerritories || [],
+      submodule.venousStructures || [],
+    ];
+    for (const list of lists) {
+      const hit = list.find((item) => item.id === sid);
+      if (hit) return hit;
+    }
+    return null;
+  }
+
+  _renderMriPresetsBlock(mriPresets = []) {
+    if (!Array.isArray(mriPresets) || mriPresets.length === 0) return '';
+    const btnsHtml = mriPresets
+      .map(
+        (preset) => `
+        <button type="button" class="morpho-mri-preset-btn" data-mri-preset-id="${preset.id}">
+          <div class="morpho-mri-preset-title">🧠 ${preset.label}</div>
+          <div class="morpho-mri-preset-desc">${preset.description}</div>
+        </button>`
+      )
+      .join('');
+    return `
+      <div class="info-block morpho-mri-presets-box">
+        <h3>Exames Neurorradiológicos (Atalhos de RM)</h3>
+        <div class="morpho-mri-presets-list">${btnsHtml}</div>
+      </div>
+    `;
+  }
+
+  _bindMriPresetsEvents(mriPresets = []) {
+    if (!Array.isArray(mriPresets) || mriPresets.length === 0) return;
+    this.rootEl.querySelectorAll('.morpho-mri-preset-btn[data-mri-preset-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.mriPresetId;
+        const preset = mriPresets.find((p) => p.id === pid);
+        if (preset) this.onJumpToMriPreset?.(preset);
+      });
+    });
+  }
+
+  _renderAnxietyComparisonBlock(comparison, selectedSyndromeId = null) {
+    if (!comparison || !Array.isArray(comparison.syndromes)) return '';
+    const activeSyn =
+      comparison.syndromes.find((s) => s.id === selectedSyndromeId) || null;
+    const pillsHtml = comparison.syndromes
+      .map(
+        (s) => `
+        <button
+          type="button"
+          class="morpho-syndrome-btn ${activeSyn?.id === s.id ? 'is-active' : ''}"
+          data-syndrome-id="${s.id}"
+        >
+          ${s.label}
+        </button>`
+      )
+      .join('');
+    return `
+      <div class="info-block morpho-anxiety-compare" id="inspector-anxiety-compare">
+        <div class="morpho-compare-head">
+          <h3>${comparison.title}</h3>
+          ${
+            activeSyn
+              ? '<button type="button" id="btn-clear-anxiety-syn" class="mini-btn">Limpar</button>'
+              : ''
+          }
+        </div>
+        <div class="morpho-syndrome-pills">${pillsHtml}</div>
+        ${
+          activeSyn
+            ? `
+          <div class="morpho-syndrome-detail">
+            <p><strong>Clínica:</strong> ${activeSyn.clinicalPattern}</p>
+            <p><strong>Circuito:</strong> ${activeSyn.keyMechanism}</p>
+          </div>`
+            : '<p class="inspector-hint">Selecione um quadro acima para destacar no 3D o circuito específico (ex.: BNST no TAG vs. Amígdala/PAG/LC no Pânico).</p>'
+        }
+      </div>
+    `;
+  }
+
+  _bindAnxietyComparisonEvents(comparison, selectedSyndromeId) {
+    if (!comparison) return;
+    this.rootEl.querySelectorAll('.morpho-syndrome-btn[data-syndrome-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const synId = btn.dataset.syndromeId;
+        if (selectedSyndromeId === synId) {
+          this.onSelectAnxietySyndrome?.(null);
+          return;
+        }
+        const syn = comparison.syndromes.find((s) => s.id === synId) || null;
+        this.onSelectAnxietySyndrome?.(syn);
+      });
+    });
+    this.rootEl.querySelector('#btn-clear-anxiety-syn')?.addEventListener('click', () => {
+      this.onSelectAnxietySyndrome?.(null);
+    });
+  }
+
+  _renderMorphoSpecificSummary(
+    problem,
+    submodule,
+    centroids,
+    {
+      isGuidedActive = false,
+      isStudyActive = false,
+      morphoSubmode = 'willis',
+      morphoTerritoryRegion = 'all',
+      selectedCavernousId = null,
+    } = {}
+  ) {
+    const activeSubMeta =
+      (submodule.submodes || []).find((m) => m.id === morphoSubmode) || submodule.submodes?.[0];
+
+    let bodyHtml = '';
+    if (morphoSubmode === 'willis') {
+      const chips = (submodule.arterialVessels || [])
+        .map((v) => `<button type="button" class="chip-btn" data-sid="${v.id}">${v.name}</button>`)
+        .join('');
+      bodyHtml = `
+        <div class="info-block info-highlight">
+          <h3>Polígono de Willis — Foco do Roteiro (Item 1a)</h3>
+          <p>Anastomose arterial na base do encéfalo entre a circulação anterior (Carótida Interna → ACA, ACoA, ACM) e posterior (Vertebrais → Basilar → ACP), ligadas pelas ACoPs, além das artérias cerebelares (SCA, AICA, PICA).</p>
+        </div>
+        <div class="info-block">
+          <h3>Artérias Principais (${(submodule.arterialVessels || []).length})</h3>
+          <div class="chip-list">${chips}</div>
+        </div>
+        <p class="inspector-hint">Clique diretamente em qualquer artéria no 3D ou nos chips acima para ver origem, ramos e território irrigado.</p>
+      `;
+    } else if (morphoSubmode === 'territories') {
+      const regionMatch = (t) =>
+        morphoTerritoryRegion === 'all' ||
+        t.territoryRegion === morphoTerritoryRegion ||
+        (morphoTerritoryRegion === 'tronco_cerebelo' &&
+          (t.territoryRegion === 'tronco' || t.territoryRegion === 'cerebelo'));
+      const groups = [
+        { key: 'cerebro', title: 'Cérebro (ACA, ACM, ACP)' },
+        { key: 'tronco', title: 'Tronco Encefálico (Mesencéfalo, Ponte, Bulbo)' },
+        { key: 'cerebelo', title: 'Cerebelo (SCA, AICA, PICA)' },
+      ];
+      const groupsHtml = groups
+        .map((g) => {
+          const items = (submodule.vascularTerritories || []).filter(
+            (t) => t.territoryRegion === g.key && regionMatch(t)
+          );
+          if (items.length === 0) return '';
+          const chips = items
+            .map((t) => `<button type="button" class="chip-btn" data-sid="${t.id}">${t.name}</button>`)
+            .join('');
+          return `
+            <div class="info-block">
+              <h3>${g.title}</h3>
+              <div class="chip-list">${chips}</div>
+            </div>`;
+        })
+        .join('');
+
+      bodyHtml = `
+        <div class="info-block info-highlight">
+          <h3>Territórios Vasculares (Item 1b)</h3>
+          <p>Use os filtros acima do cérebro para isolar Cérebro, Tronco ou Cerebelo e ative <strong>Sobrepor Artérias</strong> para enxergar cada tronco nutridor dentro do seu território.</p>
+        </div>
+        ${groupsHtml}
+      `;
+    } else if (morphoSubmode === 'venous') {
+      const chips = (submodule.venousStructures || [])
+        .map((v) => `<button type="button" class="chip-btn" data-sid="${v.id}">${v.name}</button>`)
+        .join('');
+      bodyHtml = `
+        <div class="info-block info-highlight">
+          <h3>Drenagem Venosa — Encéfalo, Tronco e Cerebelo (Item 2)</h3>
+          <p>Veias superficiais drenam ao Seio Sagital Superior; veias profundas (Cerebrais Internas → Veia de Galeno) unem-se ao Seio Sagital Inferior formando o Seio Reto. Tudo converge na Confluência dos Seios → Seios Transversos → Sigmoides → Veia Jugular Interna (com seios petrosos drenando seio cavernoso, tronco e cerebelo).</p>
+        </div>
+        <div class="info-block">
+          <h3>Seios Durais &amp; Veias Essenciais (${(submodule.venousStructures || []).length})</h3>
+          <div class="chip-list">${chips}</div>
+        </div>
+      `;
+    } else if (morphoSubmode === 'cavernous') {
+      const cavWidgetHtml = renderCavernousSinusWidgetHtml(
+        submodule.cavernousCoronalSchema,
+        selectedCavernousId,
+        { isStudyActive }
+      );
+      const chips = ['ven_cavernoso', 'art_aci', 'ven_petrosos', 'pituitary', 'optic_chiasm']
+        .map((sid) => {
+          const name = this._getMorphoDisplayName(submodule, sid, centroids);
+          return `<button type="button" class="chip-btn" data-sid="${sid}">${name}</button>`;
+        })
+        .join('');
+      bodyHtml = `
+        ${cavWidgetHtml}
+        <div class="info-block">
+          <h3>Estruturas Paraselares no 3D</h3>
+          <div class="chip-list">${chips}</div>
+        </div>
+      `;
+    }
+
+    this.rootEl.innerHTML = `
+      ${this._renderModeBar({ hasSubmodule: true, isGuidedActive, isStudyActive })}
+      <div class="inspector-header">
+        <div>
+          <span class="pill pill-accent">${problem.title}</span>
+          <h2>${activeSubMeta?.title || submodule.label}</h2>
+        </div>
+      </div>
+      <div class="inspector-body">
+        ${bodyHtml}
+      </div>
+    `;
+
+    this._bindModeBar();
+    this._bindInteractiveChips();
+    bindCavernousSinusEvents(this.rootEl.querySelector('#cavernous-sinus-widget'), {
+      onSelectItem: (cavId) => this.onSelectCavernousItem?.(cavId),
+    });
+  }
+
+  _renderMorphoVesselOrTerritoryCard(
+    userData,
+    problem,
+    submodule,
+    catalogItem,
+    centroids,
+    { isGuidedActive = false, isStudyActive = false, selectedCavernousId = null } = {}
+  ) {
+    const relatedIds = [
+      ...(catalogItem.relatedTerritoryIds || []),
+      ...(catalogItem.relatedVesselIds || []),
+    ];
+    const relatedChips = relatedIds
+      .map((rid) => `<button type="button" class="chip-btn" data-sid="${rid}">${this._getMorphoDisplayName(submodule, rid, centroids)}</button>`)
+      .join('');
+
+    const cavExtra =
+      catalogItem.id === 'ven_cavernoso' && submodule.cavernousCoronalSchema
+        ? renderCavernousSinusWidgetHtml(submodule.cavernousCoronalSchema, selectedCavernousId, {
+            isStudyActive,
+          })
+        : '';
+
+    this.rootEl.innerHTML = `
+      ${this._renderModeBar({ hasSubmodule: true, isGuidedActive, isStudyActive })}
+      <div class="inspector-header">
+        <div>
+          <div class="pill-row">
+            <span class="pill pill-accent">${catalogItem.subGroup || 'Vascularização / Morfo'}</span>
+            <span class="pill pill-neutral">${catalogItem.provenanceBadge || 'MNI152 2009c'}</span>
+          </div>
+          <h2>${catalogItem.name}</h2>
+          <div class="meta-line">${problem?.title || 'Modo Morfo'} · Hemisfério: ${
+      userData.hemisphere === 'left'
+        ? 'Esquerdo'
+        : userData.hemisphere === 'right'
+        ? 'Direito'
+        : 'Mediano / Bilateral'
+    }</div>
+        </div>
+      </div>
+      <div class="inspector-body">
+        <div class="info-block">
+          <h3>Origem / De onde vem</h3>
+          <p>${catalogItem.origin}</p>
+        </div>
+        <div class="info-block">
+          <h3>Ramos / Para onde segue</h3>
+          <p>${catalogItem.branchesOrDrainage}</p>
+        </div>
+        <div class="info-block info-highlight">
+          <h3>Território Principal</h3>
+          <p>${catalogItem.territory}</p>
+        </div>
+        <div class="info-block">
+          <h3>Correlação Clínica</h3>
+          <p>${catalogItem.clinicalKey}</p>
+        </div>
+        ${cavExtra}
+        ${
+          relatedChips
+            ? `<div class="info-block"><h3>Conexões Diretas</h3><div class="chip-list">${relatedChips}</div></div>`
+            : ''
+        }
+      </div>
+    `;
+
+    this._bindModeBar();
+    this._bindInteractiveChips();
+    bindCavernousSinusEvents(this.rootEl.querySelector('#cavernous-sinus-widget'), {
+      onSelectItem: (cavId) => this.onSelectCavernousItem?.(cavId),
+    });
+  }
+
   showSubmoduleSummary(
     problem,
     submodule,
@@ -649,12 +977,28 @@ export class InspectorPanel {
       activeIntervention = null,
       isComparingBasal = false,
       resetNotice = null,
+      morphoSubmode = 'willis',
+      morphoTerritoryRegion = 'all',
+      selectedCavernousId = null,
+      selectedAnxietySyndromeId = null,
     } = {}
   ) {
-    const knowledge = SUBMODULE_KNOWLEDGE[submodule.id];
+    if (submodule?.id === 'r1_especifico') {
+      this._renderMorphoSpecificSummary(problem, submodule, centroids, {
+        isGuidedActive,
+        isStudyActive,
+        morphoSubmode,
+        morphoTerritoryRegion,
+        selectedCavernousId,
+      });
+      return;
+    }
+
+    const knowledgeKey = submodule.pharmacologySubmoduleId || submodule.id;
+    const knowledge = SUBMODULE_KNOWLEDGE[knowledgeKey];
     const chips = submodule.structures
       .map((sid) => {
-        const name = centroids?.[sid]?.name || sid;
+        const name = this._getMorphoDisplayName(submodule, sid, centroids);
         return `<button type="button" class="chip-btn" data-sid="${sid}">${name}</button>`;
       })
       .join('');
@@ -707,6 +1051,24 @@ export class InspectorPanel {
         `
         : '';
 
+    const anxietyCompareHtml = submodule.anxietySyndromesComparison
+      ? this._renderAnxietyComparisonBlock(
+          submodule.anxietySyndromesComparison,
+          selectedAnxietySyndromeId
+        )
+      : '';
+
+    const hpaBlockHtml = submodule.hpaAutonomicBlock
+      ? `
+        <div class="info-block info-highlight">
+          <h3>${submodule.hpaAutonomicBlock.title}</h3>
+          <p><strong>Eixo HHA:</strong> ${submodule.hpaAutonomicBlock.hpaSummary}</p>
+          <p style="margin-top:6px;"><strong>SNA Simpático:</strong> ${submodule.hpaAutonomicBlock.sympatheticSummary}</p>
+        </div>`
+      : '';
+
+    const mriPresetsHtml = this._renderMriPresetsBlock(submodule.mriPresets);
+
     const basalSummaryHtml = knowledge
       ? `
         <div class="info-block">
@@ -747,6 +1109,9 @@ export class InspectorPanel {
         </div>
       </div>
       <div class="inspector-body">
+        ${anxietyCompareHtml}
+        ${hpaBlockHtml}
+        ${mriPresetsHtml}
         ${simulatorHtml}
         ${clinicalCardHtml}
         ${substanceCompareHtml}
@@ -758,6 +1123,11 @@ export class InspectorPanel {
     this._bindModeBar();
     this._bindInteractiveChips();
     this._bindSimulatorControls();
+    this._bindMriPresetsEvents(submodule.mriPresets);
+    this._bindAnxietyComparisonEvents(
+      submodule.anxietySyndromesComparison,
+      selectedAnxietySyndromeId
+    );
     bindSubstanceComparisonEvents(this.rootEl.querySelector('#inspector-substance-compare'), {
       onSelectSubstance: (substanceId) => {
         if (selectedSubstanceId === substanceId) {
@@ -800,11 +1170,18 @@ export class InspectorPanel {
     targetSid = null,
     revealed = false,
     ventriclesOnly = false,
+    appMode = 'tutoria',
+    studySubmode = 'recognize',
+    click3dResult = null,
+    overrideStructureIds = null,
   }) {
     const hasSubmodule = Boolean(activeSubmodule);
     const subId = activeSubmodule?.id || 'free';
-    const structureIds = activeSubmodule
-      ? activeSubmodule.structures
+    const isMorphoSub = Boolean(activeSubmodule?.activeStudyCards);
+    const structureIds = Array.isArray(overrideStructureIds) && overrideStructureIds.length > 0
+      ? overrideStructureIds
+      : activeSubmodule
+      ? activeSubmodule.studyPriorityIds || activeSubmodule.structures
       : ventriclesOnly
       ? [...VENTRICULAR_IDS]
       : Object.keys(centroids || {}).filter((k) => k !== 'cortex_glass' && k !== 'brainstem_ref');
@@ -815,7 +1192,9 @@ export class InspectorPanel {
     const stats = getSubmoduleStudyStats(subId, structureIds);
     const pct = stats.total > 0 ? Math.round((stats.masteredCount / stats.total) * 100) : 0;
 
-    const studySub = guidedStudy?.submodules?.[subId];
+    const studySub = isMorphoSub
+      ? activeSubmodule
+      : guidedStudy?.submodules?.[activeSubmodule?.pharmacologySubmoduleId || subId];
     const baseCard = targetSid ? guidedStudy?.baseCards?.[targetSid] : null;
     const subCard = targetSid ? studySub?.activeStudyCards?.[targetSid] : null;
 
@@ -828,8 +1207,10 @@ export class InspectorPanel {
           anatomicalName:
             subCard?.anatomicalName ||
             baseCard?.anatomicalName ||
-            centroids?.[targetSid]?.name ||
-            targetSid,
+            this._getMorphoDisplayName(activeSubmodule, targetSid, centroids),
+          clickPrompt:
+            subCard?.clickPrompt ||
+            `Clique em ${subCard?.anatomicalName || this._getMorphoDisplayName(activeSubmodule, targetSid, centroids)}`,
           physiologicalRole:
             subCard?.physiologicalRole ||
             baseCard?.physiologicalRole ||
@@ -847,19 +1228,106 @@ export class InspectorPanel {
       : null;
 
     const currentStatus = targetSid ? getStructureStudyStatus(subId, targetSid) : null;
+    const isClick3d = appMode === 'morpho' && studySubmode === 'click3d';
+
+    const morphoStudyModeBar =
+      appMode === 'morpho'
+        ? `
+        <div class="study-submode-row">
+          <span class="control-label">Formato do Estudo</span>
+          <div class="segmented-group" id="study-submode-segmented">
+            <button type="button" class="seg-btn ${!isClick3d ? 'active' : ''}" data-study-mode="recognize">
+              Reconhecer (???)
+            </button>
+            <button type="button" class="seg-btn ${isClick3d ? 'active' : ''}" data-study-mode="click3d">
+              Clique no 3D
+            </button>
+          </div>
+        </div>`
+        : '';
 
     let challengeHtml = '';
     if (!targetSid) {
       challengeHtml = `
         <div class="study-mystery-box">
           <div class="study-mystery-tag">Sem Spoiler Ativo</div>
-          <h3>Exploração Livre ou Desafio</h3>
+          <h3>${isClick3d ? 'Desafio: Clique no 3D' : 'Exploração Livre ou Desafio'}</h3>
           <p>
-            Clique diretamente em qualquer estrutura 3D no cérebro para testá-la, ou clique em
-            <strong>Sortear Próxima Estrutura</strong> para iniciar o desafio sequencial deste módulo.
+            ${
+              isClick3d
+                ? 'Clique em <strong>Sortear Próxima Estrutura</strong> abaixo e localize o alvo diretamente no modelo 3D (os rótulos permanecem ocultos).'
+                : 'Clique diretamente em qualquer estrutura 3D no cérebro para testá-la, ou clique em <strong>Sortear Próxima Estrutura</strong> para iniciar o desafio sequencial deste módulo.'
+            }
           </p>
         </div>
       `;
+    } else if (isClick3d) {
+      const cStatus = click3dResult?.status || null;
+      if (cStatus === 'correct' || cStatus === 'revealed') {
+        challengeHtml = `
+          <div class="study-revealed-box">
+            <div class="click3d-feedback ${cStatus === 'correct' ? 'is-correct' : 'is-revealed'}">
+              ${
+                cStatus === 'correct'
+                  ? `✓ Acertou! Você localizou: <strong>${cardData.anatomicalName}</strong>`
+                  : `Localização revelada: <strong>${cardData.anatomicalName}</strong>`
+              }
+            </div>
+            <div class="info-block">
+              <h3>Papel / Anatomia</h3>
+              <p>${cardData.physiologicalRole}</p>
+            </div>
+            <div class="info-block info-highlight">
+              <h3>Território / Alteração</h3>
+              <p>${cardData.disorderAlteration}</p>
+            </div>
+            <div class="info-block">
+              <h3>Correlação / Neuroimagem</h3>
+              <p>${cardData.biomarkerOrImaging}</p>
+            </div>
+            <div class="study-assess-row">
+              <button
+                type="button"
+                id="btn-mark-mastered"
+                class="study-assess-btn is-master ${currentStatus === 'dominei' ? 'active' : ''}"
+              >
+                Dominei ✓
+              </button>
+              <button
+                type="button"
+                id="btn-mark-review"
+                class="study-assess-btn is-review ${currentStatus === 'revisar' ? 'active' : ''}"
+              >
+                Revisar depois ↻
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        challengeHtml = `
+          <div class="study-mystery-box is-interrogating">
+            <div class="study-mystery-header">
+              <span class="study-mystery-pill">Clique no 3D</span>
+              <span class="study-mystery-sub">Rótulos ocultos</span>
+            </div>
+            <div class="click3d-prompt-box">
+              <strong>${cardData.clickPrompt}</strong>
+              <p>Clique diretamente sobre a estrutura correspondente no modelo 3D à esquerda.</p>
+            </div>
+            ${
+              cStatus === 'wrong'
+                ? `
+              <div class="click3d-feedback is-wrong">
+                ✕ Você clicou em <strong>${click3dResult.clickedName || 'outra estrutura'}</strong>. Tente novamente no 3D ou revele onde fica.
+              </div>`
+                : ''
+            }
+            <button type="button" id="btn-click3d-reveal" class="study-reveal-btn">
+              Mostrar Onde Fica
+            </button>
+          </div>
+        `;
+      }
     } else if (!revealed) {
       challengeHtml = `
         <div class="study-mystery-box is-interrogating">
@@ -951,6 +1419,8 @@ export class InspectorPanel {
         </div>
       </div>
       <div class="inspector-body">
+        ${morphoStudyModeBar}
+
         <div class="study-progress-card">
           <div class="study-progress-top">
             <span id="study-progress-text">${stats.masteredCount}/${stats.total} estruturas dominadas neste submódulo</span>
@@ -993,6 +1463,14 @@ export class InspectorPanel {
     this._bindModeBar();
     this._bindVentricularToggle();
 
+    this.rootEl.querySelectorAll('#study-submode-segmented .seg-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.onStudyChangeMode?.(btn.dataset.studyMode);
+      });
+    });
+    this.rootEl.querySelector('#btn-click3d-reveal')?.addEventListener('click', () => {
+      this.onStudyClick3dReveal?.();
+    });
     this.rootEl.querySelector('#btn-study-random')?.addEventListener('click', () => {
       this.onStudyDrawNext?.();
     });
@@ -1032,6 +1510,10 @@ export class InspectorPanel {
       activeIntervention = null,
       isComparingBasal = false,
       resetNotice = null,
+      morphoSubmode = 'willis',
+      morphoTerritoryRegion = 'all',
+      selectedCavernousId = null,
+      selectedAnxietySyndromeId = null,
     } = {}
   ) {
     if (!userData) {
@@ -1047,10 +1529,49 @@ export class InspectorPanel {
           activeIntervention,
           isComparingBasal,
           resetNotice,
+          morphoSubmode,
+          morphoTerritoryRegion,
+          selectedCavernousId,
+          selectedAnxietySyndromeId,
         });
       } else {
         this.showFreeOverview(centroids, { isGuidedActive, isStudyActive, ventriclesOnly });
       }
+      return;
+    }
+
+    if (activeSubmodule?.id === 'r1_especifico') {
+      const catalogItem = this._findMorphoCatalogItem(activeSubmodule, userData.id);
+      if (catalogItem) {
+        this._renderMorphoVesselOrTerritoryCard(
+          userData,
+          activeProblem,
+          activeSubmodule,
+          catalogItem,
+          centroids,
+          { isGuidedActive, isStudyActive, selectedCavernousId }
+        );
+        return;
+      }
+    }
+
+    if (userData.kind === 'vascular') {
+      this.rootEl.innerHTML = `
+        ${this._renderModeBar({ hasSubmodule: Boolean(activeSubmodule), isGuidedActive, isStudyActive })}
+        <div class="inspector-header">
+          <div>
+            <span class="pill pill-accent">Vascularização Encefálica</span>
+            <h2>${userData.name}</h2>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div class="info-block">
+            <h3>Identificação Anatômica</h3>
+            <p>Estrutura vascular calibrada no espaço estereotáxico MNI152 2009c. Selecione <strong>Modo Morfo → Roteiro 1 → Específico do Roteiro</strong> para acessar fichas detalhadas e o Estudo Ativo.</p>
+          </div>
+        </div>
+      `;
+      this._bindModeBar();
       return;
     }
 
@@ -1132,8 +1653,12 @@ export class InspectorPanel {
 
     // Structure inspection
     const data = getStructureInspectionData(userData, activeSubmodule);
+    const displayTitle = this._getMorphoDisplayName(activeSubmodule, userData.id, centroids) || data.title;
+    const pharmaSubId = activeSubmodule?.pharmacologySubmoduleId || activeSubmodule?.id;
     const subCard = hasSubmodule
-      ? guidedStudy?.submodules?.[activeSubmodule.id]?.activeStudyCards?.[userData.id] || null
+      ? activeSubmodule?.activeStudyCards?.[userData.id] ||
+        guidedStudy?.submodules?.[pharmaSubId]?.activeStudyCards?.[userData.id] ||
+        null
       : null;
     const disorderShort = getShortDisorderTitle(activeSubmodule);
     const disorderRoleHeading = getDisorderRoleHeading(activeSubmodule);
@@ -1236,7 +1761,7 @@ export class InspectorPanel {
       <div class="inspector-header">
         <div>
           <span class="pill pill-accent">${data.subtitle}</span>
-          <h2>${data.title}</h2>
+          <h2>${displayTitle}</h2>
           <div class="meta-line">${data.hemisphere} · Atlas: <strong>${data.atlas}</strong></div>
         </div>
       </div>

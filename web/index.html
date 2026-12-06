@@ -35,6 +35,34 @@
           title="Retrair aba direita"
         >▶</button>
         <div id="viewport">
+          <div id="top-mode-bar" class="top-mode-bar" role="tablist" aria-label="Modo de Estudo">
+            <button type="button" class="top-mode-btn is-active" data-app-mode="tutoria">
+              Modo Tutoria
+            </button>
+            <button type="button" class="top-mode-btn" data-app-mode="morpho">
+              Modo Morfo
+            </button>
+          </div>
+          <div id="morpho-submode-bar" class="morpho-submode-bar" hidden>
+            <div class="morpho-submode-pills" id="morpho-submode-pills">
+              <button type="button" class="morpho-sub-btn is-active" data-mlayer="willis">1. Polígono de Willis</button>
+              <button type="button" class="morpho-sub-btn" data-mlayer="territories">2. Territórios Vasculares</button>
+              <button type="button" class="morpho-sub-btn" data-mlayer="venous">3. Drenagem Venosa</button>
+              <button type="button" class="morpho-sub-btn" data-mlayer="cavernous">4. Seio Cavernoso</button>
+            </div>
+            <div class="morpho-territory-filters" id="morpho-territory-filters" hidden>
+              <div class="morpho-region-pills">
+                <button type="button" class="morpho-region-btn is-active" data-mregion="all">Todos</button>
+                <button type="button" class="morpho-region-btn" data-mregion="cerebro">Cérebro</button>
+                <button type="button" class="morpho-region-btn" data-mregion="tronco">Tronco</button>
+                <button type="button" class="morpho-region-btn" data-mregion="cerebelo">Cerebelo</button>
+              </div>
+              <label class="morpho-overlay-check">
+                <input type="checkbox" id="check-morpho-overlay-arteries" />
+                <span>Sobrepor Artérias</span>
+              </label>
+            </div>
+          </div>
           <div id="overview-bottom-bar" class="overview-bottom-bar">
             <button type="button" id="btn-ventricles-only" class="ventricles-toggle-btn">
               <span class="ventricles-btn-dot"></span>
@@ -49,6 +77,7 @@
 
       <aside id="inspector" class="inspector"></aside>
       <div id="exam-overlay" class="exam-overlay" hidden></div>
+      <div id="morpho-practice-overlay" class="exam-overlay morpho-practice-overlay" hidden></div>
     </div>
 
     <div id="credits-modal" class="modal-backdrop" hidden>

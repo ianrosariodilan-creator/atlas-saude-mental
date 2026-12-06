@@ -4,12 +4,15 @@ import { Sidebar } from './ui/Sidebar.js';
 import { InspectorPanel } from './ui/InspectorPanel.js';
 import { GuidedTourBar } from './ui/GuidedTourBar.js';
 import { ExamOverlay } from './ui/ExamOverlay.js';
+import { MorphoPracticeOverlay } from './ui/MorphoPracticeOverlay.js';
 import { LoginView } from './ui/LoginView.js';
 import { ACTIVITY_META } from './data/clinicalKnowledge.js';
 import { VENTRICULAR_IDS } from './viewer/materials.js';
 import { parseHashState, writeHashState } from './utils/urlState.js';
+import { resolveAsset } from './utils/assets.js';
 import {
   clearUserProgressSession,
+  getMorphoWrongQuestionIds,
   getWrongQuestionIds,
   initUserProgress,
   pickNextUnmasteredStructure,
@@ -48,8 +51,13 @@ function mountAtlasApp({ user, onLogout }) {
   const creditsModalEl = document.getElementById('credits-modal');
   const closeCreditsBtn = document.getElementById('btn-close-credits');
   const examOverlayEl = document.getElementById('exam-overlay');
+  const morphoPracticeOverlayEl = document.getElementById('morpho-practice-overlay');
   const toggleLeftPanelBtn = document.getElementById('btn-toggle-left-panel');
   const toggleRightPanelBtn = document.getElementById('btn-toggle-right-panel');
+  const topModeBarEl = document.getElementById('top-mode-bar');
+  const morphoSubmodeBarEl = document.getElementById('morpho-submode-bar');
+  const morphoTerritoryFiltersEl = document.getElementById('morpho-territory-filters');
+  const morphoOverlayArteriesEl = document.getElementById('check-morpho-overlay-arteries');
 
   const uiAbort = new AbortController();
   const { signal } = uiAbort;
@@ -136,6 +144,18 @@ function mountAtlasApp({ user, onLogout }) {
     savedLabelMode: 'hover',
     targetSid: null,
     revealed: false,
+    studySubmode: 'recognize', // 'recognize' | 'click3d'
+    click3dResult: null,
+  };
+
+  const morphoState = {
+    loaded: false,
+    roteirosData: null,
+    activeRoteiro: null,
+    territoryRegion: 'all',
+    overlayArteries: false,
+    selectedCavernousId: 'cav_cn6',
+    selectedAnxietySyndromeId: null,
   };
 
   const interventionState = {
@@ -152,6 +172,9 @@ function mountAtlasApp({ user, onLogout }) {
   };
 
   const appState = {
+    mode: 'tutoria', // 'tutoria' | 'morpho'
+    msub: 'r1_especifico',
+    mlayer: 'willis',
     sub: 'free',
     ventriclesOnly: false,
     view: 'anterolateral',
@@ -169,6 +192,57 @@ function mountAtlasApp({ user, onLogout }) {
     mriCutStructures: true,
     mriFlipCut: false,
   };
+
+  function getEffectiveCentroids() {
+    if (appState.mode === 'morpho' && viewer.allCentroids) {
+      return viewer.allCentroids;
+    }
+    return loadedCentroids;
+  }
+
+  function getMorphoAnatomicalName(sid) {
+    const centroidsMap = getEffectiveCentroids();
+    return (
+      activeSubmodule?.activeStudyCards?.[sid]?.anatomicalName ||
+      activeSubmodule?.structureNameOverrides?.[sid] ||
+      loadedGuidedStudy?.submodules?.[activeSubmodule?.pharmacologySubmoduleId || activeSubmodule?.id]?.activeStudyCards?.[sid]?.anatomicalName ||
+      centroidsMap?.[sid]?.name ||
+      sid
+    );
+  }
+
+  function findMorphoSubmoduleById(subId) {
+    const rots = morphoState.roteirosData?.roteiros || [];
+    for (const rot of rots) {
+      const sub = (rot.submodules || []).find((s) => s.id === subId);
+      if (sub) return { roteiro: rot, submodule: sub };
+    }
+    return null;
+  }
+
+  function syncTopModeUI() {
+    if (topModeBarEl) {
+      topModeBarEl.querySelectorAll('.top-mode-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.appMode === appState.mode);
+      });
+    }
+    const showSubmodeBar = appState.mode === 'morpho' && activeSubmodule?.id === 'r1_especifico';
+    if (morphoSubmodeBarEl) {
+      morphoSubmodeBarEl.hidden = !showSubmodeBar;
+      morphoSubmodeBarEl.querySelectorAll('.morpho-sub-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.mlayer === appState.mlayer);
+      });
+    }
+    if (morphoTerritoryFiltersEl) {
+      morphoTerritoryFiltersEl.hidden = !(showSubmodeBar && appState.mlayer === 'territories');
+      morphoTerritoryFiltersEl.querySelectorAll('.morpho-region-btn').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.mregion === morphoState.territoryRegion);
+      });
+    }
+    if (morphoOverlayArteriesEl) {
+      morphoOverlayArteriesEl.checked = Boolean(morphoState.overlayArteries);
+    }
+  }
 
   function syncUrl() {
     writeHashState(appState);
@@ -189,13 +263,37 @@ function mountAtlasApp({ user, onLogout }) {
   }
 
   function getActiveStudyStructureIds() {
-    if (activeSubmodule) return activeSubmodule.structures;
+    if (activeSubmodule?.id === 'r1_especifico') {
+      const submode = appState.mlayer || 'willis';
+      if (submode === 'willis') {
+        return (activeSubmodule.arterialVessels || []).map((v) => v.id);
+      }
+      if (submode === 'territories') {
+        const reg = morphoState.territoryRegion || 'all';
+        return (activeSubmodule.vascularTerritories || [])
+          .filter(
+            (t) =>
+              reg === 'all' ||
+              t.territoryRegion === reg ||
+              (reg === 'tronco_cerebelo' &&
+                (t.territoryRegion === 'tronco' || t.territoryRegion === 'cerebelo'))
+          )
+          .map((t) => t.id);
+      }
+      if (submode === 'venous') {
+        return (activeSubmodule.venousStructures || []).map((v) => v.id);
+      }
+      if (submode === 'cavernous') {
+        return ['ven_cavernoso', 'art_aci', 'ven_petrosos', 'pituitary', 'optic_chiasm'];
+      }
+    }
+    if (activeSubmodule) return activeSubmodule.studyPriorityIds || activeSubmodule.structures;
     if (appState.ventriclesOnly) return [...VENTRICULAR_IDS];
     return Object.keys(loadedCentroids || {}).filter((k) => k !== 'cortex_glass' && k !== 'brainstem_ref');
   }
 
   function syncOverviewBottomBar() {
-    const showBar = appState.sub === 'free';
+    const showBar = appState.mode === 'tutoria' && appState.sub === 'free';
     if (overviewBottomBarEl) {
       overviewBottomBarEl.hidden = !showBar;
     }
@@ -249,13 +347,15 @@ function mountAtlasApp({ user, onLogout }) {
   );
 
   function getSubmoduleInterventions(subId = activeSubmodule?.id) {
-    if (!subId || !loadedPharmacology?.submodules?.[subId]) return [];
-    return loadedPharmacology.submodules[subId].interventions || [];
+    const pharmaKey = activeSubmodule?.pharmacologySubmoduleId || subId;
+    if (!pharmaKey || !loadedPharmacology?.submodules?.[pharmaKey]) return [];
+    return loadedPharmacology.submodules[pharmaKey].interventions || [];
   }
 
   function getSubmoduleDysregulation(subId = activeSubmodule?.id) {
-    if (!subId || !loadedPharmacology?.submodules?.[subId]) return [];
-    return loadedPharmacology.submodules[subId].neurotransmitterDysregulation || [];
+    const pharmaKey = activeSubmodule?.pharmacologySubmoduleId || subId;
+    if (!pharmaKey || !loadedPharmacology?.submodules?.[pharmaKey]) return [];
+    return loadedPharmacology.submodules[pharmaKey].neurotransmitterDysregulation || [];
   }
 
   function getActiveIntervention() {
@@ -283,19 +383,25 @@ function mountAtlasApp({ user, onLogout }) {
   }
 
   function renderInspector(selectionUserData = null) {
+    const centroidsMap = getEffectiveCentroids();
     if (studyState.active) {
       inspector.showActiveStudy({
         activeProblem,
         activeSubmodule,
-        centroids: loadedCentroids,
+        centroids: centroidsMap,
         guidedStudy: loadedGuidedStudy,
         targetSid: studyState.targetSid,
         revealed: studyState.revealed,
         ventriclesOnly: appState.ventriclesOnly,
+        appMode: appState.mode,
+        studySubmode: studyState.studySubmode,
+        click3dResult: studyState.click3dResult,
+        overrideStructureIds:
+          activeSubmodule?.id === 'r1_especifico' ? getActiveStudyStructureIds() : null,
       });
       return;
     }
-    inspector.showSelection(selectionUserData, activeProblem, activeSubmodule, loadedCentroids, {
+    inspector.showSelection(selectionUserData, activeProblem, activeSubmodule, centroidsMap, {
       isGuidedActive: guidedState.active,
       isStudyActive: false,
       ventriclesOnly: appState.ventriclesOnly,
@@ -309,6 +415,10 @@ function mountAtlasApp({ user, onLogout }) {
       activeIntervention: getActiveIntervention(),
       isComparingBasal: interventionState.compareBasal,
       resetNotice: interventionState.resetNotice,
+      morphoSubmode: appState.mlayer,
+      morphoTerritoryRegion: morphoState.territoryRegion,
+      selectedCavernousId: morphoState.selectedCavernousId,
+      selectedAnxietySyndromeId: morphoState.selectedAnxietySyndromeId,
     });
   }
 
@@ -317,9 +427,10 @@ function mountAtlasApp({ user, onLogout }) {
     if (guidedState.active) {
       exitGuidedMode();
     }
-    if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
+    if (tusState.selectedSubstanceId || clusterState.selectedTpId || morphoState.selectedAnxietySyndromeId) {
       tusState.selectedSubstanceId = null;
       clusterState.selectedTpId = null;
+      morphoState.selectedAnxietySyndromeId = null;
       viewer.clearGuidedStepFocus();
     }
     clearInterventionForExclusiveMode('Estudo Ativo (Sem Spoiler)');
@@ -328,11 +439,16 @@ function mountAtlasApp({ user, onLogout }) {
     studyState.active = true;
     studyState.targetSid = null;
     studyState.revealed = false;
+    studyState.click3dResult = null;
+    if (appState.mode !== 'morpho') {
+      studyState.studySubmode = 'recognize';
+    }
 
+    const isClick3d = appState.mode === 'morpho' && studyState.studySubmode === 'click3d';
     clearHoverTooltip();
     sidebar?.setSpoilerMask(true);
     mriSplitView.setSpoilerMask(true);
-    viewer.setStudyMaskActive(true);
+    viewer.setStudyMaskActive(true, { hideAllLabels: isClick3d });
     renderInspector();
   }
 
@@ -341,6 +457,7 @@ function mountAtlasApp({ user, onLogout }) {
     studyState.active = false;
     studyState.targetSid = null;
     studyState.revealed = false;
+    studyState.click3dResult = null;
 
     clearHoverTooltip();
     sidebar?.setSpoilerMask(false);
@@ -356,9 +473,21 @@ function mountAtlasApp({ user, onLogout }) {
 
   const guidedTourBar = new GuidedTourBar(guidedBarEl, {
     onStepChange: (step) => {
+      if (appState.mode === 'morpho' && activeSubmodule?.id === 'r1_especifico' && step.submode) {
+        appState.mlayer = step.submode;
+        morphoState.territoryRegion = step.territoryRegion || 'all';
+        syncTopModeUI();
+        viewer.setMorphoConfig({
+          active: true,
+          submoduleId: 'r1_especifico',
+          submode: appState.mlayer,
+          territoryRegion: morphoState.territoryRegion,
+          overlayArteries: morphoState.overlayArteries,
+        });
+      }
       viewer.setGuidedStepFocus({
-        structureIds: step.highlightStructures,
-        pathwayNames: step.highlightPathways,
+        structureIds: step.highlightStructures || step.structureIds || [],
+        pathwayNames: step.highlightPathways || step.pathwayNames || [],
         cameraPreset: step.cameraPreset,
         animateCamera: true,
       });
@@ -427,10 +556,16 @@ function mountAtlasApp({ user, onLogout }) {
       if (cb) cb.checked = true;
     }
 
-    const subGuide = loadedGuidedStudy?.submodules?.[activeSubmodule.id] || {
-      guidedSteps: [],
-      preparationNotice: 'Roteiro guiado em preparação.',
-    };
+    const isMorphoSub = Boolean(appState.mode === 'morpho' && activeSubmodule?.guidedSteps);
+    const subGuide = isMorphoSub
+      ? {
+          guidedSteps: activeSubmodule.guidedSteps || [],
+          preparationNotice: null,
+        }
+      : loadedGuidedStudy?.submodules?.[activeSubmodule.id] || {
+          guidedSteps: [],
+          preparationNotice: 'Roteiro guiado em preparação.',
+        };
 
     tusState.selectedSubstanceId = null;
     clusterState.selectedTpId = null;
@@ -499,28 +634,61 @@ function mountAtlasApp({ user, onLogout }) {
       if (!nextSid) return;
       studyState.targetSid = nextSid;
       studyState.revealed = false;
-      viewer.setStudyTarget(nextSid, { revealed: false, pulse: true, animateCamera: true });
+      studyState.click3dResult = null;
+      const isClick3d = appState.mode === 'morpho' && studyState.studySubmode === 'click3d';
+      viewer.setStudyTarget(nextSid, {
+        revealed: false,
+        pulse: !isClick3d,
+        animateCamera: !isClick3d,
+        hideAllLabels: isClick3d,
+        selectMesh: !isClick3d,
+      });
       renderInspector();
     },
     onStudyPickChip: (sid) => {
       if (!studyState.active || !sid) return;
+      const isClick3d = appState.mode === 'morpho' && studyState.studySubmode === 'click3d';
+      if (isClick3d) return;
       studyState.targetSid = sid;
       studyState.revealed = false;
+      studyState.click3dResult = null;
       viewer.setStudyTarget(sid, { revealed: false, pulse: false, animateCamera: true });
       renderInspector();
     },
     onStudyReveal: () => {
       if (!studyState.active || !studyState.targetSid) return;
       studyState.revealed = true;
-      const subId = activeSubmodule?.id || 'free';
-      const anatomicalName =
-        loadedGuidedStudy?.submodules?.[subId]?.activeStudyCards?.[studyState.targetSid]?.anatomicalName ||
-        loadedCentroids?.[studyState.targetSid]?.name;
+      const anatomicalName = getMorphoAnatomicalName(studyState.targetSid);
       viewer.setStudyTarget(studyState.targetSid, {
         revealed: true,
         pulse: false,
         animateCamera: false,
         anatomicalName,
+      });
+      renderInspector();
+    },
+    onStudyChangeMode: (nextMode) => {
+      if (!studyState.active || appState.mode !== 'morpho') return;
+      studyState.studySubmode = nextMode === 'click3d' ? 'click3d' : 'recognize';
+      studyState.targetSid = null;
+      studyState.revealed = false;
+      studyState.click3dResult = null;
+      const isClick3d = studyState.studySubmode === 'click3d';
+      viewer.setStudyMaskActive(true, { hideAllLabels: isClick3d });
+      renderInspector();
+    },
+    onStudyClick3dReveal: () => {
+      if (!studyState.active || !studyState.targetSid) return;
+      studyState.revealed = true;
+      studyState.click3dResult = { status: 'revealed' };
+      const anatomicalName = getMorphoAnatomicalName(studyState.targetSid);
+      viewer.setStudyTarget(studyState.targetSid, {
+        revealed: true,
+        pulse: true,
+        animateCamera: true,
+        anatomicalName,
+        hideAllLabels: true,
+        selectMesh: true,
       });
       renderInspector();
     },
@@ -684,20 +852,121 @@ function mountAtlasApp({ user, onLogout }) {
     onOpenExams: () => {
       openExamsHub();
     },
+    onJumpToMriPreset: (preset) => {
+      if (!preset) return;
+      appState.mri = preset.modality || 't1';
+      appState.mriPlane = preset.plane || 'axial';
+      appState.mriMode = preset.mode || 'split';
+      appState.mriSlice = typeof preset.sliceMm === 'number' ? preset.sliceMm : null;
+      if (Array.isArray(preset.highlightStructures) && preset.highlightStructures.length > 0) {
+        viewer.setGuidedStepFocus({
+          structureIds: preset.highlightStructures,
+          pathwayNames: [],
+          cameraPreset: null,
+          animateCamera: false,
+        });
+      }
+      refreshMri().then(syncUrl);
+    },
+    onSelectAnxietySyndrome: (synOrNull) => {
+      if (!activeSubmodule || studyState.active) return;
+      if (guidedState.active) exitGuidedMode();
+      if (appState.drug) {
+        appState.drug = null;
+        interventionState.compareBasal = false;
+        interventionState.resetNotice = null;
+        applyInterventionState();
+        syncUrl();
+      }
+      if (synOrNull) {
+        morphoState.selectedAnxietySyndromeId = synOrNull.id;
+        appState.struct = null;
+        viewer.selectedObject = null;
+        sidebar?.setSelectedPathwayUI(null);
+        viewer.setGuidedStepFocus({
+          structureIds: synOrNull.highlightStructures || [],
+          pathwayNames: synOrNull.highlightPathways || [],
+          cameraPreset: null,
+          animateCamera: false,
+        });
+      } else {
+        morphoState.selectedAnxietySyndromeId = null;
+        viewer.clearGuidedStepFocus();
+      }
+      renderInspector(null);
+    },
+    onSelectCavernousItem: (cavId) => {
+      morphoState.selectedCavernousId = cavId;
+      const schemaItem = activeSubmodule?.cavernousCoronalSchema?.items?.find((i) => i.id === cavId);
+      if (schemaItem?.focus3dId && !studyState.active) {
+        viewer.setExternalFocus({ kind: 'structure', id: schemaItem.focus3dId });
+      }
+      renderInspector(viewer.selectedObject?.userData || null);
+    },
   });
 
   function syncExamsBadge() {
-    sidebar?.updateExamsBadge({
-      wrongCount: getWrongQuestionIds().length,
-      totalExams: loadedExamsBank?.exams?.length || 19,
-    });
+    if (appState.mode === 'morpho') {
+      sidebar?.updateExamsBadge({
+        wrongCount: getMorphoWrongQuestionIds().length,
+        totalExams: 5,
+        unitLabel: 'roteiros',
+        buttonLabel: 'Prática / Simulados Morfo',
+      });
+    } else {
+      sidebar?.updateExamsBadge({
+        wrongCount: getWrongQuestionIds().length,
+        totalExams: loadedExamsBank?.exams?.length || 19,
+        unitLabel: 'provas',
+        buttonLabel: 'Provas / Simulados',
+      });
+    }
   }
 
+  let morphoPracticeLoaded = false;
+  let morphoPracticeLoadPromise = null;
+
+  async function ensureMorphoPracticeDataLoaded() {
+    if (morphoPracticeLoaded) return;
+    if (!morphoPracticeLoadPromise) {
+      morphoPracticeLoadPromise = (async () => {
+        const [atlasRes, simRes] = await Promise.all([
+          fetch(resolveAsset('data/morpho_slices_atlas.json')),
+          fetch(resolveAsset('data/morpho_simulados.json')),
+        ]);
+        if (!atlasRes.ok || !simRes.ok) {
+          throw new Error('Falha ao carregar os dados de simulados e flashcards do Modo Morfo.');
+        }
+        const [slicesAtlas, simuladosBank] = await Promise.all([
+          atlasRes.json(),
+          simRes.json(),
+        ]);
+        if (disposed) return;
+        morphoPracticeLoaded = true;
+        morphoPracticeOverlay.setData({ slicesAtlas, simuladosBank });
+        syncExamsBadge();
+      })().catch((err) => {
+        morphoPracticeLoadPromise = null;
+        throw err;
+      });
+    }
+    await morphoPracticeLoadPromise;
+  }
+
+  const morphoPracticeOverlay = new MorphoPracticeOverlay(morphoPracticeOverlayEl, {
+    onProgressChanged: () => {
+      syncExamsBadge();
+    },
+  });
+
   const examOverlay = new ExamOverlay(examOverlayEl, {
-    onViewIn3D: (question) => {
+    onViewIn3D: async (question) => {
       if (!question) return;
       if (studyState.active) exitStudyMode();
       if (guidedState.active) exitGuidedMode();
+      if (appState.mode === 'morpho') {
+        await switchToTutoriaMode({ targetSub: question.focusSubmoduleId || 'free', animateCamera: false });
+      }
 
       if (appState.drug) {
         appState.drug = null;
@@ -759,16 +1028,65 @@ function mountAtlasApp({ user, onLogout }) {
     },
   });
 
-  function openExamsHub() {
+  async function openExamsHub() {
     if (studyState.active) exitStudyMode();
     if (guidedState.active) exitGuidedMode();
+    if (appState.mode === 'morpho') {
+      examOverlay.close();
+      try {
+        await ensureMorphoPracticeDataLoaded();
+      } catch (err) {
+        console.error(err);
+      }
+      if (disposed) return;
+      morphoPracticeOverlay.open({
+        activeRoteiroId: morphoState.activeRoteiro?.id || null,
+      });
+      return;
+    }
+    morphoPracticeOverlay.close();
     examOverlay.openHub({ activeProblemId: activeProblem?.id || null });
   }
 
   const viewer = new AtlasViewer(viewportEl, {
     onSelect: (userData) => {
       if (studyState.active) {
-        if (!userData || userData.kind !== 'structure') {
+        const isPickableHit =
+          userData && (userData.kind === 'structure' || userData.kind === 'vascular');
+        const isClick3d = appState.mode === 'morpho' && studyState.studySubmode === 'click3d';
+
+        if (isClick3d && studyState.targetSid) {
+          if (!isPickableHit) {
+            viewer.clearSelection();
+            return;
+          }
+          if (userData.id === studyState.targetSid) {
+            studyState.revealed = true;
+            studyState.click3dResult = { status: 'correct' };
+            const subId = activeSubmodule?.id || 'free';
+            setStructureStudyStatus(subId, studyState.targetSid, 'dominei');
+            viewer.setStudyTarget(studyState.targetSid, {
+              revealed: true,
+              pulse: true,
+              animateCamera: false,
+              anatomicalName: getMorphoAnatomicalName(studyState.targetSid),
+              hideAllLabels: true,
+              selectMesh: true,
+            });
+          } else {
+            const clickedName = getEffectiveCentroids()?.[userData.id]?.name || userData.name || userData.id;
+            studyState.click3dResult = {
+              status: 'wrong',
+              clickedId: userData.id,
+              clickedName,
+            };
+            viewer.clearSelection();
+          }
+          renderInspector();
+          return;
+        }
+
+        if (!isPickableHit) {
           if (studyState.targetSid) {
             viewer.setStudyTarget(studyState.targetSid, {
               revealed: studyState.revealed,
@@ -786,14 +1104,15 @@ function mountAtlasApp({ user, onLogout }) {
       }
 
       if (
-        (tusState.selectedSubstanceId || clusterState.selectedTpId) &&
+        (tusState.selectedSubstanceId || clusterState.selectedTpId || morphoState.selectedAnxietySyndromeId) &&
         (!userData || userData.kind === 'pathway')
       ) {
         tusState.selectedSubstanceId = null;
         clusterState.selectedTpId = null;
+        morphoState.selectedAnxietySyndromeId = null;
         viewer.clearGuidedStepFocus();
       }
-      if (userData?.kind === 'structure') {
+      if (userData?.kind === 'structure' || userData?.kind === 'vascular') {
         appState.struct = userData.id;
       } else {
         appState.struct = null;
@@ -815,9 +1134,12 @@ function mountAtlasApp({ user, onLogout }) {
         if (userData.kind === 'pathway') {
           hoverTooltipEl.textContent = 'Via Neural ••••••••';
         } else if (userData.id === studyState.targetSid && studyState.revealed) {
-          hoverTooltipEl.textContent = userData.name;
+          hoverTooltipEl.textContent = getMorphoAnatomicalName(userData.id);
         } else {
-          hoverTooltipEl.textContent = 'Estrutura ??? · Clique para testar';
+          hoverTooltipEl.textContent =
+            appState.mode === 'morpho' && studyState.studySubmode === 'click3d'
+              ? 'Estrutura ??? · Clique para responder'
+              : 'Estrutura ??? · Clique para testar';
         }
         return;
       }
@@ -828,8 +1150,14 @@ function mountAtlasApp({ user, onLogout }) {
         const modSuffix = userData.effectLabel ? ` · ${userData.effectLabel}` : '';
         hoverTooltipEl.textContent = `${userData.name} (${hemi})${act ? ' · ' + act : ''}${modSuffix}`;
       } else {
-        const hemi = userData.hemisphere === 'left' ? 'Esquerdo' : 'Direito';
-        hoverTooltipEl.textContent = `${userData.name} · ${hemi}`;
+        const displayName = getMorphoAnatomicalName(userData.id) || userData.name;
+        const hemi =
+          userData.hemisphere === 'left'
+            ? 'Esquerdo'
+            : userData.hemisphere === 'right'
+            ? 'Direito'
+            : 'Mediano / Bilateral';
+        hoverTooltipEl.textContent = `${displayName} · ${hemi}`;
       }
     },
   });
@@ -935,14 +1263,258 @@ function mountAtlasApp({ user, onLogout }) {
         segData,
         segIds: meta.seg_ids,
         activeStructureIds: viewer._getSelectedPathwayNodeSet() || viewer.activeStructureIds,
-        centroids: loadedCentroids,
+        centroids: getEffectiveCentroids(),
         brightness: appState.mriBrightness,
         contrast: appState.mriContrast,
       });
     }
   }
 
-  function applyStateFromHash({ animateCamera = false } = {}) {
+  function applyMorphoLayer(mlayer, { animateCamera = true, clearSelection = true } = {}) {
+    const valid = new Set(['willis', 'territories', 'venous', 'cavernous']);
+    const nextLayer = valid.has(mlayer) ? mlayer : 'willis';
+    appState.mlayer = nextLayer;
+
+    if (clearSelection) {
+      appState.struct = null;
+      viewer.clearSelection();
+    }
+
+    viewer.setMorphoConfig({
+      active: true,
+      submoduleId: 'r1_especifico',
+      submode: nextLayer,
+      territoryRegion: morphoState.territoryRegion,
+      overlayArteries: morphoState.overlayArteries,
+    });
+    syncTopModeUI();
+
+    if (animateCamera) {
+      const camPreset =
+        nextLayer === 'willis'
+          ? 'inferior_willis'
+          : nextLayer === 'cavernous'
+          ? 'cavernous_focus'
+          : 'anterolateral';
+      appState.view = camPreset;
+      viewer.setCameraPreset(camPreset, true);
+      sidebar?.setCameraPresetUI(camPreset);
+    }
+
+    if (studyState.active) {
+      studyState.targetSid = null;
+      studyState.revealed = false;
+      studyState.click3dResult = null;
+      const isClick3d = studyState.studySubmode === 'click3d';
+      viewer.setStudyTarget(null, { hideAllLabels: isClick3d });
+    }
+    renderInspector(null);
+    syncUrl();
+  }
+
+  function selectMorphoSubmodule(roteiro, submodule, { mlayer = null, animateCamera = true } = {}) {
+    if (guidedState.active) {
+      guidedState.active = false;
+      restorePanelsAfterGuided();
+      guidedTourBar.close(false);
+    }
+    if (tusState.selectedSubstanceId || clusterState.selectedTpId || morphoState.selectedAnxietySyndromeId) {
+      tusState.selectedSubstanceId = null;
+      clusterState.selectedTpId = null;
+      morphoState.selectedAnxietySyndromeId = null;
+      viewer.clearGuidedStepFocus();
+    }
+
+    morphoState.activeRoteiro = roteiro;
+    activeProblem = roteiro;
+    activeSubmodule = submodule;
+    appState.mode = 'morpho';
+    appState.msub = submodule ? submodule.id : 'free';
+    appState.sub = 'free';
+    appState.drug = null;
+    interventionState.compareBasal = false;
+    interventionState.resetNotice = null;
+    appState.ventriclesOnly = false;
+    appState.struct = null;
+    clearHoverTooltip();
+
+    if (!submodule) {
+      viewer.setMorphoConfig({ active: true, submoduleId: 'free' });
+      viewer.setFreeOverview({ animateCamera, ventriclesOnly: false });
+      sidebar?.setActiveSubmoduleUI(null, null);
+      syncTopModeUI();
+      syncOverviewBottomBar();
+      renderInspector(null);
+      syncUrl();
+      return;
+    }
+
+    sidebar?.setActiveSubmoduleUI(roteiro?.id || null, submodule);
+
+    if (submodule.id === 'r1_especifico') {
+      viewer.setSubmodule(submodule, { animateCamera: false });
+      applyMorphoLayer(mlayer || appState.mlayer || 'willis', {
+        animateCamera,
+        clearSelection: true,
+      });
+    } else {
+      viewer.setMorphoConfig({ active: true, submoduleId: submodule.id });
+      viewer.setSubmodule(submodule, { animateCamera });
+      syncTopModeUI();
+      if (studyState.active) {
+        studyState.targetSid = null;
+        studyState.revealed = false;
+        studyState.click3dResult = null;
+        viewer.setStudyTarget(null, { hideAllLabels: studyState.studySubmode === 'click3d' });
+      }
+      renderInspector(null);
+      if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
+      syncUrl();
+    }
+    syncOverviewBottomBar();
+  }
+
+  async function switchToMorphoMode({
+    targetMsub = null,
+    targetMlayer = null,
+    animateCamera = true,
+  } = {}) {
+    if (studyState.active) exitStudyMode();
+    if (guidedState.active) exitGuidedMode();
+
+    const { morphoRoteiros, allCentroids } = await viewer.ensureMorphoLoaded();
+    if (disposed) return;
+
+    morphoState.loaded = true;
+    morphoState.roteirosData = morphoRoteiros;
+    appState.mode = 'morpho';
+    sidebar?.setAppMode('morpho', morphoRoteiros, allCentroids);
+    syncExamsBadge();
+    void ensureMorphoPracticeDataLoaded().catch(() => {});
+
+    const desiredMsub = targetMsub || appState.msub || 'r1_especifico';
+    if (desiredMsub === 'free') {
+      selectMorphoSubmodule(null, null, { animateCamera });
+      return;
+    }
+    const found = findMorphoSubmoduleById(desiredMsub) || findMorphoSubmoduleById('r1_especifico');
+    if (found) {
+      selectMorphoSubmodule(found.roteiro, found.submodule, {
+        mlayer: targetMlayer || appState.mlayer || 'willis',
+        animateCamera,
+      });
+    }
+  }
+
+  async function switchToTutoriaMode({ targetSub = null, animateCamera = true } = {}) {
+    if (studyState.active) exitStudyMode();
+    if (guidedState.active) exitGuidedMode();
+
+    appState.mode = 'tutoria';
+    morphoState.selectedAnxietySyndromeId = null;
+    viewer.setMorphoConfig({ active: false, submoduleId: null });
+    sidebar?.setAppMode('tutoria', null, loadedCentroids);
+    syncTopModeUI();
+    syncExamsBadge();
+
+    const desiredSub = targetSub !== null ? targetSub : appState.sub;
+    const found = findSubmoduleById(desiredSub);
+    if (found) {
+      activeProblem = found.problem;
+      activeSubmodule = found.submodule;
+      appState.sub = found.submodule.id;
+      appState.ventriclesOnly = false;
+      viewer.setSubmodule(found.submodule, { animateCamera });
+      sidebar?.setActiveSubmoduleUI(found.problem.id, found.submodule);
+    } else {
+      activeProblem = null;
+      activeSubmodule = null;
+      appState.sub = 'free';
+      viewer.setFreeOverview({ animateCamera, ventriclesOnly: appState.ventriclesOnly });
+      sidebar?.setActiveSubmoduleUI(null, null);
+    }
+    syncOverviewBottomBar();
+    renderInspector(null);
+    if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
+    syncUrl();
+  }
+
+  // Top center Mode Switcher + Morpho Submode Bar listeners
+  topModeBarEl?.querySelectorAll('.top-mode-btn[data-app-mode]').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        const nextMode = btn.dataset.appMode;
+        if (nextMode === appState.mode) return;
+        if (nextMode === 'morpho') {
+          void switchToMorphoMode({
+            targetMsub: appState.msub || 'r1_especifico',
+            targetMlayer: appState.mlayer || 'willis',
+            animateCamera: true,
+          });
+        } else {
+          void switchToTutoriaMode({ targetSub: appState.sub || 'free', animateCamera: true });
+        }
+      },
+      { signal }
+    );
+  });
+
+  morphoSubmodeBarEl?.querySelectorAll('.morpho-sub-btn[data-mlayer]').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        if (appState.mode !== 'morpho' || activeSubmodule?.id !== 'r1_especifico') return;
+        applyMorphoLayer(btn.dataset.mlayer, { animateCamera: true, clearSelection: true });
+      },
+      { signal }
+    );
+  });
+
+  morphoSubmodeBarEl?.querySelectorAll('.morpho-region-btn[data-mregion]').forEach((btn) => {
+    btn.addEventListener(
+      'click',
+      () => {
+        if (appState.mode !== 'morpho' || activeSubmodule?.id !== 'r1_especifico') return;
+        morphoState.territoryRegion = btn.dataset.mregion || 'all';
+        viewer.setMorphoConfig({
+          active: true,
+          submoduleId: 'r1_especifico',
+          submode: appState.mlayer,
+          territoryRegion: morphoState.territoryRegion,
+          overlayArteries: morphoState.overlayArteries,
+        });
+        syncTopModeUI();
+        if (studyState.active) {
+          studyState.targetSid = null;
+          studyState.revealed = false;
+          studyState.click3dResult = null;
+          viewer.setStudyTarget(null, { hideAllLabels: studyState.studySubmode === 'click3d' });
+        }
+        renderInspector(null);
+      },
+      { signal }
+    );
+  });
+
+  morphoOverlayArteriesEl?.addEventListener(
+    'change',
+    (e) => {
+      morphoState.overlayArteries = Boolean(e.target.checked);
+      if (appState.mode !== 'morpho' || activeSubmodule?.id !== 'r1_especifico') return;
+      viewer.setMorphoConfig({
+        active: true,
+        submoduleId: 'r1_especifico',
+        submode: appState.mlayer,
+        territoryRegion: morphoState.territoryRegion,
+        overlayArteries: morphoState.overlayArteries,
+      });
+      renderInspector(viewer.selectedObject?.userData || null);
+    },
+    { signal }
+  );
+
+  async function applyStateFromHash({ animateCamera = false } = {}) {
     const parsed = parseHashState();
 
     if (guidedState.active) {
@@ -950,9 +1522,10 @@ function mountAtlasApp({ user, onLogout }) {
       restorePanelsAfterGuided();
       guidedTourBar.close(false);
     }
-    if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
+    if (tusState.selectedSubstanceId || clusterState.selectedTpId || morphoState.selectedAnxietySyndromeId) {
       tusState.selectedSubstanceId = null;
       clusterState.selectedTpId = null;
+      morphoState.selectedAnxietySyndromeId = null;
       viewer.clearGuidedStepFocus();
     }
 
@@ -967,6 +1540,47 @@ function mountAtlasApp({ user, onLogout }) {
       viewer.setLabelMode(labelMode);
       sidebar?.setLabelModeUI(labelMode);
     }
+
+    if (parsed.mode === 'morpho') {
+      await switchToMorphoMode({
+        targetMsub: parsed.msub || 'r1_especifico',
+        targetMlayer: parsed.mlayer || 'willis',
+        animateCamera,
+      });
+      if (parsed.drug && activeSubmodule?.pharmacologySubmoduleId) {
+        const validDrug = getSubmoduleInterventions(activeSubmodule.id).some(
+          (item) => item.id === parsed.drug
+        )
+          ? parsed.drug
+          : null;
+        appState.drug = validDrug;
+        applyInterventionState();
+        renderInspector(null);
+      }
+      if (parsed.view) {
+        appState.view = parsed.view;
+        viewer.setCameraPreset(parsed.view, animateCamera);
+        sidebar?.setCameraPresetUI(parsed.view);
+      }
+      const normalizedStruct = parsed.struct === 'vmpfc_ofc' ? 'vmpfc' : parsed.struct;
+      if (!studyState.active && normalizedStruct && getEffectiveCentroids()?.[normalizedStruct]) {
+        appState.struct = normalizedStruct;
+        viewer.focusStructureById(normalizedStruct, { select: true, animate: animateCamera });
+      }
+      appState.mri = parsed.mri || 'off';
+      appState.mriPlane = parsed.mriPlane || 'axial';
+      appState.mriMode = parsed.mriMode || 'split';
+      appState.mriSlice = typeof parsed.mriSlice === 'number' ? parsed.mriSlice : null;
+      refreshMri();
+      syncUrl();
+      return;
+    }
+
+    appState.mode = 'tutoria';
+    viewer.setMorphoConfig({ active: false, submoduleId: null });
+    sidebar?.setAppMode('tutoria', null, loadedCentroids);
+    syncTopModeUI();
+    syncExamsBadge();
 
     const found = findSubmoduleById(parsed.sub);
     if (found) {
@@ -1070,6 +1684,7 @@ function mountAtlasApp({ user, onLogout }) {
               if (studyState.active) renderInspector();
               syncExamsBadge();
               examOverlay.refreshIfOpen();
+              morphoPracticeOverlay.refreshIfOpen();
             }
           },
         }),
@@ -1089,34 +1704,41 @@ function mountAtlasApp({ user, onLogout }) {
         onLogout,
         onOpenExams: () => openExamsHub(),
         onSelectFreeOverview: () => {
-        if (guidedState.active) {
-          guidedState.active = false;
-          restorePanelsAfterGuided();
-          guidedTourBar.close(false);
-        }
-        if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
-          tusState.selectedSubstanceId = null;
-          clusterState.selectedTpId = null;
-          viewer.clearGuidedStepFocus();
-        }
-        activeProblem = null;
-        activeSubmodule = null;
-        appState.sub = 'free';
-        appState.drug = null;
-        interventionState.compareBasal = false;
-        interventionState.resetNotice = null;
-        appState.ventriclesOnly = false;
-        appState.struct = null;
-        clearHoverTooltip();
-        viewer.setFreeOverview({ animateCamera: true, ventriclesOnly: false });
-        syncOverviewBottomBar();
-        studyState.targetSid = null;
-        studyState.revealed = false;
-        if (studyState.active) viewer.setStudyTarget(null);
-        renderInspector(null);
-        if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
-        syncUrl();
-      },
+          if (appState.mode === 'morpho') {
+            selectMorphoSubmodule(null, null, { animateCamera: true });
+            return;
+          }
+          if (guidedState.active) {
+            guidedState.active = false;
+            restorePanelsAfterGuided();
+            guidedTourBar.close(false);
+          }
+          if (tusState.selectedSubstanceId || clusterState.selectedTpId) {
+            tusState.selectedSubstanceId = null;
+            clusterState.selectedTpId = null;
+            viewer.clearGuidedStepFocus();
+          }
+          activeProblem = null;
+          activeSubmodule = null;
+          appState.sub = 'free';
+          appState.drug = null;
+          interventionState.compareBasal = false;
+          interventionState.resetNotice = null;
+          appState.ventriclesOnly = false;
+          appState.struct = null;
+          clearHoverTooltip();
+          viewer.setFreeOverview({ animateCamera: true, ventriclesOnly: false });
+          syncOverviewBottomBar();
+          studyState.targetSid = null;
+          studyState.revealed = false;
+          if (studyState.active) viewer.setStudyTarget(null);
+          renderInspector(null);
+          if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
+          syncUrl();
+        },
+        onSelectMorphoSubmodule: (roteiro, submodule) => {
+          selectMorphoSubmodule(roteiro, submodule, { animateCamera: true });
+        },
       onSelectSubmodule: (problem, submodule) => {
         if (guidedState.active) {
           guidedState.active = false;
@@ -1149,6 +1771,40 @@ function mountAtlasApp({ user, onLogout }) {
       onSearchStructure: (sid) => {
         if (studyState.active) return;
         if (guidedState.active) exitGuidedMode();
+
+        if (appState.mode === 'morpho') {
+          const isArtery = sid.startsWith('art_');
+          const isVein = sid.startsWith('ven_');
+          const isTerr = sid.startsWith('terr_');
+          const isParasellar = sid === 'optic_chiasm';
+          if (isArtery || isVein || isTerr || isParasellar) {
+            const foundR1 = findMorphoSubmoduleById('r1_especifico');
+            const targetLayer = isArtery
+              ? 'willis'
+              : isVein
+              ? 'venous'
+              : isTerr
+              ? 'territories'
+              : 'cavernous';
+            if (foundR1) {
+              if (activeSubmodule?.id !== 'r1_especifico') {
+                selectMorphoSubmodule(foundR1.roteiro, foundR1.submodule, {
+                  mlayer: targetLayer,
+                  animateCamera: false,
+                });
+              } else if (appState.mlayer !== targetLayer) {
+                if (isTerr) morphoState.territoryRegion = 'all';
+                applyMorphoLayer(targetLayer, { animateCamera: false, clearSelection: true });
+              }
+            }
+          } else if (activeSubmodule && !activeSubmodule.structures.includes(sid)) {
+            selectMorphoSubmodule(null, null, { animateCamera: false });
+          }
+          appState.struct = sid;
+          viewer.focusStructureById(sid, { select: true, animate: true });
+          syncUrl();
+          return;
+        }
 
         if (sid === 'cortex_glass' || sid === 'brainstem_ref') {
           viewer.setLayerVisible('cortex', true);
@@ -1288,13 +1944,13 @@ function mountAtlasApp({ user, onLogout }) {
         },
       });
 
-      applyStateFromHash({ animateCamera: false });
+      void applyStateFromHash({ animateCamera: false });
       syncExamsBadge();
 
       window.addEventListener(
         'hashchange',
         () => {
-          applyStateFromHash({ animateCamera: true });
+          void applyStateFromHash({ animateCamera: true });
         },
         { signal }
       );
@@ -1341,6 +1997,7 @@ function mountAtlasApp({ user, onLogout }) {
     }
     uiAbort.abort();
     examOverlay.dispose();
+    morphoPracticeOverlay.dispose();
     guidedTourBar.dispose();
     mriSplitView.dispose();
     sidebar?.dispose();
@@ -1352,6 +2009,10 @@ function mountAtlasApp({ user, onLogout }) {
       examOverlayEl.innerHTML = '';
       examOverlayEl.hidden = true;
       examOverlayEl.classList.remove('is-3d-peek');
+    }
+    if (morphoPracticeOverlayEl) {
+      morphoPracticeOverlayEl.innerHTML = '';
+      morphoPracticeOverlayEl.hidden = true;
     }
     guidedBarEl.innerHTML = '';
     guidedBarEl.hidden = true;

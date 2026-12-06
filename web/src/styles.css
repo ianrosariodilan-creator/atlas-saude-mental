@@ -4100,3 +4100,1158 @@ input[type='range'] {
   color: #cbd5e1;
   line-height: 1.45;
 }
+
+
+/* ============================================================================
+   Modo Morfo (Top Switcher, Submode Bar, Cavernous Sinus SVG, Click 3D, TAG)
+   ============================================================================ */
+
+.problems-accordion[hidden],
+.cam-btn[hidden] {
+  display: none !important;
+}
+
+.top-mode-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 18;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(10, 16, 30, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(10px);
+  max-width: calc(100% - 76px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.top-mode-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #94a3b8;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.top-mode-btn:hover {
+  color: #f8fafc;
+}
+
+.top-mode-btn.is-active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.9), rgba(56, 189, 248, 0.85));
+  color: #06101f;
+  box-shadow: 0 2px 12px rgba(56, 189, 248, 0.35);
+}
+
+.morpho-submode-bar {
+  position: absolute;
+  top: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 17;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: calc(100% - 76px);
+  max-width: 660px;
+  pointer-events: none;
+}
+
+.morpho-submode-pills,
+.morpho-territory-filters {
+  pointer-events: auto;
+  max-width: 100%;
+}
+
+.morpho-submode-bar[hidden],
+.morpho-territory-filters[hidden] {
+  display: none !important;
+}
+
+.morpho-submode-pills,
+.morpho-territory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 6px;
+  border-radius: 12px;
+  background: rgba(10, 16, 30, 0.84);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.morpho-sub-btn,
+.morpho-region-btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  cursor: pointer;
+  transition: all 0.14s ease;
+  white-space: nowrap;
+}
+
+.morpho-sub-btn:hover,
+.morpho-region-btn:hover {
+  color: #ffffff;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.morpho-sub-btn.is-active,
+.morpho-region-btn.is-active {
+  background: rgba(14, 165, 233, 0.26);
+  border-color: rgba(56, 189, 248, 0.72);
+  color: #ffffff;
+}
+
+.morpho-region-pills {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.morpho-overlay-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2e8f0;
+  cursor: pointer;
+  border-left: 1px solid rgba(148, 163, 184, 0.22);
+  margin-left: 2px;
+}
+
+/* Cavernous Sinus Interactive Coronal SVG Widget */
+.cavernous-widget {
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cavernous-widget-head h4 {
+  margin: 5px 0 0;
+  font-size: 12.5px;
+  color: #f8fafc;
+}
+
+.cavernous-svg-wrap {
+  background: #070b14;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.cavernous-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.cav-hit {
+  cursor: pointer;
+  transition: opacity 0.14s ease, filter 0.14s ease;
+}
+
+.cav-hit:hover {
+  filter: brightness(1.18);
+}
+
+.cav-hit.is-selected circle,
+.cav-hit.is-selected ellipse,
+.cav-hit.is-selected rect,
+.cav-hit.is-selected path {
+  stroke: #ffffff;
+  stroke-width: 2.4;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+}
+
+.cav-svg-label {
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+  font-family: inherit;
+}
+
+.cav-svg-label.is-dark {
+  fill: #0f172a;
+}
+
+.cav-svg-label.is-light {
+  fill: #ffffff;
+}
+
+.cav-svg-label.is-gold {
+  fill: #fde047;
+}
+
+.cav-svg-label.is-cyan {
+  fill: #7dd3fc;
+}
+
+.cav-svg-label.is-violet {
+  fill: #ddd6fe;
+}
+
+.cav-svg-label.is-muted {
+  fill: #94a3b8;
+}
+
+.cav-orient {
+  font-size: 8px;
+  font-weight: 700;
+  fill: #64748b;
+  letter-spacing: 0.04em;
+}
+
+.cavernous-detail-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.cavernous-detail-box p {
+  margin: 4px 0 0;
+}
+
+.cavernous-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: #f8fafc;
+}
+
+.cavernous-group-pill {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.24);
+  color: #c7d2fe;
+}
+
+.cavernous-pearl {
+  font-size: 11px;
+  line-height: 1.45;
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+
+/* MRI Presets & Anxiety Comparison in Inspector */
+.morpho-mri-presets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.morpho-mri-preset-btn {
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.morpho-mri-preset-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(14, 165, 233, 0.16);
+}
+
+.morpho-mri-preset-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #7dd3fc;
+}
+
+.morpho-mri-preset-desc {
+  margin-top: 3px;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.4;
+}
+
+.morpho-compare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.morpho-compare-head h3 {
+  margin: 0;
+}
+
+.morpho-syndrome-pills {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.morpho-syndrome-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  background: rgba(15, 23, 42, 0.65);
+  color: #cbd5e1;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.morpho-syndrome-btn:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #ffffff;
+}
+
+.morpho-syndrome-btn.is-active {
+  background: rgba(14, 165, 233, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.morpho-syndrome-detail {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  font-size: 11.5px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.morpho-syndrome-detail p {
+  margin: 0 0 5px;
+}
+
+.morpho-syndrome-detail p:last-child {
+  margin-bottom: 0;
+}
+
+/* Active Study Dual Mode (Click in 3D) */
+.study-submode-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.click3d-prompt-box {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 10px;
+}
+
+.click3d-prompt-box strong {
+  display: block;
+  font-size: 13px;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+.click3d-prompt-box p {
+  margin: 0;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.click3d-feedback {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.click3d-feedback.is-correct {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+
+.click3d-feedback.is-wrong {
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+}
+
+.click3d-feedback.is-revealed {
+  background: rgba(14, 165, 233, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  color: #bae6fd;
+}
+
+/* ========================================================================== */
+/* CENTRAL DE PRÁTICA MORFO (SIMULADOS + 2 MODOS DE FLASHCARDS AXIAIS)        */
+/* ========================================================================== */
+
+.morpho-practice-overlay .exam-modal-card.is-morpho-wide {
+  width: min(1040px, 96vw);
+  max-height: min(92vh, 900px);
+}
+
+.morpho-practice-overlay .exam-modal-card.is-morpho-split {
+  width: min(1240px, 96vw);
+  height: min(92vh, 900px);
+  max-height: min(92vh, 900px);
+}
+
+.morpho-top-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 18px;
+  background: rgba(11, 18, 33, 0.95);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.morpho-top-tab {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  border-radius: 9px;
+  padding: 7px 13px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.morpho-top-tab:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+}
+
+.morpho-top-tab.is-active {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(59, 130, 246, 0.28));
+  border-color: #38bdf8;
+  color: #ffffff;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+}
+
+.morpho-tab-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.morpho-tab-badge.is-err {
+  background: rgba(239, 68, 68, 0.26);
+  border: 1px solid rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+.morpho-special-cards {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.exam-special-card.is-simuladao {
+  border-color: rgba(251, 191, 36, 0.36);
+  background: linear-gradient(145deg, rgba(120, 53, 15, 0.24), rgba(15, 23, 42, 0.88));
+}
+
+.morpho-runner-subbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 18px;
+  background: rgba(15, 23, 42, 0.72);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.morpho-runner-subbar h3 {
+  margin: 2px 0 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.morpho-type-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.morpho-type-pill.is-mcq {
+  background: rgba(14, 165, 233, 0.2);
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  color: #7dd3fc;
+}
+
+.morpho-type-pill.is-mental {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fde68a;
+}
+
+.exam-nav-dot.is-mental-dot {
+  border-style: dashed;
+}
+
+.morpho-split-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(420px, 1.05fr) minmax(380px, 1fr);
+  overflow: hidden;
+}
+
+.morpho-slice-pane {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 14px;
+  border-right: 1px solid rgba(148, 163, 184, 0.16);
+  background: rgba(7, 12, 24, 0.88);
+  gap: 10px;
+}
+
+.morpho-slice-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.morpho-slice-title-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #bae6fd;
+}
+
+.morpho-slice-view-pills,
+.morpho-slice-extra-btns {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.morpho-mini-seg {
+  appearance: none;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #cbd5e1;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.morpho-mini-seg:hover {
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #ffffff;
+}
+
+.morpho-mini-seg.is-active {
+  background: rgba(14, 165, 233, 0.28);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.morpho-slice-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: rgba(4, 8, 16, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.morpho-slice-panels {
+  width: 100%;
+  display: grid;
+  gap: 10px;
+  align-items: start;
+}
+
+.morpho-slice-panels.is-two-cols {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.morpho-slice-panels.is-one-col {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 440px;
+  margin: 0 auto;
+}
+
+.morpho-slice-viewport.is-zoomed {
+  justify-content: flex-start;
+}
+
+.morpho-slice-viewport.is-zoomed .morpho-slice-panels {
+  width: 155%;
+  max-width: none;
+  margin: 0;
+}
+
+.morpho-slice-card {
+  margin: 0;
+  background: #0b1220;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.morpho-slice-card figcaption {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #94a3b8;
+  padding: 5px 8px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(15, 23, 42, 0.8);
+}
+
+.morpho-slice-stage {
+  position: relative;
+  width: 100%;
+  user-select: none;
+}
+
+.morpho-slice-stage > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.morpho-marker-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.morpho-arrow-marker {
+  position: absolute;
+  width: 10.47%;
+  min-width: 24px;
+  max-width: 46px;
+  aspect-ratio: 40 / 28;
+  transform: translate(-100%, -50%);
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.65));
+  z-index: 8;
+}
+
+.morpho-arrow-marker img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.morpho-arrow-tag {
+  position: absolute;
+  left: -4px;
+  top: 50%;
+  transform: translate(-100%, -50%);
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.morpho-pin-dot {
+  position: absolute;
+  pointer-events: auto;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: #ffcd00;
+  border: 1.5px solid #0f172a;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+  z-index: 5;
+}
+
+.morpho-pin-dot:hover {
+  transform: translate(-50%, -50%) scale(1.38);
+  z-index: 7;
+}
+
+.morpho-pin-dot.is-pin-wrong {
+  background: #ef4444;
+  border-color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.morpho-pin-dot.is-pin-correct {
+  background: #22c55e;
+  border-color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.35);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.45), 0 2px 6px rgba(0, 0, 0, 0.7);
+  z-index: 8;
+}
+
+.morpho-slice-caption {
+  font-size: 12px;
+  line-height: 1.4;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 8px 11px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.morpho-slice-caption.is-revealed {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(6, 78, 59, 0.22);
+}
+
+.morpho-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.morpho-question-pane {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.morpho-q-command {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.48;
+}
+
+.morpho-mental-prompt-box {
+  padding: 10px 13px;
+  border-radius: 9px;
+  background: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #fde68a;
+  font-size: 12.5px;
+  line-height: 1.48;
+}
+
+.morpho-mental-answer-box {
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.45);
+}
+
+.morpho-selfgrade-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.exam-primary-btn.is-success {
+  border-color: rgba(52, 211, 153, 0.65);
+  background: linear-gradient(135deg, #059669, #047857);
+}
+
+.morpho-reveal-btn {
+  align-self: flex-start;
+}
+
+.morpho-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Flashcards Filter Strip & Right Card */
+.morpho-fc-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  background: rgba(9, 15, 29, 0.94);
+}
+
+.morpho-fc-filter-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.morpho-fc-source-pills,
+.morpho-fc-quick-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.exam-scope-pill.is-danger-pill.is-active {
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.45), rgba(185, 28, 28, 0.35));
+  border-color: #f87171;
+}
+
+.exam-scope-pill.is-amber-pill.is-active {
+  background: linear-gradient(135deg, rgba(217, 119, 6, 0.45), rgba(180, 83, 9, 0.35));
+  border-color: #fbbf24;
+}
+
+.morpho-fc-gab-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  color: #fde68a;
+  cursor: pointer;
+}
+
+.morpho-fc-disorder-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.morpho-fc-disorder-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #94a3b8;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  cursor: pointer;
+}
+
+.morpho-fc-disorder-chip.is-checked {
+  color: #f8fafc;
+  background: rgba(30, 41, 59, 0.96);
+  border-color: var(--chip-color, #38bdf8);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--chip-color, #38bdf8) 40%, transparent);
+}
+
+.morpho-chip-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.morpho-empty-deck {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  padding: 40px 20px;
+  color: #cbd5e1;
+}
+
+.morpho-fc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.morpho-fc-score-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.morpho-fc-stats {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.morpho-fc-prompt {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.4;
+}
+
+.morpho-fc-actions-row,
+.morpho-fc-nav-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.morpho-fc-nav-row {
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1px solid rgba(148, 163, 184, 0.14);
+  justify-content: space-between;
+}
+
+.morpho-fc-hint-box {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  font-size: 12.5px;
+  color: #e2e8f0;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.morpho-fc-answer-card {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.morpho-fc-answer-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.morpho-swatch-lg {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  flex-shrink: 0;
+}
+
+.morpho-fc-answer-code {
+  font-size: 11px;
+  font-weight: 700;
+  color: #7dd3fc;
+  text-transform: uppercase;
+}
+
+.morpho-fc-answer-head h4 {
+  margin: 1px 0 2px;
+  font-size: 15.5px;
+  color: #f8fafc;
+}
+
+.morpho-fc-answer-en,
+.morpho-fc-plates {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.morpho-role-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.morpho-role-card {
+  padding: 9px 11px;
+  border-radius: 8px;
+  background: rgba(9, 15, 29, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.morpho-role-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.morpho-gab-tag {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fde68a;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+}
+
+.morpho-role-card p {
+  margin: 0;
+  font-size: 12px;
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.morpho-pin-target-box {
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.morpho-pin-target-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+.morpho-pin-target-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 16px;
+  color: #f8fafc;
+}
+
+.morpho-pin-code-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.morpho-pin-disorder-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.morpho-mini-disorder-tag {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  background: rgba(9, 15, 29, 0.85);
+  color: #e2e8f0;
+}
+
+.morpho-pin-feedback {
+  padding: 10px 13px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  color: #cbd5e1;
+}
+
+.morpho-pin-feedback.is-ok {
+  background: rgba(16, 185, 129, 0.18);
+  border-color: rgba(52, 211, 153, 0.55);
+  color: #a7f3d0;
+}
+
+.morpho-pin-feedback.is-err {
+  background: rgba(239, 68, 68, 0.18);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #fecaca;
+}
+
+@media (max-width: 960px) {
+  .morpho-practice-overlay .exam-modal-card.is-morpho-split {
+    height: 94vh;
+    max-height: 94vh;
+  }
+
+  .morpho-split-body {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-y: auto;
+  }
+
+  .morpho-slice-pane {
+    border-right: none;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    flex-shrink: 0;
+  }
+
+  .morpho-slice-viewport {
+    max-height: 360px;
+  }
+
+  .morpho-question-pane {
+    overflow-y: visible;
+  }
+}

@@ -21,6 +21,9 @@ const SHORT_DISORDER_NAMES = {
   tc: 'TC',
   borderline: 'TPB',
   outros_tp: 'Demais TP',
+  r1_especifico: 'Morfo R1',
+  r1_toc: 'TOC (R1)',
+  r1_tag: 'TAG (R1)',
 };
 
 function deriveShortDisorderName(submoduleId, submoduleLabel) {
@@ -415,10 +418,11 @@ export class GuidedTourBar {
         `;
       } else {
         const legacyPills = [];
+        const narrationText = step.narration || step.explanation || '';
         if (step.keyTakeaway) {
           legacyPills.push({ id: 'guided-sec-keypoints', label: '🎯 Pontos-Chave' });
         }
-        if (step.narration) {
+        if (narrationText) {
           legacyPills.push({ id: 'guided-sec-circuit', label: 'Circuito' });
         }
 
@@ -447,11 +451,11 @@ export class GuidedTourBar {
                 : ''
             }
             ${
-              step.narration
+              narrationText
                 ? `
               <section id="guided-sec-circuit" class="guided-sec">
                 <h4>Entenda o Circuito</h4>
-                <p>${step.narration}</p>
+                <p>${narrationText}</p>
               </section>`
                 : ''
             }
@@ -466,7 +470,7 @@ export class GuidedTourBar {
           <div class="guided-top-left">
             <div class="step-dots">${dotsHtml}</div>
             <span class="guided-counter">Passo ${this.currentIndex + 1}/${this.steps.length}</span>
-            <span class="guided-badge">${step.badge}</span>
+            <span class="guided-badge">${step.badge || this.shortDisorderName}</span>
             <span class="guided-step-title" title="${step.title}">${step.title}</span>
           </div>
           <div class="guided-top-actions">

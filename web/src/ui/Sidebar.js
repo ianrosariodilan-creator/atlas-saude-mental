@@ -14,6 +14,8 @@ export class Sidebar {
     this.centroids = centroids || {};
     this.callbacks = callbacks || {};
     this.userEmail = this.callbacks.userEmail || '';
+    this.appMode = 'tutoria';
+    this.morphoData = null;
     this.activeSubmoduleId = null;
     this.currentSubmodule = null;
     this.activeIntervention = null;
@@ -21,14 +23,24 @@ export class Sidebar {
     this.selectedPathwayIndex = null;
     this.spoilerMask = false;
 
-    this.searchableStructures = Object.values(this.centroids).map((entry) => ({
-      id: entry.id,
-      name: entry.name,
-      atlas: entry.atlas,
-      searchKey: normalizeText(`${entry.name} ${entry.id} ${entry.atlas}`),
-    }));
-
+    this._buildSearchIndex(this.centroids);
     this._render();
+  }
+
+  _buildSearchIndex(centroidsObj) {
+    this.searchableStructures = Object.values(centroidsObj || {})
+      .filter((entry) => entry && entry.id !== 'cortex_glass' && entry.id !== 'brainstem_ref')
+      .map((entry) => ({
+        id: entry.id,
+        name: entry.name,
+        atlas: entry.atlas,
+        searchKey: normalizeText(`${entry.name} ${entry.id} ${entry.atlas}`),
+      }));
+  }
+
+  setSearchCentroids(centroidsObj) {
+    if (!centroidsObj) return;
+    this._buildSearchIndex(centroidsObj);
   }
 
   _render() {
@@ -96,12 +108,13 @@ export class Sidebar {
 
       <div class="sidebar-scroll">
         <details class="section-accordion" id="acc-modules" open>
-          <summary class="accordion-summary">Módulos — 6 Problemas do CEP</summary>
+          <summary class="accordion-summary" id="acc-modules-summary">Módulos — 6 Problemas do CEP</summary>
           <div class="accordion-body">
             <button type="button" id="btn-free-overview" class="overview-btn active">
               Visão Geral / Exploração Livre
             </button>
-            <div class="problems-accordion">${problemsHtml}</div>
+            <div class="problems-accordion" id="tutoria-problems-accordion">${problemsHtml}</div>
+            <div class="problems-accordion" id="morpho-roteiros-accordion" hidden></div>
           </div>
         </details>
 
@@ -250,6 +263,7 @@ export class Sidebar {
               <button type="button" class="cam-btn" data-cam="right">Lateral Dir.</button>
               <button type="button" class="cam-btn" data-cam="superior">Superior</button>
               <button type="button" class="cam-btn" data-cam="deep">Zoom Profundo</button>
+              <button type="button" class="cam-btn cam-btn-morpho" data-cam="inferior_willis" hidden>Base / Willis</button>
             </div>
             <button type="button" id="btn-copy-link" class="copy-link-btn">
               Copiar Link da Visão (#url)
@@ -366,7 +380,7 @@ export class Sidebar {
       });
     });
 
-    this.rootEl.querySelectorAll('.sub-btn').forEach((btn) => {
+    this.rootEl.querySelectorAll('#tutoria-problems-accordion .sub-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         const pid = btn.dataset.problemId;
         const sid = btn.dataset.submoduleId;
@@ -517,6 +531,70 @@ export class Sidebar {
     });
   }
 
+  setAppMode(mode, morphoData = null, allCentroids = null) {
+    this.appMode = mode === 'morpho' ? 'morpho' : 'tutoria';
+    if (morphoData) {
+      this.morphoData = morphoData;
+    }
+    if (allCentroids) {
+      this.setSearchCentroids(allCentroids);
+    }
+
+    const summaryEl = this.rootEl.querySelector('#acc-modules-summary');
+    const tutoriaEl = this.rootEl.querySelector('#tutoria-problems-accordion');
+    const morphoEl = this.rootEl.querySelector('#morpho-roteiros-accordion');
+    const willisCamBtn = this.rootEl.querySelector('.cam-btn-morpho');
+
+    const isMorpho = this.appMode === 'morpho';
+    if (summaryEl) {
+      summaryEl.textContent = isMorpho
+        ? 'Roteiros — Morfofuncional'
+        : 'Módulos — 6 Problemas do CEP';
+    }
+    if (tutoriaEl) tutoriaEl.hidden = isMorpho;
+    if (morphoEl) morphoEl.hidden = !isMorpho;
+    if (willisCamBtn) willisCamBtn.hidden = !isMorpho;
+
+    if (isMorpho && morphoEl && this.morphoData && !morphoEl.dataset.bound) {
+      morphoEl.innerHTML = (this.morphoData.roteiros || [])
+        .map((rot, idx) => {
+          const subsHtml = (rot.submodules || [])
+            .map(
+              (sub) => `
+              <button
+                type="button"
+                class="sub-btn morpho-sub-item"
+                data-roteiro-id="${rot.id}"
+                data-submodule-id="${sub.id}"
+              >
+                <span>${sub.label}</span>
+                <span class="sub-count">${sub.structures.length} est.</span>
+              </button>`
+            )
+            .join('');
+          return `
+            <details class="problem-group" data-problem-group="${rot.id}" ${idx === 0 ? 'open' : ''}>
+              <summary class="problem-summary">${rot.title}</summary>
+              <div class="submodule-list">${subsHtml}</div>
+            </details>`;
+        })
+        .join('');
+
+      morphoEl.querySelectorAll('.morpho-sub-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const rid = btn.dataset.roteiroId;
+          const sid = btn.dataset.submoduleId;
+          const roteiro = (this.morphoData?.roteiros || []).find((r) => r.id === rid);
+          const submodule = roteiro?.submodules?.find((s) => s.id === sid);
+          if (!submodule) return;
+          this.setActiveSubmoduleUI(rid, submodule);
+          this.callbacks.onSelectMorphoSubmodule?.(roteiro, submodule);
+        });
+      });
+      morphoEl.dataset.bound = '1';
+    }
+  }
+
   setActiveSubmoduleUI(problemId, submodule) {
     const freeBtn = this.rootEl.querySelector('#btn-free-overview');
     const subId = submodule?.id || null;
@@ -625,7 +703,7 @@ export class Sidebar {
     this.isComparingBasal = Boolean(isComparingBasal);
     const section = this.rootEl.querySelector('#legend-section');
     const legendEl = this.rootEl.querySelector('#pathway-legend');
-    if (!submodule) {
+    if (!submodule || !Array.isArray(submodule.pathways) || submodule.pathways.length === 0) {
       section.hidden = true;
       legendEl.innerHTML = '';
       return;
@@ -693,14 +771,18 @@ export class Sidebar {
     });
   }
 
-  updateExamsBadge({ wrongCount = 0, totalExams = 19 } = {}) {
+  updateExamsBadge({ wrongCount = 0, totalExams = 19, unitLabel = 'provas', buttonLabel = null } = {}) {
+    const textEl = this.rootEl.querySelector('.sidebar-exams-text');
+    if (textEl && buttonLabel) {
+      textEl.textContent = buttonLabel;
+    }
     const badge = this.rootEl.querySelector('#sidebar-exams-badge');
     if (!badge) return;
     if (wrongCount > 0) {
       badge.textContent = `${wrongCount} erro${wrongCount > 1 ? 's' : ''}`;
       badge.classList.add('has-errors');
     } else {
-      badge.textContent = `${totalExams} provas`;
+      badge.textContent = `${totalExams} ${unitLabel}`;
       badge.classList.remove('has-errors');
     }
   }

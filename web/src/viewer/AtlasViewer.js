@@ -12,10 +12,12 @@ import {
   applyMriSectionClipping,
   createBrainstemRefMaterial,
   createCortexGlassMaterial,
+  createMorphoTerritoryMaterial,
   createStructureMaterial,
   setMaterialVisualState,
 } from './materials.js';
 import { PathwayRenderer } from './pathways.js';
+import { VascularRenderer } from './VascularRenderer.js';
 import { LabelOverlay } from './LabelOverlay.js';
 import { MriSlice3D } from './MriSlice3D.js';
 
@@ -26,6 +28,8 @@ export const CAMERA_PRESETS = {
   right: { pos: [235, 10, -8], target: [0, -6, -8] },
   superior: { pos: [0, 245, -18], target: [0, -6, -8] },
   deep: { pos: [-115, 36, -110], target: [0, -8, -4] },
+  inferior_willis: { pos: [0, -210, -45], target: [0, -16, 6] },
+  cavernous_focus: { pos: [-48, -6, -68], target: [0, -24, -2] },
 };
 
 const SMALL_FOCUS_IDS = new Set([
@@ -44,6 +48,21 @@ const SMALL_FOCUS_IDS = new Set([
   'hypothalamus',
   'pituitary',
   'amygdala',
+  'optic_chiasm',
+  'art_acoa',
+  'art_acop',
+  'ven_cavernoso',
+  'ven_galeno',
+  'ven_confluencia',
+]);
+
+const MORPHO_CEREBRAL_TERRITORY_IDS = new Set(['terr_aca', 'terr_acm', 'terr_acp']);
+const MORPHO_BRAINSTEM_TERRITORY_IDS = new Set(['terr_mesencefalo', 'terr_ponte', 'terr_bulbo']);
+const MORPHO_CEREBELLUM_TERRITORY_IDS = new Set(['terr_cerebelo_sca', 'terr_cerebelo_aica', 'terr_cerebelo_pica']);
+const MORPHO_TERRITORY_IDS = new Set([
+  ...MORPHO_CEREBRAL_TERRITORY_IDS,
+  ...MORPHO_BRAINSTEM_TERRITORY_IDS,
+  ...MORPHO_CEREBELLUM_TERRITORY_IDS,
 ]);
 
 function easeInOutCubic(t) {
@@ -93,6 +112,21 @@ export class AtlasViewer {
     this.brainstemRefMeshes = [];
     this.structureMeshes = [];
     this.meshesById = new Map();
+
+    // Modo Morfo state
+    this.morphoTerritoryMeshes = [];
+    this.morphoMeshesById = new Map();
+    this.morphoCentroids = {};
+    this.morphoRoteiros = null;
+    this._morphoLoadPromise = null;
+    this._userCortexOpacity = 0.55;
+    this.morphoConfig = {
+      active: false,
+      submoduleId: null,
+      submode: 'willis',
+      territoryRegion: 'all',
+      overlayArteries: false,
+    };
 
     this.selectedObject = null;
     this.hoveredObject = null;
@@ -176,7 +210,7 @@ export class AtlasViewer {
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
     this.controls.enableDamping = true;
     this.controls.dampingFactor = 0.07;
-    this.controls.minDistance = 55;
+    this.controls.minDistance = 38;
     this.controls.maxDistance = 420;
     this.controls.target.set(...CAMERA_PRESETS.anterolateral.target);
     this.controls.update();
@@ -196,6 +230,7 @@ export class AtlasViewer {
     this.cortexMaterial = createCortexGlassMaterial(0.55);
     this.brainstemRefMaterial = createBrainstemRefMaterial();
     this.pathwayRenderer = new PathwayRenderer(this.brainRootGroup);
+    this.vascularRenderer = new VascularRenderer(this.brainRootGroup);
     this.mriSlice3D = new MriSlice3D(this.brainRootGroup);
     this.alertHalosGroup = new THREE.Group();
     this.alertHalosGroup.name = 'pharma_alert_halos';
@@ -279,7 +314,8 @@ export class AtlasViewer {
 
     this.brainRootGroup.add(gltf.scene);
     this.brainRootGroup.updateMatrixWorld(true);
-    this.labelOverlay.registerCentroids(this.centroids);
+    this.allCentroids = { ...this.centroids, ...this.vascularRenderer.getCentroidsMap() };
+    this.labelOverlay.registerCentroids(this.allCentroids);
     this.setFreeOverview({ animateCamera: false });
     dracoLoader.dispose();
 
@@ -290,6 +326,100 @@ export class AtlasViewer {
       pharmacology: this.pharmacology,
       examsBank: this.examsBank,
     };
+  }
+
+  async ensureMorphoLoaded() {
+    if (this.morphoRoteiros) {
+      return {
+        morphoRoteiros: this.morphoRoteiros,
+        morphoCentroids: this.morphoCentroids,
+        allCentroids: this.allCentroids,
+      };
+    }
+    if (this._morphoLoadPromise) return this._morphoLoadPromise;
+
+    this._morphoLoadPromise = (async () => {
+      const dracoLoader = new DRACOLoader();
+      dracoLoader.setDecoderPath(resolveAsset('draco/'));
+      const gltfLoader = new GLTFLoader();
+      gltfLoader.setDRACOLoader(dracoLoader);
+
+      const [gltf, morphoCentroidsResp, roteirosResp] = await Promise.all([
+        gltfLoader.loadAsync(resolveAsset('models/morpho_r1.glb')),
+        fetch(resolveAsset('data/morpho_r1_centroids.json')),
+        fetch(resolveAsset('data/morpho_roteiros.json')),
+      ]);
+
+      if (!morphoCentroidsResp.ok) {
+        throw new Error(`Failed to load morpho_r1_centroids.json (${morphoCentroidsResp.status})`);
+      }
+      if (!roteirosResp.ok) {
+        throw new Error(`Failed to load morpho_roteiros.json (${roteirosResp.status})`);
+      }
+
+      this.morphoCentroids = await morphoCentroidsResp.json();
+      this.morphoRoteiros = await roteirosResp.json();
+
+      const morphoMaterials = new Map();
+      gltf.scene.traverse((obj) => {
+        if (!obj.isMesh) return;
+        const meta = obj.userData?.id ? obj.userData : obj.parent?.userData;
+        if (!meta?.id) return;
+        const sid = meta.id;
+        obj.userData = {
+          kind: 'structure',
+          isMorphoMesh: true,
+          id: sid,
+          name: meta.name || sid,
+          atlas: meta.atlas || 'CerebrA',
+          hemisphere: meta.hemisphere || 'unknown',
+        };
+        if (!morphoMaterials.has(sid)) {
+          morphoMaterials.set(
+            sid,
+            MORPHO_TERRITORY_IDS.has(sid)
+              ? createMorphoTerritoryMaterial(sid)
+              : createStructureMaterial(sid)
+          );
+        }
+        const mat = morphoMaterials.get(sid).clone();
+        mat.userData = { ...morphoMaterials.get(sid).userData };
+        obj.material = mat;
+        obj.visible = false;
+        obj.renderOrder = MORPHO_TERRITORY_IDS.has(sid) ? 0.35 : 0;
+
+        this.morphoTerritoryMeshes.push(obj);
+        if (!this.morphoMeshesById.has(sid)) {
+          this.morphoMeshesById.set(sid, []);
+        }
+        this.morphoMeshesById.get(sid).push(obj);
+
+        if (!this.meshesById.has(sid)) {
+          this.meshesById.set(sid, []);
+        }
+        this.meshesById.get(sid).push(obj);
+      });
+
+      this.brainRootGroup.add(gltf.scene);
+      this.brainRootGroup.updateMatrixWorld(true);
+      dracoLoader.dispose();
+
+      this.allCentroids = {
+        ...this.centroids,
+        ...this.morphoCentroids,
+        ...this.vascularRenderer.getCentroidsMap(),
+      };
+      this.labelOverlay.registerCentroids(this.allCentroids);
+      this._applyVisibility();
+
+      return {
+        morphoRoteiros: this.morphoRoteiros,
+        morphoCentroids: this.morphoCentroids,
+        allCentroids: this.allCentroids,
+      };
+    })();
+
+    return this._morphoLoadPromise;
   }
 
   /**
@@ -316,9 +446,10 @@ export class AtlasViewer {
     this.ventriclesOnly = Boolean(ventriclesOnly);
     this.activeStructureIds = this.ventriclesOnly
       ? new Set(VENTRICULAR_IDS)
-      : new Set(this.meshesById.keys());
+      : new Set(Array.from(this.meshesById.keys()).filter((id) => !this.morphoMeshesById.has(id)));
     this.pathwayRenderer.clear();
     this._resetInteractionState();
+    this._syncEffectiveCortexOpacity();
     this._applyVisibility();
     if (animateCamera) {
       if (this.ventriclesOnly) {
@@ -339,9 +470,11 @@ export class AtlasViewer {
     this.labelOverlay.setInterventionAlerts(null);
     this.ventriclesOnly = false;
     this.activeStructureIds = new Set(submodule?.structures || []);
-    this.pathwayRenderer.setSubmodule(submodule, this.centroids, this.problemsMap?.pathwayPalette);
+    const centroidsMap = this.allCentroids || this.centroids;
+    this.pathwayRenderer.setSubmodule(submodule, centroidsMap, this.problemsMap?.pathwayPalette);
     this.pathwayRenderer.setHemisphereFilter(this.hemiFilter);
     this._resetInteractionState();
+    this._syncEffectiveCortexOpacity();
     this._applyVisibility();
     if (animateCamera) {
       this._frameSubmoduleGently();
@@ -431,9 +564,10 @@ export class AtlasViewer {
 
   _frameSubmoduleGently() {
     // Gently re-center target on the average centroid of active structures without jarring jumps
+    const centroidsMap = this.allCentroids || this.centroids;
     const pts = [];
     for (const sid of this.activeStructureIds) {
-      const entry = this.centroids[sid];
+      const entry = centroidsMap[sid];
       if (!entry) continue;
       const c = this.hemiFilter === 'left' ? entry.left : this.hemiFilter === 'right' ? entry.right : entry.center;
       if (c) pts.push(new THREE.Vector3(c.x, c.y, c.z));
@@ -471,7 +605,55 @@ export class AtlasViewer {
   }
 
   setCortexOpacity(opacity01) {
-    this.cortexMaterial.uniforms.uOpacity.value = THREE.MathUtils.clamp(opacity01, 0, 1);
+    const clamped = THREE.MathUtils.clamp(opacity01, 0, 1);
+    this._userCortexOpacity = clamped;
+    this._syncEffectiveCortexOpacity();
+  }
+
+  _syncEffectiveCortexOpacity() {
+    const isSpecificMorpho =
+      this.morphoConfig.active && this.morphoConfig.submoduleId === 'r1_especifico';
+    if (!isSpecificMorpho) {
+      this.cortexMaterial.uniforms.uOpacity.value = this._userCortexOpacity;
+      return;
+    }
+    const submode = this.morphoConfig.submode;
+    if (submode === 'territories') {
+      this.cortexMaterial.uniforms.uOpacity.value = Math.min(this._userCortexOpacity, 0.16);
+    } else {
+      this.cortexMaterial.uniforms.uOpacity.value = Math.min(this._userCortexOpacity, 0.2);
+    }
+  }
+
+  setMorphoConfig(nextConfig = {}) {
+    this.morphoConfig = {
+      ...this.morphoConfig,
+      ...nextConfig,
+    };
+    this._syncEffectiveCortexOpacity();
+    this._applyVisibility();
+    this._refreshCrossHighlight();
+  }
+
+  _getVisibleMorphoTerritoryIds() {
+    if (!this.morphoConfig.active || this.morphoConfig.submoduleId !== 'r1_especifico') {
+      return new Set();
+    }
+    const submode = this.morphoConfig.submode;
+    if (submode === 'cavernous') {
+      return new Set(['optic_chiasm']);
+    }
+    if (submode !== 'territories') {
+      return new Set();
+    }
+    const region = this.morphoConfig.territoryRegion || 'all';
+    if (region === 'cerebro') return new Set(MORPHO_CEREBRAL_TERRITORY_IDS);
+    if (region === 'tronco') return new Set(MORPHO_BRAINSTEM_TERRITORY_IDS);
+    if (region === 'cerebelo') return new Set(MORPHO_CEREBELLUM_TERRITORY_IDS);
+    if (region === 'tronco_cerebelo') {
+      return new Set([...MORPHO_BRAINSTEM_TERRITORY_IDS, ...MORPHO_CEREBELLUM_TERRITORY_IDS]);
+    }
+    return new Set(MORPHO_TERRITORY_IDS);
   }
 
   setClippingPlane(axis, config) {
@@ -674,11 +856,19 @@ export class AtlasViewer {
     };
   }
 
+  _getCandidateMeshesForId(sid) {
+    const structList = this.meshesById.get(sid) || [];
+    const vascList = this.vascularRenderer?.meshesById?.get(sid) || [];
+    return [...structList, ...vascList];
+  }
+
   focusStructureById(sid, { hemi = null, select = true, animate = true } = {}) {
-    const candidates = (this.meshesById.get(sid) || []).filter((m) => m.visible);
-    const allCandidates = candidates.length > 0 ? candidates : this.meshesById.get(sid) || [];
+    const allForSid = this._getCandidateMeshesForId(sid);
+    const candidates = allForSid.filter((m) => m.visible);
+    const allCandidates = candidates.length > 0 ? candidates : allForSid;
     const preferredHemi = hemi || (this.hemiFilter !== 'both' ? this.hemiFilter : 'right');
-    const targetMesh = allCandidates.find((m) => m.userData.hemisphere === preferredHemi) || allCandidates[0];
+    const targetMesh =
+      allCandidates.find((m) => m.userData.hemisphere === preferredHemi) || allCandidates[0];
     if (!targetMesh) return;
 
     if (select) {
@@ -687,8 +877,9 @@ export class AtlasViewer {
       this._refreshCrossHighlight();
     }
 
-    if (animate && this.centroids[sid]) {
-      const entry = this.centroids[sid];
+    const centroidsMap = this.allCentroids || this.centroids;
+    if (animate && centroidsMap[sid]) {
+      const entry = centroidsMap[sid];
       const anchor =
         preferredHemi === 'left'
           ? entry.left
@@ -718,7 +909,8 @@ export class AtlasViewer {
    * Smoothly frame a group of structures (e.g. from an exam question's 3D focus).
    */
   focusStructuresGroup(structureIds = [], { animate = true } = {}) {
-    const validIds = Array.from(new Set(structureIds || [])).filter((sid) => this.centroids[sid]);
+    const centroidsMap = this.allCentroids || this.centroids;
+    const validIds = Array.from(new Set(structureIds || [])).filter((sid) => centroidsMap[sid]);
     if (validIds.length === 0) {
       if (this.activeSubmodule) {
         this._frameSubmoduleGently();
@@ -734,7 +926,7 @@ export class AtlasViewer {
     this.brainRootGroup.updateMatrixWorld(true);
     const pts = [];
     for (const sid of validIds) {
-      const entry = this.centroids[sid];
+      const entry = centroidsMap[sid];
       const anchor =
         preferredHemi === 'left'
           ? entry.left
@@ -857,21 +1049,32 @@ export class AtlasViewer {
     this._refreshCrossHighlight();
   }
 
-  setStudyTarget(sid, { revealed = false, pulse = false, animateCamera = false, anatomicalName = null } = {}) {
+  setStudyTarget(
+    sid,
+    {
+      revealed = false,
+      pulse = false,
+      animateCamera = false,
+      anatomicalName = null,
+      hideAllLabels = false,
+      selectMesh = true,
+    } = {}
+  ) {
     if (!sid) {
       this.pulsingStructureId = null;
       this.selectedObject = null;
-      this.labelOverlay.setStudyState({ active: true, targetId: null, revealedName: null });
+      this.labelOverlay.setStudyState({ active: true, targetId: null, revealedName: null, hideAllLabels });
       this._refreshCrossHighlight();
       return;
     }
 
-    const candidates = (this.meshesById.get(sid) || []).filter((m) => m.visible);
-    const allCandidates = candidates.length > 0 ? candidates : this.meshesById.get(sid) || [];
+    const allForSid = this._getCandidateMeshesForId(sid);
+    const candidates = allForSid.filter((m) => m.visible);
+    const allCandidates = candidates.length > 0 ? candidates : allForSid;
     const preferredHemi = this.hemiFilter !== 'both' ? this.hemiFilter : 'right';
     const targetMesh = allCandidates.find((m) => m.userData.hemisphere === preferredHemi) || allCandidates[0];
 
-    this.selectedObject = targetMesh || null;
+    this.selectedObject = selectMesh ? targetMesh || null : null;
     this.pulsingStructureId = pulse ? sid : null;
     this._pulseElapsed = 0;
 
@@ -879,6 +1082,7 @@ export class AtlasViewer {
       active: true,
       targetId: sid,
       revealedName: revealed ? anatomicalName || targetMesh?.userData?.name || sid : null,
+      hideAllLabels,
     });
     this._refreshCrossHighlight();
 
@@ -887,11 +1091,11 @@ export class AtlasViewer {
     }
   }
 
-  setStudyMaskActive(active) {
+  setStudyMaskActive(active, { hideAllLabels = false } = {}) {
     if (!active) {
       this.pulsingStructureId = null;
       this.selectedObject = null;
-      this.labelOverlay.setStudyState({ active: false });
+      this.labelOverlay.setStudyState({ active: false, hideAllLabels: false });
       this._refreshCrossHighlight();
       return;
     }
@@ -906,7 +1110,7 @@ export class AtlasViewer {
     this.hoveredObject = null;
     this.externalFocus = null;
     this.pulsingStructureId = null;
-    this.labelOverlay.setStudyState({ active: true, targetId: null, revealedName: null });
+    this.labelOverlay.setStudyState({ active: true, targetId: null, revealedName: null, hideAllLabels });
     this._refreshCrossHighlight();
   }
 
@@ -917,23 +1121,61 @@ export class AtlasViewer {
 
   _applyVisibility() {
     const isolatedPwNodes = this._getSelectedPathwayNodeSet();
+    const isSpecificMorpho =
+      this.morphoConfig.active && this.morphoConfig.submoduleId === 'r1_especifico';
+    const visibleMorphoIds = this._getVisibleMorphoTerritoryIds();
+    const hasCerebralTerr =
+      visibleMorphoIds.has('terr_aca') ||
+      visibleMorphoIds.has('terr_acm') ||
+      visibleMorphoIds.has('terr_acp');
+    const hasBrainstemTerr =
+      visibleMorphoIds.has('terr_mesencefalo') ||
+      visibleMorphoIds.has('terr_ponte') ||
+      visibleMorphoIds.has('terr_bulbo');
 
     for (const mesh of this.cortexMeshes) {
-      mesh.visible = this.layers.cortex && this._isMeshHemiVisible(mesh);
+      mesh.visible =
+        this.layers.cortex &&
+        !(isSpecificMorpho && this.morphoConfig.submode === 'territories' && hasCerebralTerr) &&
+        this._isMeshHemiVisible(mesh);
     }
     for (const mesh of this.brainstemRefMeshes) {
       mesh.visible =
         !isolatedPwNodes &&
+        !(isSpecificMorpho && this.morphoConfig.submode === 'territories' && hasBrainstemTerr) &&
+        !(isSpecificMorpho && this.morphoConfig.submode === 'cavernous') &&
         (this.layers.cortex || this.layers.structures) &&
         this._isMeshHemiVisible(mesh);
     }
     for (const mesh of this.structureMeshes) {
       const sid = mesh.userData.id;
-      const inScope = isolatedPwNodes ? isolatedPwNodes.has(sid) : this.activeStructureIds.has(sid);
+      let inScope = false;
+      if (isSpecificMorpho) {
+        inScope = this.morphoConfig.submode === 'cavernous' && sid === 'pituitary';
+      } else {
+        inScope = isolatedPwNodes ? isolatedPwNodes.has(sid) : this.activeStructureIds.has(sid);
+      }
       mesh.visible = this.layers.structures && inScope && this._isMeshHemiVisible(mesh);
     }
+    for (const mesh of this.morphoTerritoryMeshes) {
+      const sid = mesh.userData.id;
+      mesh.visible =
+        this.layers.structures &&
+        isSpecificMorpho &&
+        visibleMorphoIds.has(sid) &&
+        this._isMeshHemiVisible(mesh);
+    }
 
-    this.pathwayRenderer.setVisible(this.layers.pathways && Boolean(this.activeSubmodule));
+    this.vascularRenderer.setState({
+      visible: this.layers.structures && isSpecificMorpho,
+      submode: isSpecificMorpho ? this.morphoConfig.submode : null,
+      overlayArteries: Boolean(this.morphoConfig.overlayArteries),
+      hemiFilter: this.hemiFilter,
+    });
+
+    this.pathwayRenderer.setVisible(
+      this.layers.pathways && Boolean(this.activeSubmodule) && !isSpecificMorpho
+    );
   }
 
   _computeHighlightSets() {
@@ -953,7 +1195,7 @@ export class AtlasViewer {
     const structureIds = new Set();
     const pathwayIndices = new Set();
 
-    if (activeTarget.kind === 'structure') {
+    if (activeTarget.kind === 'structure' || activeTarget.kind === 'vascular') {
       const sid = activeTarget.id;
       structureIds.add(sid);
       if (this.activeSubmodule?.pathways) {
@@ -1026,6 +1268,49 @@ export class AtlasViewer {
       applyMaterialAlertPulse(mesh.material, null);
     }
 
+    for (const mesh of this.morphoTerritoryMeshes) {
+      if (!mesh.visible) continue;
+      const sid = mesh.userData.id;
+      const isTerritory = MORPHO_TERRITORY_IDS.has(sid);
+      if (isTerritory) {
+        const baseOp = this.morphoConfig.overlayArteries ? 0.42 : 0.66;
+        mesh.material.userData.baseOpacity = baseOp;
+        mesh.material.userData.baseDepthWrite = !this.morphoConfig.overlayArteries;
+      }
+      const isSelectedMesh =
+        this.selectedObject === mesh || (selData?.id === sid && (selData?.kind === 'structure' || selData?.kind === 'vascular'));
+      const isHoveredMesh = this.hoveredObject === mesh;
+      if (isSelectedMesh) {
+        setMaterialVisualState(mesh.material, 'selected');
+      } else if (
+        isHoveredMesh ||
+        (this.externalFocus?.kind === 'structure' && this.externalFocus.id === sid)
+      ) {
+        setMaterialVisualState(mesh.material, 'hovered');
+      } else if (active && structureIds.has(sid)) {
+        setMaterialVisualState(mesh.material, 'hovered');
+      } else if (active) {
+        setMaterialVisualState(mesh.material, 'ghost');
+      } else {
+        setMaterialVisualState(mesh.material, 'default');
+      }
+    }
+
+    const vascHoveredId =
+      this.externalFocus?.kind === 'structure' || this.externalFocus?.kind === 'vascular'
+        ? this.externalFocus.id
+        : hovData?.kind === 'vascular' || hovData?.kind === 'structure'
+        ? hovData.id
+        : null;
+    const vascSelectedId =
+      selData?.kind === 'vascular' || selData?.kind === 'structure' ? selData.id : null;
+    this.vascularRenderer.applyHighlight({
+      selectedId: vascSelectedId,
+      hoveredId: vascHoveredId,
+      highlightedIds: active ? structureIds : null,
+      studyTargetId: this.labelOverlay.studyState.active ? this.labelOverlay.studyState.targetId : null,
+    });
+
     const selectedPwIdx = selData?.kind === 'pathway' ? selData.pathwayIndex : null;
     const hoveredPwIdx =
       this.externalFocus?.kind === 'pathway'
@@ -1047,6 +1332,10 @@ export class AtlasViewer {
       for (const m of this.structureMeshes) {
         if (m.visible) pickables.push(m);
       }
+      for (const m of this.morphoTerritoryMeshes) {
+        if (m.visible) pickables.push(m);
+      }
+      pickables.push(...this.vascularRenderer.getPickables());
     }
     pickables.push(...this.pathwayRenderer.getPickables());
     return pickables;
@@ -1093,7 +1382,7 @@ export class AtlasViewer {
         this.selectedObject = hit;
         this._refreshCrossHighlight();
         this.onSelect?.(hit.userData);
-        if (hit.userData.kind === 'structure' && SMALL_FOCUS_IDS.has(hit.userData.id)) {
+        if ((hit.userData.kind === 'structure' || hit.userData.kind === 'vascular') && SMALL_FOCUS_IDS.has(hit.userData.id)) {
           this.focusStructureById(hit.userData.id, {
             hemi: hit.userData.hemisphere,
             select: false,
@@ -1152,6 +1441,7 @@ export class AtlasViewer {
     }
 
     this.pathwayRenderer.update(dt);
+    this.vascularRenderer.update(dt, this.pulsingStructureId);
     const isolatedPwNodes = this._getSelectedPathwayNodeSet();
     const hasAlertAnimation = Boolean(
       this.activeIntervention &&
@@ -1188,18 +1478,40 @@ export class AtlasViewer {
           mesh.material.emissiveIntensity = pulseIntensity;
         }
       }
+      for (const mesh of this.morphoTerritoryMeshes) {
+        if (mesh.userData.id === this.pulsingStructureId && mesh.visible) {
+          mesh.material.emissiveIntensity = pulseIntensity;
+        }
+      }
     }
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
 
     const { structureIds } = this._computeHighlightSets();
-    const selectedId = this.selectedObject?.userData?.kind === 'structure' ? this.selectedObject.userData.id : null;
+    const selKind = this.selectedObject?.userData?.kind;
+    const selectedId = selKind === 'structure' || selKind === 'vascular' ? this.selectedObject.userData.id : null;
+    const hovKind = this.hoveredObject?.userData?.kind;
     const hoveredId =
-      this.externalFocus?.kind === 'structure'
+      this.externalFocus?.kind === 'structure' || this.externalFocus?.kind === 'vascular'
         ? this.externalFocus.id
-        : this.hoveredObject?.userData?.kind === 'structure'
+        : hovKind === 'structure' || hovKind === 'vascular'
         ? this.hoveredObject.userData.id
         : null;
+
+    let activeLabelIds = isolatedPwNodes || this.activeStructureIds;
+    if (this.morphoConfig.active && this.morphoConfig.submoduleId === 'r1_especifico') {
+      const merged = new Set(this._getVisibleMorphoTerritoryIds());
+      for (const vid of this.vascularRenderer.getActiveIdsForSubmode(
+        this.morphoConfig.submode,
+        this.morphoConfig.overlayArteries
+      )) {
+        merged.add(vid);
+      }
+      if (this.morphoConfig.submode === 'cavernous') {
+        merged.add('pituitary');
+      }
+      activeLabelIds = merged;
+    }
 
     let mriClipTest = null;
     if (this._mriOverlayClip) {
@@ -1213,7 +1525,7 @@ export class AtlasViewer {
     this.labelOverlay.update({
       camera: this.camera,
       brainRootGroup: this.brainRootGroup,
-      activeStructureIds: isolatedPwNodes || this.activeStructureIds,
+      activeStructureIds: activeLabelIds,
       structuresVisible: this.layers.structures,
       hemiFilter: this.hemiFilter,
       selectedId,
@@ -1237,6 +1549,7 @@ export class AtlasViewer {
     this._clearAlertHalos();
     this._alertHaloTexture?.dispose();
     this.pathwayRenderer?.clear();
+    this.vascularRenderer?.dispose();
     this.mriSlice3D?.dispose();
 
     const disposedGeos = new Set();

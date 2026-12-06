@@ -58,6 +58,18 @@ export const STRUCTURE_COLORS = {
   // Neuroendocrine Axis (Solid)
   hypothalamus: 0xec4899,
   pituitary: 0xf472b6,
+
+  // Modo Morfo — Roteiro 1 (Territories & Parasellar)
+  terr_aca: 0x0ea5e9,
+  terr_acm: 0xf59e0b,
+  terr_acp: 0xa855f7,
+  terr_mesencefalo: 0xf43f5e,
+  terr_ponte: 0xf97316,
+  terr_bulbo: 0x10b981,
+  terr_cerebelo_sca: 0x06b6d4,
+  terr_cerebelo_aica: 0x3b82f6,
+  terr_cerebelo_pica: 0xec4899,
+  optic_chiasm: 0xfef08a,
 };
 
 /**
@@ -229,6 +241,30 @@ export function createStructureMaterial(structureId) {
   material.userData.baseEmissiveIntensity = 0.14;
   material.userData.baseTransparent = false;
   material.userData.baseOpacity = 1.0;
+  material.userData.baseDepthWrite = true;
+  return material;
+}
+
+/**
+ * Translucent territory material for Modo Morfo (vascular territories of cerebrum, brainstem, cerebellum).
+ */
+export function createMorphoTerritoryMaterial(structureId) {
+  const baseColor = new THREE.Color(STRUCTURE_COLORS[structureId] ?? 0x38bdf8);
+  const material = new THREE.MeshStandardMaterial({
+    color: baseColor,
+    emissive: baseColor.clone(),
+    emissiveIntensity: 0.16,
+    roughness: 0.42,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.66,
+    depthWrite: true,
+    side: THREE.FrontSide,
+  });
+  material.userData.baseEmissiveHex = baseColor.getHex();
+  material.userData.baseEmissiveIntensity = 0.16;
+  material.userData.baseTransparent = true;
+  material.userData.baseOpacity = 0.66;
   material.userData.baseDepthWrite = true;
   return material;
 }
