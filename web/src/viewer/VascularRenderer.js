@@ -579,6 +579,8 @@ export class VascularRenderer {
       ids.add('ven_cavernoso');
       ids.add('ven_petrosos');
       ids.add('art_aci');
+    } else if (submode === 'lcr') {
+      ids.add('ven_sss');
     }
     return ids;
   }

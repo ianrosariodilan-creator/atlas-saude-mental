@@ -16,6 +16,9 @@ export const FROSTED_CORTICAL_IDS = new Set([
   'r2_lobe_frontal',
   'r2_lobe_temporal',
   'r2_cingulate_full',
+  'r3_sfg',
+  'r3_mfg',
+  'r3_stg',
 ]);
 
 /**
@@ -86,6 +89,20 @@ export const STRUCTURE_COLORS = {
   r2_cingulate_full: 0x06b6d4,
   r2_parahippocampal: 0x84cc16,
   mammillary: 0xfb7185,
+
+  // Modo Morfo — Roteiro 3 (Giros Frontotemporais & Divisões Ventriculares)
+  r3_sfg: 0x3b82f6,
+  r3_mfg: 0x0ea5e9,
+  r3_ifg: 0x6366f1,
+  r3_ofc_gyri: 0x10b981,
+  r3_stg: 0xf59e0b,
+  r3_heschl: 0xef4444,
+  r3_mtg: 0xf97316,
+  r3_itg_fusiform: 0xa855f7,
+  r3_flv: 0x67e8f9,
+  r3_lv_body: 0x22d3ee,
+  r3_olv_atrium: 0x06b6d4,
+  r3_tlv: 0x38bdf8,
 };
 
 /**

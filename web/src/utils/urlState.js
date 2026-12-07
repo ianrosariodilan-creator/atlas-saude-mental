@@ -13,6 +13,9 @@ const VALID_MLAYERS = new Set([
   'macroscopia',
   'limbico',
   'papez',
+  'giros_ft',
+  'ventriculos',
+  'lcr',
 ]);
 
 /**

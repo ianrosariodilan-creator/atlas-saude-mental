@@ -56,6 +56,8 @@ const SHORT_DISORDER_TITLE = {
   r2_especifico: 'Específico do Roteiro 2',
   r2_tdm: 'Depressão (Roteiro 2)',
   r2_adiccao: 'Adicção (Roteiro 2)',
+  r3_especifico: 'Específico do Roteiro 3',
+  r3_esquizofrenia: 'Esquizofrenia (Roteiro 3)',
 };
 
 const DISORDER_ROLE_HEADING = {
@@ -74,6 +76,7 @@ const DISORDER_ROLE_HEADING = {
   r1_tag: 'Papel no TAG (Roteiro 1)',
   r2_tdm: 'Papel na Depressão (Roteiro 2)',
   r2_adiccao: 'Papel na Adicção (Roteiro 2)',
+  r3_esquizofrenia: 'Papel na Esquizofrenia (Roteiro 3)',
 };
 
 const DISORDER_EXAMPLE_SUBLABEL = {
@@ -92,6 +95,7 @@ const DISORDER_EXAMPLE_SUBLABEL = {
   r1_tag: 'Normal vs. no TAG (Exemplo)',
   r2_tdm: 'Normal vs. no TDM (Exemplo)',
   r2_adiccao: 'Normal vs. na Adicção (Exemplo)',
+  r3_esquizofrenia: 'Normal vs. na Esquizofrenia (Exemplo)',
 };
 
 function getShortDisorderTitle(submodule) {
@@ -138,6 +142,8 @@ export class InspectorPanel {
       onSelectMonoamine,
       onSelectMousePartyDrug,
       onSelectNuggetsStage,
+      onSelectSchizoPathway,
+      onSelectSchizoNeurotransmitter,
       onSetMorphoSubmode,
       onStudyChangeMode,
       onStudyClick3dReveal,
@@ -169,6 +175,8 @@ export class InspectorPanel {
     this.onSelectMonoamine = onSelectMonoamine;
     this.onSelectMousePartyDrug = onSelectMousePartyDrug;
     this.onSelectNuggetsStage = onSelectNuggetsStage;
+    this.onSelectSchizoPathway = onSelectSchizoPathway;
+    this.onSelectSchizoNeurotransmitter = onSelectSchizoNeurotransmitter;
     this.onSetMorphoSubmode = onSetMorphoSubmode;
     this.onStudyChangeMode = onStudyChangeMode;
     this.onStudyClick3dReveal = onStudyClick3dReveal;
@@ -686,6 +694,8 @@ export class InspectorPanel {
       submodule.venousStructures || [],
       submodule.macroscopiaCatalog || [],
       submodule.limbicoCatalog || [],
+      submodule.girosCatalog || [],
+      submodule.ventriculosCatalog || [],
     ];
     for (const list of lists) {
       const hit = list.find((item) => item.id === sid);
@@ -1001,6 +1011,103 @@ export class InspectorPanel {
     });
   }
 
+  _renderSelectorPillsBlock(
+    data,
+    selectedId,
+    { panelId, btnClass, dataAttr, clearBtnId, detailFields, emptyHint }
+  ) {
+    if (!data || !Array.isArray(data.items)) return '';
+    const activeItem = data.items.find((item) => item.id === selectedId) || null;
+    const pillsHtml = data.items
+      .map(
+        (item) => `
+        <button
+          type="button"
+          class="morpho-syndrome-btn ${btnClass} ${activeItem?.id === item.id ? 'is-active' : ''}"
+          ${dataAttr}="${item.id}"
+        >
+          ${item.label}
+        </button>`
+      )
+      .join('');
+    const detailHtml = activeItem
+      ? `
+        <div class="morpho-syndrome-detail">
+          ${detailFields
+            .map(([label, key]) => `<p><strong>${label}:</strong> ${activeItem[key]}</p>`)
+            .join('')}
+        </div>`
+      : `<p class="inspector-hint">${emptyHint}</p>`;
+    return `
+      <div class="info-block morpho-monoamine-panel" id="${panelId}">
+        <div class="morpho-compare-head">
+          <h3>${data.title}</h3>
+          ${activeItem ? `<button type="button" id="${clearBtnId}" class="mini-btn">Limpar</button>` : ''}
+        </div>
+        <div class="morpho-syndrome-pills morpho-monoamine-pills">${pillsHtml}</div>
+        ${detailHtml}
+      </div>
+    `;
+  }
+
+  _bindSelectorPillsEvents(data, selectedId, { btnClass, dataAttr, clearBtnId, callback }) {
+    if (!data) return;
+    this.rootEl.querySelectorAll(`.${btnClass}[${dataAttr}]`).forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute(dataAttr);
+        if (selectedId === id) {
+          callback?.(null);
+          return;
+        }
+        const item = data.items.find((entry) => entry.id === id) || null;
+        callback?.(item);
+      });
+    });
+    this.rootEl.querySelector(`#${clearBtnId}`)?.addEventListener('click', () => {
+      callback?.(null);
+    });
+  }
+
+  _renderClinicalDimensionsBlock(summary) {
+    if (!summary || !Array.isArray(summary.dimensions)) return '';
+    const cardsHtml = summary.dimensions
+      .map(
+        (d) => `
+        <div class="morpho-dim-card">
+          <strong>${d.label}</strong>
+          <p>${d.correlate}</p>
+        </div>`
+      )
+      .join('');
+    return `
+      <div class="info-block morpho-clinical-triad">
+        <h3>${summary.title}</h3>
+        <div class="morpho-triad-list">${cardsHtml}</div>
+      </div>
+    `;
+  }
+
+  _renderAuditorySimulationBlock(linkSpec) {
+    if (!linkSpec?.url) return '';
+    return `
+      <div class="info-block info-highlight morpho-youtube-card">
+        <h3>${linkSpec.title}</h3>
+        <p>${linkSpec.description}</p>
+        <div class="morpho-youtube-actions">
+          <a
+            href="${linkSpec.url}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="morpho-youtube-btn"
+          >
+            ${linkSpec.buttonLabel}
+          </a>
+          <button type="button" class="mini-btn" data-sid="r3_stg">Ver STG / Heschl no 3D</button>
+        </div>
+      </div>
+    `;
+  }
+
   _renderMorphoSpecificSummary(
     problem,
     submodule,
@@ -1087,6 +1194,74 @@ export class InspectorPanel {
           <div class="info-block">
             <h3>Os 5 Tratos de Substância Branca (Anel Animado 3D)</h3>
             <div class="chip-list">${tractsHtml}</div>
+          </div>
+        `;
+      }
+    } else if (submodule.id === 'r3_especifico') {
+      const submodeId = activeSubMeta?.id || 'giros_ft';
+      if (submodeId === 'giros_ft') {
+        const frontalChips = ['r3_sfg', 'r3_mfg', 'r3_ifg', 'r3_ofc_gyri', 'r2_gyrus_precentral']
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const temporalChips = ['r3_stg', 'r3_heschl', 'r3_mtg', 'r3_itg_fusiform']
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Morfologia Frontotemporal — Foco na Esquizofrenia</h3>
+            <p>Explore os giros frontais (especialmente o Giro Frontal Médio / DLPFC e Broca) e os giros temporais — com destaque para o <strong>Giro Temporal Superior (STG)</strong> e o <strong>Giro de Heschl (A1)</strong> oculto em sua face dorsal, diretamente associados às alucinações auditivas.</p>
+          </div>
+          <div class="info-block">
+            <h3>Giros do Lobo Frontal (5)</h3>
+            <div class="chip-list">${frontalChips}</div>
+          </div>
+          <div class="info-block">
+            <h3>Giros do Lobo Temporal (4)</h3>
+            <div class="chip-list">${temporalChips}</div>
+          </div>
+        `;
+      } else if (submodeId === 'ventriculos') {
+        const ventIds = submodule.submodeStructures?.ventriculos || [];
+        const chips = ventIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Sistema Ventricular — Divisões Anatômicas</h3>
+            <p>Na esquizofrenia ocorre ventriculomegalia discreta a moderada <em>ex-vacuo</em>, principalmente nos cornos frontais e no corno temporal (adjacente ao hipocampo), secundária à redução do parênquima cerebral.</p>
+          </div>
+          <div class="info-block">
+            <h3>Cavidades Ventriculares (${ventIds.length})</h3>
+            <div class="chip-list">${chips}</div>
+          </div>
+        `;
+      } else if (submodeId === 'lcr') {
+        const lcrIds = submodule.submodeStructures?.lcr || [];
+        const stationChips = lcrIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const csfTractsHtml = (submodule.csfPathways || [])
+          .map(
+            (pw, idx) => `
+            <button type="button" class="chip-btn papez-tract-btn csf-tract-btn" data-pw-idx="${idx}">
+              ${pw.name}
+            </button>`
+          )
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>${submodule.csfOverview?.title || 'Circulação Liquórica (LCR)'}</h3>
+            <p>${submodule.csfOverview?.summary || ''}</p>
+            <p style="margin-top:8px; font-size:12px; color:#bae6fd;"><strong>Trajeto do LCR:</strong> ${submodule.csfOverview?.flowSequence || ''}</p>
+            <p style="margin-top:8px; font-size:12px; color:#fde68a;"><strong>Ex-Vacuo vs. Hidrocefalia:</strong> ${submodule.csfOverview?.exVacuoVsHydrocephalus || ''}</p>
+          </div>
+          <div class="info-block">
+            <h3>Segmentos do Fluxo Liquórico (3)</h3>
+            <div class="chip-list">${csfTractsHtml}</div>
+          </div>
+          <div class="info-block">
+            <h3>Estruturas da Via Liquórica (${lcrIds.length})</h3>
+            <div class="chip-list">${stationChips}</div>
           </div>
         `;
       }
@@ -1231,7 +1406,8 @@ export class InspectorPanel {
           })
         : '';
 
-    const isR2Specific = submodule?.id === 'r2_especifico';
+    const isR2Specific =
+      submodule?.id === 'r2_especifico' || submodule?.id === 'r3_especifico';
     const sec1Title = isR2Specific ? 'Localização e Limites' : 'Origem / De onde vem';
     const sec2Title = isR2Specific ? 'Conexões e Relações' : 'Ramos / Para onde segue';
     const sec3Title = isR2Specific ? 'Função Principal' : 'Território Principal';
@@ -1309,9 +1485,15 @@ export class InspectorPanel {
       selectedMonoamineId = null,
       selectedMouseDrugId = null,
       selectedNuggetsStageId = null,
+      selectedSchizoPathwayId = null,
+      selectedSchizoNtId = null,
     } = {}
   ) {
-    if (submodule?.id === 'r1_especifico' || submodule?.id === 'r2_especifico') {
+    if (
+      submodule?.id === 'r1_especifico' ||
+      submodule?.id === 'r2_especifico' ||
+      submodule?.id === 'r3_especifico'
+    ) {
       this._renderMorphoSpecificSummary(problem, submodule, centroids, {
         isGuidedActive,
         isStudyActive,
@@ -1422,6 +1604,53 @@ export class InspectorPanel {
         ? this._renderRadiographicsPanelBlock(submodule.radiographicsPanel)
         : '';
 
+    const schizoPathwaysHtml =
+      !isStudyActive && submodule.schizoPathwaysComparison
+        ? this._renderSelectorPillsBlock(
+            submodule.schizoPathwaysComparison,
+            selectedSchizoPathwayId,
+            {
+              panelId: 'inspector-schizo-pathways',
+              btnClass: 'morpho-schizo-pw-btn',
+              dataAttr: 'data-schizo-pw-id',
+              clearBtnId: 'btn-clear-schizo-pw',
+              detailFields: [
+                ['Trajeto', 'originToTarget'],
+                ['Estado Funcional', 'functionalState'],
+                ['Sintomas e Antipsicóticos', 'clinicalAndDrugs'],
+              ],
+              emptyHint:
+                'Selecione uma via dopaminérgica ou a via tálamo-cortical acima para destacar seu circuito e correlação farmacológica no 3D.',
+            }
+          )
+        : '';
+
+    const schizoNtHtml =
+      !isStudyActive && submodule.neurotransmittersComparison
+        ? this._renderSelectorPillsBlock(submodule.neurotransmittersComparison, selectedSchizoNtId, {
+            panelId: 'inspector-schizo-nts',
+            btnClass: 'morpho-schizo-nt-btn',
+            dataAttr: 'data-schizo-nt-id',
+            clearBtnId: 'btn-clear-schizo-nt',
+            detailFields: [
+              ['Ação Sináptica', 'synapticMechanism'],
+              ['Disfunção e Clínica', 'dysfunctionClinical'],
+            ],
+            emptyHint:
+              'Selecione um neurotransmissor (DA, Glutamato/NMDA, GABA ou Serotonina 5-HT2A) para ver o efeito sináptico e o circuito no 3D.',
+          })
+        : '';
+
+    const schizoDimensionsHtml =
+      !isStudyActive && submodule.clinicalDimensionsSummary
+        ? this._renderClinicalDimensionsBlock(submodule.clinicalDimensionsSummary)
+        : '';
+
+    const auditorySimHtml =
+      !isStudyActive && submodule.auditorySimulationLink
+        ? this._renderAuditorySimulationBlock(submodule.auditorySimulationLink)
+        : '';
+
     const basalSummaryHtml = knowledge
       ? `
         <div class="info-block">
@@ -1469,6 +1698,10 @@ export class InspectorPanel {
         ${mousePartyHtml}
         ${nuggetsHtml}
         ${radiographicsHtml}
+        ${schizoPathwaysHtml}
+        ${schizoNtHtml}
+        ${schizoDimensionsHtml}
+        ${auditorySimHtml}
         ${mriPresetsHtml}
         ${simulatorHtml}
         ${clinicalCardHtml}
@@ -1486,6 +1719,18 @@ export class InspectorPanel {
     this._bindMousePartyTableEvents(submodule.mousePartyTable, selectedMouseDrugId);
     this._bindNuggetsTimelineEvents(submodule.nuggetsTimeline, selectedNuggetsStageId);
     this._bindRadiographicsPanelEvents(submodule.radiographicsPanel);
+    this._bindSelectorPillsEvents(submodule.schizoPathwaysComparison, selectedSchizoPathwayId, {
+      btnClass: 'morpho-schizo-pw-btn',
+      dataAttr: 'data-schizo-pw-id',
+      clearBtnId: 'btn-clear-schizo-pw',
+      callback: (item) => this.onSelectSchizoPathway?.(item),
+    });
+    this._bindSelectorPillsEvents(submodule.neurotransmittersComparison, selectedSchizoNtId, {
+      btnClass: 'morpho-schizo-nt-btn',
+      dataAttr: 'data-schizo-nt-id',
+      clearBtnId: 'btn-clear-schizo-nt',
+      callback: (item) => this.onSelectSchizoNeurotransmitter?.(item),
+    });
     this._bindAnxietyComparisonEvents(
       submodule.anxietySyndromesComparison,
       selectedAnxietySyndromeId
@@ -1879,6 +2124,8 @@ export class InspectorPanel {
       selectedMonoamineId = null,
       selectedMouseDrugId = null,
       selectedNuggetsStageId = null,
+      selectedSchizoPathwayId = null,
+      selectedSchizoNtId = null,
     } = {}
   ) {
     if (!userData) {
@@ -1901,6 +2148,8 @@ export class InspectorPanel {
           selectedMonoamineId,
           selectedMouseDrugId,
           selectedNuggetsStageId,
+          selectedSchizoPathwayId,
+          selectedSchizoNtId,
         });
       } else {
         this.showFreeOverview(centroids, { isGuidedActive, isStudyActive, ventriclesOnly });
@@ -1908,7 +2157,11 @@ export class InspectorPanel {
       return;
     }
 
-    if (activeSubmodule?.id === 'r1_especifico' || activeSubmodule?.id === 'r2_especifico') {
+    if (
+      activeSubmodule?.id === 'r1_especifico' ||
+      activeSubmodule?.id === 'r2_especifico' ||
+      activeSubmodule?.id === 'r3_especifico'
+    ) {
       const catalogItem = this._findMorphoCatalogItem(activeSubmodule, userData.id);
       if (catalogItem) {
         this._renderMorphoVesselOrTerritoryCard(

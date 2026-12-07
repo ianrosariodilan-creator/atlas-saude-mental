@@ -1,0 +1,242 @@
+{
+  "r3_sfg": {
+    "id": "r3_sfg",
+    "name": "Giro Frontal Superior",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -13.23,
+      "y": 33.83,
+      "z": 37.36
+    },
+    "right": {
+      "x": 13.23,
+      "y": 33.83,
+      "z": 37.36
+    },
+    "center": {
+      "x": 0.0,
+      "y": 33.83,
+      "z": 37.36
+    }
+  },
+  "r3_mfg": {
+    "id": "r3_mfg",
+    "name": "Giro Frontal Médio (DLPFC)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -37.93,
+      "y": 31.24,
+      "z": 29.01
+    },
+    "right": {
+      "x": 37.93,
+      "y": 31.24,
+      "z": 29.01
+    },
+    "center": {
+      "x": -0.0,
+      "y": 31.24,
+      "z": 29.01
+    }
+  },
+  "r3_ifg": {
+    "id": "r3_ifg",
+    "name": "Giro Frontal Inferior (Opercular, Triangular e Orbital)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -47.23,
+      "y": 25.55,
+      "z": 4.75
+    },
+    "right": {
+      "x": 47.23,
+      "y": 25.55,
+      "z": 4.75
+    },
+    "center": {
+      "x": -0.0,
+      "y": 25.55,
+      "z": 4.75
+    }
+  },
+  "r3_ofc_gyri": {
+    "id": "r3_ofc_gyri",
+    "name": "Giros Orbitofrontais (Lateral e Medial)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -16.28,
+      "y": 36.67,
+      "z": -18.74
+    },
+    "right": {
+      "x": 16.28,
+      "y": 36.67,
+      "z": -18.74
+    },
+    "center": {
+      "x": 0.0,
+      "y": 36.67,
+      "z": -18.74
+    }
+  },
+  "r3_stg": {
+    "id": "r3_stg",
+    "name": "Giro Temporal Superior (Córtex Auditivo Associativo)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -51.06,
+      "y": -8.09,
+      "z": -8.6
+    },
+    "right": {
+      "x": 51.06,
+      "y": -8.09,
+      "z": -8.6
+    },
+    "center": {
+      "x": 0.0,
+      "y": -8.09,
+      "z": -8.6
+    }
+  },
+  "r3_heschl": {
+    "id": "r3_heschl",
+    "name": "Giro Temporal Transverso de Heschl (A1)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -45.66,
+      "y": -19.81,
+      "z": 8.26
+    },
+    "right": {
+      "x": 45.66,
+      "y": -19.81,
+      "z": 8.26
+    },
+    "center": {
+      "x": -0.0,
+      "y": -19.81,
+      "z": 8.26
+    }
+  },
+  "r3_mtg": {
+    "id": "r3_mtg",
+    "name": "Giro Temporal Médio",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -57.25,
+      "y": -31.58,
+      "z": -11.29
+    },
+    "right": {
+      "x": 57.25,
+      "y": -31.58,
+      "z": -11.29
+    },
+    "center": {
+      "x": 0.0,
+      "y": -31.58,
+      "z": -11.29
+    }
+  },
+  "r3_itg_fusiform": {
+    "id": "r3_itg_fusiform",
+    "name": "Giro Temporal Inferior e Fusiforme",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -43.08,
+      "y": -32.65,
+      "z": -26.09
+    },
+    "right": {
+      "x": 43.08,
+      "y": -32.65,
+      "z": -26.09
+    },
+    "center": {
+      "x": 0.0,
+      "y": -32.65,
+      "z": -26.09
+    }
+  },
+  "r3_flv": {
+    "id": "r3_flv",
+    "name": "Corno Frontal (Anterior) do Ventrículo Lateral",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -6.54,
+      "y": 12.75,
+      "z": 10.61
+    },
+    "right": {
+      "x": 6.55,
+      "y": 12.75,
+      "z": 10.65
+    },
+    "center": {
+      "x": 0.01,
+      "y": 12.75,
+      "z": 10.63
+    }
+  },
+  "r3_lv_body": {
+    "id": "r3_lv_body",
+    "name": "Corpo Central do Ventrículo Lateral",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -12.55,
+      "y": -19.14,
+      "z": 20.28
+    },
+    "right": {
+      "x": 12.55,
+      "y": -19.14,
+      "z": 20.28
+    },
+    "center": {
+      "x": 0.0,
+      "y": -19.14,
+      "z": 20.28
+    }
+  },
+  "r3_olv_atrium": {
+    "id": "r3_olv_atrium",
+    "name": "Átrio e Corno Occipital (Posterior) do Ventrículo Lateral",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -25.53,
+      "y": -46.64,
+      "z": 9.45
+    },
+    "right": {
+      "x": 25.53,
+      "y": -46.64,
+      "z": 9.45
+    },
+    "center": {
+      "x": 0.0,
+      "y": -46.64,
+      "z": 9.45
+    }
+  },
+  "r3_tlv": {
+    "id": "r3_tlv",
+    "name": "Corno Temporal (Inferior) do Ventrículo Lateral",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -31.65,
+      "y": -16.73,
+      "z": -16.3
+    },
+    "right": {
+      "x": 31.65,
+      "y": -16.73,
+      "z": -16.3
+    },
+    "center": {
+      "x": 0.0,
+      "y": -16.73,
+      "z": -16.3
+    }
+  }
+}

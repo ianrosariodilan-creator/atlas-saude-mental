@@ -147,7 +147,10 @@ export class PathwayRenderer {
       const activity = override?.newActivity || basalActivity;
       const particleColor = color.clone().lerp(new THREE.Color(0xffffff), activity === 'hyper' ? 0.65 : 0.35);
 
-      const hasLateralNodes = pathway.nodes.some((id) => !MIDLINE_STRUCTURES.has(id));
+      const hasLateralNodes =
+        pathway.bilateral === false
+          ? false
+          : pathway.nodes.some((id) => !MIDLINE_STRUCTURES.has(id));
       const hemis = hasLateralNodes ? ['left', 'right'] : ['left'];
 
       for (const hemi of hemis) {

@@ -27,6 +27,8 @@ const SHORT_DISORDER_NAMES = {
   r2_especifico: 'Morfo R2',
   r2_tdm: 'Depressão (R2)',
   r2_adiccao: 'Adicção (R2)',
+  r3_especifico: 'Morfo R3',
+  r3_esquizofrenia: 'Esquizofrenia (R3)',
 };
 
 function deriveShortDisorderName(submoduleId, submoduleLabel) {

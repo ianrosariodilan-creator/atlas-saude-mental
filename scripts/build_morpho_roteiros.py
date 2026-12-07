@@ -20,6 +20,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CENTROIDS_PATH = REPO_ROOT / "web" / "public" / "data" / "centroids.json"
 MORPHO_CENTROIDS_PATH = REPO_ROOT / "web" / "public" / "data" / "morpho_r1_centroids.json"
 MORPHO_R2_CENTROIDS_PATH = REPO_ROOT / "web" / "public" / "data" / "morpho_r2_centroids.json"
+MORPHO_R3_CENTROIDS_PATH = REPO_ROOT / "web" / "public" / "data" / "morpho_r3_centroids.json"
 PHARMA_PATH = REPO_ROOT / "web" / "public" / "data" / "pharmacology.json"
 OUT_PATH = REPO_ROOT / "web" / "public" / "data" / "morpho_roteiros.json"
 
@@ -2817,10 +2818,1131 @@ def _build_r2_adiccao() -> dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------------------
+# 5. Roteiro 3 Builders (Esquizofrenia: Giros, Ventrículos, LCR e Neuroquímica)
+# ---------------------------------------------------------------------------
+
+
+def _build_r3_especifico() -> dict[str, Any]:
+    giros_ft_ids = [
+        "r3_sfg",
+        "r3_mfg",
+        "r3_ifg",
+        "r3_ofc_gyri",
+        "r2_gyrus_precentral",
+        "r3_stg",
+        "r3_heschl",
+        "r3_mtg",
+        "r3_itg_fusiform",
+    ]
+    ventriculos_ids = [
+        "r3_flv",
+        "r3_lv_body",
+        "r3_olv_atrium",
+        "r3_tlv",
+        "third_ventricle",
+        "fourth_ventricle",
+    ]
+    lcr_ids = [
+        "r3_flv",
+        "r3_lv_body",
+        "r3_olv_atrium",
+        "r3_tlv",
+        "third_ventricle",
+        "fourth_ventricle",
+        "ven_sss",
+    ]
+    all_structures = list(dict.fromkeys(giros_ft_ids + ventriculos_ids + lcr_ids))
+
+    submodes = [
+        {
+            "id": "giros_ft",
+            "label": "1. Giros Frontais e Temporais",
+            "title": "Morfologia dos Lobos Frontal e Temporal",
+        },
+        {
+            "id": "ventriculos",
+            "label": "2. Sistema Ventricular",
+            "title": "Ventrículos Laterais (Divisões), 3º e 4º Ventrículos",
+        },
+        {
+            "id": "lcr",
+            "label": "3. Circulação Liquórica (LCR)",
+            "title": "Produção, Fluxo e Reabsorção do Líquor (LCR)",
+        },
+    ]
+
+    structure_name_overrides = {
+        "r2_gyrus_precentral": "Giro Pré-Central (Área Motora Primária — M1)",
+        "third_ventricle": "Terceiro Ventrículo (Diencéfalo)",
+        "fourth_ventricle": "Quarto Ventrículo e Aqueduto Cerebral",
+        "ven_sss": "Seio Sagital Superior (Granulações Aracnóideas)",
+    }
+
+    giros_catalog: list[dict[str, Any]] = [
+        {
+            "id": "r3_sfg",
+            "name": "Giro Frontal Superior",
+            "subGroup": "Lobo Frontal — Giros Principais",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Ocupa a margem superomedial e dorsal do lobo frontal, acima do sulco frontal superior até a borda anterior do lóbulo paracentral.",
+            "branchesOrDrainage": "Limita-se lateralmente com o giro frontal médio e abriga medialmente a área motora suplementar (SMA).",
+            "territory": "Planejamento motor complexo, memória de trabalho espacial, iniciativa volitiva e rede executiva dorsal.",
+            "clinicalKey": "Afinamento cortical no giro frontal superior correlaciona-se a sintomas negativos (abulia, apatia) e comprometimento executivo na esquizofrenia.",
+            "relatedIds": ["r3_mfg", "r2_gyrus_precentral", "r3_flv"],
+        },
+        {
+            "id": "r3_mfg",
+            "name": "Giro Frontal Médio (DLPFC)",
+            "subGroup": "Lobo Frontal — Giros Principais",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Estende-se horizontalmente pela convexidade frontal lateral entre o sulco frontal superior e o sulco frontal inferior.",
+            "branchesOrDrainage": "Sede anatômica principal do córtex pré-frontal dorsolateral (DLPFC), mantendo conexão direta com tálamo e caudado.",
+            "territory": "Memória de trabalho, flexibilidade cognitiva, atenção sustentada e filtragem executiva top-down (oscilações gama via interneurônios GABA).",
+            "clinicalKey": "Hipofunção e redução de GAD67/parvalbumina no DLPFC constituem o núcleo neurobiológico dos déficits cognitivos e negativos na esquizofrenia.",
+            "relatedIds": ["r3_sfg", "r3_ifg", "r3_flv"],
+        },
+        {
+            "id": "r3_ifg",
+            "name": "Giro Frontal Inferior (Opercular, Triangular e Orbital)",
+            "subGroup": "Lobo Frontal — Giros Principais",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Porção lateral inferior do lobo frontal situada abaixo do sulco frontal inferior e dividida pelos ramos do sulco lateral em partes opercular, triangular e orbital.",
+            "branchesOrDrainage": "No hemisfério dominante abriga a área de Broca (fala expressiva) e recobre anteriormente o opérculo frontal sobre a ínsula.",
+            "territory": "Produção da fala, controle inibitório motor e monitoramento de discurso interno (descarga corolária para o córtex auditivo).",
+            "clinicalKey": "Falha da descarga corolária entre Broca (IFG) e o giro temporal superior (STG) faz pensamentos verbais próprios serem percebidos como vozes alucinatórias.",
+            "relatedIds": ["r3_mfg", "r3_stg", "r3_heschl"],
+        },
+        {
+            "id": "r3_ofc_gyri",
+            "name": "Giros Orbitofrontais (Lateral e Medial)",
+            "subGroup": "Lobo Frontal — Face Basal",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Repousam sobre o teto da órbita na fossa craniana anterior, ladeando o sulco olfatório medialmente e o giro reto.",
+            "branchesOrDrainage": "Continuam-se anteriormente com o polo frontal e comunicam-se profundamente com amígdala, núcleo accumbens e tálamo mediodorsal.",
+            "territory": "Valoração afetiva, inibição de impulsos, julgamento social e integração emoção–decisão.",
+            "clinicalKey": "Alterações orbitofrontais contribuem para desorganização comportamental, embotamento social e perda de insight na psicose crônica.",
+            "relatedIds": ["r3_mfg", "r3_ifg"],
+        },
+        {
+            "id": "r2_gyrus_precentral",
+            "name": "Giro Pré-Central (Área Motora Primária — M1)",
+            "subGroup": "Lobo Frontal — Limite Posterior",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Faixa vertical imediatamente anterior ao sulco central (de Rolando), delimitando posteriormente os giros frontais superior, médio e inferior.",
+            "branchesOrDrainage": "Relaciona-se anteriormente através do sulco pré-central com os giros frontais horizontais e inferiormente com a parte opercular.",
+            "territory": "Execução motora voluntária contralateral (área 4 de Brodmann).",
+            "clinicalKey": "Serve de marco anatômico obrigatório nos cortes axiais altos (Z > +20 mm) para diferenciar os giros frontais do lobo parietal.",
+            "relatedIds": ["r3_sfg", "r3_mfg", "r3_ifg"],
+        },
+        {
+            "id": "r3_stg",
+            "name": "Giro Temporal Superior (Córtex Auditivo Associativo)",
+            "subGroup": "Lobo Temporal — Foco Auditivo",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Giro mais superior e lateral do lobo temporal, margeando inferiormente todo o sulco lateral (de Sylvius) até a área de Wernicke.",
+            "branchesOrDrainage": "Abriga em sua face dorsal opercular o giro transverso de Heschl (A1) e limita-se inferiormente pelo sulco temporal superior.",
+            "territory": "Processamento fonológico, compreensão verbal (área de Wernicke) e integração auditivo-linguística.",
+            "clinicalKey": "A redução de substância cinzenta no STG somada à hiperatividade espontânea correlaciona-se diretamente à presença e gravidade de alucinações auditivas verbais na esquizofrenia.",
+            "relatedIds": ["r3_heschl", "r3_ifg", "r3_tlv"],
+        },
+        {
+            "id": "r3_heschl",
+            "name": "Giro Temporal Transverso de Heschl (Córtex Auditivo Primário — A1)",
+            "subGroup": "Lobo Temporal — Foco Auditivo",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Prega cortical oblíqua oculta na margem dorsal superior do giro temporal superior dentro da profundidade do sulco lateral.",
+            "branchesOrDrainage": "Recebe diretamente as radiações auditivas do corpo geniculado medial do tálamo e projeta ao córtex auditivo secundário (STG).",
+            "territory": "Córtex auditivo primário (áreas 41 e 42 de Brodmann): decodificação primária de frequência, timbre e intensidade sonora.",
+            "clinicalKey": "Estudos de fMRI captam ativação aberrante do giro de Heschl durante alucinações auditivas ativas, dando qualidade perceptiva 'real' às vozes.",
+            "relatedIds": ["r3_stg", "r3_tlv"],
+        },
+        {
+            "id": "r3_mtg",
+            "name": "Giro Temporal Médio",
+            "subGroup": "Lobo Temporal — Giros Principais",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Situado na face lateral do lobo temporal entre o sulco temporal superior e o sulco temporal inferior.",
+            "branchesOrDrainage": "Conecta o polo temporal às áreas de associação parieto-occipitais (rede semântica e prosódia).",
+            "territory": "Acesso lexical semântico, interpretação de fala contínua e integração audiovisual.",
+            "clinicalKey": "Perda volumétrica progressiva acompanha desorganização do pensamento (fala tangencial/incoerente) e prejuízo semântico.",
+            "relatedIds": ["r3_stg", "r3_itg_fusiform", "r3_tlv"],
+        },
+        {
+            "id": "r3_itg_fusiform",
+            "name": "Giro Temporal Inferior e Giro Fusiforme",
+            "subGroup": "Lobo Temporal — Face Lateroinferior",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Margem inferolateral do lobo temporal abaixo do sulco temporal inferior estendendo-se basalmente pelo giro fusiforme até o sulco colateral.",
+            "branchesOrDrainage": "Repousa sobre a fossa craniana média/tentório, lateralmente ao hipocampo e ao corno temporal do ventrículo lateral.",
+            "territory": "Via visual ventral ('o quê'): reconhecimento de objetos, faces (área fusiforme facial) e palavras escritas.",
+            "clinicalKey": "Déficits no giro fusiforme contribuem para dificuldade de reconhecer expressões emocionais faciais na esquizofrenia.",
+            "relatedIds": ["r3_mtg", "r3_tlv"],
+        },
+    ]
+
+    ventriculos_catalog: list[dict[str, Any]] = [
+        {
+            "id": "r3_flv",
+            "name": "Corno Frontal (Anterior) do Ventrículo Lateral",
+            "subGroup": "Sistema Ventricular — Divisão Anterior",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Prolongamento rostral do ventrículo lateral situado no lobo frontal, adiante do forame interventricular (de Monro).",
+            "branchesOrDrainage": "Teto/limite anterior pelo joelho do corpo caloso; parede medial pelo septo pelúcido; parede lateral abaulada pela cabeça do núcleo caudado.",
+            "territory": "Armazenamento de LCR nos lobos frontais (sem plexo coroide próprio) e referência morfológica para atrofia subcortical anterior.",
+            "clinicalKey": "Seu alargamento bilateral com arredondamento do ângulo caudado traduz ventriculomegalia ex-vacuo e perda frontal/estriatal na esquizofrenia.",
+            "relatedIds": ["r3_lv_body", "third_ventricle", "r3_mfg"],
+        },
+        {
+            "id": "r3_lv_body",
+            "name": "Corpo Central do Ventrículo Lateral",
+            "subGroup": "Sistema Ventricular — Corpo",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Segmento arqueado parietal/frontal entre o forame interventricular (de Monro) e o trígono/átrio ventricular posteriormente.",
+            "branchesOrDrainage": "Acompanha superiormente o tronco do corpo caloso e repousa sobre a face dorsal do tálamo e corpo do núcleo caudado; contém plexo coroide.",
+            "territory": "Principal sítio de produção diária de LCR pelo plexo coroide na fissura coroidea até o forame de Monro.",
+            "clinicalKey": "A relação ventrículo-cérebro medida na altura do corpo central encontra-se aumentada em metanálises estruturais de esquizofrenia.",
+            "relatedIds": ["r3_flv", "r3_olv_atrium", "third_ventricle"],
+        },
+        {
+            "id": "r3_olv_atrium",
+            "name": "Átrio (Trígono) e Corno Occipital do Ventrículo Lateral",
+            "subGroup": "Sistema Ventricular — Divisão Posterior",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Confluência triangular posterior onde o corpo central se bifurca no corno occipital (rumo ao lobo occipital) e no corno temporal (inferior).",
+            "branchesOrDrainage": "Contém o glomo coroide (porção mais espessa do plexo coroide) frequentemente calcificado em TC após a meia-idade.",
+            "territory": "Integração e distribuição posterior do fluxo liquórico entre corpo, corno temporal e porção occipital.",
+            "clinicalKey": "O trígono ventricular é ponto-chave nos cortes axiais médios para distinguir átrio posterior de dilatações focais.",
+            "relatedIds": ["r3_lv_body", "r3_tlv"],
+        },
+        {
+            "id": "r3_tlv",
+            "name": "Corno Temporal (Inferior) do Ventrículo Lateral",
+            "subGroup": "Sistema Ventricular — Divisão Temporal",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Extensão curva anteroinferior que parte do átrio entrando profundamente no lobo temporal em direção à amígdala.",
+            "branchesOrDrainage": "Seu assoalho e parede medial são moldados diretamente pelo hipocampo e fímbria; teto formado pela cauda do caudado e estria terminal.",
+            "territory": "Banhando a formação hipocampal em LCR dentro do lobo temporal medial.",
+            "clinicalKey": "O aumento seletivo do corno temporal é um dos achados mais sensíveis da esquizofrenia, refletindo redução volumétrica do hipocampo e lobo temporal medial.",
+            "relatedIds": ["r3_olv_atrium", "r3_stg", "r3_heschl"],
+        },
+        {
+            "id": "third_ventricle",
+            "name": "Terceiro Ventrículo",
+            "subGroup": "Sistema Ventricular — Linha Média",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Fenda estreita e vertical mediana situada no diencéfalo entre os dois tálamos (acima) e os núcleos hipotalâmicos (abaixo).",
+            "branchesOrDrainage": "Recebe LCR dos ventrículos laterais pelos dois forames interventriculares (de Monro) e escoa posteriormente pelo aqueduto cerebral.",
+            "territory": "Canal diencefálico central atravessado pela aderência intertalâmica; contém plexo coroide no teto (tela coroide).",
+            "clinicalKey": "Alargamento discreto do 3º ventrículo na esquizofrenia reflete redução volumétrica talâmica periventricular.",
+            "relatedIds": ["r3_flv", "r3_lv_body", "fourth_ventricle"],
+        },
+        {
+            "id": "fourth_ventricle",
+            "name": "Quarto Ventrículo e Aqueduto Cerebral",
+            "subGroup": "Sistema Ventricular — Fossa Posterior",
+            "provenanceBadge": "CerebrA · MNI152 2009c",
+            "origin": "Cavidade romboide na fossa posterior entre a ponte/bulbo anteriormente e o cerebelo posteriormente, alimentada pelo aqueduto mesencefálico.",
+            "branchesOrDrainage": "Comunica-se com o espaço subaracnóideo por três aberturas: duas laterais (forames de Luschka) e uma mediana (forame de Magendie).",
+            "territory": "Via de saída obrigatória do LCR ventricular interno para as cisternas da base e espaço subaracnóideo cranioespinhal.",
+            "clinicalKey": "Estenose do aqueduto cerebral bloqueia o 3º e ventrículos laterais (hidrocefalia obstrutiva triventricular), poupando o 4º ventrículo — contraste clássico com ventriculomegalia ex-vacuo.",
+            "relatedIds": ["third_ventricle", "ven_sss"],
+        },
+        {
+            "id": "ven_sss",
+            "name": "Seio Sagital Superior (Reabsorção pelas Granulações Aracnóideas)",
+            "subGroup": "Circulação Liquórica — Reabsorção Venosa",
+            "provenanceBadge": "MNI152 2009c · Venoso/LCR",
+            "origin": "Grande seio venoso dural mediano alojado na margem convexa superior da foice do cérebro, ao longo da linha média sagital.",
+            "branchesOrDrainage": "Recebe as granulações (vilosidades) aracnóideas que funcionam como válvulas unidirecionais dependentes de gradiente de pressão LCR → sangue venoso.",
+            "territory": "Sítio final clássico de drenagem/reabsorção do LCR de volta à circulação venosa sistêmica (confluência → transversos → sigmoide → jugular).",
+            "clinicalKey": "Falha de reabsorção nas granulações aracnóideas (ex.: pós-meningite ou hemorragia subaracnoide) causa hidrocefalia comunicante com dilatação de todo o sistema ventricular.",
+            "relatedIds": ["fourth_ventricle", "r3_lv_body"],
+        },
+    ]
+
+    csf_overview = {
+        "title": "Circulação Liquórica (LCR) & Ventriculomegalia Ex-Vacuo",
+        "summary": "Cerca de 500 mL/dia de LCR (~150 mL circulantes) são secretados pelos plexos coroides (sobretudo nos ventrículos laterais), fluem em sentido craniocaudal e são reabsorvidos pelas granulações aracnóideas no Seio Sagital Superior.",
+        "flowSequence": "Plexos Coroides (Ventrículos Laterais) → Forames Interventriculares (de Monro) → 3º Ventrículo → Aqueduto Cerebral (de Sylvius) → 4º Ventrículo → Forames de Luschka (laterais) e Magendie (mediano) → Cisternas / Espaço Subaracnóideo → Granulações Aracnóideas → Seio Sagital Superior",
+        "exVacuoVsHydrocephalus": "Esquizofrenia (Ex-Vacuo): aumento discreto/moderado dos cornos frontais, corpo e corno temporal compensando perda de parênquima (córtex frontal, temporal e hipocampo), com sulcos preservados/proeminentes e pressão liquórica NORMAL. Hidrocefalia Obstrutiva/Comunicante: bloqueio de fluxo ou falha de reabsorção gerando dilatação sob hipertensão, apagamento de sulcos e edema transependimário.",
+    }
+
+    csf_pathways = [
+        {
+            "name": "1. Ventrículos Laterais → Forame de Monro → 3º Ventrículo",
+            "nodes": ["r3_tlv", "r3_olv_atrium", "r3_lv_body", "r3_flv", "third_ventricle"],
+            "type": "serotonin",
+            "activity": "hyper",
+            "bilateral": True,
+            "tractRole": "Fluxo secretado nos plexos coroides dos ventrículos laterais (corno temporal, átrio e corpo) convergindo pelo forame de Monro ao 3º ventrículo.",
+            "customWaypoints": [
+                [31.6, -16.8, -16.2],
+                [28.0, -34.0, -4.0],
+                [25.6, -46.6, 9.3],
+                [16.0, -30.0, 19.0],
+                [11.5, -14.0, 20.2],
+                [6.6, 12.8, 10.6],
+                [4.7, 0.8, 8.4],
+                [1.2, -2.6, -2.0],
+            ],
+        },
+        {
+            "name": "2. 3º Ventrículo → Aqueduto de Sylvius → 4º Ventrículo",
+            "nodes": ["third_ventricle", "fourth_ventricle"],
+            "type": "serotonin",
+            "activity": "hyper",
+            "bilateral": False,
+            "tractRole": "Passagem mediana estreita pelo aqueduto cerebral no mesencéfalo (ponto crítico de estenose) até o 4º ventrículo.",
+            "customWaypoints": [
+                [0.0, -2.6, -2.0],
+                [0.0, -16.1, 2.4],
+                [0.0, -26.2, 3.0],
+                [0.0, -31.5, -6.5],
+                [0.0, -37.0, -17.5],
+                [0.0, -43.8, -28.9],
+                [0.0, -45.4, -35.4],
+            ],
+        },
+        {
+            "name": "3. Luschka/Magendie → Subaracnóideo → Granulações (Seio Sagital Sup.)",
+            "nodes": ["fourth_ventricle", "ven_sss"],
+            "type": "serotonin",
+            "activity": "hyper",
+            "bilateral": True,
+            "tractRole": "Saída pelos forames de Luschka/Magendie rumo às cisternas e espaço subaracnóideo convexo até a reabsorção nas granulações aracnóideas do Seio Sagital Superior.",
+            "customWaypoints": [
+                [2.5, -45.4, -35.4],
+                [16.0, -40.0, -34.0],
+                [38.0, -18.0, -12.0],
+                [46.0, -8.0, 24.0],
+                [34.0, -12.0, 54.0],
+                [12.0, -16.0, 72.0],
+                [0.5, -18.0, 75.0],
+            ],
+        },
+    ]
+
+    guided_steps = [
+        {
+            "step": 1,
+            "submode": "giros_ft",
+            "badge": "Roteiro 3 · Lobo Frontal",
+            "title": "Giros do Lobo Frontal (SFG, MFG/DLPFC, IFG e Orbitofrontal)",
+            "keyTakeaway": "Três giros horizontais (superior, médio e inferior) e a base orbitofrontal sustentam funções executivas, fala e insight.",
+            "narration": "Adiante do sulco central e do giro pré-central organizam-se os giros frontal superior, frontal médio (sede do DLPFC, crítico na cognição executiva), frontal inferior (área de Broca à esquerda) e os giros orbitofrontais na base craniana anterior.",
+            "highlightStructures": ["r3_sfg", "r3_mfg", "r3_ifg", "r3_ofc_gyri", "r2_gyrus_precentral"],
+            "highlightPathways": [],
+            "structureIds": ["r3_sfg", "r3_mfg", "r3_ifg", "r3_ofc_gyri", "r2_gyrus_precentral"],
+            "pathwayNames": [],
+            "cameraPreset": "left",
+        },
+        {
+            "step": 2,
+            "submode": "giros_ft",
+            "badge": "Roteiro 3 · Lobo Temporal",
+            "title": "Giro Temporal Superior, Heschl (A1), Médio e Inferior",
+            "keyTakeaway": "Redução de substância cinzenta e hiperativação do STG e giro de Heschl estão diretamente ligadas às alucinações auditivas.",
+            "narration": "Abaixo do sulco lateral dispõem-se o giro temporal superior (com o giro transverso de Heschl oculto em sua face dorsal como córtex auditivo primário A1), o giro temporal médio e os giros temporal inferior e fusiforme.",
+            "highlightStructures": ["r3_stg", "r3_heschl", "r3_mtg", "r3_itg_fusiform"],
+            "highlightPathways": [],
+            "structureIds": ["r3_stg", "r3_heschl", "r3_mtg", "r3_itg_fusiform"],
+            "pathwayNames": [],
+            "cameraPreset": "left",
+        },
+        {
+            "step": 3,
+            "submode": "ventriculos",
+            "badge": "Roteiro 3 · Ventrículos",
+            "title": "Anatomia dos Ventrículos Laterais: Cornos, Corpo e Átrio",
+            "keyTakeaway": "Os ventrículos laterais dividem-se em corno frontal, corpo central, átrio/corno occipital e corno temporal junto ao hipocampo.",
+            "narration": "Identifique as quatro regiões de cada ventrículo lateral: o corno frontal (limitado pelo caudado e septo pelúcido), o corpo central (sobre o tálamo), o átrio/corno occipital (com glomo coroide) e o corno temporal curvo inferior (moldado pelo hipocampo).",
+            "highlightStructures": ["r3_flv", "r3_lv_body", "r3_olv_atrium", "r3_tlv"],
+            "highlightPathways": [],
+            "structureIds": ["r3_flv", "r3_lv_body", "r3_olv_atrium", "r3_tlv"],
+            "pathwayNames": [],
+            "cameraPreset": "deep",
+        },
+        {
+            "step": 4,
+            "submode": "ventriculos",
+            "badge": "Roteiro 3 · Linha Média",
+            "title": "Terceiro e Quarto Ventrículos (Relação Tálamo e Tronco)",
+            "keyTakeaway": "O 3º ventrículo medeia os tálamos e o 4º ventrículo situa-se entre ponte/bulbo e cerebelo.",
+            "narration": "Na linha média, observe o 3º ventrículo como fenda vertical entre ambos os tálamos e o 4º ventrículo na fossa posterior atrás da ponte e do bulbo. Na esquizofrenia há discreto alargamento ventricular ex-vacuo secundário à perda de parênquima adjacente.",
+            "highlightStructures": ["third_ventricle", "fourth_ventricle", "r3_flv", "r3_tlv"],
+            "highlightPathways": [],
+            "structureIds": ["third_ventricle", "fourth_ventricle", "r3_flv", "r3_tlv"],
+            "pathwayNames": [],
+            "cameraPreset": "deep",
+        },
+        {
+            "step": 5,
+            "submode": "lcr",
+            "badge": "Roteiro 3 · Fluxo do LCR",
+            "title": "Circulação Interna: Plexos Coroides → Monro → 3º → Aqueduto → 4º",
+            "keyTakeaway": "O LCR produzido nos ventrículos laterais atravessa os forames de Monro, 3º ventrículo e aqueduto cerebral até o 4º ventrículo.",
+            "narration": "Acompanhe as partículas azuis dentro das cavidades translúcidas: dos plexos coroides dos ventrículos laterais o LCR converge pelos forames interventriculares de Monro ao 3º ventrículo e desce pelo estreito aqueduto cerebral de Sylvius até o 4º ventrículo.",
+            "highlightStructures": ["r3_flv", "r3_lv_body", "third_ventricle", "fourth_ventricle"],
+            "highlightPathways": [
+                "1. Ventrículos Laterais → Forame de Monro → 3º Ventrículo",
+                "2. 3º Ventrículo → Aqueduto de Sylvius → 4º Ventrículo",
+            ],
+            "structureIds": ["r3_flv", "r3_lv_body", "third_ventricle", "fourth_ventricle"],
+            "pathwayNames": [
+                "1. Ventrículos Laterais → Forame de Monro → 3º Ventrículo",
+                "2. 3º Ventrículo → Aqueduto de Sylvius → 4º Ventrículo",
+            ],
+            "cameraPreset": "deep",
+        },
+        {
+            "step": 6,
+            "submode": "lcr",
+            "badge": "Roteiro 3 · Drenagem e Clínica",
+            "title": "Luschka/Magendie → Granulações (SSS) e Ex-Vacuo vs. Hidrocefalia",
+            "keyTakeaway": "O LCR sai pelos forames de Luschka e Magendie para o espaço subaracnóideo até as granulações do Seio Sagital Superior.",
+            "narration": "Do 4º ventrículo o LCR escapa pelos forames laterais de Luschka e mediano de Magendie ao espaço subaracnóideo, subindo até as granulações aracnóideas no Seio Sagital Superior. Diferentemente da hidrocefalia hipertensiva, na esquizofrenia a ventriculomegalia é ex-vacuo (passiva).",
+            "highlightStructures": ["fourth_ventricle", "ven_sss", "r3_tlv"],
+            "highlightPathways": ["3. Luschka/Magendie → Subaracnóideo → Granulações (Seio Sagital Sup.)"],
+            "structureIds": ["fourth_ventricle", "ven_sss", "r3_tlv"],
+            "pathwayNames": ["3. Luschka/Magendie → Subaracnóideo → Granulações (Seio Sagital Sup.)"],
+            "cameraPreset": "anterolateral",
+        },
+    ]
+
+    study_specs: list[tuple[str, str, str, str, str, str, list[str], str]] = [
+        (
+            "r3_sfg",
+            "Giro Frontal Superior",
+            "Faixa cortical mais dorsal e medial do lobo anterior ao sulco central que abriga áreas volitivas e motoras suplementares.",
+            "Coordena planejamento estratégico, memória de trabalho espacial e iniciação motora.",
+            "Redução cortical associada a avolição, apatia e déficit executivo na psicose crônica.",
+            "Identificado na borda medial e convexidade superior em cortes axiais altos e sagitais.",
+            ["frontal superior", "sfg"],
+            "Clique no Giro Frontal Superior",
+        ),
+        (
+            "r3_mfg",
+            "Giro Frontal Médio (DLPFC)",
+            "Grande faixa horizontal intermediária da convexidade lateral frontal ligada diretamente à memória operacional.",
+            "Sustenta controle executivo, atenção seletiva e flexibilidade cognitiva.",
+            "Hipofunção e déficit de interneurônios GABA parvalbumina geram sintomas cognitivos e negativos.",
+            "Sede principal do DLPFC nos cortes axiais (Z = +8 mm a +30 mm).",
+            ["frontal medio", "frontal médio", "mfg", "dlpfc"],
+            "Clique no Giro Frontal Médio",
+        ),
+        (
+            "r3_ifg",
+            "Giro Frontal Inferior",
+            "Porção lateral mais baixa do lobo anterior acima da fissura sylviana que abriga o polo expressivo da linguagem verbal.",
+            "Comanda fala expressiva (área de Broca à esquerda) e inibição de respostas.",
+            "Falha no monitoramento do discurso interno participa da atribuição externa de alucinações.",
+            "Margina o ramo anterior e ascendente do sulco lateral (visível na vista lateral esquerda).",
+            ["frontal inferior", "ifg", "broca", "opercular", "triangular"],
+            "Clique no Giro Frontal Inferior",
+        ),
+        (
+            "r3_ofc_gyri",
+            "Giros Orbitofrontais (Lateral e Medial)",
+            "Superfície cortical basal apoiada sobre as órbitas que avalia significado emocional e adequação social.",
+            "Modula julgamento social, valoração de risco e regulação comportamental.",
+            "Alterações contribuem para desorganização do comportamento e perda de crítica.",
+            "Visualizado na base anterior frontal acima das órbitas.",
+            ["orbitofrontal", "orbitofrontais", "ofc"],
+            "Clique nos Giros Orbitofrontais",
+        ),
+        (
+            "r2_gyrus_precentral",
+            "Giro Pré-Central (Área Motora Primária)",
+            "Faixa cortical vertical imediatamente adiante do sulco central de Rolando que limita posteriormente os giros frontais.",
+            "Origina o trato corticoespinal para execução motora voluntária.",
+            "Marco anatômico essencial para orientar o lobo frontal em neuroimagem axial.",
+            "Reconhecido pelo sinal do 'ômega invertido' da área da mão em cortes axiais superiores.",
+            ["pre-central", "pré-central", "precentral", "motora primaria"],
+            "Clique no Giro Pré-Central",
+        ),
+        (
+            "r3_stg",
+            "Giro Temporal Superior (STG)",
+            "Faixa cortical imediatamente inferior à fissura lateral responsável pelo processamento auditivo associativo e verbal.",
+            "Integra fonemas e compreensão da linguagem em associação com a área de Wernicke.",
+            "Atrofia cinzenta progressiva e hiperatividade espontânea correlacionam-se às alucinações auditivas verbais.",
+            "Evidente lateralmente ao opérculo temporal e ínsula no corte axial (Z = +8 mm) e coronal (Y = -18 mm).",
+            ["temporal superior", "stg", "wernicke"],
+            "Clique no Giro Temporal Superior",
+        ),
+        (
+            "r3_heschl",
+            "Giro Temporal Transverso de Heschl (A1)",
+            "Prega cortical oblíqua escondida na profundidade do sulco lateral sobre a face dorsal da região temporal alta.",
+            "Recebe aferências diretas do corpo geniculado medial como córtex auditivo primário.",
+            "Hiperativação aberrante em fMRI durante alucinações confere nitidez sonora real às vozes.",
+            "Pequeno giro oblíquo em 'V' ou barra transversal visível internamente ao abrir o opérculo sylviano.",
+            ["heschl", "transverso", "a1", "auditivo primario"],
+            "Clique no Giro de Heschl",
+        ),
+        (
+            "r3_mtg",
+            "Giro Temporal Médio",
+            "Faixa lateral longitudinal situada entre os sulcos temporais superior e inferior ligada ao léxico semântico.",
+            "Processa significado verbal, prosódia e integração multimodal.",
+            "Redução volumétrica acompanha descarrilamento semântico e discurso desorganizado.",
+            "Localizado imediatamente abaixo do sulco temporal superior na face lateral.",
+            ["temporal medio", "temporal médio", "mtg"],
+            "Clique no Giro Temporal Médio",
+        ),
+        (
+            "r3_itg_fusiform",
+            "Giro Temporal Inferior e Fusiforme",
+            "Margem cortical basal e inferolateral temporal voltada ao reconhecimento de faces e objetos visuais.",
+            "Integra a via visual ventral para identificação facial e lexical.",
+            "Disfunção contribui para prejuízo na leitura de expressões emocionais faciais.",
+            "Apoia-se sobre o assoalho da fossa craniana média e tentório lateral.",
+            ["temporal inferior", "fusiforme", "itg"],
+            "Clique no Giro Temporal Inferior / Fusiforme",
+        ),
+        (
+            "r3_flv",
+            "Corno Frontal do Ventrículo Lateral",
+            "Prolongamento liquórico rostral à frente do forame de Monro limitado medialmente pelo septo pelúcido e lateralmente pelo caudado.",
+            "Armazena LCR na porção anterior hemisférica mantendo equilíbrio mecânico frontal.",
+            "Alargamento simétrico com perda de concavidade caudada compõe a ventriculomegalia ex-vacuo da esquizofrenia.",
+            "Marcador clássico em cortes axiais e coronais anteriores de RM e TC.",
+            ["corno frontal", "corno anterior", "flv"],
+            "Clique no Corno Frontal",
+        ),
+        (
+            "r3_lv_body",
+            "Corpo Central do Ventrículo Lateral",
+            "Segmento horizontal arqueado sob o tronco caloso e acima do tálamo onde reside grande porção do plexo coroide.",
+            "Local de produção ativa e condução rostral de LCR em direção ao forame de Monro.",
+            "A razão ventrículo-cérebro nessa altura é classicamente elevada em quadros psicóticos crônicos.",
+            "Visível como par de câmaras centrais paralelas nos cortes axiais médios.",
+            ["corpo central", "corpo do ventriculo", "corpo do ventrículo", "lv_body"],
+            "Clique no Corpo Central do Ventrículo",
+        ),
+        (
+            "r3_olv_atrium",
+            "Átrio e Corno Occipital do Ventrículo Lateral",
+            "Confluência triangular posterior onde se localiza o glomo coroide e de onde parte o prolongamento posterior.",
+            "Reúne e distribui LCR entre os segmentos parietal, occipital e inferior da cavidade lateral.",
+            "Abriga o glomo do plexo coroide (marco anatômico frequentemente calcificado).",
+            "Triângulo posterior nítido na confluência das radiações ópticas.",
+            ["atrio", "átrio", "trigono", "trígono", "corno occipital", "corno posterior", "olv"],
+            "Clique no Átrio / Corno Occipital",
+        ),
+        (
+            "r3_tlv",
+            "Corno Temporal (Inferior) do Ventrículo Lateral",
+            "Prolongamento curvo profundo dentro do lobo temporal medial em contato íntimo com o hipocampo e amígdala.",
+            "Mantém lâmina liquórica peritemporal medial adjacente ao hipocampo.",
+            "Seu alargamento seletivo é dos marcadores morfológicos mais sensíveis à redução hipocampal na esquizofrenia.",
+            "Destacado lateralmente ao hipocampo em cortes coronais (Y = -18 mm).",
+            ["corno temporal", "corno inferior", "tlv"],
+            "Clique no Corno Temporal",
+        ),
+        (
+            "third_ventricle",
+            "Terceiro Ventrículo",
+            "Cavidade estreita mediana em fenda entre os dois tálamos ligada anteriormente aos forames de Monro e posteriormente ao aqueduto.",
+            "Conduz o LCR do diencéfalo para o mesencéfalo pelo aqueduto cerebral.",
+            "Sua dilatação discreta acompanha atrofia talâmica medial na esquizofrenia; dilatação tensa sugere obstrução aquedutal.",
+            "Fenda mediana escura em T1 entre ambos os tálamos (corte axial e sagital mediano).",
+            ["terceiro ventriculo", "terceiro ventrículo", "3º ventriculo", "3º ventrículo", "3v"],
+            "Clique no Terceiro Ventrículo",
+        ),
+        (
+            "fourth_ventricle",
+            "Quarto Ventrículo e Aqueduto Cerebral",
+            "Cavidade losangular na fossa posterior entre ponte/bulbo e cerebelo com aberturas de Luschka e Magendie.",
+            "Recebe LCR pelo aqueduto de Sylvius e libera-o ao espaço subaracnóideo por três aberturas.",
+            "Permanece normal na estenose de aqueduto (hidrocefalia triventricular) e dilata-se na obstrução de suas saídas.",
+            "Identificado como tenda triangular adiante do cerebelo no plano sagital mediano.",
+            ["quarto ventriculo", "quarto ventrículo", "4º ventriculo", "4º ventrículo", "aqueduto", "4v"],
+            "Clique no Quarto Ventrículo",
+        ),
+        (
+            "ven_sss",
+            "Seio Sagital Superior",
+            "Grande canal venoso dural na linha média superior sob a abóbada craniana onde se projetam vilosidades aracnóideas.",
+            "Reabsorve LCR do espaço subaracnóideo para o sangue venoso por gradiente hidrostático.",
+            "Trombose ou obstrução das vilosidades prejudica a reabsorção liquórica elevando a pressão intracraniana.",
+            "Secção triangular mediana no ápice da foice cerebral em cortes coronais e sagitais.",
+            ["seio sagital superior", "sss", "granulacoes", "granulações"],
+            "Clique no Seio Sagital Superior",
+        ),
+    ]
+
+    active_study_cards: dict[str, dict[str, Any]] = {}
+    for sid, name, hint, role, alt, img_note, forbidden, click_p in study_specs:
+        if sid in all_structures:
+            active_study_cards[sid] = {
+                "anatomicalName": name,
+                "promptHint": hint,
+                "physiologicalRole": role,
+                "disorderAlteration": alt,
+                "biomarkerOrImaging": img_note,
+                "forbiddenTerms": forbidden,
+                "clickPrompt": click_p,
+            }
+
+    return {
+        "id": "r3_especifico",
+        "label": "Específico do Roteiro",
+        "shortTitle": "Giros, Ventrículos e LCR",
+        "description": "Morfologia dos giros frontais e temporais (foco em STG/Heschl e DLPFC), divisões dos ventrículos laterais/3º/4º e circulação liquórica animada.",
+        "structures": all_structures,
+        "submodes": submodes,
+        "submodeStructures": {
+            "giros_ft": giros_ft_ids,
+            "ventriculos": ventriculos_ids,
+            "lcr": lcr_ids,
+        },
+        "structureNameOverrides": structure_name_overrides,
+        "girosCatalog": giros_catalog,
+        "ventriculosCatalog": ventriculos_catalog,
+        "csfOverview": csf_overview,
+        "csfPathways": csf_pathways,
+        "pathways": [],
+        "guidedSteps": guided_steps,
+        "activeStudyCards": active_study_cards,
+    }
+
+
+def _build_r3_esquizofrenia() -> dict[str, Any]:
+    structures = [
+        "vta",
+        "accumbens",
+        "dlpfc",
+        "vmpfc",
+        "ofc",
+        "acc",
+        "r3_stg",
+        "r3_heschl",
+        "insula",
+        "snc",
+        "caudate",
+        "putamen",
+        "hypothalamus",
+        "pituitary",
+        "hippocampus",
+        "amygdala",
+        "thalamus",
+        "raphe",
+        "r3_flv",
+        "r3_tlv",
+    ]
+    pathways = [
+        {
+            "name": "Mesolímbica (↑ Positivos)",
+            "nodes": ["vta", "accumbens"],
+            "type": "dopamine",
+            "activity": "hyper",
+        },
+        {
+            "name": "Mesocortical (↓ Negativos/Cognitivos)",
+            "nodes": ["vta", "vmpfc", "dlpfc"],
+            "type": "dopamine",
+            "activity": "hypo",
+        },
+        {
+            "name": "Nigroestriatal (SEP / Típicos)",
+            "nodes": ["snc", "caudate", "putamen"],
+            "type": "dopamine",
+            "activity": "normal",
+        },
+        {
+            "name": "Tuberoinfundibular (Prolactina)",
+            "nodes": ["hypothalamus", "pituitary"],
+            "type": "hpa_endocrine",
+            "activity": "normal",
+        },
+        {
+            "name": "Hipofunção NMDA Córtico-Tronco",
+            "nodes": ["dlpfc", "hippocampus", "vta"],
+            "type": "glutamate_excitatory",
+            "activity": "hypo",
+        },
+        {
+            "name": "Via Tálamo-Cortical Pré-Frontal (↓ Filtro/Cognição)",
+            "nodes": ["thalamus", "dlpfc", "acc"],
+            "type": "glutamate_excitatory",
+            "activity": "hypo",
+        },
+        {
+            "name": "Via Tálamo-Temporal Auditiva (↑ Alucinações — STG/Heschl)",
+            "nodes": ["thalamus", "r3_heschl", "r3_stg"],
+            "type": "glutamate_excitatory",
+            "activity": "hyper",
+        },
+    ]
+
+    schizo_pathways_comparison = {
+        "title": "4 Vias Dopaminérgicas + Via Tálamo-Cortical",
+        "items": [
+            {
+                "id": "da_mesolimbica",
+                "label": "1. Mesolímbica",
+                "originToTarget": "VTA (Mesencéfalo) → Núcleo Accumbens",
+                "functionalState": "Hiperatividade dopaminérgica D2 (saliência aberrante)",
+                "clinicalAndDrugs": "Gera sintomas positivos (delírios, alucinações). Alvo principal do bloqueio D2 dos antipsicóticos (típicos e atípicos) para remissão psicótica.",
+                "highlightStructures": ["vta", "accumbens"],
+                "highlightPathways": ["Mesolímbica (↑ Positivos)"],
+            },
+            {
+                "id": "da_mesocortical",
+                "label": "2. Mesocortical",
+                "originToTarget": "VTA → DLPFC e vmPFC",
+                "functionalState": "Hipoatividade dopaminérgica (déficit D1 pré-frontal)",
+                "clinicalAndDrugs": "Origina sintomas negativos primários (embotamento, alogia, abulia) e déficits cognitivos. Bloqueio D2 excessivo por típicos pode piorar sintomas negativos secundários; atípicos (antagonismo 5-HT2A) aliviam parcialmente.",
+                "highlightStructures": ["vta", "dlpfc", "vmpfc"],
+                "highlightPathways": ["Mesocortical (↓ Negativos/Cognitivos)"],
+            },
+            {
+                "id": "da_nigroestriatal",
+                "label": "3. Nigroestriatal",
+                "originToTarget": "Substância Negra (SNc) → Caudado e Putâmen",
+                "functionalState": "Normal basalmente (parte da alça extrapiramidal motora)",
+                "clinicalAndDrugs": "Bloqueio >80% de D2 por antipsicóticos típicos (ex.: haloperidol) produz Síndrome Extrapiramidal (SEP): distonia aguda, acatisia, parkinsonismo e discinesia tardia por suprarregulação D2.",
+                "highlightStructures": ["snc", "caudate", "putamen"],
+                "highlightPathways": ["Nigroestriatal (SEP / Típicos)"],
+            },
+            {
+                "id": "da_tuberoinfundibular",
+                "label": "4. Tuberoinfundibular",
+                "originToTarget": "Hipotálamo (Núcleo Arqueado) → Hipófise Anterior",
+                "functionalState": "Tônus fisiológico de dopamina inibe secreção de prolactina",
+                "clinicalAndDrugs": "Bloqueio D2 na hipófise (típicos e risperidona) desinibe lactotrofos causando hiperprolactinemia: galactorreia, amenorreia, ginecomastia e disfunção sexual.",
+                "highlightStructures": ["hypothalamus", "pituitary"],
+                "highlightPathways": ["Tuberoinfundibular (Prolactina)"],
+            },
+            {
+                "id": "talamo_cortical",
+                "label": "5. Via Tálamo-Cortical",
+                "originToTarget": "Tálamo ↔ DLPFC/ACC vs. Tálamo ↔ STG/Heschl",
+                "functionalState": "Hipoconectividade tálamo-frontal (↓ filtro) + Hiperconectividade tálamo-temporal/auditiva",
+                "clinicalAndDrugs": "Na fMRI de psicoses observa-se falha da filtragem sensorial talâmica (sensory gating / P50) junto ao CPF e acoplamento sensorial exagerado ao STG/Heschl, contribuindo para alucinações e desorganização.",
+                "highlightStructures": ["thalamus", "dlpfc", "acc", "r3_heschl", "r3_stg"],
+                "highlightPathways": [
+                    "Via Tálamo-Cortical Pré-Frontal (↓ Filtro/Cognição)",
+                    "Via Tálamo-Temporal Auditiva (↑ Alucinações — STG/Heschl)",
+                ],
+            },
+        ],
+    }
+
+    neurotransmitters_comparison = {
+        "title": "Neurotransmissores na Esquizofrenia (Ação Sináptica)",
+        "items": [
+            {
+                "id": "nt_da",
+                "label": "Dopamina (DA)",
+                "synapticMechanism": "Excesso fásico e síntese pré-sináptica aumentada no estriado límbico/associativo (↑ D2) somado a hipofunção D1 no córtex pré-frontal.",
+                "dysfunctionClinical": "Sintomas positivos (saliência aberrante mesolímbica) e sintomas negativos/cognitivos (déficit mesocortical), além de SEP/prolactina pelo bloqueio D2 não seletivo.",
+                "highlightStructures": ["vta", "accumbens", "dlpfc", "snc", "caudate", "putamen"],
+                "highlightPathways": ["Mesolímbica (↑ Positivos)", "Mesocortical (↓ Negativos/Cognitivos)"],
+            },
+            {
+                "id": "nt_glu",
+                "label": "Glutamato (NMDA ↓)",
+                "synapticMechanism": "Hipofunção de receptores glutamatérgicos NMDA situados sobre interneurônios inibitórios no DLPFC e hipocampo (mimetizada por cetamina e fenciclidina/PCP).",
+                "dysfunctionClinical": "Sem excitação NMDA, os interneurônios falham em frear neurônios piramidais corticais → tempestade glutamatérgica desordenada no tronco (hiperativando VTA mesolímbica) e déficit cognitivo.",
+                "highlightStructures": ["dlpfc", "hippocampus", "thalamus", "vta"],
+                "highlightPathways": [
+                    "Hipofunção NMDA Córtico-Tronco",
+                    "Via Tálamo-Cortical Pré-Frontal (↓ Filtro/Cognição)",
+                ],
+            },
+            {
+                "id": "nt_gaba",
+                "label": "GABA (Parvalbumina ↓)",
+                "synapticMechanism": "Redução da enzima GAD67 e menor expressão de interneurônios GABAérgicos fast-spiking parvalbumina+ nas camadas corticais pré-frontais e hipocampais.",
+                "dysfunctionClinical": "Perda de sincronia em oscilações gama (30–80 Hz) essenciais para memória de trabalho e atenção; desinibição piramidal contribui para alucinações (STG) e desorganização.",
+                "highlightStructures": ["dlpfc", "acc", "hippocampus", "r3_stg"],
+                "highlightPathways": ["Via Tálamo-Cortical Pré-Frontal (↓ Filtro/Cognição)"],
+            },
+            {
+                "id": "nt_5ht",
+                "label": "Serotonina (5-HT2A)",
+                "synapticMechanism": "Hiperestimulação de receptores excitatórios 5-HT2A em dendritos apicais piramidais corticais e tálamo (desinibindo glutamato em alucinações visuais/auditivas); núcleos da rafe modulam VTA e nigroestriado.",
+                "dysfunctionClinical": "Antagonismo 5-HT2A > D2 (típico de antipsicóticos atípicos como clozapina/risperidona/olanzapina) libera dopamina nigroestriatal e mesocortical, reduzindo SEP e melhorando tolerabilidade.",
+                "highlightStructures": ["raphe", "dlpfc", "vmpfc", "r3_stg", "thalamus"],
+                "highlightPathways": ["Via Tálamo-Temporal Auditiva (↑ Alucinações — STG/Heschl)"],
+            },
+        ],
+    }
+
+    clinical_dimensions_summary = {
+        "title": "Correlação Anatomo-Química × Dimensões Clínicas",
+        "dimensions": [
+            {
+                "id": "dim_pos",
+                "label": "Sintomas Positivos (Delírios e Alucinações)",
+                "correlate": "Via mesolímbica hiperativa (VTA → NAc, D2 ↑), hiperativação e perda de substância cinzenta do STG/Heschl, falha de descarga corolária (Broca → STG) e hiperconectividade tálamo-sensorial.",
+            },
+            {
+                "id": "dim_neg",
+                "label": "Sintomas Negativos (Abulia, Alogia, Embotamento, Anedonia)",
+                "correlate": "Via mesocortical hipoativa (VTA → DLPFC/vmPFC, D1 ↓), redução pré-frontal (SFG/MFG), baixa resposta estriatal ventral à recompensa e agravamento iatrogênico por bloqueio D2 excessivo.",
+            },
+            {
+                "id": "dim_cog",
+                "label": "Sintomas Cognitivos (Memória de Trabalho, Atenção, Filtro)",
+                "correlate": "Hipofunção NMDA + déficit de interneurônios GABA parvalbumina (perda de oscilações gama no DLPFC/hipocampo), hipoconectividade tálamo-pré-frontal e alargamento ex-vacuo do corno temporal/frontal.",
+            },
+        ],
+    }
+
+    auditory_simulation_link = {
+        "title": "Ouça as Vozes — Alucinações Auditivas na Esquizofrenia",
+        "description": "Simulação educativa proposta no roteiro: durante alucinações auditivas verbais, fMRI mostra ativação do Giro de Heschl (A1) e do Giro Temporal Superior (STG) por falha de reconhecimento da fala interna gerada pelo giro frontal inferior.",
+        "buttonLabel": "🎧 Ouvir Simulação no YouTube (nova aba)",
+        "url": "https://www.youtube.com/watch?v=dUrUu5XcNQY&t=29s",
+        "highlightStructures": ["r3_stg", "r3_heschl", "thalamus"],
+    }
+
+    mri_presets = [
+        {
+            "id": "esq_axial_ventricles_stg",
+            "label": "Axial Ventrículos Laterais e STG (Z = +8 mm)",
+            "description": "Permite comparar o alargamento ex-vacuo dos cornos frontais (FLV), corpo/cabeça do caudado, tálamo e giro temporal superior (STG / Heschl).",
+            "modality": "t1",
+            "plane": "axial",
+            "sliceMm": 8,
+            "mode": "split",
+            "highlightStructures": ["r3_flv", "caudate", "thalamus", "r3_stg", "r3_heschl"],
+        },
+        {
+            "id": "esq_coronal_temporal_horn",
+            "label": "Coronal Corno Temporal, Hipocampo e STG (Y = -18 mm)",
+            "description": "Mostra redução volumétrica hipocampal e dilatação compensatória do corno temporal (TLV) abaixo do giro temporal superior.",
+            "modality": "t1",
+            "plane": "coronal",
+            "sliceMm": -18,
+            "mode": "split",
+            "highlightStructures": ["r3_tlv", "hippocampus", "r3_stg", "r3_heschl", "thalamus"],
+        },
+        {
+            "id": "esq_sagittal_csf_tubero",
+            "label": "Sagital Mediano Tálamo, CPF e Hipófise (X = -2 mm)",
+            "description": "Contextualiza vias mesencefálicas (VTA), eixo tuberoinfundibular (hipotálamo → hipófise) e córtices mediais.",
+            "modality": "t1",
+            "plane": "sagittal",
+            "sliceMm": -2,
+            "mode": "split",
+            "highlightStructures": ["vta", "thalamus", "hypothalamus", "pituitary", "acc", "vmpfc"],
+        },
+    ]
+
+    guided_steps = [
+        {
+            "step": 1,
+            "badge": "Esquizofrenia · Positivos",
+            "title": "Via Mesolímbica e Hiperatividade Auditiva (STG / Heschl)",
+            "keyTakeaway": "Dopamina D2 elevada no núcleo accumbens cria saliência aberrante, enquanto STG e giro de Heschl geram alucinações verbais.",
+            "narration": "A via mesolímbica (VTA → núcleo accumbens) hiperativa gera saliência aberrante e delírios. Paralelamente, redução volumétrica e hiperativação espontânea no giro temporal superior (STG) e giro de Heschl originam alucinações auditivas.",
+            "highlightStructures": ["vta", "accumbens", "r3_stg", "r3_heschl"],
+            "highlightPathways": [
+                "Mesolímbica (↑ Positivos)",
+                "Via Tálamo-Temporal Auditiva (↑ Alucinações — STG/Heschl)",
+            ],
+            "structureIds": ["vta", "accumbens", "r3_stg", "r3_heschl"],
+            "pathwayNames": [
+                "Mesolímbica (↑ Positivos)",
+                "Via Tálamo-Temporal Auditiva (↑ Alucinações — STG/Heschl)",
+            ],
+            "cameraPreset": "deep",
+        },
+        {
+            "step": 2,
+            "badge": "Esquizofrenia · Negativos/Cognitivos",
+            "title": "Hipofunção Mesocortical e Via Tálamo-Cortical Pré-Frontal",
+            "keyTakeaway": "Queda dopaminérgica D1 e desconexão tálamo-frontal explicam abulia, embotamento afetivo e déficit executivo.",
+            "narration": "Na via mesocortical (VTA → DLPFC/vmPFC) ocorre hipodopaminergia associada aos sintomas negativos primários e cognitivos. Em neuroimagem funcional observa-se ainda hipoconectividade tálamo-pré-frontal com falha do filtro sensorial.",
+            "highlightStructures": ["vta", "dlpfc", "vmpfc", "thalamus", "acc"],
+            "highlightPathways": [
+                "Mesocortical (↓ Negativos/Cognitivos)",
+                "Via Tálamo-Cortical Pré-Frontal (↓ Filtro/Cognição)",
+            ],
+            "structureIds": ["vta", "dlpfc", "vmpfc", "thalamus", "acc"],
+            "pathwayNames": [
+                "Mesocortical (↓ Negativos/Cognitivos)",
+                "Via Tálamo-Cortical Pré-Frontal (↓ Filtro/Cognição)",
+            ],
+            "cameraPreset": "anterolateral",
+        },
+        {
+            "step": 3,
+            "badge": "Esquizofrenia · Efeitos Adversos",
+            "title": "Vias Nigroestriatal (SEP) e Tuberoinfundibular (Prolactina)",
+            "keyTakeaway": "Bloqueio D2 no estriado dorsal causa sintomas extrapiramidais (SEP) e na hipófise causa hiperprolactinemia.",
+            "narration": "Essas duas vias não causam a psicose inicialmente, mas explicam os efeitos adversos dos antipsicóticos bloqueadores D2: bloqueio >80% na via nigroestriatal (SNc → caudado/putâmen) gera SEP; bloqueio na via tuberoinfundibular (hipotálamo → hipófise) eleva prolactina.",
+            "highlightStructures": ["snc", "caudate", "putamen", "hypothalamus", "pituitary"],
+            "highlightPathways": ["Nigroestriatal (SEP / Típicos)", "Tuberoinfundibular (Prolactina)"],
+            "structureIds": ["snc", "caudate", "putamen", "hypothalamus", "pituitary"],
+            "pathwayNames": ["Nigroestriatal (SEP / Típicos)", "Tuberoinfundibular (Prolactina)"],
+            "cameraPreset": "deep",
+        },
+        {
+            "step": 4,
+            "badge": "Esquizofrenia · NMDA & GABA",
+            "title": "Hipofunção NMDA e Interneurônios GABA Parvalbumina",
+            "keyTakeaway": "Falha de receptores NMDA em interneurônios GABAérgicos abole oscilações gama corticais e desinibe a VTA mesolímbica.",
+            "narration": "A hipótese glutamatérgica propõe hipofunção de receptores NMDA em interneurônios GABAérgicos parvalbumina+ no DLPFC e hipocampo. Sem freio inibitório GABA, neurônios piramidais descarregam de forma caótica e hiperestimulam a VTA mesolímbica.",
+            "highlightStructures": ["dlpfc", "hippocampus", "vta", "acc"],
+            "highlightPathways": ["Hipofunção NMDA Córtico-Tronco"],
+            "structureIds": ["dlpfc", "hippocampus", "vta", "acc"],
+            "pathwayNames": ["Hipofunção NMDA Córtico-Tronco"],
+            "cameraPreset": "anterolateral",
+        },
+        {
+            "step": 5,
+            "badge": "Esquizofrenia · Serotonina",
+            "title": "Modulação 5-HT2A e Racional dos Antipsicóticos Atípicos",
+            "keyTakeaway": "Bloqueio 5-HT2A > D2 reduz sintomas extrapiramidais e melhora a tolerabilidade na via nigroestriatal.",
+            "narration": "Excesso de sinalização 5-HT2A no córtex e tálamo promove liberação glutamatérgica excitatória. Os antipsicóticos de segunda geração (risperidona, clozapina) bloqueiam fortemente receptores 5-HT2A além de D2, mitigando o bloqueio motor nigroestriatal.",
+            "highlightStructures": ["raphe", "dlpfc", "vmpfc", "thalamus", "r3_stg"],
+            "highlightPathways": ["Via Tálamo-Temporal Auditiva (↑ Alucinações — STG/Heschl)"],
+            "structureIds": ["raphe", "dlpfc", "vmpfc", "thalamus", "r3_stg"],
+            "pathwayNames": ["Via Tálamo-Temporal Auditiva (↑ Alucinações — STG/Heschl)"],
+            "cameraPreset": "anterolateral",
+        },
+        {
+            "step": 6,
+            "badge": "Esquizofrenia · Morfologia & RM",
+            "title": "Ventrículos Ex-Vacuo (Corno Frontal/Temporal) e Neuroimagem",
+            "keyTakeaway": "Alargamento ex-vacuo dos cornos frontal e temporal acompanha redução do hipocampo, tálamo e lobos frontotemporais.",
+            "narration": "Nos cortes de RM (Axial Z = +8 mm e Coronal Y = -18 mm), observe o aumento compensatório ex-vacuo dos cornos frontais e temporais associado à redução volumétrica do hipocampo, tálamo e giro temporal superior.",
+            "highlightStructures": ["r3_flv", "r3_tlv", "hippocampus", "thalamus", "r3_stg"],
+            "highlightPathways": [],
+            "structureIds": ["r3_flv", "r3_tlv", "hippocampus", "thalamus", "r3_stg"],
+            "pathwayNames": [],
+            "cameraPreset": "deep",
+        },
+    ]
+
+    schizo_cards: dict[str, dict[str, Any]] = {
+        "vta": {
+            "anatomicalName": "Área Tegmental Ventral (VTA)",
+            "promptHint": "Núcleo mesencefálico medial que origina as projeções dopaminérgicas límbica e pré-frontal com papéis opostos na psicose.",
+            "physiologicalRole": "Envia dopamina ao estriado ventral (saliência) e ao córtex pré-frontal (cognição/volição).",
+            "disorderAlteration": "Hiperativa em direção ao accumbens (sintomas positivos) e hipoativa em direção ao córtex pré-frontal (sintomas negativos/cognitivos).",
+            "biomarkerOrImaging": "Recebe hiperestímulo secundário à hipofunção NMDA córtico-tronco.",
+            "forbiddenTerms": ["tegmental ventral", "vta", "atv"],
+            "clickPrompt": "Clique na Área Tegmental Ventral (VTA)",
+        },
+        "accumbens": {
+            "anatomicalName": "Núcleo Accumbens",
+            "promptHint": "Alvo estriatal ventral cujo excesso de sinalização D2 atribui significado delirante exagerado a estímulos neutros.",
+            "physiologicalRole": "Codifica saliência de incentivo, relevância emocional e erro de predição.",
+            "disorderAlteration": "Hiperestimulação dopaminérgica D2 gera saliência aberrante, base dos delírios e alucinações.",
+            "biomarkerOrImaging": "Capacidade aumentada de síntese de dopamina estriatal em PET com F-DOPA.",
+            "forbiddenTerms": ["accumbens", "estriado ventral"],
+            "clickPrompt": "Clique no Núcleo Accumbens",
+        },
+        "dlpfc": {
+            "anatomicalName": "Córtex Pré-Frontal Dorsolateral (DLPFC)",
+            "promptHint": "Região executiva da convexidade frontal lateral onde ocorrem hipofunção D1 e perda de interneurônios GABA parvalbumina.",
+            "physiologicalRole": "Coordena memória operacional, planejamento e filtragem cognitiva.",
+            "disorderAlteration": "Hipoatividade explica déficits cognitivos, perda de oscilações gama e sintomas negativos primários.",
+            "biomarkerOrImaging": "Hipometabolismo em tarefas de memória de trabalho ('hipofrontalidade') e redução cortical.",
+            "forbiddenTerms": ["dorsolateral", "dlpfc", "cpfdl"],
+            "clickPrompt": "Clique no Córtex Pré-Frontal Dorsolateral (DLPFC)",
+        },
+        "vmpfc": {
+            "anatomicalName": "Córtex Pré-Frontal Ventromedial (vmPFC)",
+            "promptHint": "Porção cortical medial e ventral envolvida na valoração afetiva e alvo da projeção dopaminérgica deficitária.",
+            "physiologicalRole": "Integra regulação emocional, motivação social e vínculo afetivo.",
+            "disorderAlteration": "Déficit dopaminérgico mesocortical contribui para embotamento afetivo e avolição.",
+            "biomarkerOrImaging": "Visualizado na face medial pré-frontal no corte sagital X = -2 mm.",
+            "forbiddenTerms": ["ventromedial", "vmpfc", "cpfvm"],
+            "clickPrompt": "Clique no Córtex Pré-Frontal Ventromedial (vmPFC)",
+        },
+        "ofc": {
+            "anatomicalName": "Córtex Orbitofrontal (OFC)",
+            "promptHint": "Região frontal basal acima das órbitas relacionada a julgamento social e monitoramento comportamental.",
+            "physiologicalRole": "Avalia consequências sociais e ajusta flexibilidade de escolha.",
+            "disorderAlteration": "Alterações contribuem para desorganização do comportamento e baixa crítica de doença.",
+            "biomarkerOrImaging": "Afinamento orbital frontal observado em estudos morfológicos de RM.",
+            "forbiddenTerms": ["orbitofrontal", "ofc", "cof"],
+            "clickPrompt": "Clique no Córtex Orbitofrontal (OFC)",
+        },
+        "acc": {
+            "anatomicalName": "Córtex Cingulado Anterior (ACC)",
+            "promptHint": "Arco cortical medial sobre o corpo caloso que integra controle de conflito e filtro tálamo-frontal.",
+            "physiologicalRole": "Monitora erro, atenção executiva e fluxo entre tálamo e lobo frontal.",
+            "disorderAlteration": "Perda de interneurônios GABA e desconexão com o tálamo agravam desorganização e falha de filtro.",
+            "biomarkerOrImaging": "Evidente na face medial do corte sagital X = -2 mm.",
+            "forbiddenTerms": ["cingulado", "acc", "cca"],
+            "clickPrompt": "Clique no Córtex Cingulado Anterior (ACC)",
+        },
+        "r3_stg": {
+            "anatomicalName": "Giro Temporal Superior (STG)",
+            "promptHint": "Faixa cortical lateral imediatamente abaixo da fissura de Sylvius cuja atrofia e hiperativação geram alucinações verbais.",
+            "physiologicalRole": "Processa linguagem auditiva associativa e discurso receptivo.",
+            "disorderAlteration": "Redução de substância cinzenta somada à falha de descarga corolária de Broca sustenta vozes imperativas.",
+            "biomarkerOrImaging": "Atrofia cinzenta em VBM e hiperativação durante alucinações em fMRI (axial Z = +8 mm).",
+            "forbiddenTerms": ["temporal superior", "stg", "wernicke"],
+            "clickPrompt": "Clique no Giro Temporal Superior (STG)",
+        },
+        "r3_heschl": {
+            "anatomicalName": "Giro Temporal Transverso de Heschl (A1)",
+            "promptHint": "Prega cortical oblíqua oculta na margem dorsal sylviana responsável pela recepção auditiva primária.",
+            "physiologicalRole": "Decodifica frequência, timbre e intensidade sonora vindos do tálamo medial.",
+            "disorderAlteration": "Ativação espontânea durante alucinações auditivas dá caráter perceptual vívido às vozes.",
+            "biomarkerOrImaging": "Ativação aberrante concomitante ao STG em fMRI de pacientes alucinando.",
+            "forbiddenTerms": ["heschl", "transverso", "a1", "auditivo primario"],
+            "clickPrompt": "Clique no Giro de Heschl",
+        },
+        "insula": {
+            "anatomicalName": "Ínsula",
+            "promptHint": "Lobo cortical profundo oculto sob os opérculos que integra saliência interoceptiva com o cíngulo anterior.",
+            "physiologicalRole": "Integra interocepção corporal e rede de saliência.",
+            "disorderAlteration": "Disfunção na rede de saliência prejudica a distinção entre eventos internos e estímulos externos.",
+            "biomarkerOrImaging": "Redução volumétrica insular bilateral relatada frequentemente em primeiro episódio psicótico.",
+            "forbiddenTerms": ["insula", "ínsula"],
+            "clickPrompt": "Clique na Ínsula",
+        },
+        "snc": {
+            "anatomicalName": "Substância Negra pars compacta (SNc)",
+            "promptHint": "Núcleo pigmentado mesencefálico rico em neuromelanina que origina a via motora vulnerável aos antipsicóticos típicos.",
+            "physiologicalRole": "Fornece dopamina ao estriado dorsal para fluidez do movimento voluntário.",
+            "disorderAlteration": "Via preservada na doença, mas seu bloqueio D2 estriatal >80% desencadeia parkinsonismo, distonia e acatisia.",
+            "biomarkerOrImaging": "Região ventral mesencefálica ao lado da VTA.",
+            "forbiddenTerms": ["substancia negra", "substância negra", "snc", "nigro"],
+            "clickPrompt": "Clique na Substância Negra (SNc)",
+        },
+        "caudate": {
+            "anatomicalName": "Núcleo Caudado",
+            "promptHint": "Divisão arqueada dorsal do estriado junto ao corno frontal onde atua o bloqueio motor de fármacos D2.",
+            "physiologicalRole": "Modula rotinas cognitivas e controle motor extrapiramidal.",
+            "disorderAlteration": "Síntese aumentada de DA associativa e alvo do bloqueio D2 gerador de SEP (e hipertrofia reativa crônica por típicos).",
+            "biomarkerOrImaging": "Forma a parede lateral do corno frontal no corte axial T1 (Z = +8 mm).",
+            "forbiddenTerms": ["caudado", "caudate"],
+            "clickPrompt": "Clique no Núcleo Caudado",
+        },
+        "putamen": {
+            "anatomicalName": "Putâmen",
+            "promptHint": "Núcleo lentiforme lateral da alça extrapiramidal onde excesso de bloqueio D2 produz rigidez e discinesia tardia.",
+            "physiologicalRole": "Executa programas motores automáticos sob modulação dopaminérgica.",
+            "disorderAlteration": "Suprarregulação crônica de receptores D2 pós-sinápticos explica discinesia tardia em uso prolongado de típicos.",
+            "biomarkerOrImaging": "Identificável lateralmente à cápsula interna no corte axial T1 (Z = +8 mm).",
+            "forbiddenTerms": ["putamen", "putâmen"],
+            "clickPrompt": "Clique no Putâmen",
+        },
+        "hypothalamus": {
+            "anatomicalName": "Hipotálamo",
+            "promptHint": "Centro diencefálico basal cujo núcleo arqueado secreta dopamina tônica para frear um hormônio lactotrófico hipofisário.",
+            "physiologicalRole": "Origina a via dopaminérgica tuberoinfundibular que inibe tonicamente a prolactina.",
+            "disorderAlteration": "Bloqueio D2 abaixo dessa via desinibe prolactina; também concentra efeitos metabólicos (H1/5-HT2C) de atípicos.",
+            "biomarkerOrImaging": "Visível abaixo do tálamo e acima da hipófise no corte sagital mediano X = -2 mm.",
+            "forbiddenTerms": ["hipotalamo", "hipotálamo", "hypothalamus"],
+            "clickPrompt": "Clique no Hipotálamo",
+        },
+        "pituitary": {
+            "anatomicalName": "Hipófise",
+            "promptHint": "Glândula alojada na sela túrcica cujos lactotrofos liberam prolactina em excesso quando perdem o freio D2.",
+            "physiologicalRole": "Secreta prolactina e hormônios adeno-hipofisários regulados pelo hipotálamo.",
+            "disorderAlteration": "Sem proteção da barreira hematoencefálica plena, sofre bloqueio D2 direto por haloperidol/risperidona gerando galactorreia e amenorreia.",
+            "biomarkerOrImaging": "Nítida na sela túrcica no corte sagital X = -2 mm.",
+            "forbiddenTerms": ["hipofise", "hipófise", "pituitaria", "pituitária"],
+            "clickPrompt": "Clique na Hipófise",
+        },
+        "hippocampus": {
+            "anatomicalName": "Hipocampo",
+            "promptHint": "Estrutura arquicortical temporal medial cuja perda de volume dilata o corno ventricular adjacente e desregula a VTA.",
+            "physiologicalRole": "Consolida memória declarativa e controla contexto via neurônios piramidais regulados por NMDA/GABA.",
+            "disorderAlteration": "Hiperatividade basal do subículo/CA1 por déficit parvalbumina/NMDA impulsiona disparo dopaminérgico da VTA.",
+            "biomarkerOrImaging": "Redução volumétrica demonstrada no corte coronal T1 (Y = -18 mm) junto ao corno temporal.",
+            "forbiddenTerms": ["hipocampo", "hipocampal"],
+            "clickPrompt": "Clique no Hipocampo",
+        },
+        "amygdala": {
+            "anatomicalName": "Amígdala",
+            "promptHint": "Complexo nuclear temporal anterior que interage com estriado ventral e córtex medial na atribuição emocional aberrante.",
+            "physiologicalRole": "Processa ameaça, valência afetiva e percepção emocional de faces.",
+            "disorderAlteration": "Conectividade alterada contribui para paranoia persecutória e leitura ameaçadora de expressões neutras.",
+            "biomarkerOrImaging": "Polo temporal anteromedial adiante da cabeça hipocampal.",
+            "forbiddenTerms": ["amigdala", "amígdala"],
+            "clickPrompt": "Clique na Amígdala",
+        },
+        "thalamus": {
+            "anatomicalName": "Tálamo",
+            "promptHint": "Estação diencefálica central que perde conectividade com o lobo frontal e acopla-se em excesso ao córtex sensorial/auditivo.",
+            "physiologicalRole": "Atua como filtro sensorial (sensory gating) e relé obrigatório até os córtices frontal e temporal.",
+            "disorderAlteration": "Hipoconectividade tálamo-frontal (cognição) + hiperconectividade tálamo-temporal (alucinações), além de alteração de 5-HT2A.",
+            "biomarkerOrImaging": "Achado robusto de conectividade funcional em repouso (fMRI) e redução volumétrica mediodorsal.",
+            "forbiddenTerms": ["talamo", "tálamo", "thalamus"],
+            "clickPrompt": "Clique no Tálamo",
+        },
+        "raphe": {
+            "anatomicalName": "Núcleos da Rafe",
+            "promptHint": "Núcleos medianos do tronco que enviam inervação serotoninérgica ascendente para receptores 5-HT2A corticais e estriatais.",
+            "physiologicalRole": "Modulam excitabilidade cortical, filtragem sensorial e liberação dopaminérgica via receptores 5-HT.",
+            "disorderAlteration": "Antagonismo 5-HT2A pelos antipsicóticos atípicos contrabalança o bloqueio D2 motor.",
+            "biomarkerOrImaging": "Linha média do tronco encefálico no corte sagital mediano.",
+            "forbiddenTerms": ["rafe", "raphe"],
+            "clickPrompt": "Clique nos Núcleos da Rafe",
+        },
+        "r3_flv": {
+            "anatomicalName": "Corno Frontal do Ventrículo Lateral",
+            "promptHint": "Câmara liquórica anterior no lobo frontal que se dilata passivamente sem hipertensão quando há perda de tecido vizinho.",
+            "physiologicalRole": "Segmento anterior do espaço ventricular preenchido por LCR adiante do forame de Monro.",
+            "disorderAlteration": "Um dos marcadores estruturais mais replicados na esquizofrenia (ventriculomegalia ex-vacuo).",
+            "biomarkerOrImaging": "Evidenciado no corte axial T1 (Z = +8 mm) entre o septo pelúcido e a cabeça do caudado.",
+            "forbiddenTerms": ["corno frontal", "corno anterior", "flv"],
+            "clickPrompt": "Clique no Corno Frontal",
+        },
+        "r3_tlv": {
+            "anatomicalName": "Corno Temporal do Ventrículo Lateral",
+            "promptHint": "Prolongamento liquórico curvo junto ao lobo temporal medial que se alarga proporcionalmente à retração do hipocampo.",
+            "physiologicalRole": "Segmento inferior ventricular circundando a formação hipocampal.",
+            "disorderAlteration": "Dilatação ex-vacuo seletiva correlacionada à gravidade e cronicidade dos déficits mnésicos e psicóticos.",
+            "biomarkerOrImaging": "Nítido imediatamente lateral ao hipocampo no corte coronal T1 (Y = -18 mm).",
+            "forbiddenTerms": ["corno temporal", "corno inferior", "tlv"],
+            "clickPrompt": "Clique no Corno Temporal",
+        },
+    }
+
+    return {
+        "id": "r3_esquizofrenia",
+        "label": "Esquizofrenia — Roteiro",
+        "shortTitle": "Esquizofrenia",
+        "description": "Via tálamo-cortical, as 4 vias dopaminérgicas (positivos, negativos, SEP, prolactina), neurotransmissores (DA, NMDA, GABA, 5-HT2A), RM ex-vacuo e antipsicóticos.",
+        "pharmacologySubmoduleId": "esquizofrenia",
+        "structures": structures,
+        "studyPriorityIds": [
+            "vta",
+            "accumbens",
+            "dlpfc",
+            "r3_stg",
+            "r3_heschl",
+            "thalamus",
+            "hippocampus",
+            "snc",
+            "caudate",
+            "putamen",
+            "hypothalamus",
+            "pituitary",
+            "r3_flv",
+            "r3_tlv",
+        ],
+        "pathways": pathways,
+        "schizoPathwaysComparison": schizo_pathways_comparison,
+        "neurotransmittersComparison": neurotransmitters_comparison,
+        "clinicalDimensionsSummary": clinical_dimensions_summary,
+        "auditorySimulationLink": auditory_simulation_link,
+        "mriPresets": mri_presets,
+        "guidedSteps": guided_steps,
+        "activeStudyCards": schizo_cards,
+    }
+
+
 def validate_output(data: dict[str, Any]) -> None:
     centroids = json.loads(CENTROIDS_PATH.read_text(encoding="utf-8"))
     morpho_centroids = json.loads(MORPHO_CENTROIDS_PATH.read_text(encoding="utf-8"))
     morpho_r2_centroids = json.loads(MORPHO_R2_CENTROIDS_PATH.read_text(encoding="utf-8"))
+    morpho_r3_centroids = json.loads(MORPHO_R3_CENTROIDS_PATH.read_text(encoding="utf-8"))
     pharma = json.loads(PHARMA_PATH.read_text(encoding="utf-8"))
 
     r1_especifico = data["roteiros"][0]["submodules"][0]
@@ -2832,6 +3954,7 @@ def validate_output(data: dict[str, Any]) -> None:
         set(centroids.keys())
         | set(morpho_centroids.keys())
         | set(morpho_r2_centroids.keys())
+        | set(morpho_r3_centroids.keys())
         | vascular_ids
     )
 
@@ -2841,7 +3964,11 @@ def validate_output(data: dict[str, Any]) -> None:
             for sid in sub["structures"]:
                 if sid not in known_ids:
                     raise ValueError(f"Orphan structure id {sid!r} in {sid_sub}")
-            for pw in list(sub.get("pathways", [])) + list(sub.get("papezPathways", [])):
+            for pw in (
+                list(sub.get("pathways", []))
+                + list(sub.get("papezPathways", []))
+                + list(sub.get("csfPathways", []))
+            ):
                 for nid in pw["nodes"]:
                     if nid not in known_ids:
                         raise ValueError(f"Orphan pathway node {nid!r} in {sid_sub}")
@@ -2899,9 +4026,11 @@ def build_morpho_roteiros() -> None:
         raise FileNotFoundError(f"Run scripts/build_morpho_glb.py first: missing {MORPHO_CENTROIDS_PATH}")
     if not MORPHO_R2_CENTROIDS_PATH.exists():
         raise FileNotFoundError(f"Run scripts/build_morpho_r2_glb.py first: missing {MORPHO_R2_CENTROIDS_PATH}")
+    if not MORPHO_R3_CENTROIDS_PATH.exists():
+        raise FileNotFoundError(f"Run scripts/build_morpho_r3_glb.py first: missing {MORPHO_R3_CENTROIDS_PATH}")
 
     data = {
-        "version": "2.0",
+        "version": "3.0",
         "roteiros": [
             {
                 "id": "roteiro_1",
@@ -2921,6 +4050,15 @@ def build_morpho_roteiros() -> None:
                     _build_r2_especifico(),
                     _build_r2_tdm(),
                     _build_r2_adiccao(),
+                ],
+            },
+            {
+                "id": "roteiro_3",
+                "title": "Roteiro 3 — Esquizofrenia",
+                "relatedProblemId": "p4_psicose_catatonia",
+                "submodules": [
+                    _build_r3_especifico(),
+                    _build_r3_esquizofrenia(),
                 ],
             },
         ],
