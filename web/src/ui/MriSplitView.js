@@ -93,9 +93,11 @@ export class MriSplitView {
         this.canvas.style.cursor = 'crosshair';
         return;
       }
-      const label = this.spoilerMask
+        const label = this.spoilerMask
         ? 'Estrutura ??? (Sem Spoiler)'
-        : this.lastRenderState?.centroids?.[sid]?.name || sid;
+        : this.lastRenderState?.structureNameOverrides?.[sid] ||
+          this.lastRenderState?.centroids?.[sid]?.name ||
+          sid;
       this.hoverEl.textContent = label;
       this.hoverEl.hidden = false;
       this.canvas.style.cursor = 'pointer';
@@ -120,9 +122,25 @@ export class MriSplitView {
     this._ro.observe(this.stageEl);
   }
 
+  _resolveLayers({ segSheets, segData, segIds, segLayers }) {
+    if (Array.isArray(segLayers) && segLayers.length > 0) {
+      return segLayers.map((layer) => ({
+        sheetData: segSheets?.[layer.sheet] || (layer.sheet === 'seg' ? segData : null),
+        channel: layer.channel ?? 0,
+        ids: layer.ids || {},
+      }));
+    }
+    if (segData && segIds) {
+      return [{ sheetData: segData, channel: 0, ids: segIds }];
+    }
+    return [];
+  }
+
   _pickStructureAt(clientX, clientY) {
     const st = this.lastRenderState;
-    if (!st || !st.segData || !st.planeMeta) return null;
+    if (!st || !st.planeMeta) return null;
+    const layers = this._resolveLayers(st);
+    if (layers.length === 0) return null;
     const rect = this.canvas.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return null;
 
@@ -130,7 +148,7 @@ export class MriSplitView {
     const ny = (clientY - rect.top) / rect.height;
     if (nx < 0 || nx > 1 || ny < 0 || ny > 1) return null;
 
-    const { planeMeta, sliceIndex, segData, segIds, activeStructureIds } = st;
+    const { planeMeta, sliceIndex, activeStructureIds, focusedStructureIds } = st;
     const segCols = planeMeta.seg_cols ?? planeMeta.cols;
     const segTw = planeMeta.seg_tile_w ?? planeMeta.tile_w;
     const segTh = planeMeta.seg_tile_h ?? planeMeta.tile_h;
@@ -143,14 +161,31 @@ export class MriSplitView {
     const sx = col * segTw + tx;
     const sy = row * segTh + ty;
 
-    const val = segData.data[(sy * segData.width + sx) * 4];
-    if (!val) return null;
-    const sid = segIds?.[String(val)];
-    if (!sid) return null;
-    if (activeStructureIds && activeStructureIds.size > 0 && !activeStructureIds.has(sid)) {
-      return null;
+    const pickOrder = layers.length === 5 ? [4, 0, 1, 2, 3] : layers.map((_, i) => layers.length - 1 - i);
+    const isAllowed = (sid) =>
+      Boolean(sid) && (!activeStructureIds || activeStructureIds.has(sid));
+
+    // Check focused structures first if any are highlighted on top
+    if (focusedStructureIds && focusedStructureIds.size > 0) {
+      for (const li of pickOrder) {
+        const layer = layers[li];
+        if (!layer.sheetData) continue;
+        const val = layer.sheetData.data[(sy * layer.sheetData.width + sx) * 4 + layer.channel];
+        if (!val) continue;
+        const sid = layer.ids[String(val)];
+        if (isAllowed(sid) && focusedStructureIds.has(sid)) return sid;
+      }
     }
-    return sid;
+
+    for (const li of pickOrder) {
+      const layer = layers[li];
+      if (!layer.sheetData) continue;
+      const val = layer.sheetData.data[(sy * layer.sheetData.width + sx) * 4 + layer.channel];
+      if (!val) continue;
+      const sid = layer.ids[String(val)];
+      if (isAllowed(sid)) return sid;
+    }
+    return null;
   }
 
   setVisible(visible) {
@@ -176,9 +211,12 @@ export class MriSplitView {
       localIndex = null,
       sliceMm,
       sheetImage,
-      segData,
-      segIds,
+      segData = null,
+      segIds = null,
+      segSheets = null,
+      segLayers = null,
       activeStructureIds,
+      focusedStructureIds = null,
       brightness = 1.0,
       contrast = 1.0,
     } = state;
@@ -258,16 +296,17 @@ export class MriSplitView {
     ctx.drawImage(sheetImage, sx, sy, tw, th, 0, 0, drawW, drawH);
     ctx.filter = 'none';
 
-    if (this.showContours && segData && segIds) {
+    const segLayersResolved = this._resolveLayers({ segSheets, segData, segIds, segLayers });
+    if (this.showContours && segLayersResolved.length > 0) {
       const segCols = planeMeta.seg_cols ?? planeMeta.cols;
       const segTw = planeMeta.seg_tile_w ?? tw;
       const segTh = planeMeta.seg_tile_h ?? th;
       const segCol = sliceIndex % segCols;
       const segRow = Math.floor(sliceIndex / segCols);
       this._drawContours(ctx, {
-        segData,
-        segIds,
+        layers: segLayersResolved,
         activeStructureIds,
+        focusedStructureIds,
         sx: segCol * segTw,
         sy: segRow * segTh,
         tw: segTw,
@@ -280,52 +319,88 @@ export class MriSplitView {
     ctx.restore();
   }
 
-  _drawContours(ctx, { segData, segIds, activeStructureIds, sx, sy, tw, th, drawW, drawH }) {
+  _drawContours(
+    ctx,
+    { layers, activeStructureIds, focusedStructureIds, sx, sy, tw, th, drawW, drawH }
+  ) {
     if (this.offscreen.width !== tw || this.offscreen.height !== th) {
       this.offscreen.width = tw;
       this.offscreen.height = th;
     }
     const overlayImg = this.offCtx.createImageData(tw, th);
     const out = overlayImg.data;
-    const src = segData.data;
-    const sw = segData.width;
+    const hasFocus = Boolean(focusedStructureIds && focusedStructureIds.size > 0);
+    const drawOrder = layers.length === 5 ? [3, 2, 1, 0, 4] : layers.map((_, i) => i);
 
-    // Map label index -> [r, g, b] only for active structures
-    const activeColors = new Map();
-    for (const [idxStr, sid] of Object.entries(segIds)) {
-      if (!activeStructureIds || activeStructureIds.size === 0 || activeStructureIds.has(sid)) {
-        const colorHex = STRUCTURE_COLORS[sid] ?? 0x38bdf8;
-        activeColors.set(Number(idxStr), hexToRgb(colorHex));
+    const prepared = drawOrder.map((li) => {
+      const layer = layers[li];
+      const unfocusedColors = new Map();
+      const focusedColors = new Map();
+      if (layer.sheetData) {
+        for (const [idxStr, sid] of Object.entries(layer.ids)) {
+          if (activeStructureIds && !activeStructureIds.has(sid)) continue;
+          const colorHex = STRUCTURE_COLORS[sid] ?? 0x38bdf8;
+          const rgb = hexToRgb(colorHex);
+          const idxNum = Number(idxStr);
+          if (hasFocus && focusedStructureIds.has(sid)) {
+            focusedColors.set(idxNum, rgb);
+          } else {
+            unfocusedColors.set(idxNum, rgb);
+          }
+        }
       }
-    }
-    if (activeColors.size === 0) return;
+      return { layer, unfocusedColors, focusedColors };
+    });
 
-    const getLabel = (x, y) => {
-      if (x < 0 || x >= tw || y < 0 || y >= th) return 0;
-      return src[((sy + y) * sw + (sx + x)) * 4];
+    const paintPass = (layer, colorMap, edgeAlpha, fillAlpha) => {
+      if (!layer.sheetData || colorMap.size === 0) return false;
+      const src = layer.sheetData.data;
+      const sw = layer.sheetData.width;
+      const ch = layer.channel;
+      const getLabel = (x, y) => {
+        if (x < 0 || x >= tw || y < 0 || y >= th) return 0;
+        return src[((sy + y) * sw + (sx + x)) * 4 + ch];
+      };
+      let painted = false;
+      for (let y = 0; y < th; y++) {
+        for (let x = 0; x < tw; x++) {
+          const lbl = getLabel(x, y);
+          if (!lbl) continue;
+          const rgb = colorMap.get(lbl);
+          if (!rgb) continue;
+          const isEdge =
+            getLabel(x - 1, y) !== lbl ||
+            getLabel(x + 1, y) !== lbl ||
+            getLabel(x, y - 1) !== lbl ||
+            getLabel(x, y + 1) !== lbl;
+          const p = (y * tw + x) * 4;
+          out[p] = rgb[0];
+          out[p + 1] = rgb[1];
+          out[p + 2] = rgb[2];
+          out[p + 3] = isEdge ? edgeAlpha : fillAlpha;
+          painted = true;
+        }
+      }
+      return painted;
     };
 
-    for (let y = 0; y < th; y++) {
-      for (let x = 0; x < tw; x++) {
-        const lbl = getLabel(x, y);
-        if (!lbl) continue;
-        const rgb = activeColors.get(lbl);
-        if (!rgb) continue;
-
-        const isEdge =
-          getLabel(x - 1, y) !== lbl ||
-          getLabel(x + 1, y) !== lbl ||
-          getLabel(x, y - 1) !== lbl ||
-          getLabel(x, y + 1) !== lbl;
-
-        const p = (y * tw + x) * 4;
-        out[p] = rgb[0];
-        out[p + 1] = rgb[1];
-        out[p + 2] = rgb[2];
-        out[p + 3] = isEdge ? 235 : 58;
+    let anyPainted = false;
+    const baseEdgeAlpha = hasFocus ? 145 : 235;
+    const baseFillAlpha = hasFocus ? 26 : 58;
+    for (const item of prepared) {
+      if (paintPass(item.layer, item.unfocusedColors, baseEdgeAlpha, baseFillAlpha)) {
+        anyPainted = true;
+      }
+    }
+    if (hasFocus) {
+      for (const item of prepared) {
+        if (paintPass(item.layer, item.focusedColors, 255, 80)) {
+          anyPainted = true;
+        }
       }
     }
 
+    if (!anyPainted) return;
     this.offCtx.putImageData(overlayImg, 0, 0);
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(this.offscreen, 0, 0, tw, th, 0, 0, drawW, drawH);

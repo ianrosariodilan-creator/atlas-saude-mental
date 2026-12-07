@@ -58,6 +58,13 @@ const SHORT_DISORDER_TITLE = {
   r2_adiccao: 'Adicção (Roteiro 2)',
   r3_especifico: 'Específico do Roteiro 3',
   r3_esquizofrenia: 'Esquizofrenia (Roteiro 3)',
+  r4_especifico: 'Específico do Roteiro 4',
+  r4_tod_tei: 'TOD e TEI (Roteiro 4)',
+  r4_tc: 'Transtorno de Conduta (Roteiro 4)',
+  r5_especifico: 'Específico do Roteiro 5',
+  r5_borderline: 'TP Borderline (Roteiro 5)',
+  r5_antissocial: 'TP Antissocial (Roteiro 5)',
+  r5_clusters: 'Clusters A, B e C (Roteiro 5)',
 };
 
 const DISORDER_ROLE_HEADING = {
@@ -77,6 +84,11 @@ const DISORDER_ROLE_HEADING = {
   r2_tdm: 'Papel na Depressão (Roteiro 2)',
   r2_adiccao: 'Papel na Adicção (Roteiro 2)',
   r3_esquizofrenia: 'Papel na Esquizofrenia (Roteiro 3)',
+  r4_tod_tei: 'Papel no TOD e TEI (Roteiro 4)',
+  r4_tc: 'Papel no Transtorno de Conduta (Roteiro 4)',
+  r5_borderline: 'Papel no TP Borderline (Roteiro 5)',
+  r5_antissocial: 'Papel no TP Antissocial (Roteiro 5)',
+  r5_clusters: 'Papel nos Clusters A, B e C (Roteiro 5)',
 };
 
 const DISORDER_EXAMPLE_SUBLABEL = {
@@ -96,6 +108,11 @@ const DISORDER_EXAMPLE_SUBLABEL = {
   r2_tdm: 'Normal vs. no TDM (Exemplo)',
   r2_adiccao: 'Normal vs. na Adicção (Exemplo)',
   r3_esquizofrenia: 'Normal vs. na Esquizofrenia (Exemplo)',
+  r4_tod_tei: 'Normal vs. no TOD/TEI (Exemplo)',
+  r4_tc: 'Normal vs. no TC (Exemplo)',
+  r5_borderline: 'Normal vs. no TP Borderline (Exemplo)',
+  r5_antissocial: 'Normal vs. no TP Antissocial (Exemplo)',
+  r5_clusters: 'Normal vs. nos TPs (Exemplo)',
 };
 
 function getShortDisorderTitle(submodule) {
@@ -144,6 +161,10 @@ export class InspectorPanel {
       onSelectNuggetsStage,
       onSelectSchizoPathway,
       onSelectSchizoNeurotransmitter,
+      onSelectAggressionType,
+      onSelectTpMirror,
+      onSelectBpdDomain,
+      onSelectHpaPathology,
       onSetMorphoSubmode,
       onStudyChangeMode,
       onStudyClick3dReveal,
@@ -177,6 +198,10 @@ export class InspectorPanel {
     this.onSelectNuggetsStage = onSelectNuggetsStage;
     this.onSelectSchizoPathway = onSelectSchizoPathway;
     this.onSelectSchizoNeurotransmitter = onSelectSchizoNeurotransmitter;
+    this.onSelectAggressionType = onSelectAggressionType;
+    this.onSelectTpMirror = onSelectTpMirror;
+    this.onSelectBpdDomain = onSelectBpdDomain;
+    this.onSelectHpaPathology = onSelectHpaPathology;
     this.onSetMorphoSubmode = onSetMorphoSubmode;
     this.onStudyChangeMode = onStudyChangeMode;
     this.onStudyClick3dReveal = onStudyClick3dReveal;
@@ -696,6 +721,8 @@ export class InspectorPanel {
       submodule.limbicoCatalog || [],
       submodule.girosCatalog || [],
       submodule.ventriculosCatalog || [],
+      submodule.r4Catalog || [],
+      submodule.r5Catalog || [],
     ];
     for (const list of lists) {
       const hit = list.find((item) => item.id === sid);
@@ -1108,6 +1135,26 @@ export class InspectorPanel {
     `;
   }
 
+  _renderHcp1065ProvenanceBox(hcpProvenance, isStudyActive = false) {
+    if (isStudyActive || !hcpProvenance) return '';
+    const limsHtml = (hcpProvenance.limitations || [])
+      .map((item) => `<li>${item}</li>`)
+      .join('');
+    return `
+      <div class="info-block info-methodology">
+        <h3>Proveniência &amp; Limitações — Tractografia HCP1065</h3>
+        <p><strong>${hcpProvenance.representation || '@hcp1065_tractography_mni'}</strong> — ${hcpProvenance.citation || ''}</p>
+        ${hcpProvenance.pipelineSummary ? `<p style="margin-top:6px;"><strong>Pipeline:</strong> ${hcpProvenance.pipelineSummary}</p>` : ''}
+        ${hcpProvenance.colorEncoding ? `<p style="margin-top:6px;"><strong>Codificação DTI-RGB:</strong> ${hcpProvenance.colorEncoding}</p>` : ''}
+        ${
+          limsHtml
+            ? `<div style="margin-top:8px;"><strong>Limitações Importantes:</strong><ul style="margin:4px 0 0 18px; padding:0; font-size:12px;">${limsHtml}</ul></div>`
+            : ''
+        }
+      </div>
+    `;
+  }
+
   _renderMorphoSpecificSummary(
     problem,
     submodule,
@@ -1118,6 +1165,7 @@ export class InspectorPanel {
       morphoSubmode = 'willis',
       morphoTerritoryRegion = 'all',
       selectedCavernousId = null,
+      hcpProvenance = null,
     } = {}
   ) {
     const activeSubMeta =
@@ -1265,6 +1313,178 @@ export class InspectorPanel {
           </div>
         `;
       }
+    } else if (submodule.id === 'r4_especifico') {
+      const submodeId = activeSubMeta?.id || 'cpf_controle';
+      if (submodeId === 'cpf_controle') {
+        const cpfIds = submodule.submodeStructures?.cpf_controle || [];
+        const chips = cpfIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const gage = !isStudyActive ? submodule.phineasGageBox : null;
+        const gageChips = (gage?.highlightStructures || [])
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const gageHtml = gage
+          ? `
+            <div class="info-block" style="border-left:3px solid rgba(245, 158, 11, 0.78); padding-left:11px;">
+              <h3>${gage.title}</h3>
+              <p>${gage.summary}</p>
+              <div class="chip-list" style="margin-top:8px;">${gageChips}</div>
+            </div>
+          `
+          : '';
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Córtex Pré-Frontal e Controle Inibitório</h3>
+            <p>Explore as subdivisões do córtex pré-frontal envolvidas na modulação de impulsos e emoções: <strong>CPFvm / Giro Reto</strong>, <strong>OFC Lateral</strong>, <strong>IFG Parte Orbital (VLPFC)</strong>, <strong>DLPFC</strong>, <strong>SFG</strong>, <strong>ACC</strong> e <strong>Ínsula</strong>.</p>
+          </div>
+          <div class="info-block">
+            <h3>Subdivisões do CPF &amp; Ínsula (${cpfIds.length})</h3>
+            <div class="chip-list">${chips}</div>
+          </div>
+          ${gageHtml}
+        `;
+      } else if (submodeId === 'temporal_limbico') {
+        const tempIds = submodule.submodeStructures?.temporal_limbico || [];
+        const chips = tempIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Amígdala, Região Temporal Medial e PAG</h3>
+            <p>Identifique a <strong>Amígdala</strong>, sua extensão pela <strong>Amígdala Estendida (BNST)</strong>, o bloco temporal medial (<strong>Polo Temporal</strong>, <strong>Córtex Entorrinal</strong>, <strong>Giro Para-hipocampal</strong> e <strong>Hipocampo</strong>), o <strong>Accumbens (FStr)</strong>, o <strong>Hipotálamo</strong> e a <strong>PAG</strong> ao redor do aqueduto.</p>
+          </div>
+          <div class="info-block">
+            <h3>Estruturas Límbicas &amp; Efetoras (${tempIds.length})</h3>
+            <div class="chip-list">${chips}</div>
+          </div>
+        `;
+      } else if (submodeId === 'circuito_cpf_amigdala') {
+        const circIds = submodule.submodeStructures?.circuito_cpf_amigdala || [];
+        const stationChips = circIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const tractsHtml = (submodule.cpfAmygdalaPathways || [])
+          .map(
+            (pw, idx) => `
+            <button type="button" class="chip-btn papez-tract-btn" data-pw-idx="${idx}">
+              ${pw.name}
+            </button>`
+          )
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>${submodule.cpfAmygdalaOverview?.title || 'Circuito CPF–Amígdala'}</h3>
+            <p>${submodule.cpfAmygdalaOverview?.summary || ''}</p>
+            <p style="margin-top:8px; font-size:12px; color:#bae6fd;"><strong>Sequência Fisiológica:</strong> ${submodule.cpfAmygdalaOverview?.sequence || ''}</p>
+          </div>
+          <div class="info-block">
+            <h3>Feixes do Circuito (Clique para Isolar no 3D)</h3>
+            <div class="chip-list">${tractsHtml}</div>
+          </div>
+          <div class="info-block">
+            <h3>Estações do Circuito (${circIds.length})</h3>
+            <div class="chip-list">${stationChips}</div>
+          </div>
+        `;
+      } else if (submodeId === 'vias_5ht_da') {
+        const ntIds = submodule.submodeStructures?.vias_5ht_da || [];
+        const stationChips = ntIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const tractsHtml = (submodule.monoamineR4Pathways || [])
+          .map(
+            (pw, idx) => `
+            <button type="button" class="chip-btn papez-tract-btn csf-tract-btn" data-pw-idx="${idx}">
+              ${pw.name}
+            </button>`
+          )
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>${submodule.monoamineR4Overview?.title || 'Sistemas 5-HT e Dopamina'}</h3>
+            <p>${submodule.monoamineR4Overview?.summary || ''}</p>
+            <p style="margin-top:8px; font-size:12px; color:#fde68a;"><strong>Contraste Funcional:</strong> ${submodule.monoamineR4Overview?.contrast || ''}</p>
+          </div>
+          <div class="info-block">
+            <h3>Vias Serotoninérgicas &amp; Dopaminérgicas (4)</h3>
+            <div class="chip-list">${tractsHtml}</div>
+          </div>
+          <div class="info-block">
+            <h3>Núcleos de Origem &amp; Alvos (${ntIds.length})</h3>
+            <div class="chip-list">${stationChips}</div>
+          </div>
+        `;
+      }
+    } else if (submodule.id === 'r5_especifico') {
+      const submodeId = activeSubMeta?.id || 'substratos_tp';
+      if (submodeId === 'substratos_tp') {
+        const subIds = submodule.submodeStructures?.substratos_tp || [];
+        const chips = subIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Substratos Pré-Frontais, Límbicos &amp; DMN (Roteiro 5)</h3>
+            <p>Explore o marcador topográfico central do Roteiro 5 — o <strong>Giro do Cíngulo Anterior (ACC / CG)</strong> imediatamente adiante do <strong>Joelho do Corpo Caloso (gcc)</strong> — junto a <strong>OFC</strong>, <strong>CPFvm</strong>, <strong>IFGOr (VLPFC)</strong>, <strong>DLPFC</strong>, <strong>SFG</strong>, o polo posterior da <strong>DMN (Cíngulo Posterior / Pré-cúneo)</strong>, <strong>Amígdala</strong>, <strong>Ínsula</strong>, <strong>Hipocampo</strong>, <strong>Accumbens (FStr)</strong> e <strong>Amígdala Estendida (BNST)</strong>.</p>
+          </div>
+          <div class="info-block">
+            <h3>Estruturas do Roteiro (${subIds.length})</h3>
+            <div class="chip-list">${chips}</div>
+          </div>
+          <p class="inspector-hint">Clique diretamente no modelo 3D ou nos chips acima para abrir a ficha anatômica MNI152 2009c.</p>
+        `;
+      } else if (submodeId === 'conectividade_hcp1065') {
+        const tractIds = submodule.submodeStructures?.conectividade_hcp1065 || [];
+        const tractChips = tractIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const provHtml = this._renderHcp1065ProvenanceBox(hcpProvenance, isStudyActive);
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Conectividade Cerebral — Tractografia Real HCP1065 (DTI-RGB)</h3>
+            <p>Fibras populacionais reais do atlas <strong>HCP1065</strong> registradas no espaço estereotáxico <strong>MNI152 2009c</strong> e renderizadas com codificação direcional <strong>DTI DEC-RGB</strong> pelo vetor tangente local:</p>
+            <ul style="margin:8px 0 0 18px; padding:0; font-size:12px;">
+              <li><strong style="color:#f87171;">Vermelho (|tx|):</strong> Esquerda ↔ Direita (ex.: <em>Forceps Minor / Joelho do Corpo Caloso</em>)</li>
+              <li><strong style="color:#4ade80;">Verde (|ty|):</strong> Anterior ↔ Posterior (ex.: <em>Feixe do Cíngulo</em>, ramo temporal-frontal do <em>Fascículo Uncinado</em>)</li>
+              <li><strong style="color:#60a5fa;">Azul (|tz|):</strong> Superior ↔ Inferior (ex.: colunas do <em>Fórnix</em>, projeções verticais da <em>Radiação Talâmica Anterior</em>)</li>
+            </ul>
+          </div>
+          <div class="info-block">
+            <h3>Feixes Tractográficos (${tractIds.length} — Clique no 3D ou no Chip)</h3>
+            <div class="chip-list">${tractChips}</div>
+          </div>
+          ${provHtml}
+        `;
+      } else if (submodeId === 'eixo_hpa') {
+        const hpaIds = submodule.submodeStructures?.eixo_hpa || [];
+        const stationChips = hpaIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const pathwaysHtml = (submodule.hpaPathways || [])
+          .map(
+            (pw, idx) => `
+            <button type="button" class="chip-btn papez-tract-btn" data-pw-idx="${idx}">
+              ${pw.name}
+            </button>`
+          )
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>${submodule.hpaOverview?.title || 'Fisiologia do Eixo HPA'}</h3>
+            <p>${submodule.hpaOverview?.summary || ''}</p>
+            <p style="margin-top:8px; font-size:12px; color:#bae6fd;"><strong>Sequência Fisiológica:</strong> ${submodule.hpaOverview?.sequence || ''}</p>
+          </div>
+          <div class="info-block">
+            <h3>Etapas do Eixo HPA (Clique para Isolar no 3D)</h3>
+            <div class="chip-list">${pathwaysHtml}</div>
+          </div>
+          <div class="info-block">
+            <h3>Estações Neuroendócrinas &amp; Límbicas (${hpaIds.length})</h3>
+            <div class="chip-list">${stationChips}</div>
+          </div>
+        `;
+      }
     } else if (morphoSubmode === 'willis') {
       const chips = (submodule.arterialVessels || [])
         .map((v) => `<button type="button" class="chip-btn" data-sid="${v.id}">${v.name}</button>`)
@@ -1388,7 +1608,12 @@ export class InspectorPanel {
     submodule,
     catalogItem,
     centroids,
-    { isGuidedActive = false, isStudyActive = false, selectedCavernousId = null } = {}
+    {
+      isGuidedActive = false,
+      isStudyActive = false,
+      selectedCavernousId = null,
+      hcpProvenance = null,
+    } = {}
   ) {
     const relatedIds = [
       ...(catalogItem.relatedTerritoryIds || []),
@@ -1407,10 +1632,17 @@ export class InspectorPanel {
         : '';
 
     const isR2Specific =
-      submodule?.id === 'r2_especifico' || submodule?.id === 'r3_especifico';
+      submodule?.id === 'r2_especifico' ||
+      submodule?.id === 'r3_especifico' ||
+      submodule?.id === 'r4_especifico' ||
+      submodule?.id === 'r5_especifico';
     const sec1Title = isR2Specific ? 'Localização e Limites' : 'Origem / De onde vem';
     const sec2Title = isR2Specific ? 'Conexões e Relações' : 'Ramos / Para onde segue';
     const sec3Title = isR2Specific ? 'Função Principal' : 'Território Principal';
+    const tractProvHtml =
+      userData?.kind === 'tract'
+        ? this._renderHcp1065ProvenanceBox(hcpProvenance, isStudyActive)
+        : '';
 
     this.rootEl.innerHTML = `
       ${this._renderModeBar({ hasSubmodule: true, isGuidedActive, isStudyActive })}
@@ -1448,6 +1680,7 @@ export class InspectorPanel {
           <p>${catalogItem.clinicalKey}</p>
         </div>
         ${cavExtra}
+        ${tractProvHtml}
         ${
           relatedChips
             ? `<div class="info-block"><h3>Conexões Diretas</h3><div class="chip-list">${relatedChips}</div></div>`
@@ -1487,12 +1720,19 @@ export class InspectorPanel {
       selectedNuggetsStageId = null,
       selectedSchizoPathwayId = null,
       selectedSchizoNtId = null,
+      selectedAggressionTypeId = null,
+      selectedTpMirrorId = null,
+      selectedBpdDomainId = null,
+      selectedHpaPathologyId = null,
+      hcpProvenance = null,
     } = {}
   ) {
     if (
       submodule?.id === 'r1_especifico' ||
       submodule?.id === 'r2_especifico' ||
-      submodule?.id === 'r3_especifico'
+      submodule?.id === 'r3_especifico' ||
+      submodule?.id === 'r4_especifico' ||
+      submodule?.id === 'r5_especifico'
     ) {
       this._renderMorphoSpecificSummary(problem, submodule, centroids, {
         isGuidedActive,
@@ -1500,6 +1740,7 @@ export class InspectorPanel {
         morphoSubmode,
         morphoTerritoryRegion,
         selectedCavernousId,
+        hcpProvenance,
       });
       return;
     }
@@ -1546,9 +1787,14 @@ export class InspectorPanel {
         `
         : '';
 
-    const clusterComparison = guidedStudy?.submodules?.[submodule.id]?.clusterComparison || null;
+    const clusterComparison =
+      guidedStudy?.submodules?.[submodule.id]?.clusterComparison ||
+      (submodule.enableClusterTpSelector ? guidedStudy?.submodules?.outros_tp?.clusterComparison : null) ||
+      null;
     const clusterCompareHtml =
-      submodule.id === 'outros_tp' && clusterComparison
+      !isStudyActive &&
+      (submodule.id === 'outros_tp' || submodule.enableClusterTpSelector) &&
+      clusterComparison
         ? `
           <div class="info-block cluster-compare-panel" id="inspector-cluster-compare">
             <h3>Comparador dos 9 TP (Clusters A, B e C)</h3>
@@ -1625,6 +1871,80 @@ export class InspectorPanel {
           )
         : '';
 
+    const aggressionCompareHtml =
+      !isStudyActive && submodule.aggressionComparison
+        ? this._renderSelectorPillsBlock(
+            submodule.aggressionComparison,
+            selectedAggressionTypeId,
+            {
+              panelId: 'inspector-aggression-compare',
+              btnClass: 'morpho-aggression-btn',
+              dataAttr: 'data-aggression-id',
+              clearBtnId: 'btn-clear-aggression',
+              detailFields: [
+                ['Circuito Neural', 'neuralSignature'],
+                ['Afeto e Autonômico', 'affectiveAutonomic'],
+                ['Clínica', 'clinicalPrototype'],
+              ],
+              emptyHint:
+                submodule.aggressionComparison.emptyHint ||
+                'Selecione um padrão de agressividade acima para comparar o circuito no 3D.',
+            }
+          )
+        : '';
+
+    const tpMirrorHtml =
+      !isStudyActive && submodule.tpMirrorComparison
+        ? this._renderSelectorPillsBlock(submodule.tpMirrorComparison, selectedTpMirrorId, {
+            panelId: 'inspector-tp-mirror',
+            btnClass: 'morpho-tp-mirror-btn',
+            dataAttr: 'data-tp-mirror-id',
+            clearBtnId: 'btn-clear-tp-mirror',
+            detailFields: [
+              ['Perfil Frontolímbico', 'frontolimbicProfile'],
+              ['Eixo HPA & Autonômico', 'hpaAutonomicProfile'],
+              ['Clínica & Manejo', 'clinicalAndTherapy'],
+            ],
+            emptyHint:
+              submodule.tpMirrorComparison.emptyHint ||
+              'Selecione TP Borderline ou TP Antissocial acima para comparar no 3D.',
+          })
+        : '';
+
+    const bpdDomainsHtml =
+      !isStudyActive && submodule.bpdDomainsComparison
+        ? this._renderSelectorPillsBlock(submodule.bpdDomainsComparison, selectedBpdDomainId, {
+            panelId: 'inspector-bpd-domains',
+            btnClass: 'morpho-bpd-domain-btn',
+            dataAttr: 'data-bpd-domain-id',
+            clearBtnId: 'btn-clear-bpd-domain',
+            detailFields: [
+              ['Circuito Neural', 'circuitSummary'],
+              ['Expressão Clínica', 'clinicalCorrelate'],
+            ],
+            emptyHint:
+              submodule.bpdDomainsComparison.emptyHint ||
+              'Selecione um domínio do TP Borderline acima para destacar suas estruturas e vias no 3D.',
+          })
+        : '';
+
+    const hpaPathologyHtml =
+      !isStudyActive && submodule.hpaPathologyComparison
+        ? this._renderSelectorPillsBlock(submodule.hpaPathologyComparison, selectedHpaPathologyId, {
+            panelId: 'inspector-hpa-pathology',
+            btnClass: 'morpho-hpa-path-btn',
+            dataAttr: 'data-hpa-path-id',
+            clearBtnId: 'btn-clear-hpa-path',
+            detailFields: [
+              ['Mecanismo Neuroendócrino', 'mechanism'],
+              ['Impacto Comportamental', 'behavioralImpact'],
+            ],
+            emptyHint:
+              submodule.hpaPathologyComparison.emptyHint ||
+              'Selecione um perfil neuroendócrino acima para destacar o eixo HPA no 3D.',
+          })
+        : '';
+
     const schizoNtHtml =
       !isStudyActive && submodule.neurotransmittersComparison
         ? this._renderSelectorPillsBlock(submodule.neurotransmittersComparison, selectedSchizoNtId, {
@@ -1637,6 +1957,7 @@ export class InspectorPanel {
               ['Disfunção e Clínica', 'dysfunctionClinical'],
             ],
             emptyHint:
+              submodule.neurotransmittersComparison.emptyHint ||
               'Selecione um neurotransmissor (DA, Glutamato/NMDA, GABA ou Serotonina 5-HT2A) para ver o efeito sináptico e o circuito no 3D.',
           })
         : '';
@@ -1699,6 +2020,10 @@ export class InspectorPanel {
         ${nuggetsHtml}
         ${radiographicsHtml}
         ${schizoPathwaysHtml}
+        ${aggressionCompareHtml}
+        ${tpMirrorHtml}
+        ${bpdDomainsHtml}
+        ${hpaPathologyHtml}
         ${schizoNtHtml}
         ${schizoDimensionsHtml}
         ${auditorySimHtml}
@@ -1724,6 +2049,30 @@ export class InspectorPanel {
       dataAttr: 'data-schizo-pw-id',
       clearBtnId: 'btn-clear-schizo-pw',
       callback: (item) => this.onSelectSchizoPathway?.(item),
+    });
+    this._bindSelectorPillsEvents(submodule.aggressionComparison, selectedAggressionTypeId, {
+      btnClass: 'morpho-aggression-btn',
+      dataAttr: 'data-aggression-id',
+      clearBtnId: 'btn-clear-aggression',
+      callback: (item) => this.onSelectAggressionType?.(item),
+    });
+    this._bindSelectorPillsEvents(submodule.tpMirrorComparison, selectedTpMirrorId, {
+      btnClass: 'morpho-tp-mirror-btn',
+      dataAttr: 'data-tp-mirror-id',
+      clearBtnId: 'btn-clear-tp-mirror',
+      callback: (item) => this.onSelectTpMirror?.(item),
+    });
+    this._bindSelectorPillsEvents(submodule.bpdDomainsComparison, selectedBpdDomainId, {
+      btnClass: 'morpho-bpd-domain-btn',
+      dataAttr: 'data-bpd-domain-id',
+      clearBtnId: 'btn-clear-bpd-domain',
+      callback: (item) => this.onSelectBpdDomain?.(item),
+    });
+    this._bindSelectorPillsEvents(submodule.hpaPathologyComparison, selectedHpaPathologyId, {
+      btnClass: 'morpho-hpa-path-btn',
+      dataAttr: 'data-hpa-path-id',
+      clearBtnId: 'btn-clear-hpa-path',
+      callback: (item) => this.onSelectHpaPathology?.(item),
     });
     this._bindSelectorPillsEvents(submodule.neurotransmittersComparison, selectedSchizoNtId, {
       btnClass: 'morpho-schizo-nt-btn',
@@ -2126,6 +2475,11 @@ export class InspectorPanel {
       selectedNuggetsStageId = null,
       selectedSchizoPathwayId = null,
       selectedSchizoNtId = null,
+      selectedAggressionTypeId = null,
+      selectedTpMirrorId = null,
+      selectedBpdDomainId = null,
+      selectedHpaPathologyId = null,
+      hcpProvenance = null,
     } = {}
   ) {
     if (!userData) {
@@ -2150,6 +2504,11 @@ export class InspectorPanel {
           selectedNuggetsStageId,
           selectedSchizoPathwayId,
           selectedSchizoNtId,
+          selectedAggressionTypeId,
+          selectedTpMirrorId,
+          selectedBpdDomainId,
+          selectedHpaPathologyId,
+          hcpProvenance,
         });
       } else {
         this.showFreeOverview(centroids, { isGuidedActive, isStudyActive, ventriclesOnly });
@@ -2160,7 +2519,9 @@ export class InspectorPanel {
     if (
       activeSubmodule?.id === 'r1_especifico' ||
       activeSubmodule?.id === 'r2_especifico' ||
-      activeSubmodule?.id === 'r3_especifico'
+      activeSubmodule?.id === 'r3_especifico' ||
+      activeSubmodule?.id === 'r4_especifico' ||
+      activeSubmodule?.id === 'r5_especifico'
     ) {
       const catalogItem = this._findMorphoCatalogItem(activeSubmodule, userData.id);
       if (catalogItem) {
@@ -2170,10 +2531,35 @@ export class InspectorPanel {
           activeSubmodule,
           catalogItem,
           centroids,
-          { isGuidedActive, isStudyActive, selectedCavernousId }
+          { isGuidedActive, isStudyActive, selectedCavernousId, hcpProvenance }
         );
         return;
       }
+    }
+
+    if (userData.kind === 'tract') {
+      const provHtml = this._renderHcp1065ProvenanceBox(hcpProvenance, isStudyActive);
+      this.rootEl.innerHTML = `
+        ${this._renderModeBar({ hasSubmodule: Boolean(activeSubmodule), isGuidedActive, isStudyActive })}
+        <div class="inspector-header">
+          <div>
+            <div class="pill-row">
+              <span class="pill pill-accent">Tractografia HCP1065 (DTI-RGB)</span>
+              <span class="pill pill-neutral">MNI152 2009c</span>
+            </div>
+            <h2>${userData.name}</h2>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div class="info-block info-highlight">
+            <h3>Feixe Populacional HCP1065</h3>
+            <p>${userData.description || 'Trato de substância branca do atlas populacional HCP1065 em espaço MNI152 2009c. Selecione Modo Morfo → Roteiro 5 → Específico do Roteiro → Tractografia HCP1065 para detalhes completos.'}</p>
+          </div>
+          ${provHtml}
+        </div>
+      `;
+      this._bindModeBar();
+      return;
     }
 
     if (userData.kind === 'vascular') {
@@ -2361,8 +2747,11 @@ export class InspectorPanel {
         : '';
 
     const subClusterComparison =
-      activeSubmodule?.id === 'outros_tp'
-        ? guidedStudy?.submodules?.outros_tp?.clusterComparison || null
+      !isStudyActive &&
+      (activeSubmodule?.id === 'outros_tp' || activeSubmodule?.enableClusterTpSelector)
+        ? guidedStudy?.submodules?.[activeSubmodule.id]?.clusterComparison ||
+          guidedStudy?.submodules?.outros_tp?.clusterComparison ||
+          null
         : null;
     const clusterCompareAboveHtml = subClusterComparison
       ? `

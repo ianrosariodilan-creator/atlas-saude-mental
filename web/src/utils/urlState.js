@@ -16,6 +16,13 @@ const VALID_MLAYERS = new Set([
   'giros_ft',
   'ventriculos',
   'lcr',
+  'cpf_controle',
+  'temporal_limbico',
+  'circuito_cpf_amigdala',
+  'vias_5ht_da',
+  'substratos_tp',
+  'conectividade_hcp1065',
+  'eixo_hpa',
 ]);
 
 /**
@@ -114,7 +121,15 @@ export function writeHashState({
   if (mode === 'morpho') {
     params.set('mode', 'morpho');
     params.set('msub', msub || 'free');
-    if (msub === 'r1_especifico' && mlayer && VALID_MLAYERS.has(mlayer)) {
+    if (
+      (msub === 'r1_especifico' ||
+        msub === 'r2_especifico' ||
+        msub === 'r3_especifico' ||
+        msub === 'r4_especifico' ||
+        msub === 'r5_especifico') &&
+      mlayer &&
+      VALID_MLAYERS.has(mlayer)
+    ) {
       params.set('mlayer', mlayer);
     }
     if (msub && msub !== 'free' && drug) {

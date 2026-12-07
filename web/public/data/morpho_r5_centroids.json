@@ -1,0 +1,42 @@
+{
+  "r5_cc_genu": {
+    "id": "r5_cc_genu",
+    "name": "Joelho do Corpo Caloso (gcc)",
+    "atlas": "ICBM152_2009_WM",
+    "left": {
+      "x": -8.87,
+      "y": 26.6,
+      "z": 10.23
+    },
+    "right": {
+      "x": 8.88,
+      "y": 26.61,
+      "z": 10.24
+    },
+    "center": {
+      "x": 0.01,
+      "y": 26.6,
+      "z": 10.24
+    }
+  },
+  "r5_pcc_precuneus": {
+    "id": "r5_pcc_precuneus",
+    "name": "Cíngulo Posterior e Pré-cúneo (Rede DMN)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -8.29,
+      "y": -50.39,
+      "z": 39.44
+    },
+    "right": {
+      "x": 8.29,
+      "y": -50.39,
+      "z": 39.44
+    },
+    "center": {
+      "x": 0.0,
+      "y": -50.39,
+      "z": 39.44
+    }
+  }
+}

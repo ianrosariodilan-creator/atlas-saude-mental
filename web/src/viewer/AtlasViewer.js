@@ -18,6 +18,7 @@ import {
 } from './materials.js';
 import { PathwayRenderer } from './pathways.js';
 import { VascularRenderer } from './VascularRenderer.js';
+import { FiberTractRenderer } from './FiberTractRenderer.js';
 import { LabelOverlay } from './LabelOverlay.js';
 import { MriSlice3D } from './MriSlice3D.js';
 
@@ -51,6 +52,9 @@ const SMALL_FOCUS_IDS = new Set([
   'amygdala',
   'r3_heschl',
   'r3_tlv',
+  'r4_entorhinal',
+  'r4_ifg_orbitalis',
+  'r5_cc_genu',
   'optic_chiasm',
   'art_acoa',
   'art_acop',
@@ -242,6 +246,7 @@ export class AtlasViewer {
     this.brainstemRefMaterial = createBrainstemRefMaterial();
     this.pathwayRenderer = new PathwayRenderer(this.brainRootGroup);
     this.vascularRenderer = new VascularRenderer(this.brainRootGroup);
+    this.fiberTractRenderer = new FiberTractRenderer(this.brainRootGroup);
     this.mriSlice3D = new MriSlice3D(this.brainRootGroup);
     this.alertHalosGroup = new THREE.Group();
     this.alertHalosGroup.name = 'pharma_alert_halos';
@@ -249,6 +254,7 @@ export class AtlasViewer {
     this._alertHaloTexture = createAlertHaloTexture();
 
     this.raycaster = new THREE.Raycaster();
+    this.raycaster.params.Line = { threshold: 2.0 };
     this.pointer = new THREE.Vector2();
     this.pointerDownPos = new THREE.Vector2();
     this.clock = new THREE.Clock();
@@ -355,16 +361,35 @@ export class AtlasViewer {
       const gltfLoader = new GLTFLoader();
       gltfLoader.setDRACOLoader(dracoLoader);
 
-      const [gltfR1, gltfR2, gltfR3, r1CentroidsResp, r2CentroidsResp, r3CentroidsResp, roteirosResp] =
-        await Promise.all([
-          gltfLoader.loadAsync(resolveAsset('models/morpho_r1.glb')),
-          gltfLoader.loadAsync(resolveAsset('models/morpho_r2.glb')),
-          gltfLoader.loadAsync(resolveAsset('models/morpho_r3.glb')),
-          fetch(resolveAsset('data/morpho_r1_centroids.json')),
-          fetch(resolveAsset('data/morpho_r2_centroids.json')),
-          fetch(resolveAsset('data/morpho_r3_centroids.json')),
-          fetch(resolveAsset('data/morpho_roteiros.json')),
-        ]);
+      const [
+        gltfR1,
+        gltfR2,
+        gltfR3,
+        gltfR4,
+        gltfR5,
+        r1CentroidsResp,
+        r2CentroidsResp,
+        r3CentroidsResp,
+        r4CentroidsResp,
+        r5CentroidsResp,
+        hcpMetaResp,
+        hcpBinResp,
+        roteirosResp,
+      ] = await Promise.all([
+        gltfLoader.loadAsync(resolveAsset('models/morpho_r1.glb')),
+        gltfLoader.loadAsync(resolveAsset('models/morpho_r2.glb')),
+        gltfLoader.loadAsync(resolveAsset('models/morpho_r3.glb')),
+        gltfLoader.loadAsync(resolveAsset('models/morpho_r4.glb')),
+        gltfLoader.loadAsync(resolveAsset('models/morpho_r5.glb')),
+        fetch(resolveAsset('data/morpho_r1_centroids.json')),
+        fetch(resolveAsset('data/morpho_r2_centroids.json')),
+        fetch(resolveAsset('data/morpho_r3_centroids.json')),
+        fetch(resolveAsset('data/morpho_r4_centroids.json')),
+        fetch(resolveAsset('data/morpho_r5_centroids.json')),
+        fetch(resolveAsset('data/hcp1065_r5_tracts.json')),
+        fetch(resolveAsset('data/hcp1065_r5_tracts.bin')),
+        fetch(resolveAsset('data/morpho_roteiros.json')),
+      ]);
 
       if (!r1CentroidsResp.ok) {
         throw new Error(`Failed to load morpho_r1_centroids.json (${r1CentroidsResp.status})`);
@@ -375,16 +400,38 @@ export class AtlasViewer {
       if (!r3CentroidsResp.ok) {
         throw new Error(`Failed to load morpho_r3_centroids.json (${r3CentroidsResp.status})`);
       }
+      if (!r4CentroidsResp.ok) {
+        throw new Error(`Failed to load morpho_r4_centroids.json (${r4CentroidsResp.status})`);
+      }
+      if (!r5CentroidsResp.ok) {
+        throw new Error(`Failed to load morpho_r5_centroids.json (${r5CentroidsResp.status})`);
+      }
+      if (!hcpMetaResp.ok || !hcpBinResp.ok) {
+        throw new Error(`Failed to load HCP1065 R5 tractography (${hcpMetaResp.status}/${hcpBinResp.status})`);
+      }
       if (!roteirosResp.ok) {
         throw new Error(`Failed to load morpho_roteiros.json (${roteirosResp.status})`);
       }
 
-      const [r1Centroids, r2Centroids, r3Centroids] = await Promise.all([
-        r1CentroidsResp.json(),
-        r2CentroidsResp.json(),
-        r3CentroidsResp.json(),
-      ]);
-      this.morphoCentroids = { ...r1Centroids, ...r2Centroids, ...r3Centroids };
+      const [r1Centroids, r2Centroids, r3Centroids, r4Centroids, r5Centroids, hcpMeta, hcpBuffer] =
+        await Promise.all([
+          r1CentroidsResp.json(),
+          r2CentroidsResp.json(),
+          r3CentroidsResp.json(),
+          r4CentroidsResp.json(),
+          r5CentroidsResp.json(),
+          hcpMetaResp.json(),
+          hcpBinResp.arrayBuffer(),
+        ]);
+      this.fiberTractRenderer.loadFromBuffers(hcpMeta, hcpBuffer);
+      this.morphoCentroids = {
+        ...r1Centroids,
+        ...r2Centroids,
+        ...r3Centroids,
+        ...r4Centroids,
+        ...r5Centroids,
+        ...this.fiberTractRenderer.getCentroidsMap(),
+      };
       this.morphoRoteiros = await roteirosResp.json();
 
       const morphoMaterials = new Map();
@@ -437,6 +484,8 @@ export class AtlasViewer {
       registerMorphoScene(gltfR1.scene);
       registerMorphoScene(gltfR2.scene);
       registerMorphoScene(gltfR3.scene);
+      registerMorphoScene(gltfR4.scene);
+      registerMorphoScene(gltfR5.scene);
       this.brainRootGroup.updateMatrixWorld(true);
       dracoLoader.dispose();
 
@@ -650,7 +699,11 @@ export class AtlasViewer {
     const subId = this.morphoConfig.submoduleId;
     if (
       !this.morphoConfig.active ||
-      (subId !== 'r1_especifico' && subId !== 'r2_especifico' && subId !== 'r3_especifico')
+      (subId !== 'r1_especifico' &&
+        subId !== 'r2_especifico' &&
+        subId !== 'r3_especifico' &&
+        subId !== 'r4_especifico' &&
+        subId !== 'r5_especifico')
     ) {
       this.cortexMaterial.uniforms.uOpacity.value = this._userCortexOpacity;
       return;
@@ -667,6 +720,20 @@ export class AtlasViewer {
       this.cortexMaterial.uniforms.uOpacity.value =
         submode === 'giros_ft'
           ? Math.min(this._userCortexOpacity, 0.14)
+          : Math.min(this._userCortexOpacity, 0.18);
+      return;
+    }
+    if (subId === 'r4_especifico') {
+      this.cortexMaterial.uniforms.uOpacity.value =
+        submode === 'cpf_controle'
+          ? Math.min(this._userCortexOpacity, 0.16)
+          : Math.min(this._userCortexOpacity, 0.2);
+      return;
+    }
+    if (subId === 'r5_especifico') {
+      this.cortexMaterial.uniforms.uOpacity.value =
+        submode === 'conectividade_hcp1065'
+          ? Math.min(this._userCortexOpacity, 0.15)
           : Math.min(this._userCortexOpacity, 0.18);
       return;
     }
@@ -689,10 +756,23 @@ export class AtlasViewer {
 
   _getActiveMultiSubmodeIds() {
     const subId = this.morphoConfig.submoduleId;
-    if (!this.morphoConfig.active || (subId !== 'r2_especifico' && subId !== 'r3_especifico')) {
+    if (
+      !this.morphoConfig.active ||
+      (subId !== 'r2_especifico' &&
+        subId !== 'r3_especifico' &&
+        subId !== 'r4_especifico' &&
+        subId !== 'r5_especifico')
+    ) {
       return new Set();
     }
-    const fallbackSubmode = subId === 'r3_especifico' ? 'giros_ft' : 'macroscopia';
+    const fallbackSubmode =
+      subId === 'r3_especifico'
+        ? 'giros_ft'
+        : subId === 'r4_especifico'
+        ? 'cpf_controle'
+        : subId === 'r5_especifico'
+        ? 'substratos_tp'
+        : 'macroscopia';
     const submode = this.morphoConfig.submode || fallbackSubmode;
     const list =
       this.morphoConfig.submodeStructures || this.activeSubmodule?.submodeStructures?.[submode];
@@ -772,6 +852,60 @@ export class AtlasViewer {
     return flip
       ? new THREE.Plane(new THREE.Vector3(1, 0, 0), -(sliceMm + planeOffsetMm))
       : new THREE.Plane(new THREE.Vector3(-1, 0, 0), sliceMm - planeOffsetMm);
+  }
+
+  getMriActiveStructureIds() {
+    const isolatedPwNodes = this._getSelectedPathwayNodeSet();
+    const subId = this.morphoConfig.submoduleId;
+    const isR1Specific = this.morphoConfig.active && subId === 'r1_especifico';
+    const isMultiMorpho =
+      this.morphoConfig.active &&
+      (subId === 'r2_especifico' ||
+        subId === 'r3_especifico' ||
+        subId === 'r4_especifico' ||
+        subId === 'r5_especifico');
+
+    if (isR1Specific) {
+      const submode = this.morphoConfig.submode;
+      if (submode === 'territories') {
+        return this._getVisibleMorphoTerritoryIds();
+      }
+      if (submode === 'cavernous') {
+        return new Set(['pituitary', 'optic_chiasm']);
+      }
+      return new Set();
+    }
+
+    if (isMultiMorpho) {
+      const multiSet = this._getActiveMultiSubmodeIds();
+      if (!isolatedPwNodes) return multiSet;
+      const intersected = new Set();
+      for (const sid of multiSet) {
+        if (isolatedPwNodes.has(sid)) intersected.add(sid);
+      }
+      return intersected;
+    }
+
+    return isolatedPwNodes || this.activeStructureIds;
+  }
+
+  getMriFocusedStructureIds() {
+    if (this.labelOverlay.studyState.active) {
+      if (this.labelOverlay.studyState.hideAllLabels && !this.labelOverlay.studyState.revealedName) {
+        return null;
+      }
+      return this.labelOverlay.studyState.targetId
+        ? new Set([this.labelOverlay.studyState.targetId])
+        : null;
+    }
+    const selData = this.selectedObject?.userData;
+    if (selData?.id && (selData.kind === 'structure' || selData.kind === 'tract')) {
+      return new Set([selData.id]);
+    }
+    if (this.guidedFocus?.structureIds?.size > 0) {
+      return this.guidedFocus.structureIds;
+    }
+    return null;
   }
 
   setMriState({
@@ -927,7 +1061,8 @@ export class AtlasViewer {
   _getCandidateMeshesForId(sid) {
     const structList = this.meshesById.get(sid) || [];
     const vascList = this.vascularRenderer?.meshesById?.get(sid) || [];
-    return [...structList, ...vascList];
+    const tractList = this.fiberTractRenderer?.meshesById?.get(sid) || [];
+    return [...structList, ...vascList, ...tractList];
   }
 
   focusStructureById(sid, { hemi = null, select = true, animate = true } = {}) {
@@ -1195,7 +1330,12 @@ export class AtlasViewer {
       this.morphoConfig.active && this.morphoConfig.submoduleId === 'r2_especifico';
     const isR3Specific =
       this.morphoConfig.active && this.morphoConfig.submoduleId === 'r3_especifico';
-    const isMultiMorpho = isR2Specific || isR3Specific;
+    const isR4Specific =
+      this.morphoConfig.active && this.morphoConfig.submoduleId === 'r4_especifico';
+    const isR5Specific =
+      this.morphoConfig.active && this.morphoConfig.submoduleId === 'r5_especifico';
+    const isR5Tracts = isR5Specific && this.morphoConfig.submode === 'conectividade_hcp1065';
+    const isMultiMorpho = isR2Specific || isR3Specific || isR4Specific || isR5Specific;
     const visibleMorphoIds = this._getVisibleMorphoTerritoryIds();
     const multiActiveSet = this._getActiveMultiSubmodeIds();
     const hasCerebralTerr =
@@ -1261,13 +1401,22 @@ export class AtlasViewer {
       hemiFilter: this.hemiFilter,
     });
 
+    this.fiberTractRenderer.setState({
+      visible: this.layers.structures && isR5Tracts,
+      hemiFilter: this.hemiFilter,
+    });
+
     this.pathwayRenderer.setVisible(
       this.layers.pathways &&
         Boolean(this.activeSubmodule) &&
         !isR1Specific &&
         (!isMultiMorpho ||
           (isR2Specific && this.morphoConfig.submode === 'papez') ||
-          (isR3Specific && this.morphoConfig.submode === 'lcr'))
+          (isR3Specific && this.morphoConfig.submode === 'lcr') ||
+          (isR4Specific &&
+            (this.morphoConfig.submode === 'circuito_cpf_amigdala' ||
+              this.morphoConfig.submode === 'vias_5ht_da')) ||
+          (isR5Specific && this.morphoConfig.submode === 'eixo_hpa'))
     );
   }
 
@@ -1288,7 +1437,7 @@ export class AtlasViewer {
     const structureIds = new Set();
     const pathwayIndices = new Set();
 
-    if (activeTarget.kind === 'structure' || activeTarget.kind === 'vascular') {
+    if (activeTarget.kind === 'structure' || activeTarget.kind === 'vascular' || activeTarget.kind === 'tract') {
       const sid = activeTarget.id;
       structureIds.add(sid);
       if (this.activeSubmodule?.pathways) {
@@ -1453,14 +1602,24 @@ export class AtlasViewer {
     }
 
     const vascHoveredId =
-      this.externalFocus?.kind === 'structure' || this.externalFocus?.kind === 'vascular'
+      this.externalFocus?.kind === 'structure' ||
+      this.externalFocus?.kind === 'vascular' ||
+      this.externalFocus?.kind === 'tract'
         ? this.externalFocus.id
-        : hovData?.kind === 'vascular' || hovData?.kind === 'structure'
+        : hovData?.kind === 'vascular' || hovData?.kind === 'structure' || hovData?.kind === 'tract'
         ? hovData.id
         : null;
     const vascSelectedId =
-      selData?.kind === 'vascular' || selData?.kind === 'structure' ? selData.id : null;
+      selData?.kind === 'vascular' || selData?.kind === 'structure' || selData?.kind === 'tract'
+        ? selData.id
+        : null;
     this.vascularRenderer.applyHighlight({
+      selectedId: vascSelectedId,
+      hoveredId: vascHoveredId,
+      highlightedIds: active ? structureIds : null,
+      studyTargetId: this.labelOverlay.studyState.active ? this.labelOverlay.studyState.targetId : null,
+    });
+    this.fiberTractRenderer.applyHighlight({
       selectedId: vascSelectedId,
       hoveredId: vascHoveredId,
       highlightedIds: active ? structureIds : null,
@@ -1492,6 +1651,7 @@ export class AtlasViewer {
         if (m.visible) pickables.push(m);
       }
       pickables.push(...this.vascularRenderer.getPickables());
+      pickables.push(...this.fiberTractRenderer.getPickables());
     }
     pickables.push(...this.pathwayRenderer.getPickables());
     return pickables;
@@ -1538,7 +1698,12 @@ export class AtlasViewer {
         this.selectedObject = hit;
         this._refreshCrossHighlight();
         this.onSelect?.(hit.userData);
-        if ((hit.userData.kind === 'structure' || hit.userData.kind === 'vascular') && SMALL_FOCUS_IDS.has(hit.userData.id)) {
+        if (
+          (hit.userData.kind === 'structure' ||
+            hit.userData.kind === 'vascular' ||
+            hit.userData.kind === 'tract') &&
+          SMALL_FOCUS_IDS.has(hit.userData.id)
+        ) {
           this.focusStructureById(hit.userData.id, {
             hemi: hit.userData.hemisphere,
             select: false,
@@ -1645,12 +1810,17 @@ export class AtlasViewer {
 
     const { structureIds } = this._computeHighlightSets();
     const selKind = this.selectedObject?.userData?.kind;
-    const selectedId = selKind === 'structure' || selKind === 'vascular' ? this.selectedObject.userData.id : null;
+    const selectedId =
+      selKind === 'structure' || selKind === 'vascular' || selKind === 'tract'
+        ? this.selectedObject.userData.id
+        : null;
     const hovKind = this.hoveredObject?.userData?.kind;
     const hoveredId =
-      this.externalFocus?.kind === 'structure' || this.externalFocus?.kind === 'vascular'
+      this.externalFocus?.kind === 'structure' ||
+      this.externalFocus?.kind === 'vascular' ||
+      this.externalFocus?.kind === 'tract'
         ? this.externalFocus.id
-        : hovKind === 'structure' || hovKind === 'vascular'
+        : hovKind === 'structure' || hovKind === 'vascular' || hovKind === 'tract'
         ? this.hoveredObject.userData.id
         : null;
 
@@ -1670,7 +1840,9 @@ export class AtlasViewer {
     } else if (
       this.morphoConfig.active &&
       (this.morphoConfig.submoduleId === 'r2_especifico' ||
-        this.morphoConfig.submoduleId === 'r3_especifico')
+        this.morphoConfig.submoduleId === 'r3_especifico' ||
+        this.morphoConfig.submoduleId === 'r4_especifico' ||
+        this.morphoConfig.submoduleId === 'r5_especifico')
     ) {
       activeLabelIds = isolatedPwNodes || this._getActiveMultiSubmodeIds();
     }
@@ -1712,6 +1884,7 @@ export class AtlasViewer {
     this._alertHaloTexture?.dispose();
     this.pathwayRenderer?.clear();
     this.vascularRenderer?.dispose();
+    this.fiberTractRenderer?.dispose();
     this.mriSlice3D?.dispose();
 
     const disposedGeos = new Set();

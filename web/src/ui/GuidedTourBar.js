@@ -29,6 +29,13 @@ const SHORT_DISORDER_NAMES = {
   r2_adiccao: 'Adicção (R2)',
   r3_especifico: 'Morfo R3',
   r3_esquizofrenia: 'Esquizofrenia (R3)',
+  r4_especifico: 'Morfo R4',
+  r4_tod_tei: 'TOD/TEI (R4)',
+  r4_tc: 'Conduta (R4)',
+  r5_especifico: 'Morfo R5',
+  r5_borderline: 'Borderline (R5)',
+  r5_antissocial: 'Antissocial (R5)',
+  r5_clusters: 'Clusters TP (R5)',
 };
 
 function deriveShortDisorderName(submoduleId, submoduleLabel) {

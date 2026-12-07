@@ -23,10 +23,22 @@ from PIL import Image
 from scipy import ndimage
 
 from atlas_fetcher import CEREBRA_DIR, DATA_RAW, REPO_ROOT, fetch_cit168, fetch_harvard_aan
+from build_morpho_glb import (
+    BRAINSTEM_LABELS,
+    CEREBELLUM_LABELS,
+    MORPHO_R1_SPECS,
+    OPTIC_CHIASM_LABELS,
+)
+from build_morpho_r2_glb import MORPHO_R2_SPECS
+from build_morpho_r3_glb import MORPHO_R3_SPECS
+from build_morpho_r4_glb import MORPHO_R4_SPECS
+from build_morpho_r5_glb import ICBM_WM_PATH
 from list_labels import STRUCTURE_SPECS, parse_cit168_channels, resolve_aan_labels
 
 MRI_05MM_DIR = DATA_RAW / "mni2009b_05mm"
 OUT_MRI_DIR = REPO_ROOT / "web" / "public" / "mri"
+HCP1065_META_PATH = REPO_ROOT / "web" / "public" / "data" / "hcp1065_r5_tracts.json"
+HCP1065_BIN_PATH = REPO_ROOT / "web" / "public" / "data" / "hcp1065_r5_tracts.bin"
 
 TEMPLATEFLOW_FILES = {
     "t1": (
@@ -130,8 +142,99 @@ def _sharpen_and_normalize_mri(vol: np.ndarray, mask: np.ndarray, gamma: float =
     return np.where(mask, np.clip(np.round(norm * 249.0 + 6.0), 6, 255), 0).astype(np.uint8)
 
 
-def _build_segmentation_volume(cerebra_img: nib.Nifti1Image) -> tuple[np.ndarray, dict[str, str]]:
-    """Build a 193x229x193 uint8 volume encoding structure IDs 1..28 on the exact 1 mm CerebrA grid."""
+def _rasterize_hcp1065_tracts(
+    shape_1mm: tuple[int, int, int],
+    affine_1mm: np.ndarray,
+) -> dict[str, np.ndarray]:
+    """Rasterize 5 HCP1065 R5 bundles from binary polydata onto the 1 mm CerebrA grid."""
+    if not HCP1065_META_PATH.exists() or not HCP1065_BIN_PATH.exists():
+        raise FileNotFoundError(
+            f"Missing HCP1065 tract assets ({HCP1065_META_PATH} / {HCP1065_BIN_PATH})"
+        )
+
+    meta = json.loads(HCP1065_META_PATH.read_text(encoding="utf-8"))
+    raw_i16 = np.fromfile(HCP1065_BIN_PATH, dtype=np.int16).reshape(-1, 3)
+    scale = float(meta.get("scale", 0.01))
+    points_ras = raw_i16.astype(np.float32) * scale
+
+    nx, ny, nz = shape_1mm
+    x0, y0, z0 = float(affine_1mm[0, 3]), float(affine_1mm[1, 3]), float(affine_1mm[2, 3])
+    t_steps = np.linspace(0.0, 1.0, 12, dtype=np.float32)[None, :, None]
+    masks: dict[str, np.ndarray] = {}
+
+    for bundle in meta.get("bundles", []):
+        bid = bundle["id"]
+        bmask = np.zeros((nx, ny, nz), dtype=bool)
+        for part in bundle.get("parts", []):
+            cursor = int(part["pointOffset"])
+            for length in part.get("lengths", []):
+                L = int(length)
+                line = points_ras[cursor : cursor + L]
+                cursor += L
+                if L < 2:
+                    continue
+                seg = line[:-1, None, :] * (1.0 - t_steps) + line[1:, None, :] * t_steps
+                samples = seg.reshape(-1, 3)
+                ii = np.round(samples[:, 0] - x0).astype(np.int32)
+                jj = np.round(samples[:, 1] - y0).astype(np.int32)
+                kk = np.round(samples[:, 2] - z0).astype(np.int32)
+                in_bounds = (
+                    (ii >= 0) & (ii < nx) &
+                    (jj >= 0) & (jj < ny) &
+                    (kk >= 0) & (kk < nz)
+                )
+                bmask[ii[in_bounds], jj[in_bounds], kk[in_bounds]] = True
+        masks[bid] = ndimage.binary_dilation(bmask, iterations=1)
+
+    return masks
+
+
+def _build_morpho_spec_mask(
+    sid: str,
+    spec: dict[str, Any],
+    cerebra_data: np.ndarray,
+    gy: np.ndarray,
+    gz: np.ndarray,
+    brainstem_mask: np.ndarray,
+    cerebellum_mask: np.ndarray,
+) -> np.ndarray:
+    kind = spec["kind"]
+    if kind == "cerebral_labels":
+        return np.isin(cerebra_data, spec["lh_labels"] + spec["rh_labels"])
+    if kind in ("cerebral_y", "ventricle_y"):
+        mask = np.isin(cerebra_data, spec["lh_labels"] + spec["rh_labels"])
+        if spec.get("y_min") is not None:
+            mask &= gy >= float(spec["y_min"])
+        if spec.get("y_max") is not None:
+            mask &= gy < float(spec["y_max"])
+        return mask
+    if kind == "brainstem_z":
+        mask = brainstem_mask.copy()
+        if spec.get("z_min") is not None:
+            mask &= gz >= float(spec["z_min"])
+        if spec.get("z_max") is not None:
+            mask &= gz < float(spec["z_max"])
+        return mask
+    if kind == "cerebellum_full":
+        return cerebellum_mask.copy()
+    if kind == "cerebellum_yz":
+        rule = spec["rule"]
+        if rule == "sca":
+            return cerebellum_mask & (gz >= -35.0)
+        if rule == "aica":
+            return cerebellum_mask & (gz < -35.0) & (gy >= -56.0)
+        if rule == "pica":
+            return cerebellum_mask & (gz < -35.0) & (gy < -56.0)
+        raise ValueError(f"Unknown cerebellum rule for {sid}: {rule}")
+    if kind == "optic_chiasm":
+        return np.isin(cerebra_data, OPTIC_CHIASM_LABELS)
+    raise ValueError(f"Unknown Morpho spec kind for {sid}: {kind}")
+
+
+def _build_segmentation_volumes(
+    cerebra_img: nib.Nifti1Image,
+) -> tuple[np.ndarray, np.ndarray, list[dict[str, Any]], dict[str, str]]:
+    """Build 5 disjoint RGB segmentation channels (seg_*.png + seg_morpho_*.png) on the 1 mm CerebrA grid."""
     cerebra_data = np.asarray(cerebra_img.dataobj)
     cit = fetch_cit168()
     cit_img = nib.load(cit["prob_nii"])
@@ -150,24 +253,27 @@ def _build_segmentation_volume(cerebra_img: nib.Nifti1Image) -> tuple[np.ndarray
     )
     ras_coords = nib.affines.apply_affine(cerebra_img.affine, np.stack([ii, jj, kk], axis=-1))
     gx, gy, gz = ras_coords[..., 0], ras_coords[..., 1], ras_coords[..., 2]
+    x_origin, y_origin, z_origin = (
+        float(cerebra_img.affine[0, 3]),
+        float(cerebra_img.affine[1, 3]),
+        float(cerebra_img.affine[2, 3]),
+    )
 
-    seg_vol = np.zeros((nx, ny, nz), dtype=np.uint8)
-    seg_id_map: dict[str, str] = {}
+    brainstem_mask = np.isin(cerebra_data, BRAINSTEM_LABELS)
+    cerebellum_mask = np.isin(cerebra_data, CEREBELLUM_LABELS)
 
-    for idx_one, sid in enumerate(TARGET_STRUCTURE_ORDER, start=1):
+    def _base_spec_mask(sid: str) -> np.ndarray:
         spec = STRUCTURE_SPECS[sid]
-        seg_id_map[str(idx_one)] = sid
         src = spec["source"]
-        mask = np.zeros((nx, ny, nz), dtype=bool)
-
         if src == "cerebra":
-            mask = np.isin(cerebra_data, spec["lh_labels"] + spec["rh_labels"])
-        elif src == "cit168":
+            return np.isin(cerebra_data, spec["lh_labels"] + spec["rh_labels"])
+        if src == "cit168":
             prob = np.zeros((nx, ny, nz), dtype=np.float32)
             for ch in spec["channels"]:
                 prob += cit_data[..., cit_channels[ch]]
-            mask = prob > 0.25
-        elif src == "aan_or_anchor":
+            return prob > 0.25
+        if src == "aan_or_anchor":
+            mask = np.zeros((nx, ny, nz), dtype=bool)
             roi = aan_info["rois"].get(sid)
             if roi:
                 a_img = nib.load(str(roi["nii_paths"][0]))
@@ -186,26 +292,180 @@ def _build_segmentation_volume(cerebra_img: nib.Nifti1Image) -> tuple[np.ndarray
                         ex_dat = ex_dat[..., 0]
                     if ex_dat.shape == mask.shape:
                         mask |= ex_dat > 0.25
-        elif src == "anchor":
+            return mask
+        if src == "anchor":
             anchor = spec["fallback_anchor"]
             cx, cy, cz = anchor["centers_ras"]["center"]
             rx, ry, rz = anchor["radii_mm"]
-            mask = (((gx - cx) / rx) ** 2 + ((gy - cy) / ry) ** 2 + ((gz - cz) / rz) ** 2) <= 1.0
+            return (((gx - cx) / rx) ** 2 + ((gy - cy) / ry) ** 2 + ((gz - cz) / rz) ** 2) <= 1.0
+        raise ValueError(f"Unknown base structure source for {sid}: {src}")
 
-        seg_vol[mask] = idx_one
+    def _cit_single_mask(channels: list[str]) -> np.ndarray:
+        prob = np.zeros((nx, ny, nz), dtype=np.float32)
+        for ch in channels:
+            prob += cit_data[..., cit_channels[ch]]
+        return prob > 0.25
 
-    return seg_vol, seg_id_map
+    def _r5_cc_genu_mask() -> np.ndarray:
+        if not ICBM_WM_PATH.exists():
+            raise FileNotFoundError(f"ICBM152 2009 WM NIfTI not found at {ICBM_WM_PATH}")
+        wm_img = nib.load(str(ICBM_WM_PATH))
+        wm_data = np.asarray(wm_img.dataobj)
+        wnx, wny, wnz = wm_data.shape[:3]
+        wi, wj, wk = np.meshgrid(
+            np.arange(wnx, dtype=np.float32),
+            np.arange(wny, dtype=np.float32),
+            np.arange(wnz, dtype=np.float32),
+            indexing="ij",
+        )
+        w_aff = wm_img.affine
+        wx = w_aff[0, 0] * wi + w_aff[0, 1] * wj + w_aff[0, 2] * wk + w_aff[0, 3]
+        wy = w_aff[1, 0] * wi + w_aff[1, 1] * wj + w_aff[1, 2] * wk + w_aff[1, 3]
+        wz = w_aff[2, 0] * wi + w_aff[2, 1] * wj + w_aff[2, 2] * wk + w_aff[2, 3]
+        raw_mask = (
+            (wm_data > 0.78)
+            & (np.abs(wx) <= 16.0)
+            & (wy >= 12.0)
+            & (wy <= 36.0)
+            & (wz >= -6.0)
+            & (wz <= 24.0)
+        )
+        lbl, num_comp = ndimage.label(raw_mask)
+        assert num_comp > 0, "No connected component found for r5_cc_genu"
+        sizes = [(int((lbl == i).sum()), i) for i in range(1, num_comp + 1)]
+        sizes.sort(reverse=True)
+        top_mask = lbl == sizes[0][1]
+        ci = np.round(wx[top_mask] - x_origin).astype(np.int32)
+        cj = np.round(wy[top_mask] - y_origin).astype(np.int32)
+        ck = np.round(wz[top_mask] - z_origin).astype(np.int32)
+        valid = (ci >= 0) & (ci < nx) & (cj >= 0) & (cj < ny) & (ck >= 0) & (ck < nz)
+        out_mask = np.zeros((nx, ny, nz), dtype=bool)
+        out_mask[ci[valid], cj[valid], ck[valid]] = True
+        return out_mask
+
+    hcp_masks = _rasterize_hcp1065_tracts((nx, ny, nz), cerebra_img.affine)
+
+    seg_rgb = np.zeros((nx, ny, nz, 3), dtype=np.uint8)
+    seg_morpho_rgb = np.zeros((nx, ny, nz, 3), dtype=np.uint8)
+    seg_layers: list[dict[str, Any]] = []
+
+    def _populate_layer(
+        target_arr: np.ndarray,
+        sheet_key: str,
+        channel: int,
+        entries: list[tuple[str, np.ndarray]],
+    ) -> dict[str, str]:
+        id_map: dict[str, str] = {}
+        vol_ch = target_arr[..., channel]
+        for idx_one, (sid, mask) in enumerate(entries, start=1):
+            assert idx_one <= 255, f"Channel overflow on {sheet_key}[{channel}]: {idx_one}"
+            id_map[str(idx_one)] = sid
+            vol_ch[mask] = idx_one
+        for idx_one, (sid, _) in enumerate(entries, start=1):
+            vox = int(np.sum(vol_ch == idx_one))
+            assert vox > 0, f"Empty mask after channel write for {sid} in {sheet_key}[{channel}]"
+        seg_layers.append({"sheet": sheet_key, "channel": channel, "ids": id_map})
+        return id_map
+
+    # Layer 0 (seg.R): 39 mutually disjoint core + granular cortical + parasellar ROIs
+    l0_entries: list[tuple[str, np.ndarray]] = []
+    for sid in TARGET_STRUCTURE_ORDER[:6]:
+        l0_entries.append((sid, _base_spec_mask(sid)))
+    l0_entries.extend([
+        ("r3_sfg", _build_morpho_spec_mask("r3_sfg", MORPHO_R3_SPECS["r3_sfg"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r4_ifg_orbitalis", _build_morpho_spec_mask("r4_ifg_orbitalis", MORPHO_R4_SPECS["r4_ifg_orbitalis"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r5_pcc_precuneus", np.isin(cerebra_data, [47, 31, 98, 82])),
+        ("r2_gyrus_postcentral", _build_morpho_spec_mask("r2_gyrus_postcentral", MORPHO_R2_SPECS["r2_gyrus_postcentral"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r3_heschl", _build_morpho_spec_mask("r3_heschl", MORPHO_R3_SPECS["r3_heschl"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r4_entorhinal", _build_morpho_spec_mask("r4_entorhinal", MORPHO_R4_SPECS["r4_entorhinal"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r4_parahippocampal_gyrus", _build_morpho_spec_mask("r4_parahippocampal_gyrus", MORPHO_R4_SPECS["r4_parahippocampal_gyrus"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r4_temporal_pole", _build_morpho_spec_mask("r4_temporal_pole", MORPHO_R4_SPECS["r4_temporal_pole"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("optic_chiasm", _build_morpho_spec_mask("optic_chiasm", MORPHO_R1_SPECS["optic_chiasm"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+    ])
+    # Ventricles (lateral_ventricles, third_ventricle, fourth_ventricle)
+    for sid in TARGET_STRUCTURE_ORDER[6:9]:
+        l0_entries.append((sid, _base_spec_mask(sid)))
+    # Limbic, CIT168, AAN, neuroendocrine (+ mammillary right after hypothalamus)
+    for sid in TARGET_STRUCTURE_ORDER[9:]:
+        l0_entries.append((sid, _base_spec_mask(sid)))
+        if sid == "hypothalamus":
+            l0_entries.append(("mammillary", _cit_single_mask(MORPHO_R2_SPECS["mammillary"]["channels"])))
+    seg_id_map = _populate_layer(seg_rgb, "seg", 0, l0_entries)
+
+    # Layer 1 (seg.G): 17 mutually disjoint Morpho gyri, cingulate, ventricles & brainstem/cerebellum
+    l1_ids = [
+        "r3_mfg",
+        "r3_ifg",
+        "r3_ofc_gyri",
+        "r2_gyrus_precentral",
+        "r3_stg",
+        "r3_mtg",
+        "r3_itg_fusiform",
+        "r2_parahippocampal",
+        "r2_cingulate_full",
+        "r3_flv",
+        "r3_lv_body",
+        "r3_olv_atrium",
+        "r3_tlv",
+        "r2_mesencefalo",
+        "r2_ponte",
+        "r2_bulbo",
+        "r2_cerebelo",
+    ]
+    l1_specs = {**MORPHO_R2_SPECS, **MORPHO_R3_SPECS}
+    l1_entries = [
+        (sid, _build_morpho_spec_mask(sid, l1_specs[sid], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask))
+        for sid in l1_ids
+    ]
+    _populate_layer(seg_rgb, "seg", 1, l1_entries)
+
+    # Layer 2 (seg.B): 9 mutually disjoint Morpho R1 arterial territories
+    l2_ids = [
+        "terr_aca",
+        "terr_acm",
+        "terr_acp",
+        "terr_mesencefalo",
+        "terr_ponte",
+        "terr_bulbo",
+        "terr_cerebelo_sca",
+        "terr_cerebelo_aica",
+        "terr_cerebelo_pica",
+    ]
+    l2_entries = [
+        (sid, _build_morpho_spec_mask(sid, MORPHO_R1_SPECS[sid], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask))
+        for sid in l2_ids
+    ]
+    _populate_layer(seg_rgb, "seg", 2, l2_entries)
+
+    # Layer 3 (seg_morpho.R): 3 mutually disjoint macro lobes & R5 corpus callosum genu
+    l3_entries = [
+        ("r2_lobe_frontal", _build_morpho_spec_mask("r2_lobe_frontal", MORPHO_R2_SPECS["r2_lobe_frontal"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r2_lobe_temporal", _build_morpho_spec_mask("r2_lobe_temporal", MORPHO_R2_SPECS["r2_lobe_temporal"], cerebra_data, gy, gz, brainstem_mask, cerebellum_mask)),
+        ("r5_cc_genu", _r5_cc_genu_mask()),
+    ]
+    _populate_layer(seg_morpho_rgb, "seg_morpho", 0, l3_entries)
+
+    # Layer 4 (seg_morpho.G): 5 HCP1065 R5 white-matter tract bundles
+    l4_ids = ["hcp_atr", "hcp_cc_genu", "hcp_cingulum", "hcp_uf", "hcp_fornix"]
+    l4_entries = [(sid, hcp_masks[sid]) for sid in l4_ids]
+    _populate_layer(seg_morpho_rgb, "seg_morpho", 1, l4_entries)
+
+    total_ids = sum(len(layer["ids"]) for layer in seg_layers)
+    print(f"  Built 5 segmentation channels with {total_ids} verified non-empty IDs.")
+    return seg_rgb, seg_morpho_rgb, seg_layers, seg_id_map
 
 
 def _extract_plane_tile(vol: np.ndarray, plane: str, idx: int) -> np.ndarray:
-    """Extract canonical 2D uint8 tile (row=0 top, col=0 left) matching RAS axes."""
+    """Extract canonical 2D uint8 (H, W) or RGB (H, W, C) tile matching RAS axes."""
     if plane == "axial":
-        return np.flipud(vol[:, :, idx].T)
-    if plane == "coronal":
-        return np.flipud(vol[:, idx, :].T)
-    if plane == "sagittal":
-        return np.flipud(vol[idx, :, :].T)
-    raise ValueError(f"Unknown plane: {plane}")
+        raw = vol[:, :, idx]
+    elif plane == "coronal":
+        raw = vol[:, idx, :]
+    elif plane == "sagittal":
+        raw = vol[idx, :, :]
+    else:
+        raise ValueError(f"Unknown plane: {plane}")
+    return np.flipud(np.swapaxes(raw, 0, 1))
 
 
 def _pack_sprite_sheet(
@@ -216,8 +476,14 @@ def _pack_sprite_sheet(
     rows: int,
 ) -> Image.Image:
     sample = _extract_plane_tile(vol, plane, indices[0])
-    tile_h, tile_w = sample.shape
-    sheet = np.zeros((rows * tile_h, cols * tile_w), dtype=np.uint8)
+    if sample.ndim == 3:
+        tile_h, tile_w, channels = sample.shape
+        sheet = np.zeros((rows * tile_h, cols * tile_w, channels), dtype=np.uint8)
+        mode = "RGB"
+    else:
+        tile_h, tile_w = sample.shape
+        sheet = np.zeros((rows * tile_h, cols * tile_w), dtype=np.uint8)
+        mode = "L"
 
     for s_idx, vol_idx in enumerate(indices):
         r = s_idx // cols
@@ -226,7 +492,7 @@ def _pack_sprite_sheet(
         y0, x0 = r * tile_h, c * tile_w
         sheet[y0 : y0 + tile_h, x0 : x0 + tile_w] = tile
 
-    return Image.fromarray(sheet, mode="L")
+    return Image.fromarray(sheet, mode=mode)
 
 
 def build_mri_assets() -> None:
@@ -290,8 +556,8 @@ def build_mri_assets() -> None:
     t1_u8 = _sharpen_and_normalize_mri(t1_hr.get_fdata(dtype=np.float32), brain_mask_05, gamma=0.95)
     t2_u8 = _sharpen_and_normalize_mri(t2_hr.get_fdata(dtype=np.float32), brain_mask_05, gamma=1.0)
 
-    print("Building 1 mm 2D structure segmentation volume...")
-    seg_u8, seg_id_map = _build_segmentation_volume(cerebra_img)
+    print("Building 1 mm 2D structure segmentation volumes...")
+    seg_rgb, seg_morpho_rgb, seg_layers, seg_id_map = _build_segmentation_volumes(cerebra_img)
 
     nz_mask = np.any(brain_mask_1mm, axis=(0, 1))
     ny_mask = np.any(brain_mask_1mm, axis=(0, 2))
@@ -340,6 +606,7 @@ def build_mri_assets() -> None:
             "z": [z_origin, z_max],
         },
         "seg_ids": seg_id_map,
+        "seg_layers": seg_layers,
         "planes": {},
     }
 
@@ -370,15 +637,18 @@ def build_mri_assets() -> None:
             t1_files.append(t1_name)
             t2_files.append(t2_name)
 
-        # Single-page 1 mm segmentation overlay PNG (tiny footprint)
+        # Single-page 1 mm segmentation overlay PNGs (lossless RGB multi-channel)
         seg_cols = math.ceil(math.sqrt(n_slices))
         seg_rows = math.ceil(n_slices / seg_cols)
-        seg_sheet = _pack_sprite_sheet(seg_u8, plane, indices_1mm, seg_cols, seg_rows)
+        seg_sheet = _pack_sprite_sheet(seg_rgb, plane, indices_1mm, seg_cols, seg_rows)
         seg_file = f"seg_{plane}.png"
         seg_sheet.save(OUT_MRI_DIR / seg_file, format="PNG", optimize=True)
+        seg_morpho_sheet = _pack_sprite_sheet(seg_morpho_rgb, plane, indices_1mm, seg_cols, seg_rows)
+        seg_morpho_file = f"seg_morpho_{plane}.png"
+        seg_morpho_sheet.save(OUT_MRI_DIR / seg_morpho_file, format="PNG", optimize=True)
 
         tile_h, tile_w = _extract_plane_tile(t1_u8, plane, indices_05mm[0]).shape
-        seg_tile_h, seg_tile_w = _extract_plane_tile(seg_u8, plane, indices_1mm[0]).shape
+        seg_tile_h, seg_tile_w = _extract_plane_tile(seg_rgb, plane, indices_1mm[0]).shape[:2]
 
         default_mm = cfg["default_mm"]
         if default_mm < slices_mm[0] or default_mm > slices_mm[-1]:
@@ -407,6 +677,7 @@ def build_mri_assets() -> None:
                 "t1": t1_files,
                 "t2": t2_files,
                 "seg": seg_file,
+                "seg_morpho": seg_morpho_file,
             },
         }
         print(
@@ -441,9 +712,10 @@ def rebuild_segmentation_only() -> None:
         "sagittal": float(affine_1mm[0, 3]),
     }
 
-    print("Rebuilding 1 mm 2D segmentation volume (seg_*.png)...")
-    seg_u8, seg_id_map = _build_segmentation_volume(cerebra_img)
+    print("Rebuilding 1 mm 2D multi-layer segmentation volumes (seg_*.png + seg_morpho_*.png)...")
+    seg_rgb, seg_morpho_rgb, seg_layers, seg_id_map = _build_segmentation_volumes(cerebra_img)
     meta["seg_ids"] = seg_id_map
+    meta["seg_layers"] = seg_layers
 
     for plane, pmeta in meta["planes"].items():
         origin_mm = origins[plane]
@@ -451,16 +723,26 @@ def rebuild_segmentation_only() -> None:
         n_slices = len(indices_1mm)
         seg_cols = math.ceil(math.sqrt(n_slices))
         seg_rows = math.ceil(n_slices / seg_cols)
-        seg_sheet = _pack_sprite_sheet(seg_u8, plane, indices_1mm, seg_cols, seg_rows)
+        seg_sheet = _pack_sprite_sheet(seg_rgb, plane, indices_1mm, seg_cols, seg_rows)
         seg_file = f"seg_{plane}.png"
         seg_sheet.save(OUT_MRI_DIR / seg_file, format="PNG", optimize=True)
-        seg_tile_h, seg_tile_w = _extract_plane_tile(seg_u8, plane, indices_1mm[0]).shape
+
+        seg_morpho_sheet = _pack_sprite_sheet(seg_morpho_rgb, plane, indices_1mm, seg_cols, seg_rows)
+        seg_morpho_file = f"seg_morpho_{plane}.png"
+        seg_morpho_sheet.save(OUT_MRI_DIR / seg_morpho_file, format="PNG", optimize=True)
+
+        seg_tile_h, seg_tile_w = _extract_plane_tile(seg_rgb, plane, indices_1mm[0]).shape[:2]
         pmeta["seg_cols"] = seg_cols
         pmeta["seg_rows"] = seg_rows
         pmeta["seg_tile_w"] = seg_tile_w
         pmeta["seg_tile_h"] = seg_tile_h
         pmeta["files"]["seg"] = seg_file
-        print(f"  {plane:<9}: updated {seg_file} ({seg_cols}x{seg_rows} tiles, {len(seg_id_map)} IDs)")
+        pmeta["files"]["seg_morpho"] = seg_morpho_file
+        total_ids = sum(len(layer["ids"]) for layer in seg_layers)
+        print(
+            f"  {plane:<9}: updated {seg_file} + {seg_morpho_file} "
+            f"({seg_cols}x{seg_rows} tiles, {total_ids} IDs across {len(seg_layers)} channels)"
+        )
 
     meta_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"Updated {meta_path} cleanly.")

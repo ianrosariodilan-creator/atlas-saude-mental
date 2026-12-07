@@ -1,0 +1,82 @@
+{
+  "r4_ifg_orbitalis": {
+    "id": "r4_ifg_orbitalis",
+    "name": "Giro Frontal Inferior — Parte Orbital (VLPFC)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -43.08,
+      "y": 34.04,
+      "z": -12.78
+    },
+    "right": {
+      "x": 43.18,
+      "y": 34.01,
+      "z": -12.83
+    },
+    "center": {
+      "x": 0.05,
+      "y": 34.03,
+      "z": -12.81
+    }
+  },
+  "r4_temporal_pole": {
+    "id": "r4_temporal_pole",
+    "name": "Polo Temporal",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -41.17,
+      "y": 12.96,
+      "z": -30.33
+    },
+    "right": {
+      "x": 41.17,
+      "y": 12.96,
+      "z": -30.33
+    },
+    "center": {
+      "x": 0.0,
+      "y": 12.96,
+      "z": -30.33
+    }
+  },
+  "r4_entorhinal": {
+    "id": "r4_entorhinal",
+    "name": "Córtex Entorrinal",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -22.22,
+      "y": -4.5,
+      "z": -31.87
+    },
+    "right": {
+      "x": 22.22,
+      "y": -4.5,
+      "z": -31.87
+    },
+    "center": {
+      "x": 0.0,
+      "y": -4.5,
+      "z": -31.87
+    }
+  },
+  "r4_parahippocampal_gyrus": {
+    "id": "r4_parahippocampal_gyrus",
+    "name": "Giro Para-hipocampal",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -23.75,
+      "y": -31.13,
+      "z": -17.44
+    },
+    "right": {
+      "x": 23.75,
+      "y": -31.13,
+      "z": -17.44
+    },
+    "center": {
+      "x": 0.0,
+      "y": -31.13,
+      "z": -17.44
+    }
+  }
+}

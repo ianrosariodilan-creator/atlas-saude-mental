@@ -19,6 +19,7 @@ export const FROSTED_CORTICAL_IDS = new Set([
   'r3_sfg',
   'r3_mfg',
   'r3_stg',
+  'r5_pcc_precuneus',
 ]);
 
 /**
@@ -103,6 +104,21 @@ export const STRUCTURE_COLORS = {
   r3_lv_body: 0x22d3ee,
   r3_olv_atrium: 0x06b6d4,
   r3_tlv: 0x38bdf8,
+
+  // Modo Morfo — Roteiro 4 (Subdivisões CPF & Temporal Medial)
+  r4_ifg_orbitalis: 0x818cf8,
+  r4_temporal_pole: 0xf59e0b,
+  r4_entorhinal: 0x10b981,
+  r4_parahippocampal_gyrus: 0x84cc16,
+
+  // Modo Morfo — Roteiro 5 (Joelho do Corpo Caloso, Rede DMN PCC & HCP1065)
+  r5_cc_genu: 0xfef08a,
+  r5_pcc_precuneus: 0x38bdf8,
+  hcp_cc_genu: 0xef4444,
+  hcp_cingulum: 0x22c55e,
+  hcp_uf: 0x10b981,
+  hcp_atr: 0x60a5fa,
+  hcp_fornix: 0xfacc15,
 };
 
 /**

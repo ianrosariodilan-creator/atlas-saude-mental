@@ -83,9 +83,12 @@ class MriDataLoader {
     return tex;
   }
 
-  async getSegmentationData(plane) {
-    if (this.segPixels.has(plane)) return this.segPixels.get(plane);
-    const img = await this.getSheetImage('seg', plane);
+  async getSegmentationData(plane, sheetKey = 'seg') {
+    const cacheKey = `${sheetKey}:${plane}`;
+    if (this.segPixels.has(cacheKey)) return this.segPixels.get(cacheKey);
+    const meta = await this.getMeta();
+    if (!meta.planes?.[plane]?.files?.[sheetKey]) return null;
+    const img = await this.getSheetImage(sheetKey, plane);
     const canvas = document.createElement('canvas');
     canvas.width = img.naturalWidth;
     canvas.height = img.naturalHeight;
@@ -97,8 +100,16 @@ class MriDataLoader {
       height: canvas.height,
       data: imageData.data,
     };
-    this.segPixels.set(plane, result);
+    this.segPixels.set(cacheKey, result);
     return result;
+  }
+
+  async getSegmentationSheets(plane) {
+    const [seg, seg_morpho] = await Promise.all([
+      this.getSegmentationData(plane, 'seg'),
+      this.getSegmentationData(plane, 'seg_morpho'),
+    ]);
+    return { seg, seg_morpho };
   }
 
   disposeTextures() {

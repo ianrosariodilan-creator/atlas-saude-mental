@@ -27,28 +27,38 @@
     "4": "acc",
     "5": "motor_sma",
     "6": "insula",
-    "7": "lateral_ventricles",
-    "8": "third_ventricle",
-    "9": "fourth_ventricle",
-    "10": "hippocampus",
-    "11": "amygdala",
-    "12": "thalamus",
-    "13": "caudate",
-    "14": "putamen",
-    "15": "accumbens",
-    "16": "gpe",
-    "17": "gpi",
-    "18": "vep",
-    "19": "stn",
-    "20": "snc",
-    "21": "snr",
-    "22": "vta",
-    "23": "exa",
-    "24": "hypothalamus",
-    "25": "raphe",
-    "26": "lc",
-    "27": "pag",
-    "28": "pituitary"
+    "7": "r3_sfg",
+    "8": "r4_ifg_orbitalis",
+    "9": "r5_pcc_precuneus",
+    "10": "r2_gyrus_postcentral",
+    "11": "r3_heschl",
+    "12": "r4_entorhinal",
+    "13": "r4_parahippocampal_gyrus",
+    "14": "r4_temporal_pole",
+    "15": "optic_chiasm",
+    "16": "lateral_ventricles",
+    "17": "third_ventricle",
+    "18": "fourth_ventricle",
+    "19": "hippocampus",
+    "20": "amygdala",
+    "21": "thalamus",
+    "22": "caudate",
+    "23": "putamen",
+    "24": "accumbens",
+    "25": "gpe",
+    "26": "gpi",
+    "27": "vep",
+    "28": "stn",
+    "29": "snc",
+    "30": "snr",
+    "31": "vta",
+    "32": "exa",
+    "33": "hypothalamus",
+    "34": "mammillary",
+    "35": "raphe",
+    "36": "lc",
+    "37": "pag",
+    "38": "pituitary"
   },
   "planes": {
     "axial": {
@@ -248,7 +258,8 @@
           "t2_axial_1.webp",
           "t2_axial_2.webp"
         ],
-        "seg": "seg_axial.png"
+        "seg": "seg_axial.png",
+        "seg_morpho": "seg_morpho_axial.png"
       }
     },
     "coronal": {
@@ -475,7 +486,8 @@
           "t2_coronal_1.webp",
           "t2_coronal_2.webp"
         ],
-        "seg": "seg_coronal.png"
+        "seg": "seg_coronal.png",
+        "seg_morpho": "seg_morpho_coronal.png"
       }
     },
     "sagittal": {
@@ -665,8 +677,113 @@
           "t2_sagittal_1.webp",
           "t2_sagittal_2.webp"
         ],
-        "seg": "seg_sagittal.png"
+        "seg": "seg_sagittal.png",
+        "seg_morpho": "seg_morpho_sagittal.png"
       }
     }
-  }
+  },
+  "seg_layers": [
+    {
+      "sheet": "seg",
+      "channel": 0,
+      "ids": {
+        "1": "dlpfc",
+        "2": "vmpfc",
+        "3": "ofc",
+        "4": "acc",
+        "5": "motor_sma",
+        "6": "insula",
+        "7": "r3_sfg",
+        "8": "r4_ifg_orbitalis",
+        "9": "r5_pcc_precuneus",
+        "10": "r2_gyrus_postcentral",
+        "11": "r3_heschl",
+        "12": "r4_entorhinal",
+        "13": "r4_parahippocampal_gyrus",
+        "14": "r4_temporal_pole",
+        "15": "optic_chiasm",
+        "16": "lateral_ventricles",
+        "17": "third_ventricle",
+        "18": "fourth_ventricle",
+        "19": "hippocampus",
+        "20": "amygdala",
+        "21": "thalamus",
+        "22": "caudate",
+        "23": "putamen",
+        "24": "accumbens",
+        "25": "gpe",
+        "26": "gpi",
+        "27": "vep",
+        "28": "stn",
+        "29": "snc",
+        "30": "snr",
+        "31": "vta",
+        "32": "exa",
+        "33": "hypothalamus",
+        "34": "mammillary",
+        "35": "raphe",
+        "36": "lc",
+        "37": "pag",
+        "38": "pituitary"
+      }
+    },
+    {
+      "sheet": "seg",
+      "channel": 1,
+      "ids": {
+        "1": "r3_mfg",
+        "2": "r3_ifg",
+        "3": "r3_ofc_gyri",
+        "4": "r2_gyrus_precentral",
+        "5": "r3_stg",
+        "6": "r3_mtg",
+        "7": "r3_itg_fusiform",
+        "8": "r2_parahippocampal",
+        "9": "r2_cingulate_full",
+        "10": "r3_flv",
+        "11": "r3_lv_body",
+        "12": "r3_olv_atrium",
+        "13": "r3_tlv",
+        "14": "r2_mesencefalo",
+        "15": "r2_ponte",
+        "16": "r2_bulbo",
+        "17": "r2_cerebelo"
+      }
+    },
+    {
+      "sheet": "seg",
+      "channel": 2,
+      "ids": {
+        "1": "terr_aca",
+        "2": "terr_acm",
+        "3": "terr_acp",
+        "4": "terr_mesencefalo",
+        "5": "terr_ponte",
+        "6": "terr_bulbo",
+        "7": "terr_cerebelo_sca",
+        "8": "terr_cerebelo_aica",
+        "9": "terr_cerebelo_pica"
+      }
+    },
+    {
+      "sheet": "seg_morpho",
+      "channel": 0,
+      "ids": {
+        "1": "r2_lobe_frontal",
+        "2": "r2_lobe_temporal",
+        "3": "r5_cc_genu"
+      }
+    },
+    {
+      "sheet": "seg_morpho",
+      "channel": 1,
+      "ids": {
+        "1": "hcp_atr",
+        "2": "hcp_cc_genu",
+        "3": "hcp_cingulum",
+        "4": "hcp_uf",
+        "5": "hcp_fornix"
+      }
+    }
+  ]
 }
