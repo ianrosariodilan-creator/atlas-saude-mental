@@ -5,7 +5,15 @@ const VALID_MRI = new Set(['off', 't1', 't2']);
 const VALID_MRI_PLANES = new Set(['axial', 'coronal', 'sagittal']);
 const VALID_MRI_MODES = new Set(['split', 'overlay']);
 const VALID_MODES = new Set(['tutoria', 'morpho']);
-const VALID_MLAYERS = new Set(['willis', 'territories', 'venous', 'cavernous']);
+const VALID_MLAYERS = new Set([
+  'willis',
+  'territories',
+  'venous',
+  'cavernous',
+  'macroscopia',
+  'limbico',
+  'papez',
+]);
 
 /**
  * Parse `#sub=esquizofrenia&view=lateral...` or `#mode=morpho&msub=r1_especifico&mlayer=willis...`

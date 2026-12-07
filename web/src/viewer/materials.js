@@ -13,6 +13,9 @@ export const FROSTED_CORTICAL_IDS = new Set([
   'acc',
   'motor_sma',
   'insula',
+  'r2_lobe_frontal',
+  'r2_lobe_temporal',
+  'r2_cingulate_full',
 ]);
 
 /**
@@ -70,6 +73,19 @@ export const STRUCTURE_COLORS = {
   terr_cerebelo_aica: 0x3b82f6,
   terr_cerebelo_pica: 0xec4899,
   optic_chiasm: 0xfef08a,
+
+  // Modo Morfo — Roteiro 2 (Macroscopia, Límbico & Papez)
+  r2_lobe_frontal: 0x3b82f6,
+  r2_gyrus_precentral: 0xef4444,
+  r2_gyrus_postcentral: 0x10b981,
+  r2_lobe_temporal: 0xf59e0b,
+  r2_mesencefalo: 0xa855f7,
+  r2_ponte: 0xec4899,
+  r2_bulbo: 0x14b8a6,
+  r2_cerebelo: 0xf97316,
+  r2_cingulate_full: 0x06b6d4,
+  r2_parahippocampal: 0x84cc16,
+  mammillary: 0xfb7185,
 };
 
 /**

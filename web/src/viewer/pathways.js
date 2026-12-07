@@ -11,6 +11,12 @@ function getAnchorVector(centroids, nodeId, hemi) {
   return new THREE.Vector3(coords.x, coords.y, coords.z);
 }
 
+function buildCustomWaypoints(customWaypoints, hemi) {
+  if (!Array.isArray(customWaypoints) || customWaypoints.length < 2) return null;
+  const signX = hemi === 'left' ? -1 : 1;
+  return customWaypoints.map(([absX, y, z]) => new THREE.Vector3(signX * Math.abs(absX), y, z));
+}
+
 /**
  * Create a longitudinal dashed alphaMap CanvasTexture in memory (no external asset needed).
  * White = opaque dash, dark gray = faint gap.
@@ -145,7 +151,9 @@ export class PathwayRenderer {
       const hemis = hasLateralNodes ? ['left', 'right'] : ['left'];
 
       for (const hemi of hemis) {
-        const pts = buildPathwayPoints(centroids, pathway.nodes, hemi, pathwayIndex);
+        const pts = pathway.customWaypoints
+          ? buildCustomWaypoints(pathway.customWaypoints, hemi)
+          : buildPathwayPoints(centroids, pathway.nodes, hemi, pathwayIndex);
         if (!pts || pts.length < 2) continue;
 
         const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal', 0.5);

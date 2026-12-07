@@ -53,6 +53,9 @@ const SHORT_DISORDER_TITLE = {
   r1_especifico: 'Específico do Roteiro 1',
   r1_toc: 'TOC (Roteiro 1)',
   r1_tag: 'TAG (Roteiro 1)',
+  r2_especifico: 'Específico do Roteiro 2',
+  r2_tdm: 'Depressão (Roteiro 2)',
+  r2_adiccao: 'Adicção (Roteiro 2)',
 };
 
 const DISORDER_ROLE_HEADING = {
@@ -69,6 +72,8 @@ const DISORDER_ROLE_HEADING = {
   outros_tp: 'Papel Compartilhado entre os Demais TP',
   r1_toc: 'Papel no TOC (Roteiro 1)',
   r1_tag: 'Papel no TAG (Roteiro 1)',
+  r2_tdm: 'Papel na Depressão (Roteiro 2)',
+  r2_adiccao: 'Papel na Adicção (Roteiro 2)',
 };
 
 const DISORDER_EXAMPLE_SUBLABEL = {
@@ -85,6 +90,8 @@ const DISORDER_EXAMPLE_SUBLABEL = {
   outros_tp: 'Como Varia por Cluster (Exemplo Comparativo)',
   r1_toc: 'Normal vs. no TOC (Exemplo)',
   r1_tag: 'Normal vs. no TAG (Exemplo)',
+  r2_tdm: 'Normal vs. no TDM (Exemplo)',
+  r2_adiccao: 'Normal vs. na Adicção (Exemplo)',
 };
 
 function getShortDisorderTitle(submodule) {
@@ -128,6 +135,9 @@ export class InspectorPanel {
       onJumpToMriPreset,
       onSelectAnxietySyndrome,
       onSelectCavernousItem,
+      onSelectMonoamine,
+      onSelectMousePartyDrug,
+      onSelectNuggetsStage,
       onSetMorphoSubmode,
       onStudyChangeMode,
       onStudyClick3dReveal,
@@ -156,6 +166,9 @@ export class InspectorPanel {
     this.onJumpToMriPreset = onJumpToMriPreset;
     this.onSelectAnxietySyndrome = onSelectAnxietySyndrome;
     this.onSelectCavernousItem = onSelectCavernousItem;
+    this.onSelectMonoamine = onSelectMonoamine;
+    this.onSelectMousePartyDrug = onSelectMousePartyDrug;
+    this.onSelectNuggetsStage = onSelectNuggetsStage;
     this.onSetMorphoSubmode = onSetMorphoSubmode;
     this.onStudyChangeMode = onStudyChangeMode;
     this.onStudyClick3dReveal = onStudyClick3dReveal;
@@ -671,6 +684,8 @@ export class InspectorPanel {
       submodule.arterialVessels || [],
       submodule.vascularTerritories || [],
       submodule.venousStructures || [],
+      submodule.macroscopiaCatalog || [],
+      submodule.limbicoCatalog || [],
     ];
     for (const list of lists) {
       const hit = list.find((item) => item.id === sid);
@@ -767,6 +782,225 @@ export class InspectorPanel {
     });
   }
 
+  _renderMonoamineComparisonBlock(comparison, selectedMonoamineId = null) {
+    if (!comparison || !Array.isArray(comparison.items)) return '';
+    const activeItem =
+      comparison.items.find((item) => item.id === selectedMonoamineId) || null;
+    const pillsHtml = comparison.items
+      .map(
+        (item) => `
+        <button
+          type="button"
+          class="morpho-syndrome-btn morpho-monoamine-btn ${activeItem?.id === item.id ? 'is-active' : ''}"
+          data-monoamine-id="${item.id}"
+        >
+          ${item.label}
+        </button>`
+      )
+      .join('');
+    return `
+      <div class="info-block morpho-monoamine-panel" id="inspector-monoamine-panel">
+        <div class="morpho-compare-head">
+          <h3>${comparison.title}</h3>
+          ${
+            activeItem
+              ? '<button type="button" id="btn-clear-monoamine" class="mini-btn">Limpar</button>'
+              : ''
+          }
+        </div>
+        <div class="morpho-syndrome-pills morpho-monoamine-pills">${pillsHtml}</div>
+        ${
+          activeItem
+            ? `
+          <div class="morpho-syndrome-detail">
+            <p><strong>Origem:</strong> ${activeItem.originNucleus}</p>
+            <p><strong>Alvos Límbicos:</strong> ${activeItem.limbicTargets}</p>
+            <p><strong>Quadro na Depressão:</strong> ${activeItem.clinicalDeficit}</p>
+          </div>`
+            : '<p class="inspector-hint">Selecione uma monoamina (5-HT, NA ou DA) para destacar o núcleo de origem, alvos límbicos e a via correspondente no 3D.</p>'
+        }
+      </div>
+    `;
+  }
+
+  _bindMonoamineComparisonEvents(comparison, selectedMonoamineId) {
+    if (!comparison) return;
+    this.rootEl.querySelectorAll('.morpho-monoamine-btn[data-monoamine-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mid = btn.dataset.monoamineId;
+        if (selectedMonoamineId === mid) {
+          this.onSelectMonoamine?.(null);
+          return;
+        }
+        const item = comparison.items.find((i) => i.id === mid) || null;
+        this.onSelectMonoamine?.(item);
+      });
+    });
+    this.rootEl.querySelector('#btn-clear-monoamine')?.addEventListener('click', () => {
+      this.onSelectMonoamine?.(null);
+    });
+  }
+
+  _renderRewardVsLimbicBlock(note) {
+    if (!note) return '';
+    return `
+      <div class="info-block info-highlight morpho-reward-limbic-box">
+        <h3>${note.title}</h3>
+        <p><strong>Circuito de Recompensa:</strong> ${note.rewardSummary}</p>
+        <p style="margin-top:6px;"><strong>Integração Límbica:</strong> ${note.limbicBridge}</p>
+        <p style="margin-top:6px;"><strong>Mesolímbica vs. Mesocortical:</strong> ${note.mesolimbicVsMesocortical}</p>
+      </div>
+    `;
+  }
+
+  _renderMousePartyTableBlock(table, selectedMouseDrugId = null) {
+    if (!table || !Array.isArray(table.drugs)) return '';
+    const activeDrug = table.drugs.find((d) => d.id === selectedMouseDrugId) || null;
+    const rowsHtml = table.drugs
+      .map(
+        (d) => `
+        <button
+          type="button"
+          class="mouse-drug-row ${activeDrug?.id === d.id ? 'is-active' : ''}"
+          data-mouse-drug-id="${d.id}"
+        >
+          <div class="mouse-drug-row-head">
+            <span class="mouse-drug-name">${d.label}</span>
+            <span class="mouse-drug-nt">${d.neurotransmitter}</span>
+          </div>
+          ${
+            activeDrug?.id === d.id
+              ? `<p class="mouse-drug-mech">${d.mechanism}</p>`
+              : ''
+          }
+        </button>`
+      )
+      .join('');
+    return `
+      <div class="info-block morpho-mouse-party-box" id="inspector-mouse-party">
+        <div class="morpho-compare-head">
+          <h3>${table.title}</h3>
+          ${
+            activeDrug
+              ? '<button type="button" id="btn-clear-mouse-drug" class="mini-btn">Limpar</button>'
+              : ''
+          }
+        </div>
+        <p class="inspector-hint" style="margin-bottom:8px;">${table.source}. Clique em uma das 7 substâncias para destacar seu alvo no 3D.</p>
+        <div class="morpho-mouse-party-table">${rowsHtml}</div>
+      </div>
+    `;
+  }
+
+  _bindMousePartyTableEvents(table, selectedMouseDrugId) {
+    if (!table) return;
+    this.rootEl.querySelectorAll('.mouse-drug-row[data-mouse-drug-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const did = btn.dataset.mouseDrugId;
+        if (selectedMouseDrugId === did) {
+          this.onSelectMousePartyDrug?.(null);
+          return;
+        }
+        const drug = table.drugs.find((d) => d.id === did) || null;
+        this.onSelectMousePartyDrug?.(drug);
+      });
+    });
+    this.rootEl.querySelector('#btn-clear-mouse-drug')?.addEventListener('click', () => {
+      this.onSelectMousePartyDrug?.(null);
+    });
+  }
+
+  _renderNuggetsTimelineBlock(timeline, selectedNuggetsStageId = null) {
+    if (!timeline || !Array.isArray(timeline.stages)) return '';
+    const activeStage = timeline.stages.find((s) => s.id === selectedNuggetsStageId) || null;
+    const stagesHtml = timeline.stages
+      .map(
+        (s) => `
+        <button
+          type="button"
+          class="nuggets-stage-btn ${activeStage?.id === s.id ? 'is-active' : ''}"
+          data-nugget-id="${s.id}"
+        >
+          <div class="nuggets-stage-title">${s.stepLabel}</div>
+          <p class="nuggets-stage-desc">${s.neurobiology}</p>
+        </button>`
+      )
+      .join('');
+    return `
+      <div class="info-block morpho-nuggets-box" id="inspector-nuggets-timeline">
+        <div class="morpho-compare-head">
+          <h3>${timeline.title}</h3>
+          ${
+            activeStage
+              ? '<button type="button" id="btn-clear-nugget" class="mini-btn">Limpar</button>'
+              : ''
+          }
+        </div>
+        <p class="inspector-hint" style="margin-bottom:8px;">${timeline.source}. Clique em um estágio para visualizar a transição anatômica no 3D.</p>
+        <div class="morpho-nuggets-timeline">${stagesHtml}</div>
+      </div>
+    `;
+  }
+
+  _bindNuggetsTimelineEvents(timeline, selectedNuggetsStageId) {
+    if (!timeline) return;
+    this.rootEl.querySelectorAll('.nuggets-stage-btn[data-nugget-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const nid = btn.dataset.nuggetId;
+        if (selectedNuggetsStageId === nid) {
+          this.onSelectNuggetsStage?.(null);
+          return;
+        }
+        const stage = timeline.stages.find((s) => s.id === nid) || null;
+        this.onSelectNuggetsStage?.(stage);
+      });
+    });
+    this.rootEl.querySelector('#btn-clear-nugget')?.addEventListener('click', () => {
+      this.onSelectNuggetsStage?.(null);
+    });
+  }
+
+  _renderRadiographicsPanelBlock(panel) {
+    if (!panel || !Array.isArray(panel.patterns)) return '';
+    const cardsHtml = panel.patterns
+      .map(
+        (p) => `
+        <div class="rg-card" data-rg-id="${p.id}">
+          <div class="rg-card-head">
+            <strong>${p.substanceGroup}</strong>
+            <span class="rg-pathology">${p.pathologyPattern}</span>
+          </div>
+          <p class="rg-findings">${p.imagingFindings}</p>
+          ${
+            p.mriPreset
+              ? `<button type="button" class="mini-btn rg-mri-btn" data-rg-mri-id="${p.id}">🧠 Ver Corte na RM (${p.mriPreset.plane.toUpperCase()} ${p.mriPreset.sliceMm} mm)</button>`
+              : ''
+          }
+        </div>`
+      )
+      .join('');
+    return `
+      <div class="info-block morpho-radiographics-box" id="inspector-radiographics-panel">
+        <h3>${panel.title}</h3>
+        <p class="rg-citation">${panel.citation}</p>
+        <div class="morpho-radiographics-grid">${cardsHtml}</div>
+      </div>
+    `;
+  }
+
+  _bindRadiographicsPanelEvents(panel) {
+    if (!panel || !Array.isArray(panel.patterns)) return;
+    this.rootEl.querySelectorAll('.rg-mri-btn[data-rg-mri-id]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const rid = btn.dataset.rgMriId;
+        const pattern = panel.patterns.find((p) => p.id === rid);
+        if (pattern?.mriPreset) {
+          this.onJumpToMriPreset?.(pattern.mriPreset);
+        }
+      });
+    });
+  }
+
   _renderMorphoSpecificSummary(
     problem,
     submodule,
@@ -783,7 +1017,80 @@ export class InspectorPanel {
       (submodule.submodes || []).find((m) => m.id === morphoSubmode) || submodule.submodes?.[0];
 
     let bodyHtml = '';
-    if (morphoSubmode === 'willis') {
+    if (submodule.id === 'r2_especifico') {
+      const submodeId = activeSubMeta?.id || 'macroscopia';
+      if (submodeId === 'macroscopia') {
+        const groups = [
+          {
+            title: 'Telencéfalo — Lobos & Giros Principais',
+            ids: ['r2_lobe_frontal', 'r2_gyrus_precentral', 'r2_gyrus_postcentral', 'r2_lobe_temporal', 'insula'],
+          },
+          {
+            title: 'Tronco Encefálico & Cerebelo',
+            ids: ['r2_mesencefalo', 'r2_ponte', 'r2_bulbo', 'r2_cerebelo'],
+          },
+        ];
+        const groupsHtml = groups
+          .map((g) => {
+            const chips = g.ids
+              .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+              .join('');
+            return `<div class="info-block"><h3>${g.title}</h3><div class="chip-list">${chips}</div></div>`;
+          })
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Anatomia Macroscópica — Roteiro 2</h3>
+            <p>Explore no 3D os marcos macroscópicos do roteiro: lobos frontal e temporal, giros pré-central (motor) e pós-central (somestésico), ínsula profunda, as três porções do tronco (mesencéfalo, ponte, bulbo) e cerebelo.</p>
+          </div>
+          ${groupsHtml}
+        `;
+      } else if (submodeId === 'limbico') {
+        const limbicIds = submodule.submodeStructures?.limbico || [];
+        const chips = limbicIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>Componentes do Sistema Límbico</h3>
+            <p>O lobo límbico em anel (giro do cíngulo + giro para-hipocampal) articula-se a estruturas subcorticais profundas: hipocampo, amígdala, corpos mamilares, tálamo anterior, hipotálamo e núcleo accumbens/área septal.</p>
+          </div>
+          <div class="info-block">
+            <h3>Estruturas Límbicas (${limbicIds.length})</h3>
+            <div class="chip-list">${chips}</div>
+          </div>
+          <p class="inspector-hint">Clique em qualquer estrutura acima ou diretamente no cérebro 3D para abrir limites, conexões e correlação clínica.</p>
+        `;
+      } else if (submodeId === 'papez') {
+        const papezIds = submodule.submodeStructures?.papez || [];
+        const stationChips = papezIds
+          .map((sid) => `<button type="button" class="chip-btn" data-sid="${sid}">${this._getMorphoDisplayName(submodule, sid, centroids)}</button>`)
+          .join('');
+        const tractsHtml = (submodule.papezPathways || [])
+          .map(
+            (pw, idx) => `
+            <button type="button" class="chip-btn papez-tract-btn" data-pw-idx="${idx}">
+              ${pw.name}
+            </button>`
+          )
+          .join('');
+        bodyHtml = `
+          <div class="info-block info-highlight">
+            <h3>${submodule.papezOverview?.title || 'Circuito de Papez'}</h3>
+            <p>${submodule.papezOverview?.summary || ''}</p>
+            <p style="margin-top:8px; font-size:12px; color:#bae6fd;"><strong>Sequência:</strong> ${submodule.papezOverview?.sequence || ''}</p>
+          </div>
+          <div class="info-block">
+            <h3>As 5 Estações Cinzentas (Clique no 3D ou nos Chips)</h3>
+            <div class="chip-list">${stationChips}</div>
+          </div>
+          <div class="info-block">
+            <h3>Os 5 Tratos de Substância Branca (Anel Animado 3D)</h3>
+            <div class="chip-list">${tractsHtml}</div>
+          </div>
+        `;
+      }
+    } else if (morphoSubmode === 'willis') {
       const chips = (submodule.arterialVessels || [])
         .map((v) => `<button type="button" class="chip-btn" data-sid="${v.id}">${v.name}</button>`)
         .join('');
@@ -883,6 +1190,18 @@ export class InspectorPanel {
 
     this._bindModeBar();
     this._bindInteractiveChips();
+    this.rootEl.querySelectorAll('.papez-tract-btn[data-pw-idx]').forEach((btn) => {
+      const pidx = Number(btn.dataset.pwIdx);
+      btn.addEventListener('click', () => {
+        this.onInspectPathway?.(pidx);
+      });
+      btn.addEventListener('mouseenter', () => {
+        this.onHoverFocus?.({ kind: 'pathway', pathwayIndex: pidx });
+      });
+      btn.addEventListener('mouseleave', () => {
+        this.onHoverFocus?.(null);
+      });
+    });
     bindCavernousSinusEvents(this.rootEl.querySelector('#cavernous-sinus-widget'), {
       onSelectItem: (cavId) => this.onSelectCavernousItem?.(cavId),
     });
@@ -899,6 +1218,7 @@ export class InspectorPanel {
     const relatedIds = [
       ...(catalogItem.relatedTerritoryIds || []),
       ...(catalogItem.relatedVesselIds || []),
+      ...(catalogItem.relatedIds || []),
     ];
     const relatedChips = relatedIds
       .map((rid) => `<button type="button" class="chip-btn" data-sid="${rid}">${this._getMorphoDisplayName(submodule, rid, centroids)}</button>`)
@@ -910,6 +1230,11 @@ export class InspectorPanel {
             isStudyActive,
           })
         : '';
+
+    const isR2Specific = submodule?.id === 'r2_especifico';
+    const sec1Title = isR2Specific ? 'Localização e Limites' : 'Origem / De onde vem';
+    const sec2Title = isR2Specific ? 'Conexões e Relações' : 'Ramos / Para onde segue';
+    const sec3Title = isR2Specific ? 'Função Principal' : 'Território Principal';
 
     this.rootEl.innerHTML = `
       ${this._renderModeBar({ hasSubmodule: true, isGuidedActive, isStudyActive })}
@@ -931,15 +1256,15 @@ export class InspectorPanel {
       </div>
       <div class="inspector-body">
         <div class="info-block">
-          <h3>Origem / De onde vem</h3>
+          <h3>${sec1Title}</h3>
           <p>${catalogItem.origin}</p>
         </div>
         <div class="info-block">
-          <h3>Ramos / Para onde segue</h3>
+          <h3>${sec2Title}</h3>
           <p>${catalogItem.branchesOrDrainage}</p>
         </div>
         <div class="info-block info-highlight">
-          <h3>Território Principal</h3>
+          <h3>${sec3Title}</h3>
           <p>${catalogItem.territory}</p>
         </div>
         <div class="info-block">
@@ -981,9 +1306,12 @@ export class InspectorPanel {
       morphoTerritoryRegion = 'all',
       selectedCavernousId = null,
       selectedAnxietySyndromeId = null,
+      selectedMonoamineId = null,
+      selectedMouseDrugId = null,
+      selectedNuggetsStageId = null,
     } = {}
   ) {
-    if (submodule?.id === 'r1_especifico') {
+    if (submodule?.id === 'r1_especifico' || submodule?.id === 'r2_especifico') {
       this._renderMorphoSpecificSummary(problem, submodule, centroids, {
         isGuidedActive,
         isStudyActive,
@@ -1069,6 +1397,31 @@ export class InspectorPanel {
 
     const mriPresetsHtml = this._renderMriPresetsBlock(submodule.mriPresets);
 
+    const monoamineHtml =
+      !isStudyActive && submodule.monoamineComparison
+        ? this._renderMonoamineComparisonBlock(submodule.monoamineComparison, selectedMonoamineId)
+        : '';
+
+    const rewardLimbicHtml =
+      !isStudyActive && submodule.rewardVsLimbicNote
+        ? this._renderRewardVsLimbicBlock(submodule.rewardVsLimbicNote)
+        : '';
+
+    const mousePartyHtml =
+      !isStudyActive && submodule.mousePartyTable
+        ? this._renderMousePartyTableBlock(submodule.mousePartyTable, selectedMouseDrugId)
+        : '';
+
+    const nuggetsHtml =
+      !isStudyActive && submodule.nuggetsTimeline
+        ? this._renderNuggetsTimelineBlock(submodule.nuggetsTimeline, selectedNuggetsStageId)
+        : '';
+
+    const radiographicsHtml =
+      !isStudyActive && submodule.radiographicsPanel
+        ? this._renderRadiographicsPanelBlock(submodule.radiographicsPanel)
+        : '';
+
     const basalSummaryHtml = knowledge
       ? `
         <div class="info-block">
@@ -1111,6 +1464,11 @@ export class InspectorPanel {
       <div class="inspector-body">
         ${anxietyCompareHtml}
         ${hpaBlockHtml}
+        ${monoamineHtml}
+        ${rewardLimbicHtml}
+        ${mousePartyHtml}
+        ${nuggetsHtml}
+        ${radiographicsHtml}
         ${mriPresetsHtml}
         ${simulatorHtml}
         ${clinicalCardHtml}
@@ -1124,6 +1482,10 @@ export class InspectorPanel {
     this._bindInteractiveChips();
     this._bindSimulatorControls();
     this._bindMriPresetsEvents(submodule.mriPresets);
+    this._bindMonoamineComparisonEvents(submodule.monoamineComparison, selectedMonoamineId);
+    this._bindMousePartyTableEvents(submodule.mousePartyTable, selectedMouseDrugId);
+    this._bindNuggetsTimelineEvents(submodule.nuggetsTimeline, selectedNuggetsStageId);
+    this._bindRadiographicsPanelEvents(submodule.radiographicsPanel);
     this._bindAnxietyComparisonEvents(
       submodule.anxietySyndromesComparison,
       selectedAnxietySyndromeId
@@ -1514,6 +1876,9 @@ export class InspectorPanel {
       morphoTerritoryRegion = 'all',
       selectedCavernousId = null,
       selectedAnxietySyndromeId = null,
+      selectedMonoamineId = null,
+      selectedMouseDrugId = null,
+      selectedNuggetsStageId = null,
     } = {}
   ) {
     if (!userData) {
@@ -1533,6 +1898,9 @@ export class InspectorPanel {
           morphoTerritoryRegion,
           selectedCavernousId,
           selectedAnxietySyndromeId,
+          selectedMonoamineId,
+          selectedMouseDrugId,
+          selectedNuggetsStageId,
         });
       } else {
         this.showFreeOverview(centroids, { isGuidedActive, isStudyActive, ventriclesOnly });
@@ -1540,7 +1908,7 @@ export class InspectorPanel {
       return;
     }
 
-    if (activeSubmodule?.id === 'r1_especifico') {
+    if (activeSubmodule?.id === 'r1_especifico' || activeSubmodule?.id === 'r2_especifico') {
       const catalogItem = this._findMorphoCatalogItem(activeSubmodule, userData.id);
       if (catalogItem) {
         this._renderMorphoVesselOrTerritoryCard(

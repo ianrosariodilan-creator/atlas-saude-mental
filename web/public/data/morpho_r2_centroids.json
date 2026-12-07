@@ -1,0 +1,222 @@
+{
+  "r2_lobe_frontal": {
+    "id": "r2_lobe_frontal",
+    "name": "Lobo Frontal (excl. Giro Pré-Central)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -24.38,
+      "y": 28.93,
+      "z": 22.43
+    },
+    "right": {
+      "x": 24.38,
+      "y": 28.93,
+      "z": 22.43
+    },
+    "center": {
+      "x": 0.0,
+      "y": 28.93,
+      "z": 22.43
+    }
+  },
+  "r2_gyrus_precentral": {
+    "id": "r2_gyrus_precentral",
+    "name": "Giro Pré-Central (Área Motora Primária)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -42.76,
+      "y": -7.31,
+      "z": 41.73
+    },
+    "right": {
+      "x": 42.76,
+      "y": -7.31,
+      "z": 41.73
+    },
+    "center": {
+      "x": -0.0,
+      "y": -7.31,
+      "z": 41.73
+    }
+  },
+  "r2_gyrus_postcentral": {
+    "id": "r2_gyrus_postcentral",
+    "name": "Giro Pós-Central (Área Somestésica Primária)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -42.99,
+      "y": -25.04,
+      "z": 46.7
+    },
+    "right": {
+      "x": 42.99,
+      "y": -25.04,
+      "z": 46.7
+    },
+    "center": {
+      "x": 0.0,
+      "y": -25.04,
+      "z": 46.7
+    }
+  },
+  "r2_lobe_temporal": {
+    "id": "r2_lobe_temporal",
+    "name": "Lobo Temporal",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -48.45,
+      "y": -24.19,
+      "z": -15.87
+    },
+    "right": {
+      "x": 48.45,
+      "y": -24.19,
+      "z": -15.87
+    },
+    "center": {
+      "x": 0.0,
+      "y": -24.19,
+      "z": -15.87
+    }
+  },
+  "r2_mesencefalo": {
+    "id": "r2_mesencefalo",
+    "name": "Mesencéfalo",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -4.91,
+      "y": -30.14,
+      "z": -11.93
+    },
+    "right": {
+      "x": 4.91,
+      "y": -30.14,
+      "z": -11.93
+    },
+    "center": {
+      "x": 0.0,
+      "y": -30.14,
+      "z": -11.93
+    }
+  },
+  "r2_ponte": {
+    "id": "r2_ponte",
+    "name": "Ponte",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -7.57,
+      "y": -28.06,
+      "z": -32.94
+    },
+    "right": {
+      "x": 7.57,
+      "y": -28.06,
+      "z": -32.94
+    },
+    "center": {
+      "x": 0.0,
+      "y": -28.06,
+      "z": -32.94
+    }
+  },
+  "r2_bulbo": {
+    "id": "r2_bulbo",
+    "name": "Bulbo (Medula Oblonga)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -4.43,
+      "y": -39.58,
+      "z": -56.81
+    },
+    "right": {
+      "x": 4.38,
+      "y": -39.61,
+      "z": -56.87
+    },
+    "center": {
+      "x": -0.02,
+      "y": -39.6,
+      "z": -56.84
+    }
+  },
+  "r2_cerebelo": {
+    "id": "r2_cerebelo",
+    "name": "Cerebelo",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -23.51,
+      "y": -61.37,
+      "z": -36.91
+    },
+    "right": {
+      "x": 23.51,
+      "y": -61.37,
+      "z": -36.91
+    },
+    "center": {
+      "x": 0.0,
+      "y": -61.37,
+      "z": -36.91
+    }
+  },
+  "r2_cingulate_full": {
+    "id": "r2_cingulate_full",
+    "name": "Giro do Cíngulo (Completo)",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -6.08,
+      "y": -5.54,
+      "z": 23.15
+    },
+    "right": {
+      "x": 6.08,
+      "y": -5.54,
+      "z": 23.15
+    },
+    "center": {
+      "x": 0.0,
+      "y": -5.54,
+      "z": 23.15
+    }
+  },
+  "r2_parahippocampal": {
+    "id": "r2_parahippocampal",
+    "name": "Giro Para-hipocampal e Córtex Entorrinal",
+    "atlas": "CerebrA",
+    "left": {
+      "x": -22.87,
+      "y": -16.72,
+      "z": -25.36
+    },
+    "right": {
+      "x": 22.92,
+      "y": -16.73,
+      "z": -25.26
+    },
+    "center": {
+      "x": 0.03,
+      "y": -16.73,
+      "z": -25.31
+    }
+  },
+  "mammillary": {
+    "id": "mammillary",
+    "name": "Corpos Mamilares",
+    "atlas": "CIT168",
+    "left": {
+      "x": -2.51,
+      "y": -7.83,
+      "z": -14.64
+    },
+    "right": {
+      "x": 2.38,
+      "y": -7.69,
+      "z": -14.67
+    },
+    "center": {
+      "x": -0.06,
+      "y": -7.76,
+      "z": -14.65
+    }
+  }
+}

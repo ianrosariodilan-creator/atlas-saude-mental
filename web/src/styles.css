@@ -5255,3 +5255,164 @@ input[type='range'] {
     overflow-y: visible;
   }
 }
+
+/* ============================================================================
+   Modo Morfo — Roteiro 2 (Monoamines, Mouse Party 7 Drogas, Nuggets, RadioGraphics)
+   ============================================================================ */
+
+.morpho-monoamine-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.morpho-mouse-party-table {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mouse-drug-row {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.68);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.mouse-drug-row:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(15, 23, 42, 0.88);
+}
+
+.mouse-drug-row.is-active {
+  border-color: rgba(56, 189, 248, 0.82);
+  background: rgba(14, 165, 233, 0.16);
+}
+
+.mouse-drug-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mouse-drug-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.mouse-drug-nt {
+  font-size: 11px;
+  font-weight: 600;
+  color: #7dd3fc;
+  text-align: right;
+}
+
+.mouse-drug-mech {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.morpho-nuggets-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nuggets-stage-btn {
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.68);
+  color: #e2e8f0;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.nuggets-stage-btn:hover {
+  border-color: rgba(245, 158, 11, 0.6);
+  background: rgba(30, 41, 59, 0.82);
+}
+
+.nuggets-stage-btn.is-active {
+  border-color: rgba(245, 158, 11, 0.85);
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.nuggets-stage-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fde68a;
+  margin-bottom: 3px;
+}
+
+.nuggets-stage-desc {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+.morpho-radiographics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rg-citation {
+  margin: 0 0 8px;
+  font-size: 11px;
+  color: #94a3b8;
+  line-height: 1.38;
+}
+
+.rg-card {
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.68);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rg-card-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rg-card-head strong {
+  font-size: 12px;
+  color: #f8fafc;
+}
+
+.rg-pathology {
+  font-size: 11px;
+  font-weight: 600;
+  color: #38bdf8;
+}
+
+.rg-findings {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: #cbd5e1;
+}
+
+.rg-mri-btn {
+  align-self: flex-start;
+  margin-top: 2px;
+}
+
+.papez-tract-btn {
+  border-color: rgba(239, 68, 68, 0.42);
+}

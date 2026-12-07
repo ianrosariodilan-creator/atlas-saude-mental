@@ -17,6 +17,9 @@ const MIDLINE_STRUCTURES = new Set([
   'ven_reto',
   'ven_confluencia',
   'ven_galeno',
+  'r2_mesencefalo',
+  'r2_ponte',
+  'r2_bulbo',
 ]);
 
 /**

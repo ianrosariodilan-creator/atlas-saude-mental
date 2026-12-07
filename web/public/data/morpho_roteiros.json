@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "2.0",
   "roteiros": [
     {
       "id": "roteiro_1",
@@ -2133,6 +2133,2320 @@
                 "raphe"
               ],
               "clickPrompt": "Clique nos Núcleos da Rafe"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "roteiro_2",
+      "title": "Roteiro 2 — Sistema Límbico, Depressão e Adicção",
+      "relatedProblemId": "p2_humor",
+      "submodules": [
+        {
+          "id": "r2_especifico",
+          "label": "Específico do Roteiro",
+          "shortTitle": "Macroscopia, Límbico e Papez",
+          "description": "Anatomia macroscópica (lobos, giros motores/sensitivos, ínsula, tronco e cerebelo), componentes do Sistema Límbico e Circuito de Papez em anel 3D.",
+          "structures": [
+            "r2_lobe_frontal",
+            "r2_gyrus_precentral",
+            "r2_gyrus_postcentral",
+            "r2_lobe_temporal",
+            "insula",
+            "r2_mesencefalo",
+            "r2_ponte",
+            "r2_bulbo",
+            "r2_cerebelo",
+            "r2_cingulate_full",
+            "r2_parahippocampal",
+            "hippocampus",
+            "amygdala",
+            "mammillary",
+            "thalamus",
+            "hypothalamus",
+            "accumbens"
+          ],
+          "submodes": [
+            {
+              "id": "macroscopia",
+              "label": "1. Macroscopia",
+              "title": "Anatomia Macroscópica — Lobos, Tronco e Cerebelo"
+            },
+            {
+              "id": "limbico",
+              "label": "2. Sistema Límbico",
+              "title": "Componentes do Sistema Límbico"
+            },
+            {
+              "id": "papez",
+              "label": "3. Circuito de Papez",
+              "title": "Circuito de Papez (5 Estações + 5 Tratos)"
+            }
+          ],
+          "submodeStructures": {
+            "macroscopia": [
+              "r2_lobe_frontal",
+              "r2_gyrus_precentral",
+              "r2_gyrus_postcentral",
+              "r2_lobe_temporal",
+              "insula",
+              "r2_mesencefalo",
+              "r2_ponte",
+              "r2_bulbo",
+              "r2_cerebelo"
+            ],
+            "limbico": [
+              "r2_cingulate_full",
+              "r2_parahippocampal",
+              "hippocampus",
+              "amygdala",
+              "mammillary",
+              "thalamus",
+              "hypothalamus",
+              "accumbens"
+            ],
+            "papez": [
+              "hippocampus",
+              "mammillary",
+              "thalamus",
+              "r2_cingulate_full",
+              "r2_parahippocampal"
+            ]
+          },
+          "structureNameOverrides": {
+            "insula": "Ínsula (Lobo da Ínsula)",
+            "hippocampus": "Hipocampo (Formação Hipocampal)",
+            "amygdala": "Amígdala (Corpo Amigdaloide)",
+            "mammillary": "Corpos Mamilares (Hipotálamo Posterior)",
+            "thalamus": "Tálamo (Núcleos Anteriores)",
+            "hypothalamus": "Hipotálamo",
+            "accumbens": "Núcleo Accumbens / Área Septal"
+          },
+          "macroscopiaCatalog": [
+            {
+              "id": "r2_lobe_frontal",
+              "name": "Lobo Frontal (excl. Giro Pré-Central)",
+              "subGroup": "Telencéfalo — Lobos & Giros",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Adiante do sulco central e acima do sulco lateral; engloba giros frontais superior, médio, inferior, orbitofrontal e cíngulo anterior rostral.",
+              "branchesOrDrainage": "Relaciona-se posteriormente com o giro pré-central e medialmente com o corpo caloso e o giro do cíngulo.",
+              "territory": "Funções executivas (DLPFC), valoração/inibição orbitofrontal (OFC), linguagem expressiva (Broca) e regulação emocional (vmPFC).",
+              "clinicalKey": "Lesões frontais geram síndrome disexecutiva, abulia, desinibição comportamental e perda do controle inibitório sobre o sistema límbico.",
+              "relatedIds": [
+                "r2_gyrus_precentral",
+                "insula",
+                "r2_cingulate_full"
+              ]
+            },
+            {
+              "id": "r2_gyrus_precentral",
+              "name": "Giro Pré-Central (Área Motora Primária — M1)",
+              "subGroup": "Telencéfalo — Lobos & Giros",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Faixa cortical vertical imediatamente anterior ao sulco central (de Rolando) e posterior ao sulco pré-central (área 4 de Brodmann).",
+              "branchesOrDrainage": "Limita-se posteriormente com o giro pós-central através do sulco central; projeta tratos corticoespinal e corticonuclear.",
+              "territory": "Somatotopia motora (homúnculo motor): face e mão na convexidade lateral (ACM) e membro inferior na face medial (ACA).",
+              "clinicalKey": "Infarto ou lesão focal provoca paresia/plegia espástica contralateral seguindo o padrão somatotópico.",
+              "relatedIds": [
+                "r2_gyrus_postcentral",
+                "r2_lobe_frontal"
+              ]
+            },
+            {
+              "id": "r2_gyrus_postcentral",
+              "name": "Giro Pós-Central (Área Somestésica Primária — S1)",
+              "subGroup": "Telencéfalo — Lobos & Giros",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Faixa parietal anterior situada imediatamente posterior ao sulco central (de Rolando), correspondendo às áreas 3, 1 e 2 de Brodmann.",
+              "branchesOrDrainage": "Recebe radiações talâmicas dos núcleos VPL e VPM e faz fronteira anterior direta com o giro pré-central.",
+              "territory": "Processamento primário de tato discriminativo, propriocepção consciente, vibração e localização dolorosa/térmica contralateral.",
+              "clinicalKey": "Lesões causam hipoestesia discriminativa, astereognosia e perda proprioceptiva no dimídio contralateral.",
+              "relatedIds": [
+                "r2_gyrus_precentral",
+                "thalamus"
+              ]
+            },
+            {
+              "id": "r2_lobe_temporal",
+              "name": "Lobo Temporal",
+              "subGroup": "Telencéfalo — Lobos & Giros",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Situado inferiormente ao sulco lateral (de Sylvius); abarca giros temporais superior, médio, inferior, fusiforme, para-hipocampal e polo temporal.",
+              "branchesOrDrainage": "Oculta a ínsula sob o opérculo temporal e abriga profundamente a amígdala e a formação hipocampal.",
+              "territory": "Audição e compreensão da linguagem (Wernicke), memória declarativa medial e atribuição emocional em conjunto com o sistema límbico.",
+              "clinicalKey": "Epilepsia do lobo temporal medial frequentemente envolve esclerose hipocampal e auras emocionais/autonômicas.",
+              "relatedIds": [
+                "hippocampus",
+                "amygdala",
+                "r2_parahippocampal",
+                "insula"
+              ]
+            },
+            {
+              "id": "insula",
+              "name": "Ínsula (Lobo da Ínsula)",
+              "subGroup": "Telencéfalo — Lobo Profundo",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Quinto lobo cortical invaginado na profundidade do sulco lateral (de Sylvius), recoberto pelos opérculos frontal, parietal e temporal.",
+              "branchesOrDrainage": "Conecta-se bidirecionalmente ao cíngulo anterior, amígdala, núcleo accumbens e tálamo visceral (ponte entre corpo e emoção).",
+              "territory": "Interocepção visceral (batimentos, dor, náusea, nojo), consciência emocional e geração de fissura (craving) por drogas.",
+              "clinicalKey": "Lesões insulares podem abolir abruptamente o craving por nicotina; hiperatividade insular amplifica ansiedade somática e nojo no TOC.",
+              "relatedIds": [
+                "r2_lobe_frontal",
+                "r2_lobe_temporal",
+                "amygdala",
+                "accumbens"
+              ]
+            },
+            {
+              "id": "r2_mesencefalo",
+              "name": "Mesencéfalo",
+              "subGroup": "Tronco Encefálico",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Porção rostral e mais curta do tronco encefálico, entre o diencéfalo e a ponte, atravessada pelo aqueduto cerebral.",
+              "branchesOrDrainage": "Abriga pedúnculos cerebrais, tecto (colículos), substância negra, área tegmental ventral (VTA) e PAG; relaciona-se aos NC III e IV.",
+              "territory": "Origem das vias dopaminérgicas mesolímbica, mesocortical e nigroestriatal, além de reflexos visuais/auditivos e defesa/dor (PAG).",
+              "clinicalKey": "Disfunção dopaminérgica da VTA conecta o mesencéfalo à anedonia depressiva e ao reforço inicial da adicção.",
+              "relatedIds": [
+                "r2_ponte",
+                "r2_bulbo",
+                "mammillary",
+                "thalamus"
+              ]
+            },
+            {
+              "id": "r2_ponte",
+              "name": "Ponte",
+              "subGroup": "Tronco Encefálico",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Porção média proeminente do tronco encefálico, anterior ao cerebelo e 4º ventrículo, entre mesencéfalo e bulbo.",
+              "branchesOrDrainage": "Liga-se ao cerebelo pelos pedúnculos cerebelares médios e contém o Locus Coeruleus (NA) e núcleos da Rafe pontinos; NC V a VIII.",
+              "territory": "Relé córtico-ponto-cerebelar de coordenação motora, controle do ciclo sono-vigília e principal fonte noradrenérgica central (LC).",
+              "clinicalKey": "Correção rápida de hiponatremia (especialmente no alcoolismo crônico) pode desencadear desmielinização osmótica pontina.",
+              "relatedIds": [
+                "r2_mesencefalo",
+                "r2_bulbo",
+                "r2_cerebelo"
+              ]
+            },
+            {
+              "id": "r2_bulbo",
+              "name": "Bulbo (Medula Oblonga)",
+              "subGroup": "Tronco Encefálico",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Segmento caudal do tronco encefálico, contínuo à medula espinal no forame magno e separado da ponte pelo sulco bulbopontino.",
+              "branchesOrDrainage": "Exibe pirâmides (decussação motora), olivas inferiores e núcleos da rafe caudais; relaciona-se aos NC IX, X, XI e XII.",
+              "territory": "Centros vitais cardiorrespiratórios e vasomotores autonômicos, trato solitário (aferência visceral) e vias longas descendentes/ascendentes.",
+              "clinicalKey": "Opioides e sedativos em overdose deprimem diretamente o centro respiratório bulbar, levando à hipóxia grave ou óbito.",
+              "relatedIds": [
+                "r2_ponte",
+                "r2_cerebelo"
+              ]
+            },
+            {
+              "id": "r2_cerebelo",
+              "name": "Cerebelo",
+              "subGroup": "Fossa Posterior",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Ocupa a fossa craniana posterior sob o tentório e dorsalmente à ponte e ao bulbo (separado pela cavidade do 4º ventrículo).",
+              "branchesOrDrainage": "Conecta-se ao tronco por três pares de pedúnculos cerebelares (superior ao mesencéfalo, médio à ponte, inferior ao bulbo).",
+              "territory": "Coordenação motora fina (metria, sinergia), equilíbrio, tônus muscular e modulação cognitivo-afetiva córtico-cerebelar.",
+              "clinicalKey": "Intoxicação aguda pelo etanol e alcoolismo crônico causam ataxia e degeneração do vérmis cerebelar anterior/superior.",
+              "relatedIds": [
+                "r2_ponte",
+                "r2_bulbo",
+                "r2_mesencefalo"
+              ]
+            }
+          ],
+          "limbicoCatalog": [
+            {
+              "id": "r2_cingulate_full",
+              "name": "Giro do Cíngulo (Completo)",
+              "subGroup": "Sistema Límbico & Papez",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Giro arqueado na face medial do hemisfério que envolve imediatamente o corpo caloso (da porção subgenual rostral até o istmo).",
+              "branchesOrDrainage": "Recebe radiações talâmicas anteriores e abriga internamente o feixe do cíngulo, projetando-se posteriormente ao giro para-hipocampal.",
+              "territory": "Estação cortical de Papez; ACC anterior/subgenual regula tristeza, conflito emocional e dor afetiva.",
+              "clinicalKey": "O cíngulo subgenual (área 25 de Brodmann) mostra hiperatividade metabólica na depressão maior resistente e normaliza após resposta terapêutica.",
+              "relatedIds": [
+                "thalamus",
+                "r2_parahippocampal",
+                "hippocampus",
+                "accumbens"
+              ]
+            },
+            {
+              "id": "r2_parahippocampal",
+              "name": "Giro Para-hipocampal e Córtex Entorrinal",
+              "subGroup": "Sistema Límbico & Papez",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Giro medial e basal do lobo temporal situado abaixo do hipocampo, contínuo anteriormente ao uncus.",
+              "branchesOrDrainage": "Recebe fibras do feixe do cíngulo e envia a via perforante através do córtex entorrinal para fechar a entrada do hipocampo.",
+              "territory": "Porta de entrada cortical para memória episódica e processamento contextual de cenas e lugares (inclusive gatilhos de fissura).",
+              "clinicalKey": "É uma das primeiras regiões límbicas a sofrer degeneração sináptica na doença de Alzheimer e participa na evocação de gatilhos na adicção.",
+              "relatedIds": [
+                "hippocampus",
+                "r2_cingulate_full",
+                "amygdala"
+              ]
+            },
+            {
+              "id": "hippocampus",
+              "name": "Hipocampo (Formação Hipocampal)",
+              "subGroup": "Sistema Límbico & Papez",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Arquicórtex dobrado no assoalho do corno temporal do ventrículo lateral, medial ao giro para-hipocampal.",
+              "branchesOrDrainage": "Recebe a via perforante entorrinal e emite seu principal trato eferente pelo fórnix em arco até os corpos mamilares e septo.",
+              "territory": "Consolidação da memória episódica, aprendizagem contextual e inibição por feedback negativo do eixo HHA via receptores de cortisol.",
+              "clinicalKey": "Na depressão maior crônica e estresse prolongado ocorre redução volumétrica hipocampal por queda de BDNF e neurogênese.",
+              "relatedIds": [
+                "mammillary",
+                "r2_parahippocampal",
+                "amygdala",
+                "hypothalamus"
+              ]
+            },
+            {
+              "id": "amygdala",
+              "name": "Amígdala (Corpo Amigdaloide)",
+              "subGroup": "Sistema Límbico",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Complexo nuclear em forma de amêndoa situado no polo temporal anteromedial, imediatamente adiante da cabeça do hipocampo.",
+              "branchesOrDrainage": "Conecta-se ao hipotálamo e BNST pela estria terminal e via amigdalofugal ventral, além de projetar ao córtex pré-frontal medial.",
+              "territory": "Saliência emocional, condicionamento do medo, resposta ao estresse/abstinência e aprendizado associativo pista–recompensa.",
+              "clinicalKey": "Hiper-reativa a estímulos negativos na depressão (viés afetivo) e recrutada via CRF na fase de abstinência/estresse dos transtornos por uso de substâncias.",
+              "relatedIds": [
+                "hippocampus",
+                "hypothalamus",
+                "accumbens"
+              ]
+            },
+            {
+              "id": "mammillary",
+              "name": "Corpos Mamilares",
+              "subGroup": "Sistema Límbico & Papez",
+              "provenanceBadge": "CIT168 MN (p > 0.25) · MNI152 2009c",
+              "origin": "Par de pequenos núcleos arredondados na superfície ventral posterior do hipotálamo, logo atrás do túber cinéreo na cisterna interpeduncular.",
+              "branchesOrDrainage": "Recebem as fibras pós-comissurais do fórnix vindas do hipocampo e originam o trato mamilotalâmico (de Vicq d'Azyr) para o tálamo anterior.",
+              "territory": "Estação subcortical intermediária obrigatória do Circuito de Papez dedicada à consolidação mnésica.",
+              "clinicalKey": "Alvo clássico da deficiência de tiamina (vitamina B1) associada ao alcoolismo crônico na Encefalopatia de Wernicke / Síndrome de Korsakoff.",
+              "relatedIds": [
+                "hippocampus",
+                "thalamus",
+                "hypothalamus"
+              ]
+            },
+            {
+              "id": "thalamus",
+              "name": "Tálamo (Núcleos Anteriores no Circuito de Papez)",
+              "subGroup": "Sistema Límbico & Papez",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Grande massa nuclear diencefálica pareada de cada lado do 3º ventrículo; o grupo nuclear anterior ocupa seu polo rostral/dorsal.",
+              "branchesOrDrainage": "Recebe o trato mamilotalâmico dos corpos mamilares e projeta através do ramo anterior da cápsula interna para o giro do cíngulo.",
+              "territory": "Relé diencefálico entre o sistema mamilo-hipocampal e o córtex cingulado, além de integrar alças pré-frontais e sensoriais.",
+              "clinicalKey": "Lesões nos núcleos anteriores/dorsomediais produzem amnésia diencefálica (Korsakoff) e desconexão límbico-cortical.",
+              "relatedIds": [
+                "mammillary",
+                "r2_cingulate_full",
+                "hypothalamus"
+              ]
+            },
+            {
+              "id": "hypothalamus",
+              "name": "Hipotálamo",
+              "subGroup": "Sistema Límbico",
+              "provenanceBadge": "CerebrA · MNI152 2009c",
+              "origin": "Região diencefálica ventral abaixo do sulco hipotalâmico, formando as paredes e o assoalho do 3º ventrículo acima da hipófise.",
+              "branchesOrDrainage": "Integra aferências límbicas (amígdala, hipocampo, área septal) com saída autonômica (tronco) e neuroendócrina (eixo HHA / CRF).",
+              "territory": "Via final de execução neurovegetativa e endócrina da emoção: sono, apetite, libido, temperatura, estresse e resposta simpática.",
+              "clinicalKey": "Sintomas vegetativos da depressão (insônia/hipersonia, anorexia/hiperfagia, alteração circadiana) e hiperativação do eixo HHA dependem do hipotálamo.",
+              "relatedIds": [
+                "mammillary",
+                "amygdala",
+                "hippocampus",
+                "thalamus"
+              ]
+            },
+            {
+              "id": "accumbens",
+              "name": "Núcleo Accumbens / Área Septal (Estriado Ventral)",
+              "subGroup": "Sistema Límbico & Recompensa",
+              "provenanceBadge": "CIT168 NAC (p > 0.25) · MNI152 2009c",
+              "origin": "Porção ventral do estriado na junção da cabeça do caudado com o putâmen, adjacente medialmente à área septal subcalosa.",
+              "branchesOrDrainage": "Recebe projeções dopaminérgicas da VTA e aferências glutamatérgicas da amígdala, hipocampo e córtex pré-frontal.",
+              "territory": "Interface motivação–ação: prazer antecipatório, saliência de incentivo, apego social (área septal) e recompensa por drogas.",
+              "clinicalKey": "Hipoatividade contribui para anedonia na depressão; picos supra-fisiológicos de dopamina no NAc iniciam toda dependência química.",
+              "relatedIds": [
+                "amygdala",
+                "hippocampus",
+                "r2_cingulate_full"
+              ]
+            }
+          ],
+          "papezOverview": {
+            "title": "Circuito de Papez — Anatomia Funcional",
+            "summary": "Proposto por James Papez (1937) como o substrato anatômico da experiência emocional e hoje reconhecido também como eixo central da consolidação da memória episódica. Conecta 5 estações cinzentas por 5 tratos de substância branca em anel fechado.",
+            "sequence": "Hipocampo → (Fórnix) → Corpos Mamilares → (Trato Mamilotalâmico) → Núcleos Anteriores do Tálamo → (Cápsula Interna / Radiação Talâmica) → Giro do Cíngulo → (Feixe do Cíngulo) → Giro Para-hipocampal / Córtex Entorrinal → (Via Perforante) → Hipocampo"
+          },
+          "papezPathways": [
+            {
+              "name": "1. Fórnix (Hipocampo → Corpos Mamilares)",
+              "nodes": [
+                "hippocampus",
+                "mammillary"
+              ],
+              "type": "glutamate_excitatory",
+              "activity": "hyper",
+              "tractRole": "Eferência em arco sob o corpo caloso levando sinais hipocampais até os corpos mamilares.",
+              "customWaypoints": [
+                [
+                  25.1,
+                  -30.0,
+                  -8.0
+                ],
+                [
+                  23.5,
+                  -37.5,
+                  -1.5
+                ],
+                [
+                  15.0,
+                  -37.5,
+                  11.5
+                ],
+                [
+                  7.0,
+                  -28.0,
+                  19.5
+                ],
+                [
+                  3.8,
+                  -16.0,
+                  22.0
+                ],
+                [
+                  3.0,
+                  -5.0,
+                  20.0
+                ],
+                [
+                  2.6,
+                  3.0,
+                  8.0
+                ],
+                [
+                  2.5,
+                  -2.5,
+                  -5.0
+                ],
+                [
+                  2.51,
+                  -7.83,
+                  -14.64
+                ]
+              ]
+            },
+            {
+              "name": "2. Trato Mamilotalâmico (Mamilares → Tálamo Ant.)",
+              "nodes": [
+                "mammillary",
+                "thalamus"
+              ],
+              "type": "glutamate_excitatory",
+              "activity": "hyper",
+              "tractRole": "Feixe de Vicq d'Azyr ascendendo na parede diencefálica aos núcleos anteriores do tálamo.",
+              "customWaypoints": [
+                [
+                  2.51,
+                  -7.83,
+                  -14.64
+                ],
+                [
+                  5.2,
+                  -6.5,
+                  -3.5
+                ],
+                [
+                  7.8,
+                  -4.7,
+                  7.2
+                ]
+              ]
+            },
+            {
+              "name": "3. Radiação Talâmica / Cápsula Int. (Tálamo → Cíngulo)",
+              "nodes": [
+                "thalamus",
+                "r2_cingulate_full"
+              ],
+              "type": "glutamate_excitatory",
+              "activity": "hyper",
+              "tractRole": "Projeção tálamo-cortical pelo braço anterior da cápsula interna até o giro do cíngulo.",
+              "customWaypoints": [
+                [
+                  7.8,
+                  -4.7,
+                  7.2
+                ],
+                [
+                  13.2,
+                  8.5,
+                  13.5
+                ],
+                [
+                  10.5,
+                  20.5,
+                  18.5
+                ],
+                [
+                  5.4,
+                  28.0,
+                  22.6
+                ]
+              ]
+            },
+            {
+              "name": "4. Feixe do Cíngulo (Cíngulo → Para-hipocampal)",
+              "nodes": [
+                "r2_cingulate_full",
+                "r2_parahippocampal"
+              ],
+              "type": "glutamate_excitatory",
+              "activity": "hyper",
+              "tractRole": "Trato associativo longo contornando o esplênio rumo ao giro para-hipocampal e córtex entorrinal.",
+              "customWaypoints": [
+                [
+                  5.4,
+                  28.0,
+                  22.6
+                ],
+                [
+                  5.2,
+                  16.0,
+                  30.6
+                ],
+                [
+                  4.8,
+                  0.0,
+                  37.4
+                ],
+                [
+                  6.0,
+                  -16.0,
+                  39.2
+                ],
+                [
+                  5.8,
+                  -32.0,
+                  38.2
+                ],
+                [
+                  7.2,
+                  -45.2,
+                  20.2
+                ],
+                [
+                  15.5,
+                  -42.5,
+                  2.0
+                ],
+                [
+                  22.4,
+                  -34.0,
+                  -14.5
+                ],
+                [
+                  22.5,
+                  -18.0,
+                  -24.5
+                ]
+              ]
+            },
+            {
+              "name": "5. Via Perforante (Entorrinal → Hipocampo)",
+              "nodes": [
+                "r2_parahippocampal",
+                "hippocampus"
+              ],
+              "type": "glutamate_excitatory",
+              "activity": "hyper",
+              "tractRole": "Fibras que perfuram o subículo fechando o circuito de volta ao hipocampo.",
+              "customWaypoints": [
+                [
+                  22.5,
+                  -18.0,
+                  -24.5
+                ],
+                [
+                  22.2,
+                  -11.0,
+                  -27.5
+                ],
+                [
+                  24.2,
+                  -14.5,
+                  -20.5
+                ],
+                [
+                  24.8,
+                  -21.5,
+                  -14.8
+                ],
+                [
+                  25.1,
+                  -30.0,
+                  -8.0
+                ]
+              ]
+            }
+          ],
+          "pathways": [],
+          "guidedSteps": [
+            {
+              "step": 1,
+              "submode": "macroscopia",
+              "badge": "Roteiro 2 · Macroscopia",
+              "title": "Lobos Frontal, Temporal, Giros Motores e Ínsula",
+              "keyTakeaway": "O sulco central separa pré-central (motor) de pós-central (somestésico); a ínsula oculta-se sob o sulco lateral.",
+              "narration": "Na vista lateral macroscópica, identifique o lobo frontal adiante do sulco central, o giro pré-central (área motora primária) e o pós-central (somestesia primária). Abaixo do sulco lateral repousa o lobo temporal e, em sua profundidade, a ínsula interoceptiva.",
+              "highlightStructures": [
+                "r2_lobe_frontal",
+                "r2_gyrus_precentral",
+                "r2_gyrus_postcentral",
+                "r2_lobe_temporal",
+                "insula"
+              ],
+              "highlightPathways": [],
+              "structureIds": [
+                "r2_lobe_frontal",
+                "r2_gyrus_precentral",
+                "r2_gyrus_postcentral",
+                "r2_lobe_temporal",
+                "insula"
+              ],
+              "pathwayNames": [],
+              "cameraPreset": "left"
+            },
+            {
+              "step": 2,
+              "submode": "macroscopia",
+              "badge": "Roteiro 2 · Fossa Posterior",
+              "title": "Tronco Encefálico (Mesencéfalo, Ponte, Bulbo) e Cerebelo",
+              "keyTakeaway": "Mesencéfalo, ponte e bulbo concentram os núcleos monoaminérgicos e vitais em relação direta com o cerebelo.",
+              "narration": "Na base e fossa posterior, observe a sequência craniocaudal do tronco encefálico: mesencéfalo (com VTA e substância negra), ponte saliente (com Locus Coeruleus) e bulbo (centros cardiorrespiratórios), além do cerebelo dorsal ligado por seus pedúnculos.",
+              "highlightStructures": [
+                "r2_mesencefalo",
+                "r2_ponte",
+                "r2_bulbo",
+                "r2_cerebelo"
+              ],
+              "highlightPathways": [],
+              "structureIds": [
+                "r2_mesencefalo",
+                "r2_ponte",
+                "r2_bulbo",
+                "r2_cerebelo"
+              ],
+              "pathwayNames": [],
+              "cameraPreset": "anterolateral"
+            },
+            {
+              "step": 3,
+              "submode": "limbico",
+              "badge": "Roteiro 2 · Límbico",
+              "title": "O Anel Cortical Límbico (Cíngulo e Para-hipocampo)",
+              "keyTakeaway": "Giro do cíngulo superiormente e giro para-hipocampal inferiormente formam o grande lobo límbico ao redor do corpo caloso.",
+              "narration": "Ao redor do diencéfalo e do corpo caloso dispõe-se o córtex límbico em anel em C: o giro do cíngulo acima e o giro para-hipocampal abaixo na face medial temporal.",
+              "highlightStructures": [
+                "r2_cingulate_full",
+                "r2_parahippocampal",
+                "hippocampus"
+              ],
+              "highlightPathways": [],
+              "structureIds": [
+                "r2_cingulate_full",
+                "r2_parahippocampal",
+                "hippocampus"
+              ],
+              "pathwayNames": [],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 4,
+              "submode": "limbico",
+              "badge": "Roteiro 2 · Núcleos Límbicos",
+              "title": "Estruturas Profundas: Amígdala, Hipotálamo, Mamilares e Accumbens",
+              "keyTakeaway": "Amígdala avalia ameaça, hipotálamo comanda eixo HHA e SNA, mamilares integram memória e accumbens media prazer.",
+              "narration": "Profundamente ao lobo límbico articulam-se a amígdala (anterior ao hipocampo), o hipotálamo com os corpos mamilares em sua face posterior, o tálamo medial/anterior e o núcleo accumbens/área septal na ponte entre emoção e motivação.",
+              "highlightStructures": [
+                "amygdala",
+                "hippocampus",
+                "hypothalamus",
+                "mammillary",
+                "thalamus",
+                "accumbens"
+              ],
+              "highlightPathways": [],
+              "structureIds": [
+                "amygdala",
+                "hippocampus",
+                "hypothalamus",
+                "mammillary",
+                "thalamus",
+                "accumbens"
+              ],
+              "pathwayNames": [],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 5,
+              "submode": "papez",
+              "badge": "Roteiro 2 · Circuito de Papez",
+              "title": "As 5 Estações Clássicas de Papez",
+              "keyTakeaway": "Hipocampo → Corpos Mamilares → Núcleos Anteriores do Tálamo → Giro do Cíngulo → Giro Para-hipocampal.",
+              "narration": "No Circuito de Papez clássico destacam-se cinco estações cinzentas em sequência: Hipocampo, Corpos Mamilares, Núcleos Anteriores do Tálamo, Giro do Cíngulo e Giro Para-hipocampal (córtex entorrinal).",
+              "highlightStructures": [
+                "hippocampus",
+                "mammillary",
+                "thalamus",
+                "r2_cingulate_full",
+                "r2_parahippocampal"
+              ],
+              "highlightPathways": [
+                "1. Fórnix (Hipocampo → Corpos Mamilares)",
+                "2. Trato Mamilotalâmico (Mamilares → Tálamo Ant.)"
+              ],
+              "structureIds": [
+                "hippocampus",
+                "mammillary",
+                "thalamus",
+                "r2_cingulate_full",
+                "r2_parahippocampal"
+              ],
+              "pathwayNames": [
+                "1. Fórnix (Hipocampo → Corpos Mamilares)",
+                "2. Trato Mamilotalâmico (Mamilares → Tálamo Ant.)"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 6,
+              "submode": "papez",
+              "badge": "Roteiro 2 · Tratos de Conexão",
+              "title": "Fórnix, Mamilotalâmico, Cápsula Interna, Feixe do Cíngulo e Via Perforante",
+              "keyTakeaway": "Cinco feixes de substância branca fecham o anel bidirecional entre emoção cortical e memória hipocampal.",
+              "narration": "Acompanhe o fluxo completo em anel: do hipocampo sai o fórnix até os corpos mamilares; daí o trato mamilotalâmico alcança o tálamo anterior, que irradia pela cápsula interna ao giro do cíngulo; o feixe do cíngulo retorna ao giro para-hipocampal e a via perforante fecha o ciclo no hipocampo.",
+              "highlightStructures": [
+                "hippocampus",
+                "mammillary",
+                "thalamus",
+                "r2_cingulate_full",
+                "r2_parahippocampal"
+              ],
+              "highlightPathways": [
+                "1. Fórnix (Hipocampo → Corpos Mamilares)",
+                "2. Trato Mamilotalâmico (Mamilares → Tálamo Ant.)",
+                "3. Radiação Talâmica / Cápsula Int. (Tálamo → Cíngulo)",
+                "4. Feixe do Cíngulo (Cíngulo → Para-hipocampal)",
+                "5. Via Perforante (Entorrinal → Hipocampo)"
+              ],
+              "structureIds": [
+                "hippocampus",
+                "mammillary",
+                "thalamus",
+                "r2_cingulate_full",
+                "r2_parahippocampal"
+              ],
+              "pathwayNames": [
+                "1. Fórnix (Hipocampo → Corpos Mamilares)",
+                "2. Trato Mamilotalâmico (Mamilares → Tálamo Ant.)",
+                "3. Radiação Talâmica / Cápsula Int. (Tálamo → Cíngulo)",
+                "4. Feixe do Cíngulo (Cíngulo → Para-hipocampal)",
+                "5. Via Perforante (Entorrinal → Hipocampo)"
+              ],
+              "cameraPreset": "deep"
+            }
+          ],
+          "activeStudyCards": {
+            "r2_lobe_frontal": {
+              "anatomicalName": "Lobo Frontal",
+              "promptHint": "Porção telencefálica rostral ao sulco central responsável por funções executivas, tomada de decisão e regulação emocional.",
+              "physiologicalRole": "Sustenta planejamento, atenção executiva (DLPFC) e freio comportamental (OFC/vmPFC).",
+              "disorderAlteration": "Sua hipofunção dorsolateral relaciona-se a abulia/déficit executivo e hipofrontalidade na adicção.",
+              "biomarkerOrImaging": "Visível na porção anterior do encéfalo; sua face lateral e orbital é irrigada principalmente por ACM e face medial por ACA.",
+              "forbiddenTerms": [
+                "frontal",
+                "lobe frontal"
+              ],
+              "clickPrompt": "Clique no Lobo Frontal"
+            },
+            "r2_gyrus_precentral": {
+              "anatomicalName": "Giro Pré-Central (Área Motora Primária)",
+              "promptHint": "Faixa cortical imediatamente anterior ao sulco central que origina os comandos motores voluntários.",
+              "physiologicalRole": "Executa movimentos voluntários contralaterais seguindo o homúnculo motor (área 4 de Brodmann).",
+              "disorderAlteration": "Lesões geram déficit motor contralateral; hiperexcitabilidade local participa de sintomas psicomotores.",
+              "biomarkerOrImaging": "Identificável imediatamente à frente do sulco central na convexidade cerebral e lóbulo paracentral anterior.",
+              "forbiddenTerms": [
+                "pre-central",
+                "precentral",
+                "motora primaria"
+              ],
+              "clickPrompt": "Clique no Giro Pré-Central"
+            },
+            "r2_gyrus_postcentral": {
+              "anatomicalName": "Giro Pós-Central (Área Somestésica Primária)",
+              "promptHint": "Faixa cortical parietal imediatamente posterior ao sulco central especializada em tato e propriocepção.",
+              "physiologicalRole": "Recebe aferências talâmicas VPL/VPM para discriminação tátil, dor e propriocepção consciente.",
+              "disorderAlteration": "Lesões provocam hipoestesia discriminativa e astereognosia contralaterais.",
+              "biomarkerOrImaging": "Marca o limite anterior do lobo parietal logo atrás do sulco central de Rolando.",
+              "forbiddenTerms": [
+                "pos-central",
+                "pós-central",
+                "postcentral",
+                "somestesica",
+                "somestésica"
+              ],
+              "clickPrompt": "Clique no Giro Pós-Central"
+            },
+            "r2_lobe_temporal": {
+              "anatomicalName": "Lobo Temporal",
+              "promptHint": "Grande divisão lateral e inferior ao sulco de Sylvius que abriga áreas auditivas e recobre estruturas mnésicas profundas.",
+              "physiologicalRole": "Integra audição, compreensão da linguagem, reconhecimento visual ventral e conexão límbica.",
+              "disorderAlteration": "Participa de memórias emocionais e auras temporais; abriga amígdala e hipocampo em sua face medial.",
+              "biomarkerOrImaging": "Ocupa a fossa craniana média, inferiormente ao sulco lateral.",
+              "forbiddenTerms": [
+                "temporal"
+              ],
+              "clickPrompt": "Clique no Lobo Temporal"
+            },
+            "insula": {
+              "anatomicalName": "Ínsula",
+              "promptHint": "Lobo cortical oculto na profundidade do sulco lateral especializado em interocepção visceral e consciência das sensações internas.",
+              "physiologicalRole": "Mapeia estados corporais internos (dor, batimentos, saciedade, nojo) e integra corpo e emoção.",
+              "disorderAlteration": "Media ansiedade somática e fissura (craving) por substâncias; lesão pode extinguir o craving tabágico.",
+              "biomarkerOrImaging": "Claramente visível na profundidade da fissura sylviana em cortes axiais e coronais de RM.",
+              "forbiddenTerms": [
+                "insula",
+                "ínsula"
+              ],
+              "clickPrompt": "Clique na Ínsula"
+            },
+            "r2_mesencefalo": {
+              "anatomicalName": "Mesencéfalo",
+              "promptHint": "Segmento mais rostral e curto do tronco encefálico onde se localizam a VTA, substância negra e PAG ao redor do aqueduto.",
+              "physiologicalRole": "Abriga núcleos dopaminérgicos (VTA/SNc), colículos e vias defensivas periaquedutais.",
+              "disorderAlteration": "Centro de origem da via mesolímbica/mesocortical na anedonia depressiva e no reforço das drogas.",
+              "biomarkerOrImaging": "Identificável no plano axial pela silhueta dos pedúnculos cerebrais ('cabeça do Mickey') adiante do aqueduto.",
+              "forbiddenTerms": [
+                "mesencefalo",
+                "mesencéfalo"
+              ],
+              "clickPrompt": "Clique no Mesencéfalo"
+            },
+            "r2_ponte": {
+              "anatomicalName": "Ponte",
+              "promptHint": "Segmento médio bojo-saliente do tronco encefálico situado adiante do cerebelo que abriga o Locus Coeruleus.",
+              "physiologicalRole": "Retransmite fibras córtico-cerebelares pelos pedúnculos médios e origina noradrenalina central.",
+              "disorderAlteration": "Alvo da mielinólise pontina na correção rápida de hiponatremia (especialmente no etilismo crônico).",
+              "biomarkerOrImaging": "Saliência anterior característica na vista sagital mediana logo abaixo do mesencéfalo.",
+              "forbiddenTerms": [
+                "ponte"
+              ],
+              "clickPrompt": "Clique na Ponte"
+            },
+            "r2_bulbo": {
+              "anatomicalName": "Bulbo (Medula Oblonga)",
+              "promptHint": "Segmento caudal cônico do tronco encefálico contínuo à medula no forame magno com centros cardiorrespiratórios.",
+              "physiologicalRole": "Regula respiração, frequência cardíaca, pressão arterial e vias longas (pirâmides/olivas).",
+              "disorderAlteration": "A depressão direta desse centro respiratório por opioides/sedativos é a causa letal da overdose.",
+              "biomarkerOrImaging": "Porção inferior do tronco logo acima da junção craniocervical.",
+              "forbiddenTerms": [
+                "bulbo",
+                "medula oblonga"
+              ],
+              "clickPrompt": "Clique no Bulbo"
+            },
+            "r2_cerebelo": {
+              "anatomicalName": "Cerebelo",
+              "promptHint": "Grande estrutura da fossa posterior dorsal ao tronco encefálico dedicada à coordenação motora e modulação cognitiva.",
+              "physiologicalRole": "Mantém equilíbrio, coordenação fina (vérmis e hemisférios) e alças pré-fronto-cerebelares.",
+              "disorderAlteration": "Atrofia vermiana anterior-superior ocorre classicamente no alcoolismo crônico; opioides inalados causam leucoencefalopatia cerebelar.",
+              "biomarkerOrImaging": "Evidente sob o tentório do cerebelo nos cortes sagitais e axiais inferiores da RM.",
+              "forbiddenTerms": [
+                "cerebelo",
+                "cerebelar"
+              ],
+              "clickPrompt": "Clique no Cerebelo"
+            },
+            "r2_cingulate_full": {
+              "anatomicalName": "Giro do Cíngulo",
+              "promptHint": "Arco cortical medial contínuo imediatamente acima do corpo caloso que integra emoção, dor afetiva e atenção.",
+              "physiologicalRole": "Estação cortical superior do circuito de Papez; conduz o feixe associativo cingular.",
+              "disorderAlteration": "Hiperatividade da porção subgenual associa-se à gravidade do episódio depressivo maior.",
+              "biomarkerOrImaging": "Facilmente delimitado na face medial do cérebro acompanhando a curvatura superior do corpo caloso.",
+              "forbiddenTerms": [
+                "cingulo",
+                "cíngulo",
+                "cingulado"
+              ],
+              "clickPrompt": "Clique no Giro do Cíngulo"
+            },
+            "r2_parahippocampal": {
+              "anatomicalName": "Giro Para-hipocampal (e Córtex Entorrinal)",
+              "promptHint": "Giro temporal medial basal logo abaixo do hipocampo que recebe o feixe do cíngulo e emite a via perforante.",
+              "physiologicalRole": "Interface cortical entre associações multimodais e o hipocampo na formação da memória contextual.",
+              "disorderAlteration": "Participa do resgate de memórias associadas a gatilhos ambientais na adicção.",
+              "biomarkerOrImaging": "Visualizado na base medial do lobo temporal abaixo do corno inferior ventricular.",
+              "forbiddenTerms": [
+                "para-hipocampal",
+                "parahippocampal",
+                "entorrinal"
+              ],
+              "clickPrompt": "Clique no Giro Para-hipocampal"
+            },
+            "hippocampus": {
+              "anatomicalName": "Hipocampo",
+              "promptHint": "Formação arquicortical enrolada no lobo temporal medial que consolida memórias e dá origem ao fórnix.",
+              "physiologicalRole": "Consolida memória episódica e exerce feedback negativo sobre o eixo do cortisol.",
+              "disorderAlteration": "Redução volumétrica no TDM crônico por hipercortisolismo e perda de plasticidade (BDNF).",
+              "biomarkerOrImaging": "Melhor visualizado em cortes coronais oblíquos e sagitais do lobo temporal medial (Y = -18 mm).",
+              "forbiddenTerms": [
+                "hipocampo",
+                "hipocampal"
+              ],
+              "clickPrompt": "Clique no Hipocampo"
+            },
+            "amygdala": {
+              "anatomicalName": "Amígdala",
+              "promptHint": "Complexo nuclear em amêndoa imediatamente anterior ao hipocampo que atribui valência emocional e detecta perigo.",
+              "physiologicalRole": "Processa medo, ameaça, valência afetiva e memórias emocionais condicionadas.",
+              "disorderAlteration": "Hiper-reativa a estímulos negativos na depressão e recrutada durante a fase de abstinência/estresse da adicção.",
+              "biomarkerOrImaging": "Localizada anteriormente à cabeça hipocampal no polo temporal medial.",
+              "forbiddenTerms": [
+                "amigdala",
+                "amígdala",
+                "amigdaloide"
+              ],
+              "clickPrompt": "Clique na Amígdala"
+            },
+            "mammillary": {
+              "anatomicalName": "Corpos Mamilares",
+              "promptHint": "Par de pequenos núcleos arredondados na base posterior do hipotálamo que recebem o fórnix e originam o trato mamilotalâmico.",
+              "physiologicalRole": "Estação subcortical obrigatória do circuito de Papez voltada à consolidação da memória.",
+              "disorderAlteration": "Apresentam hipersinal T2/FLAIR simétrico e lesão hemorrágica na Encefalopatia de Wernicke (etilismo/deficiência de B1).",
+              "biomarkerOrImaging": "Dois pequenos pontos esféricos visíveis na cisterna interpeduncular logo atrás do infundíbulo.",
+              "forbiddenTerms": [
+                "mamilares",
+                "mamilar",
+                "mammillary"
+              ],
+              "clickPrompt": "Clique nos Corpos Mamilares"
+            },
+            "thalamus": {
+              "anatomicalName": "Núcleos Anteriores do Tálamo (Tálamo)",
+              "promptHint": "Grande relé diencefálico pareado cujo polo rostral recebe o trato mamilotalâmico e projeta ao cíngulo.",
+              "physiologicalRole": "Transmite sinais do anel mnésico-emocional para o córtex e filtra aferências sensoriais corticais.",
+              "disorderAlteration": "Alterações talâmicas mediais ocorrem na síndrome de Wernicke-Korsakoff e na filtragem talâmica por alucinógenos.",
+              "biomarkerOrImaging": "Massa ovoide cinzenta ladeando o 3º ventrículo no centro do cérebro.",
+              "forbiddenTerms": [
+                "talamo",
+                "tálamo",
+                "thalamus"
+              ],
+              "clickPrompt": "Clique no Tálamo"
+            },
+            "hypothalamus": {
+              "anatomicalName": "Hipotálamo",
+              "promptHint": "Região diencefálica ventral sob o tálamo que integra emoções límbicas a hormônios (CRF) e respostas autonômicas.",
+              "physiologicalRole": "Regula sono, apetite, libido, homeostase e disparo do eixo HHA.",
+              "disorderAlteration": "Explica sintomas neurovegetativos da depressão e hiperatividade do eixo de estresse (CRF) na abstinência.",
+              "biomarkerOrImaging": "Delimita o assoalho e a parede inferior do 3º ventrículo acima da hipófise.",
+              "forbiddenTerms": [
+                "hipotalamo",
+                "hipotálamo",
+                "hypothalamus"
+              ],
+              "clickPrompt": "Clique no Hipotálamo"
+            },
+            "accumbens": {
+              "anatomicalName": "Núcleo Accumbens / Área Septal",
+              "promptHint": "Região basal subcortical na transição anterior dos gânglios da base voltada ao prazer antecipatório e motivação.",
+              "physiologicalRole": "Centro de recompensa, prazer antecipatório e tradução de motivação límbica em ação motora.",
+              "disorderAlteration": "Hipoatividade gera anedonia no TDM; descarga aguda de dopamina desencadeia o reforço na adicção.",
+              "biomarkerOrImaging": "Identificável abaixo da cabeça do caudado no estriado ventral (Z = -8 mm).",
+              "forbiddenTerms": [
+                "accumbens",
+                "septal",
+                "estriado ventral"
+              ],
+              "clickPrompt": "Clique no Núcleo Accumbens"
+            }
+          }
+        },
+        {
+          "id": "r2_tdm",
+          "label": "Depressão — Roteiro",
+          "shortTitle": "Transtorno Depressivo Maior",
+          "description": "Correlato clínico-anatômico do Roteiro 2: serotonina (5-HT), noradrenalina (NA) e dopamina (DA) no sistema límbico, eixo HHA/BDNF, psicofármacos e RM.",
+          "pharmacologySubmoduleId": "tdm",
+          "structures": [
+            "dlpfc",
+            "vmpfc",
+            "ofc",
+            "acc",
+            "hippocampus",
+            "amygdala",
+            "insula",
+            "accumbens",
+            "caudate",
+            "thalamus",
+            "mammillary",
+            "vta",
+            "vep",
+            "raphe",
+            "lc",
+            "hypothalamus",
+            "pituitary"
+          ],
+          "studyPriorityIds": [
+            "dlpfc",
+            "vmpfc",
+            "acc",
+            "hippocampus",
+            "amygdala",
+            "accumbens",
+            "vta",
+            "raphe",
+            "lc",
+            "hypothalamus",
+            "pituitary"
+          ],
+          "pathways": [
+            {
+              "name": "Via Serotoninérgica (↓)",
+              "nodes": [
+                "raphe",
+                "hippocampus",
+                "acc",
+                "vmpfc"
+              ],
+              "type": "serotonin",
+              "activity": "hypo"
+            },
+            {
+              "name": "Via Noradrenérgica (↓)",
+              "nodes": [
+                "lc",
+                "amygdala",
+                "dlpfc"
+              ],
+              "type": "noradrenaline",
+              "activity": "hypo"
+            },
+            {
+              "name": "Via Mesolímbica (↓ Anedonia)",
+              "nodes": [
+                "vta",
+                "accumbens",
+                "vep"
+              ],
+              "type": "dopamine",
+              "activity": "hypo"
+            },
+            {
+              "name": "Eixo HHA (↑ Cortisol / ↓ BDNF)",
+              "nodes": [
+                "amygdala",
+                "hypothalamus",
+                "pituitary"
+              ],
+              "type": "hpa_endocrine",
+              "activity": "hyper"
+            }
+          ],
+          "monoamineComparison": {
+            "title": "Monoaminas × Sistema Límbico na Depressão",
+            "items": [
+              {
+                "id": "5ht",
+                "label": "Serotonina (5-HT)",
+                "originNucleus": "Núcleos da Rafe (Tronco Encefálico)",
+                "limbicTargets": "Hipocampo, Amígdala, Cíngulo Anterior (ACC), vmPFC e Hipotálamo",
+                "clinicalDeficit": "Humor deprimido persistente, ruminação afetiva, ansiedade comórbida, alterações de sono/apetite e impulsividade; alvo clássico de ISRS/IRSN.",
+                "highlightStructures": [
+                  "raphe",
+                  "hippocampus",
+                  "amygdala",
+                  "acc",
+                  "vmpfc",
+                  "hypothalamus"
+                ],
+                "highlightPathways": [
+                  "Via Serotoninérgica (↓)"
+                ]
+              },
+              {
+                "id": "na",
+                "label": "Noradrenalina (NA)",
+                "originNucleus": "Locus Coeruleus (Ponte Dorsal)",
+                "limbicTargets": "DLPFC, Amígdala, Hipocampo e Tálamo",
+                "clinicalDeficit": "Fadiga intensa, apatia, lentificação psicomotora e déficit de concentração/atenção executiva; modulada por IRSN, bupropiona e tricíclicos.",
+                "highlightStructures": [
+                  "lc",
+                  "dlpfc",
+                  "amygdala",
+                  "hippocampus",
+                  "thalamus"
+                ],
+                "highlightPathways": [
+                  "Via Noradrenérgica (↓)"
+                ]
+              },
+              {
+                "id": "da",
+                "label": "Dopamina (DA)",
+                "originNucleus": "Área Tegmental Ventral — VTA (Mesencéfalo)",
+                "limbicTargets": "Núcleo Accumbens, Pálido Ventral (VEP) e Córtex Pré-Frontal",
+                "clinicalDeficit": "Anedonia marcada (incapacidade de sentir prazer/antecipação de recompensa), abulia e perda de motivação motora/volitiva.",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "vep",
+                  "dlpfc"
+                ],
+                "highlightPathways": [
+                  "Via Mesolímbica (↓ Anedonia)"
+                ]
+              }
+            ]
+          },
+          "mriPresets": [
+            {
+              "id": "tdm_coronal_hippocampus",
+              "label": "Coronal Hipocampo e Amígdala (Y = -18 mm)",
+              "description": "Mostra o hipocampo bilateral e o giro para-hipocampal no lobo temporal medial — sítio clássico de redução volumétrica pelo hipercortisolismo.",
+              "modality": "t1",
+              "plane": "coronal",
+              "sliceMm": -18,
+              "mode": "split",
+              "highlightStructures": [
+                "hippocampus",
+                "amygdala",
+                "thalamus"
+              ]
+            },
+            {
+              "id": "tdm_sagittal_subgenual_hpa",
+              "label": "Sagital Cíngulo Subgenual e Eixo HHA (X = -2 mm)",
+              "description": "Evidencia o cíngulo anterior/subgenual, vmPFC, hipotálamo, hipófise e núcleos do tronco em um único corte mediano.",
+              "modality": "t1",
+              "plane": "sagittal",
+              "sliceMm": -2,
+              "mode": "split",
+              "highlightStructures": [
+                "acc",
+                "vmpfc",
+                "hypothalamus",
+                "pituitary",
+                "raphe"
+              ]
+            },
+            {
+              "id": "tdm_axial_dlpfc_striatum",
+              "label": "Axial DLPFC, Tálamo e Estriado (Z = +8 mm)",
+              "description": "Contextualiza a hipoatividade pré-frontal dorsolateral em contraste com hiperativação límbica/subcortical.",
+              "modality": "t1",
+              "plane": "axial",
+              "sliceMm": 8,
+              "mode": "split",
+              "highlightStructures": [
+                "dlpfc",
+                "caudate",
+                "thalamus",
+                "insula"
+              ]
+            }
+          ],
+          "guidedSteps": [
+            {
+              "step": 1,
+              "badge": "Depressão · Desequilíbrio",
+              "title": "Hipofunção Pré-Frontal Dorsal vs. Hiper-reatividade Límbica",
+              "keyTakeaway": "Na depressão ocorre hipoativação do DLPFC cognitivo acompanhada de hiperatividade da amígdala, cíngulo subgenual e ínsula.",
+              "narration": "A neuroimagem funcional mostra desequilíbrio frontolímbico: o córtex pré-frontal dorsolateral (DLPFC) fica hipoativo (lentificação e déficit executivo), enquanto a amígdala e o cíngulo anterior subgenual permanecem hiperativos, sustentando o viés emocional negativo.",
+              "highlightStructures": [
+                "dlpfc",
+                "acc",
+                "vmpfc",
+                "amygdala",
+                "insula"
+              ],
+              "highlightPathways": [],
+              "structureIds": [
+                "dlpfc",
+                "acc",
+                "vmpfc",
+                "amygdala",
+                "insula"
+              ],
+              "pathwayNames": [],
+              "cameraPreset": "anterolateral"
+            },
+            {
+              "step": 2,
+              "badge": "Depressão · 5-HT e NA",
+              "title": "Projeções Serotoninérgicas (Rafe) e Noradrenérgicas (LC)",
+              "keyTakeaway": "Rafe reduz tônus calmante de 5-HT no hipocampo/ACC/amígdala; Locus Coeruleus reduz alerta noradrenérgico no DLPFC.",
+              "narration": "Os núcleos da rafe projetam serotonina para o sistema límbico e córtex medial; sua redução facilita tristeza e ruminação. Simultaneamente, a queda da projeção noradrenérgica do Locus Coeruleus ao córtex pré-frontal explica fadiga e déficit atencional.",
+              "highlightStructures": [
+                "raphe",
+                "lc",
+                "hippocampus",
+                "acc",
+                "dlpfc",
+                "amygdala"
+              ],
+              "highlightPathways": [
+                "Via Serotoninérgica (↓)",
+                "Via Noradrenérgica (↓)"
+              ],
+              "structureIds": [
+                "raphe",
+                "lc",
+                "hippocampus",
+                "acc",
+                "dlpfc",
+                "amygdala"
+              ],
+              "pathwayNames": [
+                "Via Serotoninérgica (↓)",
+                "Via Noradrenérgica (↓)"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 3,
+              "badge": "Depressão · Dopamina",
+              "title": "Hipofunção Mesolímbica e Anedonia (VTA → Accumbens)",
+              "keyTakeaway": "Queda do sinal dopaminérgico entre VTA, núcleo accumbens e pálido ventral bloqueia o prazer antecipatório.",
+              "narration": "Quando o tônus dopaminérgico mesolímbico diminui entre área tegmental ventral (VTA), núcleo accumbens e pálido ventral, o paciente perde motivação, iniciativa e capacidade de experimentar prazer — quadro clínico de anedonia e abulia.",
+              "highlightStructures": [
+                "vta",
+                "accumbens",
+                "vep"
+              ],
+              "highlightPathways": [
+                "Via Mesolímbica (↓ Anedonia)"
+              ],
+              "structureIds": [
+                "vta",
+                "accumbens",
+                "vep"
+              ],
+              "pathwayNames": [
+                "Via Mesolímbica (↓ Anedonia)"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 4,
+              "badge": "Depressão · HHA e BDNF",
+              "title": "Hipercortisolismo, Eixo HHA e Neuroplasticidade Hipocampal",
+              "keyTakeaway": "Amígdala hiperativa dispara CRF e cortisol, suprimindo BDNF e reduzindo volume e feedback do hipocampo.",
+              "narration": "A ativação contínua do eixo hipotálamo-hipófise-adrenal eleva o cortisol circulante e reduz fatores neurotróficos (BDNF). O hipocampo sofre retração dendrítica e perde a capacidade de aplicar feedback negativo ao hipotálamo, perpetuando o ciclo.",
+              "highlightStructures": [
+                "amygdala",
+                "hypothalamus",
+                "pituitary",
+                "hippocampus"
+              ],
+              "highlightPathways": [
+                "Eixo HHA (↑ Cortisol / ↓ BDNF)"
+              ],
+              "structureIds": [
+                "amygdala",
+                "hypothalamus",
+                "pituitary",
+                "hippocampus"
+              ],
+              "pathwayNames": [
+                "Eixo HHA (↑ Cortisol / ↓ BDNF)"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 5,
+              "badge": "Depressão · Psicofármacos",
+              "title": "Alvos Terapêuticos: ISRS/IRSN e Modulação NMDA (Escetamina)",
+              "keyTakeaway": "Antidepressivos restauram monoaminas e plasticidade via BDNF em semanas; escetamina atua rapidamente em sinapses pré-frontais.",
+              "narration": "Os inibidores de recaptação aumentam 5-HT e NA sinápticos com resposta clínica ligada à neuroplasticidade (BDNF). Na depressão resistente, o antagonismo NMDA pela escetamina eleva o surto glutamatérgico e reativa sinaptogênese rápida no córtex pré-frontal.",
+              "highlightStructures": [
+                "raphe",
+                "lc",
+                "dlpfc",
+                "vmpfc",
+                "hippocampus",
+                "acc"
+              ],
+              "highlightPathways": [
+                "Via Serotoninérgica (↓)",
+                "Via Noradrenérgica (↓)"
+              ],
+              "structureIds": [
+                "raphe",
+                "lc",
+                "dlpfc",
+                "vmpfc",
+                "hippocampus",
+                "acc"
+              ],
+              "pathwayNames": [
+                "Via Serotoninérgica (↓)",
+                "Via Noradrenérgica (↓)"
+              ],
+              "cameraPreset": "anterolateral"
+            }
+          ],
+          "activeStudyCards": {
+            "dlpfc": {
+              "anatomicalName": "Córtex Pré-Frontal Dorsolateral (DLPFC)",
+              "promptHint": "Região executiva da convexidade frontal superior-lateral que se encontra hipometabólica na lentificação e déficit atencional.",
+              "physiologicalRole": "Coordena memória de trabalho, tomada de decisão e reavaliação cognitiva das emoções.",
+              "disorderAlteration": "Hipofunção explica lentificação psicomotora, indecisão e dificuldade de inibir ruminações negativas.",
+              "biomarkerOrImaging": "Hipometabolismo em FDG-PET/fMRI reversível após antidepressivos ou EMT; visível no corte axial Z = +8 mm.",
+              "forbiddenTerms": [
+                "dorsolateral",
+                "dlpfc",
+                "cpfdl"
+              ],
+              "clickPrompt": "Clique no Córtex Pré-Frontal Dorsolateral (DLPFC)"
+            },
+            "vmpfc": {
+              "anatomicalName": "Córtex Pré-Frontal Ventromedial (vmPFC)",
+              "promptHint": "Córtex medial ventral contínuo à área subgenual encarregado de atribuir valor afetivo positivo e frear a amígdala.",
+              "physiologicalRole": "Modula resposta emocional, extinção de ameaça e integração visceral afetiva.",
+              "disorderAlteration": "Desregulação com a amígdala compromete o controle top-down do humor.",
+              "biomarkerOrImaging": "Visualizado adiante do joelho caloso no corte sagital X = -2 mm.",
+              "forbiddenTerms": [
+                "ventromedial",
+                "vmpfc",
+                "cpfvm"
+              ],
+              "clickPrompt": "Clique no Córtex Pré-Frontal Ventromedial (vmPFC)"
+            },
+            "ofc": {
+              "anatomicalName": "Córtex Orbitofrontal (OFC)",
+              "promptHint": "Face basal do lobo frontal acima das órbitas que codifica perda de reforçadores e viés negativo de punição.",
+              "physiologicalRole": "Atualiza valor de recompensa e expectativa hedônica das escolhas.",
+              "disorderAlteration": "Hipersensibilidade a eventos negativos e redução da sensibilidade à recompensa.",
+              "biomarkerOrImaging": "Alteração funcional fronto-estriatal em tarefas afetivas de decisão.",
+              "forbiddenTerms": [
+                "orbitofrontal",
+                "ofc",
+                "cof"
+              ],
+              "clickPrompt": "Clique no Córtex Orbitofrontal (OFC)"
+            },
+            "acc": {
+              "anatomicalName": "Córtex Cingulado Anterior / Subgenual (ACC)",
+              "promptHint": "Porção cortical medial em arco ao redor do joelho caloso cujo hipermetabolismo basal correlaciona-se com tristeza severa.",
+              "physiologicalRole": "Integra dor emocional, humor basal e sinalização autonômica subcortical.",
+              "disorderAlteration": "Hiperatividade da divisão subgenual (área 25) acompanha tristeza profunda e resistência terapêutica.",
+              "biomarkerOrImaging": "Hipermetabolismo subgenual que reduz após resposta antidepressiva e alvo clássico de DBS experimental.",
+              "forbiddenTerms": [
+                "cingulado",
+                "acc",
+                "subgenual",
+                "area 25",
+                "área 25"
+              ],
+              "clickPrompt": "Clique no Córtex Cingulado Anterior (ACC)"
+            },
+            "hippocampus": {
+              "anatomicalName": "Hipocampo",
+              "promptHint": "Estrutura arquicortical temporal medial que sofre perda dendrítica por cortisol elevado e queda de BDNF.",
+              "physiologicalRole": "Consolida memórias contextuais e aplica feedback negativo ao eixo do cortisol.",
+              "disorderAlteration": "Redução volumétrica em episódios recorrentes prejudica memória e perde o freio sobre o CRF hipotalâmico.",
+              "biomarkerOrImaging": "Redução volumétrica demonstrável em volumetria T1 coronal (Y = -18 mm).",
+              "forbiddenTerms": [
+                "hipocampo",
+                "hipocampal"
+              ],
+              "clickPrompt": "Clique no Hipocampo"
+            },
+            "amygdala": {
+              "anatomicalName": "Amígdala",
+              "promptHint": "Núcleo em amêndoa do lobo temporal medial cuja hiperatividade sustenta viés atencional para ameaças e tristeza.",
+              "physiologicalRole": "Processa estímulos emocionalmente salientes e dispara respostas neuroendócrinas ao estresse.",
+              "disorderAlteration": "Responde exageradamente a estímulos negativos e estimula o eixo HHA.",
+              "biomarkerOrImaging": "Hiperativação consistente em fMRI diante de expressões faciais tristes ou ameaçadoras.",
+              "forbiddenTerms": [
+                "amigdala",
+                "amígdala"
+              ],
+              "clickPrompt": "Clique na Amígdala"
+            },
+            "insula": {
+              "anatomicalName": "Ínsula",
+              "promptHint": "Lobo cortical profundo sob o sulco lateral que traduz dor emocional e mal-estar somático na depressão.",
+              "physiologicalRole": "Representa interocepção corporal e consciência subjetiva dos estados afetivos.",
+              "disorderAlteration": "Metabolismo alterado correlaciona-se com queixas somáticas, fadiga e resposta diferencial a ISRS vs. TCC.",
+              "biomarkerOrImaging": "Localizada na profundidade do sulco lateral no corte axial Z = +8 mm.",
+              "forbiddenTerms": [
+                "insula",
+                "ínsula"
+              ],
+              "clickPrompt": "Clique na Ínsula"
+            },
+            "accumbens": {
+              "anatomicalName": "Núcleo Accumbens",
+              "promptHint": "Alvo estriatal ventral da dopamina mesolímbica cuja hipoatividade traduz diretamente a perda do prazer e motivação.",
+              "physiologicalRole": "Codifica recompensa antecipatória, reforço positivo e iniciativa comportamental.",
+              "disorderAlteration": "Resposta embotada a recompensas manifesta-se clinicamente como anedonia.",
+              "biomarkerOrImaging": "Hipoativação em tarefas monetárias de recompensa em fMRI.",
+              "forbiddenTerms": [
+                "accumbens",
+                "estriado ventral"
+              ],
+              "clickPrompt": "Clique no Núcleo Accumbens"
+            },
+            "caudate": {
+              "anatomicalName": "Núcleo Caudado",
+              "promptHint": "Divisão arqueada dorsal junto ao ventrículo lateral ligada às alças fronto-subcorticais da lentificação psicomotora.",
+              "physiologicalRole": "Sustenta iniciação cognitiva e planejamento motor integrado ao córtex frontal.",
+              "disorderAlteration": "Redução de volume/conectividade fronto-estriatal associa-se à lentificação na depressão tardia.",
+              "biomarkerOrImaging": "Visível ao lado do corno frontal no corte axial T1 (Z = +8 mm).",
+              "forbiddenTerms": [
+                "caudado",
+                "caudate"
+              ],
+              "clickPrompt": "Clique no Núcleo Caudado"
+            },
+            "thalamus": {
+              "anatomicalName": "Tálamo",
+              "promptHint": "Grande estação diencefálica central que integra alças límbicas, pré-frontais e controle do sono-vigília.",
+              "physiologicalRole": "Filtra sinais sensoriais e conecta cíngulo anterior e córtex pré-frontal.",
+              "disorderAlteration": "Participa da disfunção de ritmo sono-vigília e modulação afetiva.",
+              "biomarkerOrImaging": "Massa cinzenta central destacada nos cortes axial e sagital.",
+              "forbiddenTerms": [
+                "talamo",
+                "tálamo",
+                "thalamus"
+              ],
+              "clickPrompt": "Clique no Tálamo"
+            },
+            "mammillary": {
+              "anatomicalName": "Corpos Mamilares",
+              "promptHint": "Par de pequenos núcleos na base posterior do hipotálamo integrantes do circuito mnésico-emocional de Papez.",
+              "physiologicalRole": "Conectam o fórnix hipocampal ao tálamo anterior no circuito de Papez.",
+              "disorderAlteration": "Integram o circuito límbico afetado na consolidação cognitiva e memória emocional.",
+              "biomarkerOrImaging": "Visíveis na cisterna interpeduncular logo atrás do túber cinéreo.",
+              "forbiddenTerms": [
+                "mamilares",
+                "mamilar",
+                "mammillary"
+              ],
+              "clickPrompt": "Clique nos Corpos Mamilares"
+            },
+            "vta": {
+              "anatomicalName": "Área Tegmental Ventral (VTA)",
+              "promptHint": "Núcleo mesencefálico medial que origina o feixe dopaminérgico do prazer e da motivação até o estriado ventral.",
+              "physiologicalRole": "Dispara dopamina mesolímbica e mesocortical diante de motivação e novidade.",
+              "disorderAlteration": "Sinalização reduzida sob estresse crônico gera anedonia e perda de volição.",
+              "biomarkerOrImaging": "Região mesencefálica ventral medial adjacente à fossa interpeduncular.",
+              "forbiddenTerms": [
+                "tegmental ventral",
+                "vta",
+                "atv"
+              ],
+              "clickPrompt": "Clique na Área Tegmental Ventral (VTA)"
+            },
+            "vep": {
+              "anatomicalName": "Pálido Ventral (VEP)",
+              "promptHint": "Núcleo de saída subcomissural abaixo da comissura anterior que traduz o sinal do estriado ventral em vigor comportamental.",
+              "physiologicalRole": "Estação hedônica e eferente final do circuito límbico ventral.",
+              "disorderAlteration": "Transmissão alterada contribui para o embotamento motivacional e hedônico.",
+              "biomarkerOrImaging": "Estrutura subcomissural integrada ao estriado ventral.",
+              "forbiddenTerms": [
+                "palido ventral",
+                "pálido ventral",
+                "vep"
+              ],
+              "clickPrompt": "Clique no Pálido Ventral (VEP)"
+            },
+            "raphe": {
+              "anatomicalName": "Núcleos da Rafe",
+              "promptHint": "Agrupamentos neuronais medianos do tronco encefálico onde nasce quase toda a inervação ascendente de serotonina.",
+              "physiologicalRole": "Modulam humor, impulsividade, dor e plasticidade pré-frontal/hipocampal via 5-HT.",
+              "disorderAlteration": "Transmissão serotoninérgica reduzida constitui alvo primário dos ISRS e IRSN.",
+              "biomarkerOrImaging": "Localizados na linha média do tronco (visíveis em sagital mediano X = -2 mm).",
+              "forbiddenTerms": [
+                "rafe",
+                "raphe"
+              ],
+              "clickPrompt": "Clique nos Núcleos da Rafe"
+            },
+            "lc": {
+              "anatomicalName": "Locus Coeruleus (LC)",
+              "promptHint": "Núcleo pontino dorsal pareado que representa a fonte central principal de noradrenalina para energia e atenção.",
+              "physiologicalRole": "Sustenta vigília, atenção seletiva, iniciativa e resposta adaptativa ao estresse.",
+              "disorderAlteration": "Hipoatividade relativa associa-se a fadiga e retardo psicomotor na depressão.",
+              "biomarkerOrImaging": "Núcleo pigmentado rico em neuromelanina dorsal na ponte.",
+              "forbiddenTerms": [
+                "locus",
+                "coeruleus",
+                "ceruleo"
+              ],
+              "clickPrompt": "Clique no Locus Coeruleus (LC)"
+            },
+            "hypothalamus": {
+              "anatomicalName": "Hipotálamo",
+              "promptHint": "Centro neuroendócrino basal que libera CRF e comanda sono, apetite e resposta hormonal ao estresse.",
+              "physiologicalRole": "Integra eferência autonômica e secreção hipofisária de ACTH/cortisol.",
+              "disorderAlteration": "Hipersecretor de CRF na depressão melancólica, gerando insônia terminal, perda de peso e hipercortisolismo.",
+              "biomarkerOrImaging": "Identificável no corte sagital mediano abaixo do tálamo.",
+              "forbiddenTerms": [
+                "hipotalamo",
+                "hipotálamo",
+                "hypothalamus"
+              ],
+              "clickPrompt": "Clique no Hipotálamo"
+            },
+            "pituitary": {
+              "anatomicalName": "Hipófise",
+              "promptHint": "Glândula alojada na sela túrcica que converte o sinal hipotalâmico de CRF em ACTH circulante.",
+              "physiologicalRole": "Secreta ACTH e hormônios sistêmicos sob comando hipotalâmico.",
+              "disorderAlteration": "Participa da hiperatividade sustentada do eixo HHA e teste de supressão alterado em quadros graves.",
+              "biomarkerOrImaging": "Estrutura selar nítida no corte sagital mediano X = -2 mm.",
+              "forbiddenTerms": [
+                "hipofise",
+                "hipófise",
+                "pituitaria",
+                "pituitária"
+              ],
+              "clickPrompt": "Clique na Hipófise"
+            }
+          }
+        },
+        {
+          "id": "r2_adiccao",
+          "label": "Comportamento Viciante — Roteiro",
+          "shortTitle": "Neurobiologia da Adicção",
+          "description": "Sistema de Recompensa × Sistema Límbico, vias Mesolímbica vs. Mesocortical, Mouse Party (7 drogas), estágios 'Nuggets', neuroimagem (RadioGraphics 2012) e farmacologia.",
+          "pharmacologySubmoduleId": "recompensa_craving",
+          "structures": [
+            "vta",
+            "accumbens",
+            "vep",
+            "exa",
+            "caudate",
+            "putamen",
+            "ofc",
+            "vmpfc",
+            "dlpfc",
+            "acc",
+            "hippocampus",
+            "amygdala",
+            "hypothalamus",
+            "thalamus",
+            "mammillary",
+            "insula",
+            "lc"
+          ],
+          "studyPriorityIds": [
+            "vta",
+            "accumbens",
+            "dlpfc",
+            "vmpfc",
+            "ofc",
+            "amygdala",
+            "hippocampus",
+            "caudate",
+            "putamen",
+            "insula",
+            "exa",
+            "hypothalamus"
+          ],
+          "pathways": [
+            {
+              "name": "1. Mesolímbica (Intoxicação / DA)",
+              "nodes": [
+                "vta",
+                "accumbens",
+                "vep"
+              ],
+              "type": "dopamine",
+              "activity": "hyper"
+            },
+            {
+              "name": "2. Estresse / Abstinência",
+              "nodes": [
+                "lc",
+                "exa",
+                "amygdala"
+              ],
+              "type": "noradrenaline",
+              "activity": "hyper"
+            },
+            {
+              "name": "3. Migração para Hábito (Estriado Dorsal)",
+              "nodes": [
+                "accumbens",
+                "caudate",
+                "putamen"
+              ],
+              "type": "dopamine",
+              "activity": "hyper"
+            },
+            {
+              "name": "4. Gatilhos e Hipofrontalidade (Craving)",
+              "nodes": [
+                "hippocampus",
+                "insula",
+                "ofc",
+                "vmpfc",
+                "accumbens"
+              ],
+              "type": "glutamate_excitatory",
+              "activity": "hypo"
+            },
+            {
+              "name": "5. Via Mesocortical (Controle Executivo ↓)",
+              "nodes": [
+                "vta",
+                "dlpfc",
+                "vmpfc"
+              ],
+              "type": "dopamine",
+              "activity": "hypo"
+            }
+          ],
+          "rewardVsLimbicNote": {
+            "title": "Sistema de Recompensa × Sistema Límbico & Vias Dopaminérgicas",
+            "rewardSummary": "O circuito nuclear de recompensa conecta a VTA ao núcleo accumbens (estriado ventral) e ao córtex pré-frontal para computar erro de predição e motivação.",
+            "limbicBridge": "Ele se acopla diretamente ao sistema límbico: a amígdala registra valência emocional da droga/abstinência, o hipocampo grava o contexto de pistas/lugares, o hipotálamo dispara estresse (CRF) e o tálamo fecha alças até o estriado dorsal (hábito compulsivo).",
+            "mesolimbicVsMesocortical": "Via Mesolímbica (VTA → NAc): picos supra-fisiológicos de dopamina geram reforço positivo e saliência de incentivo. Via Mesocortical (VTA → DLPFC/vmPFC): com o uso crônico há queda dopaminérgica/D2 e hipofrontalidade, enfraquecendo o freio executivo sobre o impulso."
+          },
+          "mousePartyTable": {
+            "title": "Mouse Party (Univ. of Utah) — 7 Drogas e Mecanismos Sinápticos",
+            "source": "Genetic Science Learning Center — Mouse Party (modelos sinápticos clássicos)",
+            "drugs": [
+              {
+                "id": "heroina",
+                "label": "Heroína",
+                "neurotransmitter": "GABA ↓ → Dopamina ↑ (VTA → NAc)",
+                "mechanism": "Liga-se a receptores mu-opioides em interneurônios GABAérgicos da VTA, hiperpolarizando-os e removendo o freio inibitório sobre neurônios dopaminérgicos no núcleo accumbens.",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "vep"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)"
+                ]
+              },
+              {
+                "id": "ecstasy",
+                "label": "Ecstasy (MDMA)",
+                "neurotransmitter": "Serotonina (5-HT ↑ maciça)",
+                "mechanism": "Entra pelo transportador SERT, promove efluxo/inversão do transporte vesicular e sináptico e bloqueia a recaptação, inundando a fenda com serotonina em regiões límbicas e corticais.",
+                "highlightStructures": [
+                  "accumbens",
+                  "vmpfc",
+                  "amygdala",
+                  "hippocampus"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)"
+                ]
+              },
+              {
+                "id": "maconha",
+                "label": "Maconha (THC)",
+                "neurotransmitter": "Endocanabinoide CB1 → DA ↑ / Hipocampo modulado",
+                "mechanism": "Imita anandamida nos receptores CB1 pré-sinápticos de interneurônios GABAérgicos na VTA (desinibindo DA no NAc) e inibe liberação sináptica no hipocampo (memória de curto prazo).",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "hippocampus"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)"
+                ]
+              },
+              {
+                "id": "metanfetamina",
+                "label": "Metanfetamina",
+                "neurotransmitter": "Dopamina ↑↑ (Inversão DAT/VMAT2)",
+                "mechanism": "Entra pelo DAT e pelas vesículas via VMAT2, expulsa dopamina para o citosol e força o DAT a funcionar ao contrário, despejando dopamina maciçamente no núcleo accumbens e estriado dorsal.",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "caudate",
+                  "putamen"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)",
+                  "3. Migração para Hábito (Estriado Dorsal)"
+                ]
+              },
+              {
+                "id": "alcool",
+                "label": "Álcool",
+                "neurotransmitter": "GABA ↑ · Glutamato (NMDA) ↓ · DA ↑",
+                "mechanism": "Potencializa receptores inibitórios GABA-A e inibe receptores glutamatérgicos NMDA (sedação, amnésia hipocampal e desinibição pré-frontal), além de aumentar liberação de dopamina no NAc.",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "hippocampus",
+                  "dlpfc"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)",
+                  "5. Via Mesocortical (Controle Executivo ↓)"
+                ]
+              },
+              {
+                "id": "cocaina",
+                "label": "Cocaína",
+                "neurotransmitter": "Dopamina ↑ (Bloqueio DAT)",
+                "mechanism": "Bloqueia diretamente o transportador de recaptação de dopamina (DAT) nas sinapses do núcleo accumbens e córtex pré-frontal, retendo dopamina livre na fenda e hiperestimulando receptores.",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "ofc",
+                  "vmpfc"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)",
+                  "5. Via Mesocortical (Controle Executivo ↓)"
+                ]
+              },
+              {
+                "id": "lsd",
+                "label": "LSD",
+                "neurotransmitter": "Serotonina (Agonista 5-HT2A)",
+                "mechanism": "Atua como agonista em receptores serotoninérgicos 5-HT2A no córtex e tálamo (e modula o locus coeruleus), desorganizando a filtragem sensorial tálamo-cortical sem pico clássico de DA no NAc.",
+                "highlightStructures": [
+                  "thalamus",
+                  "dlpfc",
+                  "vmpfc",
+                  "lc"
+                ],
+                "highlightPathways": [
+                  "2. Estresse / Abstinência"
+                ]
+              }
+            ]
+          },
+          "nuggetsTimeline": {
+            "title": "Curva de Neuroadaptação — Modelo 'Nuggets' (Filmbilder)",
+            "source": "Baseado na animação 'Nuggets' (2014) × Alostase de Koob & Volkow",
+            "stages": [
+              {
+                "id": "nugget_1",
+                "stepLabel": "1. Primeiro Contato (Pico)",
+                "neurobiology": "Reforço positivo puro: o estímulo supera a expectativa, disparando dopamina fásica máxima da VTA no núcleo accumbens e gravando saliência intensa.",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "vep"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)"
+                ]
+              },
+              {
+                "id": "nugget_2",
+                "stepLabel": "2. Tolerância ('Voos Menores')",
+                "neurobiology": "Downregulation de receptores D2 estriatais reduz o ganho dopaminérgico do mesmo estímulo; o indivíduo eleva a dose ou frequência apenas para alcançar fração do efeito inicial.",
+                "highlightStructures": [
+                  "vta",
+                  "accumbens",
+                  "ofc"
+                ],
+                "highlightPathways": [
+                  "1. Mesolímbica (Intoxicação / DA)",
+                  "5. Via Mesocortical (Controle Executivo ↓)"
+                ]
+              },
+              {
+                "id": "nugget_3",
+                "stepLabel": "3. Alostase e Abstinência ('Quedas Duras')",
+                "neurobiology": "Novo ponto de ajuste alostático: queda tônica do prazer basal e hiperativação da amígdala estendida (BNST), amígdala, locus coeruleus e hipotálamo (CRF/NA) gerando disforia; o uso passa a ser reforço negativo.",
+                "highlightStructures": [
+                  "amygdala",
+                  "exa",
+                  "lc",
+                  "hypothalamus"
+                ],
+                "highlightPathways": [
+                  "2. Estresse / Abstinência"
+                ]
+              },
+              {
+                "id": "nugget_4",
+                "stepLabel": "4. Compulsão (Hábito + Hipofrontalidade)",
+                "neurobiology": "Migração ventral-para-dorsal até caudado e putâmen automatiza o ritual motor; gatilhos contextuais (hipocampo/ínsula) vencem o freio enfraquecido do DLPFC/vmPFC (via mesocortical ↓).",
+                "highlightStructures": [
+                  "caudate",
+                  "putamen",
+                  "hippocampus",
+                  "insula",
+                  "dlpfc",
+                  "vmpfc"
+                ],
+                "highlightPathways": [
+                  "3. Migração para Hábito (Estriado Dorsal)",
+                  "4. Gatilhos e Hipofrontalidade (Craving)",
+                  "5. Via Mesocortical (Controle Executivo ↓)"
+                ]
+              }
+            ]
+          },
+          "radiographicsPanel": {
+            "title": "Neuroimagem nas Adicções (RadioGraphics)",
+            "citation": "Tamrazi B & Almast J. Your Brain on Drugs: Imaging of Drug-related Changes in the Central Nervous System. RadioGraphics. 2012;32(3):701-719.",
+            "patterns": [
+              {
+                "id": "rg_estimulantes",
+                "substanceGroup": "Cocaína, Anfetaminas e Metanfetamina",
+                "pathologyPattern": "Vasoespasmo, crise hipertensiva e vasculite aguda",
+                "imagingFindings": "Infartos isquêmicos agudos e hemorragias parenquimatosas/subaracnoideas acometendo tipicamente núcleos da base (putâmen/caudado), tálamo e substância branca subcortical.",
+                "highlightStructures": [
+                  "putamen",
+                  "caudate",
+                  "thalamus",
+                  "dlpfc"
+                ],
+                "mriPreset": {
+                  "id": "rg_mri_stim",
+                  "label": "Axial Núcleos da Base e Tálamo (Z = +6 mm)",
+                  "description": "Plano axial típico para localizar infartos ou hemorragias hipertensivas em putâmen, caudado e tálamo induzidas por estimulantes.",
+                  "modality": "t1",
+                  "plane": "axial",
+                  "sliceMm": 6,
+                  "mode": "split",
+                  "highlightStructures": [
+                    "putamen",
+                    "caudate",
+                    "thalamus"
+                  ]
+                }
+              },
+              {
+                "id": "rg_alcool",
+                "substanceGroup": "Álcool (Etanol — Agudo e Crônico)",
+                "pathologyPattern": "Encefalopatia de Wernicke, atrofia cerebelar e mielinólise pontina",
+                "imagingFindings": "Hipersinal T2/FLAIR simétrico característico nos corpos mamilares, tálamo medial e substância cinzenta periaquedutal (deficiência de B1), somado a atrofia cortical/vermiana.",
+                "highlightStructures": [
+                  "mammillary",
+                  "thalamus",
+                  "hippocampus"
+                ],
+                "mriPreset": {
+                  "id": "rg_mri_alc",
+                  "label": "Coronal Corpos Mamilares e Tálamo (Y = -8 mm)",
+                  "description": "Corte coronal nos corpos mamilares e tálamo medial — topografia clássica da Encefalopatia de Wernicke no etilismo.",
+                  "modality": "t1",
+                  "plane": "coronal",
+                  "sliceMm": -8,
+                  "mode": "split",
+                  "highlightStructures": [
+                    "mammillary",
+                    "thalamus",
+                    "hippocampus"
+                  ]
+                }
+              },
+              {
+                "id": "rg_opioides",
+                "substanceGroup": "Heroína e Opioides",
+                "pathologyPattern": "Leucoencefalopatia espongiforme e lesão hipóxico-isquêmica",
+                "imagingFindings": "Acometimento simétrico da substância branca cerebelar/posterior (inalação — 'chasing the dragon') e lesão hipóxico-isquêmica bilateral no globo pálido e hipocampo após depressão respiratória.",
+                "highlightStructures": [
+                  "hippocampus",
+                  "vep",
+                  "putamen",
+                  "insula"
+                ],
+                "mriPreset": {
+                  "id": "rg_mri_opi",
+                  "label": "Axial Hipocampo e Estriado Basal (Z = -10 mm)",
+                  "description": "Evidencia regiões vulneráveis à hipóxia grave e toxicidade por opioides no lobo temporal medial e base.",
+                  "modality": "t1",
+                  "plane": "axial",
+                  "sliceMm": -10,
+                  "mode": "split",
+                  "highlightStructures": [
+                    "hippocampus",
+                    "amygdala",
+                    "accumbens"
+                  ]
+                }
+              },
+              {
+                "id": "rg_tolueno_mdma",
+                "substanceGroup": "Inalantes (Tolueno) e Ecstasy (MDMA)",
+                "pathologyPattern": "Leucoencefalopatia por tolueno e edema/hiponatremia no MDMA",
+                "imagingFindings": "Tolueno provoca hipossinal T2 nos tálamos e núcleos da base com hiperintensidade difusa da substância branca; MDMA associa-se a hiponatremia aguda/edema cerebral e infartos.",
+                "highlightStructures": [
+                  "thalamus",
+                  "caudate",
+                  "putamen",
+                  "vmpfc"
+                ],
+                "mriPreset": {
+                  "id": "rg_mri_tol",
+                  "label": "Coronal Tálamo e Estriado (Y = -12 mm)",
+                  "description": "Visualiza tálamos bilaterais e estriado dorsal acometidos por neurotoxicidade de inalantes e estimulantes.",
+                  "modality": "t1",
+                  "plane": "coronal",
+                  "sliceMm": -12,
+                  "mode": "split",
+                  "highlightStructures": [
+                    "thalamus",
+                    "caudate",
+                    "putamen"
+                  ]
+                }
+              }
+            ]
+          },
+          "mriPresets": [
+            {
+              "id": "adiccao_coronal_wernicke",
+              "label": "Coronal Mamilares e Tálamo (Y = -8 mm)",
+              "description": "Topografia clássica da Encefalopatia de Wernicke associada ao alcoolismo (corpos mamilares e tálamo medial).",
+              "modality": "t1",
+              "plane": "coronal",
+              "sliceMm": -8,
+              "mode": "split",
+              "highlightStructures": [
+                "mammillary",
+                "thalamus",
+                "hippocampus"
+              ]
+            },
+            {
+              "id": "adiccao_axial_striatum",
+              "label": "Axial Estriado Ventral/Dorsal e Tálamo (Z = +6 mm)",
+              "description": "Compara estriado dorsal (hábito em caudado/putâmen), tálamo e ínsula (fissura/craving).",
+              "modality": "t1",
+              "plane": "axial",
+              "sliceMm": 6,
+              "mode": "split",
+              "highlightStructures": [
+                "caudate",
+                "putamen",
+                "thalamus",
+                "insula"
+              ]
+            },
+            {
+              "id": "adiccao_sagittal_vta_pfc",
+              "label": "Sagital VTA, Accumbens e Córtex Medial (X = -4 mm)",
+              "description": "Mostra a projeção mesolímbica/mesocortical da VTA até accumbens, vmPFC e cíngulo anterior.",
+              "modality": "t1",
+              "plane": "sagittal",
+              "sliceMm": -4,
+              "mode": "split",
+              "highlightStructures": [
+                "vta",
+                "accumbens",
+                "vmpfc",
+                "acc"
+              ]
+            }
+          ],
+          "guidedSteps": [
+            {
+              "step": 1,
+              "badge": "Adicção · Vias DA",
+              "title": "Via Mesolímbica vs. Via Mesocortical",
+              "keyTakeaway": "Mesolímbica (VTA → NAc) dispara reforço intenso; Mesocortical (VTA → CPF) sofre hipofunção crônica e hipofrontalidade.",
+              "narration": "Ambas as vias nascem na VTA mesencefálica, mas com papéis opostos na evolução do vício: a via mesolímbica até o núcleo accumbens medeia euforia e saliência de incentivo, enquanto a via mesocortical até DLPFC/vmPFC perde eficiência no uso crônico.",
+              "highlightStructures": [
+                "vta",
+                "accumbens",
+                "vep",
+                "dlpfc",
+                "vmpfc"
+              ],
+              "highlightPathways": [
+                "1. Mesolímbica (Intoxicação / DA)",
+                "5. Via Mesocortical (Controle Executivo ↓)"
+              ],
+              "structureIds": [
+                "vta",
+                "accumbens",
+                "vep",
+                "dlpfc",
+                "vmpfc"
+              ],
+              "pathwayNames": [
+                "1. Mesolímbica (Intoxicação / DA)",
+                "5. Via Mesocortical (Controle Executivo ↓)"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 2,
+              "badge": "Adicção · Mouse Party",
+              "title": "Pontos Sinápticos das Drogas no Circuito (Mouse Party)",
+              "keyTakeaway": "Cocaína bloqueia DAT, metanfetamina reverte DAT, heroína e THC desinibem VTA via GABA e LSD age em 5-HT2A.",
+              "narration": "Cada substância converge sobre pontos distintos do circuito: cocaína e metanfetamina ampliam dopamina diretamente no núcleo accumbens; heroína e THC removem o freio GABAérgico na VTA; álcool modula GABA-A e NMDA; MDMA libera 5-HT e LSD atua em 5-HT2A tálamo-corticais.",
+              "highlightStructures": [
+                "vta",
+                "accumbens",
+                "hippocampus",
+                "thalamus",
+                "dlpfc"
+              ],
+              "highlightPathways": [
+                "1. Mesolímbica (Intoxicação / DA)"
+              ],
+              "structureIds": [
+                "vta",
+                "accumbens",
+                "hippocampus",
+                "thalamus",
+                "dlpfc"
+              ],
+              "pathwayNames": [
+                "1. Mesolímbica (Intoxicação / DA)"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 3,
+              "badge": "Adicção · Abstinência",
+              "title": "Estágio 2: Estresse, Antirrecompensa e 'Quedas Duras'",
+              "keyTakeaway": "Com tolerância D2 e alostase, amígdala, BNST e Locus Coeruleus disparam CRF e noradrenalina na abstinência.",
+              "narration": "Na fase negativa de 'Nuggets', o circuito de recompensa cai abaixo do basal e recruta o eixo de estresse (amígdala, BNST, hipotálamo e locus coeruleus). O paciente passa a usar a substância para aliviar disforia e ansiedade de abstinência.",
+              "highlightStructures": [
+                "lc",
+                "exa",
+                "amygdala",
+                "hypothalamus"
+              ],
+              "highlightPathways": [
+                "2. Estresse / Abstinência"
+              ],
+              "structureIds": [
+                "lc",
+                "exa",
+                "amygdala",
+                "hypothalamus"
+              ],
+              "pathwayNames": [
+                "2. Estresse / Abstinência"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 4,
+              "badge": "Adicção · Hábito",
+              "title": "Estágio 3: Migração Ventral → Dorsal (Caudado e Putâmen)",
+              "keyTakeaway": "A busca controlada no accumbens migra para hábitos automáticos rígidos mediados pelo estriado dorsal.",
+              "narration": "Com a cronicidade, o controle desloca-se em espiral ascendente do estriado ventral (núcleo accumbens) para o estriado dorsal (caudado e putâmen), consolidando busca e consumo compulsivo mesmo sem prazer subjetivo.",
+              "highlightStructures": [
+                "accumbens",
+                "caudate",
+                "putamen"
+              ],
+              "highlightPathways": [
+                "3. Migração para Hábito (Estriado Dorsal)"
+              ],
+              "structureIds": [
+                "accumbens",
+                "caudate",
+                "putamen"
+              ],
+              "pathwayNames": [
+                "3. Migração para Hábito (Estriado Dorsal)"
+              ],
+              "cameraPreset": "deep"
+            },
+            {
+              "step": 5,
+              "badge": "Adicção · Craving",
+              "title": "Gatilhos Límbicos, Ínsula e Hipofrontalidade",
+              "keyTakeaway": "Hipocampo evoca memória de lugar/contexto e ínsula sinaliza urgência física, vencendo o controle executivo do CPF.",
+              "narration": "Pistas ambientais resgatadas pelo hipocampo e amígdala somam-se à percepção visceral da ínsula para gerar craving intenso. Como a via mesocortical e os córtices OFC/DLPFC estão comprometidos, a recaída ocorre apesar das consequências.",
+              "highlightStructures": [
+                "hippocampus",
+                "insula",
+                "ofc",
+                "vmpfc",
+                "dlpfc",
+                "accumbens"
+              ],
+              "highlightPathways": [
+                "4. Gatilhos e Hipofrontalidade (Craving)",
+                "5. Via Mesocortical (Controle Executivo ↓)"
+              ],
+              "structureIds": [
+                "hippocampus",
+                "insula",
+                "ofc",
+                "vmpfc",
+                "dlpfc",
+                "accumbens"
+              ],
+              "pathwayNames": [
+                "4. Gatilhos e Hipofrontalidade (Craving)",
+                "5. Via Mesocortical (Controle Executivo ↓)"
+              ],
+              "cameraPreset": "anterolateral"
+            },
+            {
+              "step": 6,
+              "badge": "Adicção · Neuroimagem",
+              "title": "Lesões Estruturais na RM e Alvos Farmacológicos",
+              "keyTakeaway": "Estimulantes lesam núcleos da base; álcool atinge mamilares/cerebelo; naltrexona e acamprosato modulam recaída.",
+              "narration": "Conforme Tamrazi & Almast (RadioGraphics), estimulantes causam AVCs em estriado/tálamo e o álcool produz degeneração cerebelar e lesão de Wernicke em corpos mamilares. Na farmacoterapia, naltrexona atenua reforço opioide/dopaminérgico e tiamina previne Wernicke.",
+              "highlightStructures": [
+                "putamen",
+                "thalamus",
+                "hypothalamus",
+                "accumbens",
+                "vta"
+              ],
+              "highlightPathways": [
+                "1. Mesolímbica (Intoxicação / DA)"
+              ],
+              "structureIds": [
+                "putamen",
+                "thalamus",
+                "hypothalamus",
+                "accumbens",
+                "vta"
+              ],
+              "pathwayNames": [
+                "1. Mesolímbica (Intoxicação / DA)"
+              ],
+              "cameraPreset": "anterolateral"
+            }
+          ],
+          "activeStudyCards": {
+            "vta": {
+              "anatomicalName": "Área Tegmental Ventral (VTA)",
+              "promptHint": "Origem mesencefálica medial das vias dopaminérgicas de recompensa e controle executivo.",
+              "physiologicalRole": "Codifica erro de predição de recompensa e envia dopamina ao estriado ventral e córtex pré-frontal.",
+              "disorderAlteration": "Todas as drogas de abuso ampliam direta ou indiretamente sua saída dopaminérgica ou respondem sobre seus alvos.",
+              "biomarkerOrImaging": "Região paramediana do mesencéfalo ventral.",
+              "forbiddenTerms": [
+                "tegmental ventral",
+                "vta",
+                "atv"
+              ],
+              "clickPrompt": "Clique na Área Tegmental Ventral (VTA)"
+            },
+            "accumbens": {
+              "anatomicalName": "Núcleo Accumbens (Estriado Ventral)",
+              "promptHint": "Estação estriatal basal em que convergem sinais dopaminérgicos de recompensa e glutamato pré-frontal.",
+              "physiologicalRole": "Computa saliência de incentivo, prazer antecipatório e reforço comportamental.",
+              "disorderAlteration": "Sofre picos supra-fisiológicos na intoxicação e redução de receptores D2 com o uso repetido.",
+              "biomarkerOrImaging": "Redução da disponibilidade de receptores D2/D3 estriatais demonstrada em PET.",
+              "forbiddenTerms": [
+                "accumbens",
+                "estriado ventral"
+              ],
+              "clickPrompt": "Clique no Núcleo Accumbens"
+            },
+            "vep": {
+              "anatomicalName": "Pálido Ventral (VEP)",
+              "promptHint": "Estrutura subcomissural ventral que converte os sinais motivacionais do estriado ventral em resposta comportamental.",
+              "physiologicalRole": "Ponto hedônico subcortical essencial e saída do estriado ventral ao tálamo.",
+              "disorderAlteration": "Participa na consolidação do reforço positivo e resposta de busca.",
+              "biomarkerOrImaging": "Abaixo da comissura anterior no circuito estriato-pálido-talâmico.",
+              "forbiddenTerms": [
+                "palido ventral",
+                "pálido ventral",
+                "vep"
+              ],
+              "clickPrompt": "Clique no Pálido Ventral (VEP)"
+            },
+            "exa": {
+              "anatomicalName": "Amígdala Estendida (BNST / SLEA)",
+              "promptHint": "Faixa subcortical entre a amígdala e o núcleo accumbens que sustenta o mal-estar ansioso na falta da substância.",
+              "physiologicalRole": "Integra CRF e noradrenalina na resposta sustentada ao estresse.",
+              "disorderAlteration": "Motor central do reforço negativo durante a abstinência e 'quedas duras'.",
+              "biomarkerOrImaging": "Topografia subcomissural entre amígdala centromedial e accumbens.",
+              "forbiddenTerms": [
+                "amigdala estendida",
+                "amígdala estendida",
+                "bnst",
+                "estria terminal"
+              ],
+              "clickPrompt": "Clique na Amígdala Estendida (BNST)"
+            },
+            "caudate": {
+              "anatomicalName": "Núcleo Caudado",
+              "promptHint": "Núcleo arqueado dorsal do estriado envolvido na automatização cognitiva e busca habitual.",
+              "physiologicalRole": "Seleciona planos cognitivos e rotinas aprendidas via alças córtico-estriatais.",
+              "disorderAlteration": "Associa-se à migração do consumo voluntário para hábito automático; sítio frequente de infarto por cocaína.",
+              "biomarkerOrImaging": "Destacado no corte axial T1 (Z = +6 mm) junto ao ventrículo lateral.",
+              "forbiddenTerms": [
+                "caudado",
+                "caudate"
+              ],
+              "clickPrompt": "Clique no Núcleo Caudado"
+            },
+            "putamen": {
+              "anatomicalName": "Putâmen",
+              "promptHint": "Núcleo lateral do estriado dorsal encarregado dos hábitos motores compulsivos crônicos.",
+              "physiologicalRole": "Automatiza sequências motoras e respostas estímulo-hábito.",
+              "disorderAlteration": "Sustenta compulsão motora crônica; vulnerável a hemorragia hipertensiva por anfetamina e cocaína.",
+              "biomarkerOrImaging": "Sítio típico de lesão vascular por estimulantes em RM/TC (Z = +6 mm).",
+              "forbiddenTerms": [
+                "putamen",
+                "putâmen"
+              ],
+              "clickPrompt": "Clique no Putâmen"
+            },
+            "ofc": {
+              "anatomicalName": "Córtex Orbitofrontal (OFC)",
+              "promptHint": "Superfície cortical basal que perde flexibilidade frente a perdas e supervaloriza a substância.",
+              "physiologicalRole": "Reavalia consequências e sinaliza desvalorização de recompensas.",
+              "disorderAlteration": "Disfunção mantém a escolha pela droga mesmo diante de prejuízos graves.",
+              "biomarkerOrImaging": "Redução de metabolismo basal (hipofrontalidade) observada em FDG-PET de dependentes.",
+              "forbiddenTerms": [
+                "orbitofrontal",
+                "ofc",
+                "cof"
+              ],
+              "clickPrompt": "Clique no Córtex Orbitofrontal (OFC)"
+            },
+            "vmpfc": {
+              "anatomicalName": "Córtex Pré-Frontal Ventromedial (vmPFC)",
+              "promptHint": "Córtex medial ventral alvo da via mesocortical responsável por frear impulsos e extinguir condicionamentos.",
+              "physiologicalRole": "Modula amígdala/accumbens e integra decisão emocional de longo prazo.",
+              "disorderAlteration": "Hipofrontalidade na via mesocortical enfraquece a capacidade de recusar pistas de recaída.",
+              "biomarkerOrImaging": "Hipoatividade pré-frontal e perda de substância cinzenta na adicção crônica.",
+              "forbiddenTerms": [
+                "ventromedial",
+                "vmpfc",
+                "cpfvm"
+              ],
+              "clickPrompt": "Clique no Córtex Pré-Frontal Ventromedial (vmPFC)"
+            },
+            "dlpfc": {
+              "anatomicalName": "Córtex Pré-Frontal Dorsolateral (DLPFC)",
+              "promptHint": "Área executiva frontal lateral que perde controle top-down quando a dopamina mesocortical cai.",
+              "physiologicalRole": "Exerce controle inibitório cognitivo e planejamento futuro.",
+              "disorderAlteration": "Hipofunção explica falha em interromper o impulso durante exposição a gatilhos.",
+              "biomarkerOrImaging": "Redução de ativação executiva durante testes de controle inibitório em dependentes.",
+              "forbiddenTerms": [
+                "dorsolateral",
+                "dlpfc",
+                "cpfdl"
+              ],
+              "clickPrompt": "Clique no Córtex Pré-Frontal Dorsolateral (DLPFC)"
+            },
+            "acc": {
+              "anatomicalName": "Córtex Cingulado Anterior (ACC)",
+              "promptHint": "Córtex medial em arco responsável por detectar conflitos e resistir à urgência do consumo.",
+              "physiologicalRole": "Monitora erro, autocontrole e tomada de decisão sob conflito.",
+              "disorderAlteration": "Conectividade alterada reduz detecção de erro frente à recaída.",
+              "biomarkerOrImaging": "Visualizado na face medial sagital (X = -4 mm).",
+              "forbiddenTerms": [
+                "cingulado",
+                "acc",
+                "cca"
+              ],
+              "clickPrompt": "Clique no Córtex Cingulado Anterior (ACC)"
+            },
+            "hippocampus": {
+              "anatomicalName": "Hipocampo",
+              "promptHint": "Estrutura temporal medial que consolida memórias associativas de lugares, pessoas e rituais ligados à droga.",
+              "physiologicalRole": "Registra contexto espacial/episódico das experiências recompensadoras.",
+              "disorderAlteration": "Dispara ativação imediata da rede de craving quando o paciente retorna a ambientes de uso; sensível a álcool e hipóxia.",
+              "biomarkerOrImaging": "Vulnerável à hipóxia por opioides e comprometido agudamente por THC e álcool.",
+              "forbiddenTerms": [
+                "hipocampo",
+                "hipocampal"
+              ],
+              "clickPrompt": "Clique no Hipocampo"
+            },
+            "amygdala": {
+              "anatomicalName": "Amígdala",
+              "promptHint": "Complexo nuclear temporal anterior que associa pistas sensoriais ao prazer ou à angústia da abstinência.",
+              "physiologicalRole": "Codifica saliência emocional positiva e negativa de pistas ambientais.",
+              "disorderAlteration": "Atua tanto nos gatilhos condicionados quanto no estresse negativo da abstinência.",
+              "biomarkerOrImaging": "Hiper-reativa em fMRI diante de imagens relacionadas à substância.",
+              "forbiddenTerms": [
+                "amigdala",
+                "amígdala"
+              ],
+              "clickPrompt": "Clique na Amígdala"
+            },
+            "hypothalamus": {
+              "anatomicalName": "Hipotálamo",
+              "promptHint": "Centro homeostático e endócrino que se desregula na abstinência via liberação de CRF e estresse.",
+              "physiologicalRole": "Coordena eixo HHA, homeostase autonômica e ritmos vitais.",
+              "disorderAlteration": "Ativação de CRF alimenta fissura induzida por estresse.",
+              "biomarkerOrImaging": "Visível acima da sela no corte sagital mediano.",
+              "forbiddenTerms": [
+                "hipotalamo",
+                "hipotálamo",
+                "hypothalamus"
+              ],
+              "clickPrompt": "Clique no Hipotálamo"
+            },
+            "thalamus": {
+              "anatomicalName": "Tálamo",
+              "promptHint": "Relé diencefálico central que filtra estímulos sensoriais (alvo do LSD) e fecha alças habituais; lesado na deficiência de tiamina.",
+              "physiologicalRole": "Filtra entrada sensorial para o córtex e integra circuitos córtico-estriado-talâmicos.",
+              "disorderAlteration": "Alucinógenos alteram sua filtragem via 5-HT2A; tálamo medial sofre necrose/hipersinal T2 na Encefalopatia de Wernicke.",
+              "biomarkerOrImaging": "Hipersinal T2/FLAIR medial no alcoolismo (Wernicke) e hipossinal T2 por tolueno (RadioGraphics).",
+              "forbiddenTerms": [
+                "talamo",
+                "tálamo",
+                "thalamus"
+              ],
+              "clickPrompt": "Clique no Tálamo"
+            },
+            "insula": {
+              "anatomicalName": "Ínsula",
+              "promptHint": "Córtex profundo interoceptivo cujo dano focal pode abolir abruptamente a fissura consciente por nicotina.",
+              "physiologicalRole": "Converte sinais corporais internos em consciência consciente de desejo e necessidade.",
+              "disorderAlteration": "Hiperativa durante exposição a pistas, traduzindo a urgência física do craving.",
+              "biomarkerOrImaging": "Oculta sob o sulco lateral; estudada em lesões de AVC que interrompem tabagismo.",
+              "forbiddenTerms": [
+                "insula",
+                "ínsula"
+              ],
+              "clickPrompt": "Clique na Ínsula"
+            },
+            "lc": {
+              "anatomicalName": "Locus Coeruleus (LC)",
+              "promptHint": "Núcleo noradrenérgico pontino que entra em tempestade autonômica clássica durante a abstinência de opioides e álcool.",
+              "physiologicalRole": "Principal fonte de noradrenalina central ligada a alerta e estresse.",
+              "disorderAlteration": "Hiperdisparo agudo explica taquicardia, sudorese, tremores e ansiedade da abstinência.",
+              "biomarkerOrImaging": "Alvo funcional de agonistas alfa-2 (clonidina) na abstinência opioide.",
+              "forbiddenTerms": [
+                "locus",
+                "coeruleus",
+                "ceruleo"
+              ],
+              "clickPrompt": "Clique no Locus Coeruleus (LC)"
+            },
+            "mammillary": {
+              "anatomicalName": "Corpos Mamilares",
+              "promptHint": "Par de núcleos arredondados na base posterior do hipotálamo vulneráveis à deficiência de tiamina no etilismo crônico.",
+              "physiologicalRole": "Estação subcortical intermediária entre o fórnix hipocampal e o tálamo anterior.",
+              "disorderAlteration": "Lesados na Encefalopatia de Wernicke associada ao alcoolismo e desnutrição.",
+              "biomarkerOrImaging": "Hipersinal T2/FLAIR simétrico visível no corte coronal (Y = -8 mm), padrão descrito em RadioGraphics.",
+              "forbiddenTerms": [
+                "mamilares",
+                "mamilar",
+                "mammillary"
+              ],
+              "clickPrompt": "Clique nos Corpos Mamilares"
             }
           }
         }
