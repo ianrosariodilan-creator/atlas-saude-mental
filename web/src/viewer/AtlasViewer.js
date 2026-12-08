@@ -30,10 +30,10 @@ export const CAMERA_PRESETS = {
   superior: { pos: [0, 245, -18], target: [0, -6, -8] },
   deep: { pos: [-115, 36, -110], target: [0, -8, -4] },
   inferior_willis: { pos: [0, -210, -45], target: [0, -16, 6] },
-  cavernous_focus: { pos: [-22, -19, -66], target: [0, -26.5, -2] },
-  cavernous_coronal: { pos: [0, -24.5, -66], target: [0, -26.8, -2] },
-  cavernous_lateral: { pos: [-58, -16, -42], target: [0, -26.2, -1] },
-  cavernous_superior: { pos: [-14, 24, -36], target: [0, -26.0, -1.5] },
+  cavernous_focus: { pos: [-36, -18.0, -108], target: [0, -27.2, -1.5] },
+  cavernous_coronal: { pos: [0, -23.5, -114], target: [0, -27.5, -1.5] },
+  cavernous_lateral: { pos: [-96, -15.0, -64], target: [0, -26.8, 0.0] },
+  cavernous_superior: { pos: [-18, 52, -74], target: [0, -26.5, -1.5] },
 };
 
 const CAVERNOUS_INNER_PRIORITY_IDS = new Set([
@@ -1124,7 +1124,7 @@ export class AtlasViewer {
           this.morphoConfig.submoduleId === 'r1_especifico' &&
           this.morphoConfig.submode === 'cavernous';
         const zoomDist = isCavSubmode
-          ? 62 * this._guidedZoomScale
+          ? 88 * this._guidedZoomScale
           : (SMALL_FOCUS_IDS.has(sid) ? 102 : 155) * this._guidedZoomScale;
         const nextPos = new THREE.Vector3().addVectors(worldTarget, dir.multiplyScalar(zoomDist));
         this._tweenTo([nextPos.x, nextPos.y, nextPos.z], [worldTarget.x, worldTarget.y, worldTarget.z], 600);
@@ -1603,6 +1603,12 @@ export class AtlasViewer {
         continue;
       }
 
+      const isCavChiasm =
+        this.morphoConfig.active &&
+        this.morphoConfig.submoduleId === 'r1_especifico' &&
+        this.morphoConfig.submode === 'cavernous' &&
+        sid === 'optic_chiasm';
+
       mesh.renderOrder = FROSTED_CORTICAL_IDS.has(sid) ? 0.5 : isTerritory ? 0.35 : 0;
       const isSelectedMesh =
         this.selectedObject === mesh || (selData?.id === sid && (selData?.kind === 'structure' || selData?.kind === 'vascular'));
@@ -1625,6 +1631,16 @@ export class AtlasViewer {
         setMaterialVisualState(mesh.material, 'ghost');
       } else {
         setMaterialVisualState(mesh.material, 'default');
+      }
+      if (isCavChiasm && !isFocused) {
+        mesh.material.transparent = true;
+        mesh.material.opacity = active ? 0.25 : 0.72;
+        mesh.material.depthWrite = false;
+        mesh.renderOrder = 0.36;
+      } else if (sid === 'optic_chiasm' && !isTerritory && !isR3Lcr) {
+        mesh.material.transparent = mesh.material.userData?.baseTransparent ?? false;
+        mesh.material.opacity = isFocused || !active ? (mesh.material.userData?.baseOpacity ?? 1.0) : mesh.material.opacity;
+        mesh.material.depthWrite = !mesh.material.transparent;
       }
       this._syncLcrVentricularOpacity(mesh, sid, isR3Lcr, isFocused);
     }

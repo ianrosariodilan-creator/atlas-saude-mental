@@ -21,7 +21,7 @@ const VEIN_COLORS = {
   ven_confluencia: 0x1e40af,
   ven_transverso: 0x2563eb,
   ven_sigmoide: 0x1d4ed8,
-  ven_cavernoso: 0x3b82f6,
+  ven_cavernoso: 0x2563eb,
   ven_petrosos: 0x4f46e5,
   ven_cerebrais_internas: 0x06b6d4,
   ven_galeno: 0x0891b2,
@@ -367,9 +367,9 @@ function buildVeinSpecs() {
         {
           hemi: 'center',
           pts: [
-            [-5.6, 5.8, -26.2],
-            [0.0, 6.4, -26.5],
-            [5.6, 5.8, -26.2],
+            [-5.8, 2.0, -29.8],
+            [0.0, 2.0, -30.3],
+            [5.8, 2.0, -29.8],
           ],
           radius: 0.72,
           noParticles: true,
@@ -377,11 +377,11 @@ function buildVeinSpecs() {
         {
           hemi: 'center',
           pts: [
-            [-5.6, -2.4, -27.0],
-            [0.0, -3.1, -27.2],
-            [5.6, -2.4, -27.0],
+            [-5.8, -2.4, -28.2],
+            [0.0, -2.9, -28.6],
+            [5.8, -2.4, -28.2],
           ],
-          radius: 0.72,
+          radius: 0.68,
           noParticles: true,
         },
       ],
@@ -558,11 +558,16 @@ function createSphenoidBoneHalfGeometry(sideSign) {
 
     const tx = sideSign > 0 ? ux + 0.5 : 0.5 - ux; // 0 at midline -> 1 lateral
     const tz = uz + 0.5; // 0 bottom -> 1 top
-    const xAbs = 0.14 + tx * 13.5;
+    const xAbs = tx * 15.0;
     const y = 2.2 + uy * 13.8; // [-4.7, +9.1]
 
-    const zBot = -41.2 + Math.pow(tx, 1.35) * 2.8;
-    let zTop = -30.5 - Math.max(0, tx - 0.4) * 2.2;
+    const cornerRound = Math.sin(tx * Math.PI) * 1.4;
+    const zBot = -39.6 - cornerRound + Math.pow(tx, 2.2) * 3.8;
+    let zTop = -30.5 - Math.max(0, tx - 0.38) * 2.4;
+    if (tx > 0.78) {
+      const latBevel = (tx - 0.78) / 0.22;
+      zTop -= latBevel * 1.1;
+    }
 
     // Concave sella turcica cradling the pituitary
     const dxSella = xAbs / 5.4;
@@ -652,7 +657,7 @@ export class VascularRenderer {
         geometry = new THREE.TubeGeometry(curve, tubularSegs, segRadius, 14, false);
       }
 
-      const baseOpacity = isChamber ? (seg.hemi === 'center' ? 0.42 : 0.27) : 1.0;
+      const baseOpacity = isChamber ? (seg.hemi === 'center' ? 0.44 : 0.34) : 1.0;
       const material = new THREE.MeshStandardMaterial({
         color: baseColor.clone(),
         emissive: baseColor.clone(),
@@ -749,7 +754,7 @@ export class VascularRenderer {
   _buildSphenoidSinusComplex() {
     const sid = 'sphenoid_sinus';
     const name = 'Corpo do Esfenoide e Seio Esfenoidal';
-    const boneColor = new THREE.Color(0xd6c3a5);
+    const boneColor = new THREE.Color(0xc9b08e);
     const mucosaColor = new THREE.Color(0xe06d85);
     const cavityColor = new THREE.Color(0x451220);
     const meshes = [];
@@ -762,8 +767,8 @@ export class VascularRenderer {
       const boneMat = new THREE.MeshStandardMaterial({
         color: boneColor.clone(),
         emissive: boneColor.clone(),
-        emissiveIntensity: 0.12,
-        roughness: 0.72,
+        emissiveIntensity: 0.06,
+        roughness: 0.78,
         metalness: 0.04,
       });
       const boneMesh = new THREE.Mesh(boneGeo, boneMat);
@@ -783,7 +788,7 @@ export class VascularRenderer {
 
       // Paired sphenoidal sinus mucosal wall & dark pneumatic lumen visible on the coronal face
       const cx = sideSign * 3.85;
-      const cy = 5.4;
+      const cy = 5.35;
       const cz = -35.8;
 
       const mucosaGeo = new THREE.CylinderGeometry(2.6, 2.8, 7.6, 18, 1, false);
@@ -889,8 +894,8 @@ export class VascularRenderer {
       for (const rawPts of trabeculaeRight) {
         const vecs = fn(rawPts).map(([x, y, z]) => new THREE.Vector3(x, y, z));
         const curve = new THREE.CatmullRomCurve3(vecs);
-        const geo = new THREE.TubeGeometry(curve, 16, 0.16, 6, false);
-        this._addCavernousDecorMesh(geo, 0xbfdbfe, { opacity: 0.36, hemi, roughness: 0.5 });
+        const geo = new THREE.TubeGeometry(curve, 16, 0.21, 6, false);
+        this._addCavernousDecorMesh(geo, 0xe0f2fe, { opacity: 0.5, hemi, roughness: 0.45 });
       }
 
       // Trigeminal (Gasserian) ganglion semilunar bulb posteriorly

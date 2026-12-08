@@ -30,6 +30,15 @@ function buildCavernousSvgMarkup(
     return '???';
   };
 
+  const maskSubLabel = (cavId, txt) => {
+    if (!isStudyActive) return escapeHtml(txt);
+    const item = itemsById.get(cavId);
+    if (revealedStudySid && item?.focus3dId === revealedStudySid) {
+      return escapeHtml(txt);
+    }
+    return '';
+  };
+
   const gVen = `${idPrefix}_venGrad`;
   const gPit = `${idPrefix}_pitGrad`;
   const gSph = `${idPrefix}_sphGrad`;
@@ -39,7 +48,7 @@ function buildCavernousSvgMarkup(
   const pBone = `${idPrefix}_boneTrab`;
 
   return `
-    <svg viewBox="0 0 560 415" class="cavernous-svg" role="img" aria-label="Corte coronal anatômico do seio cavernoso">
+    <svg viewBox="-10 0 584 415" class="cavernous-svg" role="img" aria-label="Corte coronal anatômico do seio cavernoso">
       <defs>
         <linearGradient id="${gVen}" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="#1d4ed8" />
@@ -82,19 +91,19 @@ function buildCavernousSvgMarkup(
       </defs>
 
       <!-- Subtle anatomical stage backdrop -->
-      <rect x="0" y="0" width="560" height="415" rx="10" fill="#070d1b" />
+      <rect x="-10" y="0" width="584" height="415" rx="10" fill="#070d1b" />
 
       <!-- Orientation header -->
       <text x="14" y="18" class="cav-orient">PAREDE LATERAL</text>
       <text x="280" y="18" text-anchor="middle" class="cav-orient is-center">CORTE CORONAL</text>
       <text x="546" y="18" text-anchor="end" class="cav-orient">SELA TÚRCICA</text>
 
-      <!-- Medial Temporal Lobes (contextual brain parenchyma framing the lateral walls) -->
-      <g class="cav-context-brain" opacity="0.92">
-        <path d="M 80 120 C 102 126 116 146 114 176 C 112 204 126 218 112 248 C 100 272 114 298 92 316 L 80 316 Z" fill="url(#${gTemp})" stroke="#9a6436" stroke-width="2" />
-        <path d="M 80 132 C 94 138 102 156 100 180 C 98 206 108 220 98 244 C 89 266 96 290 80 304 Z" fill="#fef3c7" fill-opacity="0.65" />
-        <path d="M 480 120 C 458 126 444 146 446 176 C 448 204 434 218 448 248 C 460 272 446 298 468 316 L 480 316 Z" fill="url(#${gTemp})" stroke="#9a6436" stroke-width="2" />
-        <path d="M 480 132 C 466 138 458 156 460 180 C 462 206 452 220 462 244 C 471 266 464 290 480 304 Z" fill="#fef3c7" fill-opacity="0.65" />
+      <!-- Medial Temporal Lobes (contextual brain parenchyma framing the lateral walls without invading label margins) -->
+      <g class="cav-context-brain" opacity="0.88">
+        <path d="M 106 130 C 122 138 132 152 130 178 C 128 204 134 220 124 248 C 115 272 122 294 106 308 L 106 130 Z" fill="url(#${gTemp})" stroke="#9a6436" stroke-width="1.8" />
+        <path d="M 106 142 C 115 148 121 162 120 182 C 119 204 123 220 116 244 C 110 264 113 284 106 296 Z" fill="#fef3c7" fill-opacity="0.58" />
+        <path d="M 454 130 C 438 138 428 152 430 178 C 432 204 426 220 436 248 C 445 272 438 294 454 308 L 454 130 Z" fill="url(#${gTemp})" stroke="#9a6436" stroke-width="1.8" />
+        <path d="M 454 142 C 445 148 439 162 440 182 C 441 204 437 220 444 244 C 450 264 447 284 454 296 Z" fill="#fef3c7" fill-opacity="0.58" />
       </g>
 
       <!-- Sphenoid Bone & Paired Sphenoidal Sinuses -->
@@ -181,10 +190,10 @@ function buildCavernousSvgMarkup(
         <path d="M 224 128 Q 252 130 272 134 M 336 128 Q 308 130 288 134" fill="none" stroke="#cbd5e1" stroke-width="2.6" stroke-linecap="round" />
 
         <!-- Leader line -->
-        <line x1="396" y1="252" x2="442" y2="294" class="cav-leader" />
-        <circle cx="396" cy="252" r="2.8" class="cav-leader-dot" />
-        <text x="446" y="297" text-anchor="start" class="cav-svg-label is-blue">${maskLabel('cav_lumen', 'Seio Cavernoso')}</text>
-        <text x="446" y="309" text-anchor="start" class="cav-svg-sub">(Lúmen Trabeculado)</text>
+        <line x1="368" y1="154" x2="452" y2="124" class="cav-leader" />
+        <circle cx="368" cy="154" r="2.8" class="cav-leader-dot" />
+        <text x="456" y="122" text-anchor="start" class="cav-svg-label is-blue">${maskLabel('cav_lumen', 'Seio Cavernoso')}</text>
+        <text x="456" y="134" text-anchor="start" class="cav-svg-sub">${maskSubLabel('cav_lumen', '(Lúmen Trabeculado)')}</text>
       </g>
 
       <!-- Pituitary Gland & Infundibular Stalk -->
@@ -249,47 +258,47 @@ function buildCavernousSvgMarkup(
       <g class="cav-hit ${selCls('cav_cn6')}" data-cav-id="cav_cn6">
         <circle cx="182" cy="218" r="8" fill="#facc15" stroke="#1e293b" stroke-width="2" />
         <circle cx="378" cy="218" r="8" fill="#facc15" stroke="#1e293b" stroke-width="2" />
-        <line x1="378" y1="218" x2="442" y2="218" class="cav-leader" />
+        <line x1="378" y1="218" x2="448" y2="316" class="cav-leader" />
         <circle cx="378" cy="218" r="2.6" class="cav-leader-dot" />
-        <text x="446" y="216" text-anchor="start" class="cav-svg-label is-gold">${maskLabel('cav_cn6', 'NC VI (Abducente)')}</text>
-        <text x="446" y="228" text-anchor="start" class="cav-svg-sub">Interior do Seio</text>
+        <text x="452" y="316" text-anchor="start" class="cav-svg-label is-gold">${maskLabel('cav_cn6', 'NC VI (Abducente)')}</text>
+        <text x="452" y="328" text-anchor="start" class="cav-svg-sub">${maskSubLabel('cav_cn6', 'Interior do Seio')}</text>
       </g>
 
       <!-- Lateral Wall Cranial Nerves (top to bottom: III, IV, V1, V2) -->
       <g class="cav-hit ${selCls('cav_cn3')}" data-cav-id="cav_cn3">
         <ellipse cx="162" cy="158" rx="9" ry="7.5" fill="#fde047" stroke="#1e293b" stroke-width="2" />
         <ellipse cx="398" cy="158" rx="9" ry="7.5" fill="#fde047" stroke="#1e293b" stroke-width="2" />
-        <line x1="154" y1="158" x2="108" y2="148" class="cav-leader" />
+        <line x1="154" y1="158" x2="104" y2="148" class="cav-leader" />
         <circle cx="154" cy="158" r="2.5" class="cav-leader-dot" />
-        <text x="103" y="145" text-anchor="end" class="cav-svg-label is-cyan">${maskLabel('cav_cn3', 'NC III')}</text>
-        <text x="103" y="156" text-anchor="end" class="cav-svg-sub">${maskLabel('cav_cn3', 'Oculomotor')}</text>
+        <text x="99" y="145" text-anchor="end" class="cav-svg-label is-cyan">${maskLabel('cav_cn3', 'NC III')}</text>
+        <text x="99" y="156" text-anchor="end" class="cav-svg-sub">${maskSubLabel('cav_cn3', 'Oculomotor')}</text>
       </g>
 
       <g class="cav-hit ${selCls('cav_cn4')}" data-cav-id="cav_cn4">
         <circle cx="152" cy="184" r="6.5" fill="#fef08a" stroke="#1e293b" stroke-width="2" />
         <circle cx="408" cy="184" r="6.5" fill="#fef08a" stroke="#1e293b" stroke-width="2" />
-        <line x1="146" y1="184" x2="108" y2="184" class="cav-leader" />
+        <line x1="146" y1="184" x2="104" y2="184" class="cav-leader" />
         <circle cx="146" cy="184" r="2.5" class="cav-leader-dot" />
-        <text x="103" y="182" text-anchor="end" class="cav-svg-label is-cyan">${maskLabel('cav_cn4', 'NC IV')}</text>
-        <text x="103" y="193" text-anchor="end" class="cav-svg-sub">${maskLabel('cav_cn4', 'Troclear')}</text>
+        <text x="99" y="182" text-anchor="end" class="cav-svg-label is-cyan">${maskLabel('cav_cn4', 'NC IV')}</text>
+        <text x="99" y="193" text-anchor="end" class="cav-svg-sub">${maskSubLabel('cav_cn4', 'Troclear')}</text>
       </g>
 
       <g class="cav-hit ${selCls('cav_cn5_1')}" data-cav-id="cav_cn5_1">
         <ellipse cx="146" cy="218" rx="7.5" ry="13.5" fill="#fbbf24" stroke="#1e293b" stroke-width="2" />
         <ellipse cx="414" cy="218" rx="7.5" ry="13.5" fill="#fbbf24" stroke="#1e293b" stroke-width="2" />
-        <line x1="139" y1="218" x2="108" y2="220" class="cav-leader" />
+        <line x1="139" y1="218" x2="104" y2="220" class="cav-leader" />
         <circle cx="139" cy="218" r="2.5" class="cav-leader-dot" />
-        <text x="103" y="218" text-anchor="end" class="cav-svg-label is-violet">${maskLabel('cav_cn5_1', 'NC V1')}</text>
-        <text x="103" y="229" text-anchor="end" class="cav-svg-sub">${maskLabel('cav_cn5_1', 'Oftálmico')}</text>
+        <text x="99" y="218" text-anchor="end" class="cav-svg-label is-violet">${maskLabel('cav_cn5_1', 'NC V1')}</text>
+        <text x="99" y="229" text-anchor="end" class="cav-svg-sub">${maskSubLabel('cav_cn5_1', 'Oftálmico')}</text>
       </g>
 
       <g class="cav-hit ${selCls('cav_cn5_2')}" data-cav-id="cav_cn5_2">
         <ellipse cx="139" cy="264" rx="7" ry="12" transform="rotate(10 139 264)" fill="#f59e0b" stroke="#1e293b" stroke-width="2" />
         <ellipse cx="421" cy="264" rx="7" ry="12" transform="rotate(-10 421 264)" fill="#f59e0b" stroke="#1e293b" stroke-width="2" />
-        <line x1="132" y1="264" x2="108" y2="266" class="cav-leader" />
+        <line x1="132" y1="264" x2="104" y2="266" class="cav-leader" />
         <circle cx="132" cy="264" r="2.5" class="cav-leader-dot" />
-        <text x="103" y="264" text-anchor="end" class="cav-svg-label is-violet">${maskLabel('cav_cn5_2', 'NC V2')}</text>
-        <text x="103" y="275" text-anchor="end" class="cav-svg-sub">${maskLabel('cav_cn5_2', 'Maxilar')}</text>
+        <text x="99" y="264" text-anchor="end" class="cav-svg-label is-violet">${maskLabel('cav_cn5_2', 'NC V2')}</text>
+        <text x="99" y="275" text-anchor="end" class="cav-svg-sub">${maskSubLabel('cav_cn5_2', 'Maxilar')}</text>
       </g>
     </svg>
   `;

@@ -4293,13 +4293,15 @@ input[type='range'] {
   background: rgba(15, 23, 42, 0.86);
   color: #cbd5e1;
   border-radius: 7px;
-  padding: 5px 6px;
-  font-size: 10.5px;
+  padding: 5px 4px;
+  font-size: 10px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.14s ease;
   text-align: center;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cav-cam-pill:hover {
@@ -4371,6 +4373,10 @@ input[type='range'] {
   font-size: 11px;
   font-weight: 700;
   font-family: inherit;
+  paint-order: stroke;
+  stroke: #070d1b;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
 }
 
 .cav-svg-sub {
@@ -4378,6 +4384,10 @@ input[type='range'] {
   font-weight: 600;
   fill: #94a3b8;
   font-family: inherit;
+  paint-order: stroke;
+  stroke: #070d1b;
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
 }
 
 .cav-svg-label.is-dark {
@@ -4521,6 +4531,15 @@ input[type='range'] {
   border: 1px solid rgba(148, 163, 184, 0.24);
   border-radius: 10px;
   padding: 8px;
+  display: flex;
+  justify-content: center;
+}
+
+.cavernous-modal-svg-wrap .cavernous-svg {
+  max-height: 56vh;
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto;
 }
 
 .cavernous-modal-footer {
