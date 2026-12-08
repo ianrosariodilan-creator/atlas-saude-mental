@@ -21,11 +21,19 @@ const VEIN_COLORS = {
   ven_confluencia: 0x1e40af,
   ven_transverso: 0x2563eb,
   ven_sigmoide: 0x1d4ed8,
-  ven_cavernoso: 0x6366f1,
+  ven_cavernoso: 0x3b82f6,
   ven_petrosos: 0x4f46e5,
   ven_cerebrais_internas: 0x06b6d4,
   ven_galeno: 0x0891b2,
   ven_superficiais: 0x60a5fa,
+};
+
+const NERVE_COLORS = {
+  cn_iii: 0xfde047,
+  cn_iv: 0xfef08a,
+  cn_v1: 0xfbbf24,
+  cn_v2: 0xf59e0b,
+  cn_vi: 0xfacc15,
 };
 
 function mirrorX(pts) {
@@ -34,11 +42,14 @@ function mirrorX(pts) {
 
 function buildArterySpecs() {
   const aciRight = [
-    [11, -6, -42],
-    [9.5, -3, -29],
-    [9, 4.5, -24],
-    [9, 2, -16],
-    [12, 4, -13],
+    [11.2, -9.5, -42.0],
+    [9.4, -6.0, -32.2],
+    [8.6, -2.2, -26.8],
+    [8.6, 4.2, -25.8],
+    [9.2, 7.6, -22.6],
+    [8.8, 4.6, -19.2],
+    [9.0, 2.0, -16.0],
+    [12.0, 4.0, -13.0],
   ];
   const acaRight = [
     [12, 4, -13],
@@ -345,28 +356,32 @@ function buildVeinSpecs() {
       segments: [
         {
           hemi: 'left',
-          pts: [
-            [-8.5, 9.0, -25.5],
-            [-8.5, 2.0, -26.5],
-            [-8.5, -5.0, -27.5],
-          ],
+          sideSign: -1,
+          pts: [[-9.6, 2.0, -25.8]],
         },
         {
           hemi: 'right',
-          pts: [
-            [8.5, 9.0, -25.5],
-            [8.5, 2.0, -26.5],
-            [8.5, -5.0, -27.5],
-          ],
+          sideSign: 1,
+          pts: [[9.6, 2.0, -25.8]],
         },
         {
           hemi: 'center',
           pts: [
-            [-8.5, -2.5, -27.0],
-            [0.0, -3.5, -27.2],
-            [8.5, -2.5, -27.0],
+            [-5.6, 5.8, -26.2],
+            [0.0, 6.4, -26.5],
+            [5.6, 5.8, -26.2],
           ],
-          radius: 0.9,
+          radius: 0.72,
+          noParticles: true,
+        },
+        {
+          hemi: 'center',
+          pts: [
+            [-5.6, -2.4, -27.0],
+            [0.0, -3.1, -27.2],
+            [5.6, -2.4, -27.0],
+          ],
+          radius: 0.72,
           noParticles: true,
         },
       ],
@@ -422,6 +437,155 @@ function buildVeinSpecs() {
   ];
 }
 
+function buildParasellarNerveSpecs() {
+  const cn3Right = [
+    [8.2, -12.5, -20.5],
+    [11.8, -5.5, -21.2],
+    [13.0, 2.0, -21.8],
+    [12.6, 9.0, -22.2],
+    [12.0, 15.0, -22.4],
+  ];
+  const cn4Right = [
+    [12.4, -12.5, -23.2],
+    [13.3, -5.5, -23.7],
+    [13.7, 2.0, -24.1],
+    [13.2, 9.0, -23.6],
+    [12.5, 15.0, -23.1],
+  ];
+  const cn51Right = [
+    [16.2, -10.8, -27.4],
+    [15.1, -4.5, -27.1],
+    [14.4, 2.0, -26.8],
+    [13.8, 9.0, -25.5],
+    [13.2, 15.0, -24.2],
+  ];
+  const cn52Right = [
+    [16.2, -10.8, -28.2],
+    [15.7, -4.5, -29.2],
+    [15.2, 2.0, -29.8],
+    [15.0, 8.5, -30.5],
+    [14.8, 13.8, -31.4],
+  ];
+  const cn6Right = [
+    [10.0, -12.5, -30.2],
+    [10.4, -5.0, -29.2],
+    [10.6, 2.0, -28.4],
+    [10.8, 9.0, -26.8],
+    [11.2, 15.0, -24.8],
+  ];
+
+  return [
+    {
+      id: 'cn_iii',
+      name: 'NC III — Nervo Oculomotor',
+      radius: 0.84,
+      segments: [
+        { hemi: 'left', pts: mirrorX(cn3Right), noParticles: true },
+        { hemi: 'right', pts: cn3Right, noParticles: true },
+      ],
+    },
+    {
+      id: 'cn_iv',
+      name: 'NC IV — Nervo Troclear',
+      radius: 0.54,
+      segments: [
+        { hemi: 'left', pts: mirrorX(cn4Right), noParticles: true },
+        { hemi: 'right', pts: cn4Right, noParticles: true },
+      ],
+    },
+    {
+      id: 'cn_v1',
+      name: 'NC V1 — Nervo Oftálmico (Trigêmeo)',
+      radius: 0.94,
+      segments: [
+        { hemi: 'left', pts: mirrorX(cn51Right), noParticles: true },
+        { hemi: 'right', pts: cn51Right, noParticles: true },
+      ],
+    },
+    {
+      id: 'cn_v2',
+      name: 'NC V2 — Nervo Maxilar (Trigêmeo)',
+      radius: 0.90,
+      segments: [
+        { hemi: 'left', pts: mirrorX(cn52Right), noParticles: true },
+        { hemi: 'right', pts: cn52Right, noParticles: true },
+      ],
+    },
+    {
+      id: 'cn_vi',
+      name: 'NC VI — Nervo Abducente',
+      radius: 0.64,
+      segments: [
+        { hemi: 'left', pts: mirrorX(cn6Right), noParticles: true },
+        { hemi: 'right', pts: cn6Right, noParticles: true },
+      ],
+    },
+  ];
+}
+
+function createCavernousChamberGeometry(sideSign) {
+  const geom = new THREE.SphereGeometry(1, 30, 22);
+  const pos = geom.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const ux = pos.getX(i);
+    const uy = pos.getY(i);
+    const uz = pos.getZ(i);
+
+    const ny = uy;
+    const nz = uz;
+    const tZ = (nz + 1) * 0.5;
+    const apTaper = Math.max(0.28, Math.sqrt(Math.max(0.08, 1 - 0.56 * ny * ny)));
+    const xMed = 5.2 + 0.35 * (1 - ny * ny);
+    const xLat = (14.6 - tZ * 2.2) * (0.85 + 0.15 * apTaper);
+    const localSide = (sideSign * ux + 1) * 0.5;
+    const x = sideSign * (xMed + localSide * (xLat - xMed));
+    const y = 1.5 + ny * 8.1;
+    const z = -25.6 + nz * 4.7 * (0.84 + 0.16 * apTaper);
+
+    pos.setXYZ(i, x, y, z);
+  }
+  geom.computeVertexNormals();
+  return geom;
+}
+
+function createSphenoidBoneHalfGeometry(sideSign) {
+  const geom = new THREE.BoxGeometry(1, 1, 1, 16, 12, 12);
+  const pos = geom.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const ux = pos.getX(i); // [-0.5, 0.5]
+    const uy = pos.getY(i); // [-0.5, 0.5]
+    const uz = pos.getZ(i); // [-0.5, 0.5]
+
+    const tx = sideSign > 0 ? ux + 0.5 : 0.5 - ux; // 0 at midline -> 1 lateral
+    const tz = uz + 0.5; // 0 bottom -> 1 top
+    const xAbs = 0.14 + tx * 13.5;
+    const y = 2.2 + uy * 13.8; // [-4.7, +9.1]
+
+    const zBot = -41.2 + Math.pow(tx, 1.35) * 2.8;
+    let zTop = -30.5 - Math.max(0, tx - 0.4) * 2.2;
+
+    // Concave sella turcica cradling the pituitary
+    const dxSella = xAbs / 5.4;
+    const dySella = (y - 2.0) / 4.2;
+    const r2Sella = dxSella * dxSella + dySella * dySella;
+    if (r2Sella < 1.2) {
+      const bowl = Math.max(0, 1 - r2Sella / 1.2);
+      zTop -= bowl * 1.1;
+    }
+
+    // Dorsum sellae rising gently behind the pituitary
+    if (y < -1.5 && xAbs < 6.0) {
+      const dorsumMask = Math.min(1, (-1.5 - y) / 2.2) * (1 - xAbs / 6.0);
+      zTop += dorsumMask * 4.2;
+    }
+
+    const z = zBot + tz * (zTop - zBot);
+    pos.setXYZ(i, sideSign * xAbs, y, z);
+  }
+  geom.computeVertexNormals();
+  return geom;
+}
+
 export class VascularRenderer {
   constructor(parentGroup) {
     this.group = new THREE.Group();
@@ -430,6 +594,7 @@ export class VascularRenderer {
 
     this.meshesById = new Map();
     this.allMeshes = [];
+    this.cavernousDecorMeshes = [];
     this.particles = [];
     this.centroids = {};
     this.submode = null; // 'willis' | 'territories' | 'venous' | 'cavernous' | null
@@ -445,6 +610,7 @@ export class VascularRenderer {
   _buildAll() {
     const arterySpecs = buildArterySpecs();
     const veinSpecs = buildVeinSpecs();
+    const nerveSpecs = buildParasellarNerveSpecs();
 
     for (const spec of arterySpecs) {
       this._addVesselSpec(spec, 'artery', ARTERY_COLORS[spec.id] || 0xef4444);
@@ -452,6 +618,12 @@ export class VascularRenderer {
     for (const spec of veinSpecs) {
       this._addVesselSpec(spec, 'vein', VEIN_COLORS[spec.id] || 0x3b82f6);
     }
+    for (const spec of nerveSpecs) {
+      this._addVesselSpec(spec, 'nerve', NERVE_COLORS[spec.id] || 0xfacc15);
+    }
+
+    this._buildSphenoidSinusComplex();
+    this._buildCavernousDecor();
   }
 
   _addVesselSpec(spec, domain, colorHex) {
@@ -460,13 +632,16 @@ export class VascularRenderer {
     const leftPts = [];
     const rightPts = [];
     const allPts = [];
+    const isChamber = Boolean(spec.isCavernousChamber);
 
     for (const seg of spec.segments) {
       const segRadius = seg.radius || spec.radius;
       let geometry = null;
       let curve = null;
 
-      if (spec.isNodeBulb) {
+      if (isChamber && typeof seg.sideSign === 'number') {
+        geometry = createCavernousChamberGeometry(seg.sideSign);
+      } else if (spec.isNodeBulb) {
         geometry = new THREE.SphereGeometry(segRadius, 22, 18);
         geometry.scale(1.25, 0.85, 0.95);
         geometry.translate(seg.pts[0][0], seg.pts[0][1], seg.pts[0][2]);
@@ -477,18 +652,21 @@ export class VascularRenderer {
         geometry = new THREE.TubeGeometry(curve, tubularSegs, segRadius, 14, false);
       }
 
+      const baseOpacity = isChamber ? (seg.hemi === 'center' ? 0.42 : 0.27) : 1.0;
       const material = new THREE.MeshStandardMaterial({
         color: baseColor.clone(),
         emissive: baseColor.clone(),
-        emissiveIntensity: 0.24,
-        roughness: 0.3,
-        metalness: 0.12,
-        transparent: Boolean(spec.isCavernousChamber),
-        opacity: spec.isCavernousChamber ? 0.84 : 1.0,
+        emissiveIntensity: domain === 'nerve' ? 0.2 : 0.24,
+        roughness: isChamber ? 0.16 : domain === 'nerve' ? 0.32 : 0.3,
+        metalness: isChamber ? 0.06 : domain === 'nerve' ? 0.06 : 0.12,
+        transparent: isChamber,
+        opacity: baseOpacity,
+        depthWrite: !isChamber,
+        side: isChamber ? THREE.FrontSide : THREE.FrontSide,
       });
 
       const mesh = new THREE.Mesh(geometry, material);
-      mesh.renderOrder = spec.isCavernousChamber ? 0.2 : 0;
+      mesh.renderOrder = isChamber ? 0.42 : 0;
       mesh.userData = {
         kind: 'vascular',
         domain,
@@ -497,21 +675,29 @@ export class VascularRenderer {
         atlas: 'MNI152_2009c',
         hemisphere: seg.hemi,
         baseColor: baseColor.clone(),
-        baseOpacity: spec.isCavernousChamber ? 0.84 : 1.0,
+        baseOpacity,
+        keepTransparent: isChamber,
       };
       this.group.add(mesh);
       meshes.push(mesh);
       this.allMeshes.push(mesh);
 
-      const midPt = curve
-        ? curve.getPointAt(0.5)
-        : new THREE.Vector3(seg.pts[0][0], seg.pts[0][1], seg.pts[0][2]);
+      let midPt = null;
+      if (domain === 'nerve' && curve) {
+        midPt = curve.getPointAt(0.5);
+      } else if (isChamber && typeof seg.sideSign === 'number') {
+        midPt = new THREE.Vector3(seg.sideSign * 10.2, 2.0, -25.6);
+      } else {
+        midPt = curve
+          ? curve.getPointAt(0.5)
+          : new THREE.Vector3(seg.pts[0][0], seg.pts[0][1], seg.pts[0][2]);
+      }
       allPts.push(midPt);
       if (seg.hemi === 'left') leftPts.push(midPt);
       else if (seg.hemi === 'right') rightPts.push(midPt);
 
-      if (curve && !seg.noParticles) {
-        const pCount = domain === 'artery' ? 2 : 2;
+      if (curve && !seg.noParticles && !isChamber) {
+        const pCount = 2;
         for (let k = 0; k < pCount; k++) {
           const pGeo = new THREE.SphereGeometry(Math.max(0.55, segRadius * 0.55), 8, 8);
           const pMat = new THREE.MeshBasicMaterial({
@@ -560,6 +746,195 @@ export class VascularRenderer {
     };
   }
 
+  _buildSphenoidSinusComplex() {
+    const sid = 'sphenoid_sinus';
+    const name = 'Corpo do Esfenoide e Seio Esfenoidal';
+    const boneColor = new THREE.Color(0xd6c3a5);
+    const mucosaColor = new THREE.Color(0xe06d85);
+    const cavityColor = new THREE.Color(0x451220);
+    const meshes = [];
+
+    for (const [hemi, sideSign] of [
+      ['left', -1],
+      ['right', 1],
+    ]) {
+      const boneGeo = createSphenoidBoneHalfGeometry(sideSign);
+      const boneMat = new THREE.MeshStandardMaterial({
+        color: boneColor.clone(),
+        emissive: boneColor.clone(),
+        emissiveIntensity: 0.12,
+        roughness: 0.72,
+        metalness: 0.04,
+      });
+      const boneMesh = new THREE.Mesh(boneGeo, boneMat);
+      boneMesh.userData = {
+        kind: 'vascular',
+        domain: 'bone',
+        id: sid,
+        name,
+        atlas: 'MNI152_2009c',
+        hemisphere: hemi,
+        baseColor: boneColor.clone(),
+        baseOpacity: 1.0,
+      };
+      this.group.add(boneMesh);
+      meshes.push(boneMesh);
+      this.allMeshes.push(boneMesh);
+
+      // Paired sphenoidal sinus mucosal wall & dark pneumatic lumen visible on the coronal face
+      const cx = sideSign * 3.85;
+      const cy = 5.4;
+      const cz = -35.8;
+
+      const mucosaGeo = new THREE.CylinderGeometry(2.6, 2.8, 7.6, 18, 1, false);
+      mucosaGeo.scale(1.0, 1.0, 0.88);
+      mucosaGeo.translate(cx, cy, cz);
+      const mucosaMat = new THREE.MeshStandardMaterial({
+        color: mucosaColor.clone(),
+        emissive: mucosaColor.clone(),
+        emissiveIntensity: 0.2,
+        roughness: 0.42,
+        metalness: 0.05,
+      });
+      const mucosaMesh = new THREE.Mesh(mucosaGeo, mucosaMat);
+      mucosaMesh.userData = {
+        kind: 'vascular',
+        domain: 'bone',
+        id: sid,
+        name,
+        atlas: 'MNI152_2009c',
+        hemisphere: hemi,
+        baseColor: mucosaColor.clone(),
+        baseOpacity: 1.0,
+      };
+      this.group.add(mucosaMesh);
+      meshes.push(mucosaMesh);
+      this.allMeshes.push(mucosaMesh);
+
+      const lumenGeo = new THREE.CylinderGeometry(1.9, 2.05, 7.75, 16, 1, false);
+      lumenGeo.scale(1.0, 1.0, 0.86);
+      lumenGeo.translate(cx, cy + 0.05, cz);
+      const lumenMat = new THREE.MeshStandardMaterial({
+        color: cavityColor.clone(),
+        emissive: cavityColor.clone(),
+        emissiveIntensity: 0.14,
+        roughness: 0.65,
+        metalness: 0.02,
+      });
+      const lumenMesh = new THREE.Mesh(lumenGeo, lumenMat);
+      lumenMesh.userData = {
+        kind: 'vascular',
+        domain: 'bone',
+        id: sid,
+        name,
+        atlas: 'MNI152_2009c',
+        hemisphere: hemi,
+        baseColor: cavityColor.clone(),
+        baseOpacity: 1.0,
+      };
+      this.group.add(lumenMesh);
+      meshes.push(lumenMesh);
+      this.allMeshes.push(lumenMesh);
+    }
+
+    this.meshesById.set(sid, meshes);
+    this.centroids[sid] = {
+      id: sid,
+      name,
+      atlas: 'MNI152_2009c',
+      left: { x: -3.85, y: 3.0, z: -35.8 },
+      right: { x: 3.85, y: 3.0, z: -35.8 },
+      center: { x: 0.0, y: 3.0, z: -35.8 },
+    };
+  }
+
+  _addCavernousDecorMesh(geometry, colorHex, { opacity = 1.0, hemi = 'center', roughness = 0.4 } = {}) {
+    const mat = new THREE.MeshStandardMaterial({
+      color: colorHex,
+      emissive: colorHex,
+      emissiveIntensity: 0.18,
+      roughness,
+      metalness: 0.06,
+      transparent: opacity < 0.99,
+      opacity,
+      depthWrite: opacity >= 0.99,
+    });
+    const mesh = new THREE.Mesh(geometry, mat);
+    mesh.raycast = () => {};
+    mesh.renderOrder = opacity < 0.99 ? 0.38 : 0;
+    mesh.userData = { hemisphere: hemi, isDecor: true };
+    mesh.visible = false;
+    this.group.add(mesh);
+    this.cavernousDecorMeshes.push(mesh);
+  }
+
+  _buildCavernousDecor() {
+    // 1. Internal fibrous venous trabeculae inside each cavernous chamber
+    const trabeculaeRight = [
+      [[5.8, -3.5, -24.5], [8.5, -2.0, -23.0], [12.2, -1.5, -22.5]],
+      [[5.6, 0.5, -23.2], [8.8, 1.5, -22.2], [12.8, 2.2, -23.0]],
+      [[5.8, 4.2, -24.0], [9.2, 4.5, -23.2], [12.6, 4.2, -24.8]],
+      [[6.0, -2.0, -28.6], [9.6, -1.0, -29.2], [13.4, -0.5, -28.8]],
+      [[5.8, 2.2, -29.0], [9.8, 2.6, -29.6], [13.8, 2.8, -29.2]],
+      [[6.2, 5.5, -27.8], [9.6, 6.2, -27.2], [12.8, 6.5, -26.8]],
+      [[7.2, -4.2, -22.6], [7.6, 0.0, -24.5], [7.4, 5.0, -24.0]],
+      [[11.4, -3.8, -23.4], [11.8, 1.2, -25.4], [11.6, 5.2, -26.6]],
+      [[6.4, 2.0, -25.6], [8.8, 2.2, -24.0], [12.4, 2.2, -25.4]],
+      [[6.5, 2.0, -28.0], [10.4, 2.0, -27.4], [13.5, 2.0, -28.2]],
+    ];
+    for (const [hemi, fn] of [
+      ['left', mirrorX],
+      ['right', (pts) => pts],
+    ]) {
+      for (const rawPts of trabeculaeRight) {
+        const vecs = fn(rawPts).map(([x, y, z]) => new THREE.Vector3(x, y, z));
+        const curve = new THREE.CatmullRomCurve3(vecs);
+        const geo = new THREE.TubeGeometry(curve, 16, 0.16, 6, false);
+        this._addCavernousDecorMesh(geo, 0xbfdbfe, { opacity: 0.36, hemi, roughness: 0.5 });
+      }
+
+      // Trigeminal (Gasserian) ganglion semilunar bulb posteriorly
+      const sideSign = hemi === 'left' ? -1 : 1;
+      const gasserGeo = new THREE.SphereGeometry(2.05, 18, 14);
+      gasserGeo.scale(0.75, 1.45, 1.15);
+      gasserGeo.translate(sideSign * 16.4, -11.2, -27.8);
+      this._addCavernousDecorMesh(gasserGeo, 0xfbbf24, { opacity: 0.94, hemi, roughness: 0.35 });
+
+      // Supraclinoid ACA A1 & ACM M1 continuation stubs for coronal silhouette
+      const acaPts = fn([
+        [12.0, 4.0, -13.0],
+        [7.2, 8.8, -12.4],
+        [3.2, 12.0, -12.0],
+      ]).map(([x, y, z]) => new THREE.Vector3(x, y, z));
+      const acaGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(acaPts), 14, 1.05, 10, false);
+      this._addCavernousDecorMesh(acaGeo, 0xef4444, { opacity: 0.85, hemi, roughness: 0.32 });
+
+      const acmPts = fn([
+        [12.0, 4.0, -13.0],
+        [17.5, 5.0, -12.5],
+        [22.5, 5.6, -11.6],
+      ]).map(([x, y, z]) => new THREE.Vector3(x, y, z));
+      const acmGeo = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(acmPts), 14, 1.18, 10, false);
+      this._addCavernousDecorMesh(acmGeo, 0xef4444, { opacity: 0.85, hemi, roughness: 0.32 });
+    }
+
+    // Pituitary stalk (infundibulum) & diaphragma sellae ring
+    const stalkCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(0, 2.0, -23.1),
+      new THREE.Vector3(0, 2.3, -21.4),
+      new THREE.Vector3(0, 2.7, -19.8),
+    ]);
+    this._addCavernousDecorMesh(new THREE.TubeGeometry(stalkCurve, 12, 0.62, 10, false), 0xf472b6, {
+      opacity: 0.96,
+      hemi: 'center',
+    });
+
+    const diagGeo = new THREE.TorusGeometry(4.4, 0.32, 10, 28);
+    diagGeo.scale(1.18, 0.92, 0.55);
+    diagGeo.translate(0, 2.0, -22.5);
+    this._addCavernousDecorMesh(diagGeo, 0x94a3b8, { opacity: 0.52, hemi: 'center', roughness: 0.6 });
+  }
+
   getCentroidsMap() {
     return this.centroids;
   }
@@ -579,6 +954,12 @@ export class VascularRenderer {
       ids.add('ven_cavernoso');
       ids.add('ven_petrosos');
       ids.add('art_aci');
+      ids.add('cn_iii');
+      ids.add('cn_iv');
+      ids.add('cn_v1');
+      ids.add('cn_v2');
+      ids.add('cn_vi');
+      ids.add('sphenoid_sinus');
     } else if (submode === 'lcr') {
       ids.add('ven_sss');
     }
@@ -598,6 +979,12 @@ export class VascularRenderer {
       const hemi = mesh.userData.hemisphere;
       const hemiOk = this.hemiFilter === 'both' || hemi === 'center' || hemi === this.hemiFilter;
       mesh.visible = this.visible && activeIds.has(sid) && hemiOk;
+    }
+    const showCavDecor = this.visible && submode === 'cavernous';
+    for (const dMesh of this.cavernousDecorMeshes) {
+      const hemi = dMesh.userData.hemisphere;
+      const hemiOk = this.hemiFilter === 'both' || hemi === 'center' || hemi === this.hemiFilter;
+      dMesh.visible = showCavDecor && hemiOk;
     }
     for (const p of this.particles) {
       p.mesh.visible = p.parentMesh.visible;
@@ -621,30 +1008,47 @@ export class VascularRenderer {
       const mat = mesh.material;
       const isSelected = sid === selectedId || sid === studyTargetId;
       const isHovered = sid === hoveredId || Boolean(highlightedIds?.has(sid));
+      const keepTransparent = Boolean(mesh.userData.keepTransparent);
 
       if (isSelected) {
         mat.color.copy(mesh.userData.baseColor).lerp(new THREE.Color(0xffffff), 0.28);
         mat.emissive.copy(mesh.userData.baseColor);
-        mat.emissiveIntensity = 0.78;
-        mat.transparent = false;
-        mat.opacity = 1.0;
+        mat.emissiveIntensity = keepTransparent ? 0.62 : 0.78;
+        if (keepTransparent) {
+          mat.transparent = true;
+          mat.depthWrite = false;
+          mat.opacity = Math.max(mesh.userData.baseOpacity, 0.46);
+        } else {
+          mat.transparent = false;
+          mat.depthWrite = true;
+          mat.opacity = 1.0;
+        }
       } else if (isHovered) {
         mat.color.copy(mesh.userData.baseColor).lerp(new THREE.Color(0xffffff), 0.16);
         mat.emissive.copy(mesh.userData.baseColor);
         mat.emissiveIntensity = 0.52;
-        mat.transparent = Boolean(mesh.userData.baseOpacity < 0.99);
-        mat.opacity = Math.max(mesh.userData.baseOpacity, 0.92);
+        if (keepTransparent) {
+          mat.transparent = true;
+          mat.depthWrite = false;
+          mat.opacity = Math.max(mesh.userData.baseOpacity, 0.4);
+        } else {
+          mat.transparent = Boolean(mesh.userData.baseOpacity < 0.99);
+          mat.depthWrite = !mat.transparent;
+          mat.opacity = Math.max(mesh.userData.baseOpacity, 0.92);
+        }
       } else if (hasFocus) {
         mat.color.copy(mesh.userData.baseColor);
         mat.emissive.copy(mesh.userData.baseColor);
         mat.emissiveIntensity = 0.1;
         mat.transparent = true;
-        mat.opacity = 0.22;
+        mat.depthWrite = false;
+        mat.opacity = keepTransparent ? 0.14 : 0.22;
       } else {
         mat.color.copy(mesh.userData.baseColor);
         mat.emissive.copy(mesh.userData.baseColor);
-        mat.emissiveIntensity = 0.24;
+        mat.emissiveIntensity = mesh.userData.domain === 'nerve' ? 0.2 : 0.24;
         mat.transparent = Boolean(mesh.userData.baseOpacity < 0.99);
+        mat.depthWrite = !mat.transparent;
         mat.opacity = mesh.userData.baseOpacity;
       }
     }
@@ -684,6 +1088,10 @@ export class VascularRenderer {
     for (const mesh of this.allMeshes) {
       mesh.geometry.dispose();
       mesh.material.dispose();
+    }
+    for (const dMesh of this.cavernousDecorMeshes) {
+      dMesh.geometry.dispose();
+      dMesh.material.dispose();
     }
     for (const p of this.particles) {
       p.mesh.geometry.dispose();

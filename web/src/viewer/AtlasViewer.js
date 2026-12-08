@@ -30,8 +30,21 @@ export const CAMERA_PRESETS = {
   superior: { pos: [0, 245, -18], target: [0, -6, -8] },
   deep: { pos: [-115, 36, -110], target: [0, -8, -4] },
   inferior_willis: { pos: [0, -210, -45], target: [0, -16, 6] },
-  cavernous_focus: { pos: [-48, -6, -68], target: [0, -24, -2] },
+  cavernous_focus: { pos: [-22, -19, -66], target: [0, -26.5, -2] },
+  cavernous_coronal: { pos: [0, -24.5, -66], target: [0, -26.8, -2] },
+  cavernous_lateral: { pos: [-58, -16, -42], target: [0, -26.2, -1] },
+  cavernous_superior: { pos: [-14, 24, -36], target: [0, -26.0, -1.5] },
 };
+
+const CAVERNOUS_INNER_PRIORITY_IDS = new Set([
+  'art_aci',
+  'cn_vi',
+  'cn_iii',
+  'cn_iv',
+  'cn_v1',
+  'cn_v2',
+  'pituitary',
+]);
 
 const SMALL_FOCUS_IDS = new Set([
   'stn',
@@ -61,6 +74,12 @@ const SMALL_FOCUS_IDS = new Set([
   'ven_cavernoso',
   'ven_galeno',
   'ven_confluencia',
+  'cn_iii',
+  'cn_iv',
+  'cn_v1',
+  'cn_v2',
+  'cn_vi',
+  'sphenoid_sinus',
 ]);
 
 const MORPHO_CEREBRAL_TERRITORY_IDS = new Set(['terr_aca', 'terr_acm', 'terr_acp']);
@@ -740,6 +759,8 @@ export class AtlasViewer {
     }
     if (submode === 'territories') {
       this.cortexMaterial.uniforms.uOpacity.value = Math.min(this._userCortexOpacity, 0.16);
+    } else if (submode === 'cavernous') {
+      this.cortexMaterial.uniforms.uOpacity.value = Math.min(this._userCortexOpacity, 0.07);
     } else {
       this.cortexMaterial.uniforms.uOpacity.value = Math.min(this._userCortexOpacity, 0.2);
     }
@@ -1098,7 +1119,13 @@ export class AtlasViewer {
         const dir = new THREE.Vector3().subVectors(this.camera.position, this.controls.target);
         if (dir.lengthSq() < 1e-4) dir.set(-1, 0.4, -1);
         dir.normalize();
-        const zoomDist = (SMALL_FOCUS_IDS.has(sid) ? 102 : 155) * this._guidedZoomScale;
+        const isCavSubmode =
+          this.morphoConfig.active &&
+          this.morphoConfig.submoduleId === 'r1_especifico' &&
+          this.morphoConfig.submode === 'cavernous';
+        const zoomDist = isCavSubmode
+          ? 62 * this._guidedZoomScale
+          : (SMALL_FOCUS_IDS.has(sid) ? 102 : 155) * this._guidedZoomScale;
         const nextPos = new THREE.Vector3().addVectors(worldTarget, dir.multiplyScalar(zoomDist));
         this._tweenTo([nextPos.x, nextPos.y, nextPos.z], [worldTarget.x, worldTarget.y, worldTarget.z], 600);
       }
@@ -1664,7 +1691,17 @@ export class AtlasViewer {
     this.pointer.y = -((clientY - rect.top) / rect.height) * 2 + 1;
     this.raycaster.setFromCamera(this.pointer, this.camera);
     const hits = this.raycaster.intersectObjects(this._getPickables(), false);
-    return hits.length > 0 ? hits[0].object : null;
+    if (hits.length === 0) return null;
+    if (hits.length > 1 && hits[0].object.userData?.id === 'ven_cavernoso') {
+      const innerHit = hits.find(
+        (h, idx) =>
+          idx > 0 &&
+          h.distance - hits[0].distance < 24 &&
+          CAVERNOUS_INNER_PRIORITY_IDS.has(h.object.userData?.id)
+      );
+      if (innerHit) return innerHit.object;
+    }
+    return hits[0].object;
   }
 
   _setHoveredObject(obj) {

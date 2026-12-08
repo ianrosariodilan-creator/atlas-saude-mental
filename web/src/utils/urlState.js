@@ -1,4 +1,16 @@
-const VALID_VIEWS = new Set(['anterolateral', 'frontal', 'left', 'right', 'superior', 'deep', 'inferior_willis', 'cavernous_focus']);
+const VALID_VIEWS = new Set([
+  'anterolateral',
+  'frontal',
+  'left',
+  'right',
+  'superior',
+  'deep',
+  'inferior_willis',
+  'cavernous_focus',
+  'cavernous_coronal',
+  'cavernous_lateral',
+  'cavernous_superior',
+]);
 const VALID_HEMIS = new Set(['left', 'right', 'both']);
 const VALID_LABEL_MODES = new Set(['hidden', 'hover', 'all']);
 const VALID_MRI = new Set(['off', 't1', 't2']);

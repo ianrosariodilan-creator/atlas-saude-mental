@@ -426,6 +426,105 @@ VENOUS_STRUCTURES: list[dict[str, Any]] = [
     },
 ]
 
+PARASELLAR_STRUCTURES: list[dict[str, Any]] = [
+    {
+        "id": "cn_iii",
+        "name": "NC III — Nervo Oculomotor",
+        "group": "cavernous",
+        "subGroup": "Parede Lateral do Seio Cavernoso (1º — Superior)",
+        "provenanceBadge": "MNI152 2009c · Esquemático Estereotáxico",
+        "origin": "Emerge da fossa interpeduncular na face ventral do mesencéfalo, atravessa a cisterna interpeduncular entre ACP e ACS (SCA) e perfura o teto dural para entrar na porção mais superior da parede lateral do seio cavernoso.",
+        "branchesOrDrainage": "Percorre a parede dural lateral acima do NC IV e deixa o crânio pela fissura orbital superior, dividindo-se nos ramos superior e inferior para a órbita.",
+        "territory": "Inervação motora somática dos músculos reto superior, reto inferior, reto medial, oblíquo inferior e levantador da pálpebra superior, além de fibras parassimpáticas pré-ganglionares (Edinger-Westphal → gânglio ciliar) para esfíncter da pupila e músculo ciliar.",
+        "clinicalKey": "Lesão no seio cavernoso ou compressão por aneurisma de ACoP provoca ptose palpebral severa, desvio ocular para baixo e para fora ('down and out') e midríase arreativa (quando acomete as fibras parassimpáticas superficiais).",
+        "relatedVesselIds": ["ven_cavernoso", "art_aci", "cn_iv", "cn_vi"],
+    },
+    {
+        "id": "cn_iv",
+        "name": "NC IV — Nervo Troclear",
+        "group": "cavernous",
+        "subGroup": "Parede Lateral do Seio Cavernoso (2º)",
+        "provenanceBadge": "MNI152 2009c · Esquemático Estereotáxico",
+        "origin": "Único nervo craniano a emergir da face dorsal do tronco encefálico (abaixo dos colículos inferiores) e a cruzar totalmente antes de contornar o pedúnculo cerebral rumo à borda livre do tentório.",
+        "branchesOrDrainage": "Penetra na parede dural lateral do seio cavernoso imediatamente abaixo do NC III e acima de NC V1, seguindo anteriormente pela fissura orbital superior (fora do anel tendíneo comum).",
+        "territory": "Inerva exclusivamente o músculo oblíquo superior contralateral (intorsão, depressão em adução e abdução discreta do globo ocular).",
+        "clinicalKey": "Déficit gera diplopia vertical pior ao olhar para baixo e para dentro (ex.: descer escadas ou ler), com inclinação compensatória da cabeça para o lado oposto (sinal de Bielschowsky).",
+        "relatedVesselIds": ["ven_cavernoso", "cn_iii", "cn_v1"],
+    },
+    {
+        "id": "cn_v1",
+        "name": "NC V1 — Nervo Oftálmico (Trigêmeo)",
+        "group": "cavernous",
+        "subGroup": "Parede Lateral do Seio Cavernoso (3º)",
+        "provenanceBadge": "MNI152 2009c · Esquemático Estereotáxico",
+        "origin": "Primeira divisão (superior) do gânglio trigeminal (de Gasser) alojado no cavo trigeminal (de Meckel), póstero-inferiormente ao seio cavernoso.",
+        "branchesOrDrainage": "Ascende pela porção média-inferior da parede dural lateral (abaixo do NC IV e acima do NC V2) e divide-se nos nervos lacrimal, frontal e nasociliar ao atravessar a fissura orbital superior.",
+        "territory": "Sensibilidade somática geral da fronte, couro cabeludo anterior, pálpebra superior, dorso nasal, seios frontal/etmoidal e córnea.",
+        "clinicalKey": "Conduz a via aferente do reflexo corneopalpebral; lesões cavernosas cursam com hipoestesia em território oftálmico, neuralgia ou abolição do reflexo corneano (risco de ceratite neurotrófica).",
+        "relatedVesselIds": ["ven_cavernoso", "cn_iv", "cn_v2"],
+    },
+    {
+        "id": "cn_v2",
+        "name": "NC V2 — Nervo Maxilar (Trigêmeo)",
+        "group": "cavernous",
+        "subGroup": "Parede Lateral do Seio Cavernoso (4º — Inferior)",
+        "provenanceBadge": "MNI152 2009c · Esquemático Estereotáxico",
+        "origin": "Segunda divisão (intermediária) do gânglio trigeminal (de Gasser) no cavo de Meckel.",
+        "branchesOrDrainage": "Percorre a margem mais inferior da parede lateral dural do seio cavernoso (abaixo do NC V1) e deixa o crânio posteriormente à órbita pelo forame redondo rumo à fossa pterigopalatina.",
+        "territory": "Sensibilidade da região malar, pálpebra inferior, asa do nariz, lábio superior, mucosas maxilar/nasal e arcada dentária superior (a divisão V3 mandibular sai pelo forame oval sem entrar no seio cavernoso).",
+        "clinicalKey": "Acometido em meningiomas da parede lateral, schwannomas e síndrome do seio cavernoso; poupa o território mandibular V3, ajudando a distinguir lesão cavernosa de lesão no gânglio de Gasser.",
+        "relatedVesselIds": ["ven_cavernoso", "cn_v1"],
+    },
+    {
+        "id": "cn_vi",
+        "name": "NC VI — Nervo Abducente",
+        "group": "cavernous",
+        "subGroup": "Interior do Lúmen Venoso",
+        "provenanceBadge": "MNI152 2009c · Esquemático Estereotáxico",
+        "origin": "Emerge no sulco bulbopontino medialmente, ascende pela cisterna pré-pontina e atravessa o canal de Dorello sob o ligamento petroesfenoidal (de Gruber) para adentrar o seio cavernoso.",
+        "branchesOrDrainage": "É o único nervo craniano situado livremente no interior do lúmen trabeculado do seio cavernoso, imediatamente inferolateral à Artéria Carótida Interna e medial à parede lateral, saindo pela fissura orbital superior.",
+        "territory": "Inerva exclusivamente o músculo reto lateral ipsilateral, responsável pela abdução do globo ocular.",
+        "clinicalKey": "Por estar desprotegido dentro do sangue venoso ao lado do sifão carotídeo, costuma ser o primeiro nervo acometido na trombose séptica do seio cavernoso ou em aneurismas intracavernosos (estrabismo convergente e diplopia horizontal).",
+        "relatedVesselIds": ["ven_cavernoso", "art_aci", "cn_iii"],
+    },
+    {
+        "id": "sphenoid_sinus",
+        "name": "Corpo do Esfenoide e Seio Esfenoidal",
+        "group": "cavernous",
+        "subGroup": "Base Óssea Selar e Paraselar",
+        "provenanceBadge": "MNI152 2009c · Esquemático Estereotáxico",
+        "origin": "Corpo esponjoso mediano do osso esfenoide que escava superiormente a sela túrcica (fossa hipofisária) e abriga em seu interior as cavidades pneumatizadas pareadas dos seios esfenoidais.",
+        "branchesOrDrainage": "Os dois seios esfenoidais são separados por septo ósseo mediano, revestidos por mucosa respiratória e situados diretamente abaixo da hipófise e inferomedialmente aos dois seios cavernosos.",
+        "territory": "Forma o assoalho ósseo da sela túrcica e o limite medial/inferior dos seios cavernosos, mantendo íntima vizinhança com o sifão carotídeo e o canal óptico.",
+        "clinicalKey": "Sinusites esfenoidais graves podem propagar infecção pela parede óssea fina para o seio cavernoso; anatomicamente, é o corredor da abordagem cirúrgica endoscópica transesfenoidal à hipófise.",
+        "relatedVesselIds": ["pituitary", "ven_cavernoso", "art_aci"],
+    },
+    {
+        "id": "pituitary",
+        "name": "Hipófise e Haste Hipofisária (Sela Túrcica)",
+        "group": "cavernous",
+        "subGroup": "Relação Medial / Sela Túrcica",
+        "provenanceBadge": "MNI152 2009c · Esquemático Estereotáxico",
+        "origin": "Glândula endócrina bilobada (adeno-hipófise e neuro-hipófise) alojada na fossa hipofisária da sela túrcica, conectada ao hipotálamo pela haste infundibular que perfura o diafragma da sela.",
+        "branchesOrDrainage": "Flanqueada lateralmente pelas paredes mediais dos seios cavernosos esquerdo e direito e conectada pela drenagem venosa aos seios intercavernosos e seios petrosos inferiores.",
+        "territory": "Centro mestre da regulação endócrina (eixos HPA, tireotrófico, somatotrófico, gonadotrófico e lactotrófico) e secreção de ocitocina/vasopressina.",
+        "clinicalKey": "Macroadenomas hipofisários expandem superiormente comprimindo o quiasma óptico (hemianopsia bitemporal) ou lateralmente invadindo o seio cavernoso (oftalmoplegia dolorosa); o seio petroso inferior é usado na amostragem da doença de Cushing.",
+        "relatedVesselIds": ["ven_cavernoso", "optic_chiasm", "sphenoid_sinus", "ven_petrosos"],
+    },
+    {
+        "id": "optic_chiasm",
+        "name": "Quiasma e Tratos Ópticos",
+        "group": "cavernous",
+        "subGroup": "Relação Superior / Suprasselar",
+        "provenanceBadge": "MNI152 2009c · CerebrA",
+        "origin": "Placa de substância branca situada na cisterna quiasmática logo acima do diafragma da sela e da haste hipofisária, onde os nervos ópticos (NC II) convergem e decussam parcialmente.",
+        "branchesOrDrainage": "As fibras retinianas nasais cruzam para o trato óptico contralateral enquanto as fibras temporais permanecem ipsilaterais; flanqueado lateralmente pelo segmento supraclinoide da Artéria Carótida Interna.",
+        "territory": "Condução retinotópica da visão binocular rumo aos corpos geniculados laterais do tálamo.",
+        "clinicalKey": "Embora localizado acima (e fora) do seio cavernoso, mantém relação direta com o teto selar e a ACI supraclinoide: compressão mediana por adenoma hipofisário ou aneurisma da ACoA produz hemianopsia heterônima bitemporal.",
+        "relatedVesselIds": ["pituitary", "art_aci", "art_acoa"],
+    },
+]
+
 CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
     "title": "Corte Coronal do Seio Cavernoso — Relações Vasculares e Neurais",
     "provenanceBadge": "Esquemático Anatômico (Parede Lateral vs. Interior)",
@@ -441,11 +540,11 @@ CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
         },
         {
             "id": "cav_sphenoid",
-            "label": "Seio Esfenoidal (Corpo do Esfenoide)",
+            "label": "Seio Esfenoidal e Osso Esfenoide",
             "group": "Relação Inferior / Medial",
-            "summary": "Cavidade pneumatizada situada inferomedialmente ao seio cavernoso e abaixo da sela túrcica.",
+            "summary": "Cavidade pneumatizada pareada no corpo esponjoso do esfenoide, situada abaixo da sela túrcica e inferomedialmente ao seio cavernoso.",
             "detail": "Sinusites esfenoidais graves podem propagar infecção diretamente pela parede óssea fina para o seio cavernoso; é a via do acesso cirúrgico transesfenoidal.",
-            "focus3dId": "ven_cavernoso",
+            "focus3dId": "sphenoid_sinus",
         },
         {
             "id": "cav_chiasm",
@@ -465,9 +564,9 @@ CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
         },
         {
             "id": "cav_ica",
-            "label": "Artéria Carótida Interna (Segmento Cavernoso)",
+            "label": "Artéria Carótida Interna (ACI)",
             "group": "Interior do Seio",
-            "summary": "Atravessa o interior do seio cavernoso envolta pelo plexo simpático carotídeo interno e banhada pelo sangue venoso.",
+            "summary": "Atravessa o interior do seio cavernoso envolta pelo plexo simpático carotídeo interno e banhada pelo sangue venoso antes de emergir supraclinoide.",
             "detail": "Ruptura traumática ou aneurismática dentro do seio cria fístula carotidocavernosa (exoftalmia pulsátil e sopro orbitário).",
             "focus3dId": "art_aci",
         },
@@ -477,7 +576,7 @@ CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
             "group": "Interior do Seio",
             "summary": "Único nervo craniano situado dentro do lúmen venoso do seio cavernoso, imediatamente inferolateral à Artéria Carótida Interna.",
             "detail": "Inerva o músculo reto lateral (abdução do olho). Por estar livre no interior ao lado da ACI, sua paresia (estrabismo convergente / diplopia horizontal) é sinal precoce.",
-            "focus3dId": "ven_cavernoso",
+            "focus3dId": "cn_vi",
         },
         {
             "id": "cav_cn3",
@@ -485,7 +584,7 @@ CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
             "group": "Parede Lateral (1º — Superior)",
             "summary": "Ocupa a porção mais superior da parede lateral dural do seio cavernoso.",
             "detail": "Lesão provoca ptose palpebral, olho desviado para baixo e para fora e midríase (comprometimento parassimpático pupilar).",
-            "focus3dId": "ven_cavernoso",
+            "focus3dId": "cn_iii",
         },
         {
             "id": "cav_cn4",
@@ -493,7 +592,7 @@ CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
             "group": "Parede Lateral (2º)",
             "summary": "Cursa na parede lateral logo abaixo do NC III e acima da divisão oftálmica do trigêmeo (V1).",
             "detail": "Inerva o músculo oblíquo superior; déficit dificulta olhar para baixo e para dentro (ex.: descer escadas).",
-            "focus3dId": "ven_cavernoso",
+            "focus3dId": "cn_iv",
         },
         {
             "id": "cav_cn5_1",
@@ -501,7 +600,7 @@ CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
             "group": "Parede Lateral (3º)",
             "summary": "Posiciona-se na parede lateral abaixo do NC IV; segue para a fissura orbital superior.",
             "detail": "Responsável pela sensibilidade da fronte, pálpebra superior e córnea (reflexo corneano aferente).",
-            "focus3dId": "ven_cavernoso",
+            "focus3dId": "cn_v1",
         },
         {
             "id": "cav_cn5_2",
@@ -509,14 +608,14 @@ CAVERNOUS_CORONAL_SCHEMA: dict[str, Any] = {
             "group": "Parede Lateral (4º — Inferior)",
             "summary": "Ocupa a porção mais inferior da parede lateral, dirigindo-se posteriormente para o forame redondo.",
             "detail": "Conduz sensibilidade da região malar/maxilar e lábio superior (o ramo V3 mandibular não entra no seio cavernoso).",
-            "focus3dId": "ven_cavernoso",
+            "focus3dId": "cn_v2",
         },
     ],
 }
 
 
 def _build_r1_especifico() -> dict[str, Any]:
-    all_vessels = ARTERIAL_VESSELS + VASCULAR_TERRITORIES + VENOUS_STRUCTURES
+    all_vessels = ARTERIAL_VESSELS + VASCULAR_TERRITORIES + VENOUS_STRUCTURES + PARASELLAR_STRUCTURES
     vessel_cards: dict[str, dict[str, Any]] = {}
 
     click_prompts: dict[str, str] = {
@@ -551,6 +650,14 @@ def _build_r1_especifico() -> dict[str, Any]:
         "ven_cerebrais_internas": "Clique nas Veias Cerebrais Internas",
         "ven_galeno": "Clique na Veia Magna de Galeno",
         "ven_superficiais": "Clique nas Veias Cerebrais Superficiais",
+        "cn_iii": "Clique no NC III — Nervo Oculomotor",
+        "cn_iv": "Clique no NC IV — Nervo Troclear",
+        "cn_v1": "Clique no NC V1 — Nervo Oftálmico (Trigêmeo)",
+        "cn_v2": "Clique no NC V2 — Nervo Maxilar (Trigêmeo)",
+        "cn_vi": "Clique no NC VI — Nervo Abducente",
+        "sphenoid_sinus": "Clique no Corpo do Esfenoide / Seio Esfenoidal",
+        "pituitary": "Clique na Hipófise (Sela Túrcica)",
+        "optic_chiasm": "Clique no Quiasma Óptico",
     }
 
     prompt_hints: dict[str, tuple[str, list[str]]] = {
@@ -585,6 +692,14 @@ def _build_r1_especifico() -> dict[str, Any]:
         "ven_cerebrais_internas": ("Par de veias profundas no teto do 3º ventrículo que drenam tálamo e núcleos da base.", ["cerebrais internas"]),
         "ven_galeno": ("Tronco venoso profundo único atrás do esplênio do corpo caloso que desemboca no seio reto.", ["galeno", "veia magna"]),
         "ven_superficiais": ("Rede venosa cortical da convexidade que inclui veias em ponte e anastomóticas principais.", ["superficiais", "corticais"]),
+        "cn_iii": ("Nervo craniano posicionado no ponto mais superior da parede lateral dural; comanda quatro músculos extrínsecos oculares, pálpebra e constricção pupilar.", ["oculomotor", "nc iii", "terceiro par"]),
+        "cn_iv": ("Nervo delgado na parede lateral dural logo abaixo do elemento superior; comanda o músculo oblíquo superior.", ["troclear", "nc iv", "quarto par"]),
+        "cn_v1": ("Primeira divisão trigeminal situada na porção média-inferior da parede lateral dural, rumo à fissura orbital superior e sensibilidade da fronte e córnea.", ["oftalmico", "nc v1", "v1"]),
+        "cn_v2": ("Segunda divisão trigeminal na margem mais inferior da parede lateral dural que segue pelo forame redondo para sensibilidade malar e lábio superior.", ["maxilar", "nc v2", "v2"]),
+        "cn_vi": ("Único nervo craniano que cursa livre dentro do lúmen venoso, inferolateral à carótida interna, para comandar o músculo reto lateral.", ["abducente", "nc vi", "sexto par"]),
+        "sphenoid_sinus": ("Base óssea trabecular mediana abaixo da sela túrcica contendo duas cavidades aéreas revestidas por mucosa e separadas por septo.", ["esfenoidal", "esfenoide"]),
+        "pituitary": ("Glândula endócrina mediana alojada na fossa da sela túrcica, flanqueada pelas câmaras venosas cavernosas.", ["hipofise", "pituitaria"]),
+        "optic_chiasm": ("Estrutura neural suprasselar em forma de X situada acima da haste glandular, onde decussam fibras nasais da retina.", ["quiasma", "optico"]),
     }
 
     for item in all_vessels:
@@ -675,12 +790,26 @@ def _build_r1_especifico() -> dict[str, Any]:
             "title": "3. Seio Cavernoso — Localização e Relações Vasculares e Neurais",
             "keyTakeaway": "Lateral à sela túrcica/hipófise: parede lateral traz NC III, IV, V1 e V2; o interior abriga Artéria Carótida Interna e NC VI (abducente).",
             "narration": "Situado lateralmente à sela túrcica/hipófise e acima do seio esfenoidal, o seio cavernoso recebe veias oftálmicas e drena pelos seios petrosos superior/inferior. Sua parede lateral abriga, de cima para baixo, NC III, NC IV, NC V1 e NC V2; o interior contém a Artéria Carótida Interna e o NC VI (abducente).",
-            "highlightStructures": ["ven_cavernoso", "ven_petrosos", "art_aci", "pituitary", "optic_chiasm"],
+            "highlightStructures": ["ven_cavernoso", "art_aci", "cn_vi", "cn_iii", "cn_iv", "cn_v1", "cn_v2", "pituitary", "optic_chiasm", "sphenoid_sinus", "ven_petrosos"],
             "highlightPathways": [],
-            "structureIds": ["ven_cavernoso", "ven_petrosos", "art_aci", "pituitary", "optic_chiasm"],
+            "structureIds": ["ven_cavernoso", "art_aci", "cn_vi", "cn_iii", "cn_iv", "cn_v1", "cn_v2", "pituitary", "optic_chiasm", "sphenoid_sinus", "ven_petrosos"],
             "pathwayNames": [],
-            "cameraPreset": "cavernous_focus",
+            "cameraPreset": "cavernous_coronal",
         },
+    ]
+
+    cavernous_ids = [
+        "ven_cavernoso",
+        "art_aci",
+        "cn_vi",
+        "cn_iii",
+        "cn_iv",
+        "cn_v1",
+        "cn_v2",
+        "pituitary",
+        "optic_chiasm",
+        "sphenoid_sinus",
+        "ven_petrosos",
     ]
 
     return {
@@ -689,7 +818,7 @@ def _build_r1_especifico() -> dict[str, Any]:
         "shortTitle": "Vascularização e Seio Cavernoso",
         "description": "Itens 1, 2 e 3 do Roteiro 1: Polígono de Willis, territórios vasculares (cérebro, tronco e cerebelo), drenagem venosa e seio cavernoso.",
         "pharmacologySubmoduleId": None,
-        "structures": [item["id"] for item in all_vessels],
+        "structures": list(dict.fromkeys([item["id"] for item in all_vessels] + cavernous_ids)),
         "studyPriorityIds": [
             "art_aci", "art_aca", "art_acoa", "art_acm", "art_acop", "art_acp",
             "art_basilar", "art_vertebral", "art_sca", "art_aica", "art_pica",
@@ -698,6 +827,7 @@ def _build_r1_especifico() -> dict[str, Any]:
             "ven_sss", "ven_ssi", "ven_reto", "ven_confluencia", "ven_transverso",
             "ven_sigmoide", "ven_cavernoso", "ven_petrosos", "ven_cerebrais_internas",
             "ven_galeno", "ven_superficiais",
+            "cn_iii", "cn_iv", "cn_v1", "cn_v2", "cn_vi", "sphenoid_sinus", "pituitary", "optic_chiasm",
         ],
         "pathways": [],
         "submodes": [
@@ -709,6 +839,8 @@ def _build_r1_especifico() -> dict[str, Any]:
         "arterialVessels": ARTERIAL_VESSELS,
         "vascularTerritories": VASCULAR_TERRITORIES,
         "venousStructures": VENOUS_STRUCTURES,
+        "parasellarStructures": PARASELLAR_STRUCTURES,
+        "cavernousStructureIds": cavernous_ids,
         "cavernousCoronalSchema": CAVERNOUS_CORONAL_SCHEMA,
         "guidedSteps": guided_steps,
         "activeStudyCards": vessel_cards,
@@ -7229,6 +7361,7 @@ def validate_output(data: dict[str, Any]) -> None:
     vascular_ids = (
         {v["id"] for v in r1_especifico["arterialVessels"]}
         | {v["id"] for v in r1_especifico["venousStructures"]}
+        | {v["id"] for v in r1_especifico.get("parasellarStructures", [])}
     )
     tract_ids = {b["id"] for b in hcp1065_meta.get("bundles", [])}
     known_ids = (
@@ -7241,6 +7374,10 @@ def validate_output(data: dict[str, Any]) -> None:
         | vascular_ids
         | tract_ids
     )
+    for cav_item in r1_especifico.get("cavernousCoronalSchema", {}).get("items", []):
+        fid = cav_item.get("focus3dId")
+        if fid not in known_ids:
+            raise ValueError(f"Orphan cavernousCoronalSchema focus3dId {fid!r} in {cav_item.get('id')!r}")
 
     serialized_norm = _strip_accents(json.dumps(data, ensure_ascii=False))
     if "neurofisiologia generalizada" in serialized_norm:

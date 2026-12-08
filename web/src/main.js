@@ -183,6 +183,31 @@ function mountAtlasApp({ user, onLogout }) {
     renderedSubmodeKey: '',
   };
 
+  const SID_3D_TO_CAV_ID = {
+    ven_cavernoso: 'cav_lumen',
+    art_aci: 'cav_ica',
+    cn_iii: 'cav_cn3',
+    cn_iv: 'cav_cn4',
+    cn_v1: 'cav_cn5_1',
+    cn_v2: 'cav_cn5_2',
+    cn_vi: 'cav_cn6',
+    pituitary: 'cav_pituitary',
+    optic_chiasm: 'cav_chiasm',
+    sphenoid_sinus: 'cav_sphenoid',
+  };
+
+  function syncCavernousSelectionFrom3d(sid) {
+    if (!sid) return;
+    if (
+      appState.mode === 'morpho' &&
+      activeSubmodule?.id === 'r1_especifico' &&
+      appState.mlayer === 'cavernous' &&
+      SID_3D_TO_CAV_ID[sid]
+    ) {
+      morphoState.selectedCavernousId = SID_3D_TO_CAV_ID[sid];
+    }
+  }
+
   const interventionState = {
     compareBasal: false,
     resetNotice: null,
@@ -327,7 +352,21 @@ function mountAtlasApp({ user, onLogout }) {
         return (activeSubmodule.venousStructures || []).map((v) => v.id);
       }
       if (submode === 'cavernous') {
-        return ['ven_cavernoso', 'art_aci', 'ven_petrosos', 'pituitary', 'optic_chiasm'];
+        return (
+          activeSubmodule.cavernousStructureIds || [
+            'ven_cavernoso',
+            'art_aci',
+            'cn_vi',
+            'cn_iii',
+            'cn_iv',
+            'cn_v1',
+            'cn_v2',
+            'pituitary',
+            'optic_chiasm',
+            'sphenoid_sinus',
+            'ven_petrosos',
+          ]
+        );
       }
     }
     if (
@@ -490,6 +529,8 @@ function mountAtlasApp({ user, onLogout }) {
         appMode: appState.mode,
         studySubmode: studyState.studySubmode,
         click3dResult: studyState.click3dResult,
+        morphoSubmode: appState.mlayer,
+        selectedCavernousId: morphoState.selectedCavernousId,
         overrideStructureIds:
           activeSubmodule?.id === 'r1_especifico' ||
           activeSubmodule?.id === 'r2_especifico' ||
@@ -518,6 +559,7 @@ function mountAtlasApp({ user, onLogout }) {
       morphoSubmode: appState.mlayer,
       morphoTerritoryRegion: morphoState.territoryRegion,
       selectedCavernousId: morphoState.selectedCavernousId,
+      activeCameraPreset: appState.view,
       selectedAnxietySyndromeId: morphoState.selectedAnxietySyndromeId,
       selectedMonoamineId: morphoState.selectedMonoamineId,
       selectedMouseDrugId: morphoState.selectedMouseDrugId,
@@ -784,6 +826,7 @@ function mountAtlasApp({ user, onLogout }) {
         return;
       }
       if (studyState.active) return;
+      syncCavernousSelectionFrom3d(sid);
       appState.struct = sid;
       syncUrl();
       viewer.selectStructureById(sid);
@@ -828,6 +871,7 @@ function mountAtlasApp({ user, onLogout }) {
       studyState.targetSid = nextSid;
       studyState.revealed = false;
       studyState.click3dResult = null;
+      syncCavernousSelectionFrom3d(nextSid);
       const isClick3d = appState.mode === 'morpho' && studyState.studySubmode === 'click3d';
       viewer.setStudyTarget(nextSid, {
         revealed: false,
@@ -846,6 +890,7 @@ function mountAtlasApp({ user, onLogout }) {
       studyState.targetSid = sid;
       studyState.revealed = false;
       studyState.click3dResult = null;
+      syncCavernousSelectionFrom3d(sid);
       viewer.setStudyTarget(sid, { revealed: false, pulse: false, animateCamera: true });
       renderInspector();
       refreshMriIfSplit();
@@ -1197,9 +1242,35 @@ function mountAtlasApp({ user, onLogout }) {
     onSelectCavernousItem: (cavId) => {
       morphoState.selectedCavernousId = cavId;
       const schemaItem = activeSubmodule?.cavernousCoronalSchema?.items?.find((i) => i.id === cavId);
-      if (schemaItem?.focus3dId && !studyState.active) {
-        viewer.setExternalFocus({ kind: 'structure', id: schemaItem.focus3dId });
+      if (studyState.active) {
+        if (schemaItem?.focus3dId && studyState.studySubmode !== 'click3d') {
+          studyState.targetSid = schemaItem.focus3dId;
+          studyState.revealed = false;
+          viewer.setStudyTarget(schemaItem.focus3dId, {
+            revealed: false,
+            pulse: true,
+            animateCamera: false,
+          });
+        }
+        renderInspector();
+        refreshMriIfSplit();
+        return;
       }
+      if (schemaItem?.focus3dId) {
+        appState.struct = schemaItem.focus3dId;
+        syncUrl();
+        viewer.selectStructureById(schemaItem.focus3dId);
+        refreshMriIfSplit();
+        return;
+      }
+      renderInspector(viewer.selectedObject?.userData || null);
+    },
+    onSelectCavernousCamera: (camKey) => {
+      if (!camKey) return;
+      appState.view = camKey;
+      viewer.setCameraPreset(camKey, true);
+      sidebar?.setCameraPresetUI(camKey);
+      syncUrl();
       renderInspector(viewer.selectedObject?.userData || null);
     },
     onResumeVideo: () => {
@@ -1425,6 +1496,7 @@ function mountAtlasApp({ user, onLogout }) {
         }
         studyState.targetSid = userData.id;
         studyState.revealed = false;
+        syncCavernousSelectionFrom3d(userData.id);
         viewer.setStudyTarget(userData.id, { revealed: false, pulse: false, animateCamera: false });
         renderInspector();
         return;
@@ -1445,6 +1517,7 @@ function mountAtlasApp({ user, onLogout }) {
         userData?.kind === 'tract'
       ) {
         appState.struct = userData.id;
+        syncCavernousSelectionFrom3d(userData.id);
       } else {
         appState.struct = null;
       }
@@ -1743,7 +1816,7 @@ function mountAtlasApp({ user, onLogout }) {
         nextLayer === 'willis'
           ? 'inferior_willis'
           : nextLayer === 'cavernous'
-          ? 'cavernous_focus'
+          ? 'cavernous_coronal'
           : nextLayer === 'giros_ft'
           ? 'left'
           : nextLayer === 'limbico' ||

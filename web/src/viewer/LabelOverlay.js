@@ -10,6 +10,7 @@ const MIDLINE_STRUCTURES = new Set([
   'third_ventricle',
   'fourth_ventricle',
   'optic_chiasm',
+  'sphenoid_sinus',
   'art_acoa',
   'art_basilar',
   'ven_sss',

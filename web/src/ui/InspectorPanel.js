@@ -156,6 +156,7 @@ export class InspectorPanel {
       onJumpToMriPreset,
       onSelectAnxietySyndrome,
       onSelectCavernousItem,
+      onSelectCavernousCamera,
       onSelectMonoamine,
       onSelectMousePartyDrug,
       onSelectNuggetsStage,
@@ -194,6 +195,7 @@ export class InspectorPanel {
     this.onJumpToMriPreset = onJumpToMriPreset;
     this.onSelectAnxietySyndrome = onSelectAnxietySyndrome;
     this.onSelectCavernousItem = onSelectCavernousItem;
+    this.onSelectCavernousCamera = onSelectCavernousCamera;
     this.onSelectMonoamine = onSelectMonoamine;
     this.onSelectMousePartyDrug = onSelectMousePartyDrug;
     this.onSelectNuggetsStage = onSelectNuggetsStage;
@@ -734,6 +736,7 @@ export class InspectorPanel {
   _findMorphoCatalogItem(submodule, sid) {
     if (!submodule) return null;
     const lists = [
+      submodule.parasellarStructures || [],
       submodule.arterialVessels || [],
       submodule.vascularTerritories || [],
       submodule.venousStructures || [],
@@ -1185,6 +1188,8 @@ export class InspectorPanel {
       morphoSubmode = 'willis',
       morphoTerritoryRegion = 'all',
       selectedCavernousId = null,
+      activeCameraPreset = null,
+      selectedStructureUserData = null,
       hcpProvenance = null,
     } = {}
   ) {
@@ -1573,20 +1578,79 @@ export class InspectorPanel {
       const cavWidgetHtml = renderCavernousSinusWidgetHtml(
         submodule.cavernousCoronalSchema,
         selectedCavernousId,
-        { isStudyActive }
+        {
+          isStudyActive,
+          activeCameraPreset: activeCameraPreset || 'cavernous_coronal',
+        }
       );
-      const chips = ['ven_cavernoso', 'art_aci', 'ven_petrosos', 'pituitary', 'optic_chiasm']
-        .map((sid) => {
-          const name = this._getMorphoDisplayName(submodule, sid, centroids);
-          return `<button type="button" class="chip-btn" data-sid="${sid}">${name}</button>`;
+
+      const selectedSid = selectedStructureUserData?.id || null;
+      const selectedItem = selectedSid ? this._findMorphoCatalogItem(submodule, selectedSid) : null;
+      const selectedHemi =
+        selectedStructureUserData?.hemisphere === 'left'
+          ? 'Esquerdo'
+          : selectedStructureUserData?.hemisphere === 'right'
+          ? 'Direito'
+          : 'Mediano / Bilateral';
+      const selectedRelatedChips = (selectedItem?.relatedVesselIds || [])
+        .map((rid) => `<button type="button" class="chip-btn" data-sid="${rid}">${this._getMorphoDisplayName(submodule, rid, centroids)}</button>`)
+        .join('');
+
+      const selectedDetailHtml = selectedItem
+        ? `
+          <div class="info-block info-highlight">
+            <div class="morpho-compare-head">
+              <h3>${selectedItem.name}</h3>
+              <button type="button" id="btn-clear-cav-selection" class="mini-btn">Limpar</button>
+            </div>
+            <div class="meta-line" style="margin-bottom:8px;">${selectedItem.subGroup || 'Região Paraselar'} · ${selectedHemi}</div>
+            <p><strong>Origem / Localização:</strong> ${selectedItem.origin}</p>
+            <p style="margin-top:6px;"><strong>Trajeto / Relações:</strong> ${selectedItem.branchesOrDrainage}</p>
+            <p style="margin-top:6px;"><strong>Função / Território:</strong> ${selectedItem.territory}</p>
+            <p style="margin-top:6px;"><strong>Correlação Clínica:</strong> ${selectedItem.clinicalKey}</p>
+            ${
+              selectedRelatedChips
+                ? `<div class="chip-list" style="margin-top:8px;">${selectedRelatedChips}</div>`
+                : ''
+            }
+          </div>`
+        : '';
+
+      const cavGroups = [
+        {
+          title: 'Parede Lateral do Seio Cavernoso (4)',
+          ids: ['cn_iii', 'cn_iv', 'cn_v1', 'cn_v2'],
+        },
+        {
+          title: 'Interior do Lúmen Venoso (3)',
+          ids: ['ven_cavernoso', 'art_aci', 'cn_vi'],
+        },
+        {
+          title: 'Sela Túrcica, Base & Drenagem (4)',
+          ids: ['pituitary', 'optic_chiasm', 'sphenoid_sinus', 'ven_petrosos'],
+        },
+      ];
+      const cavGroupsHtml = cavGroups
+        .map((grp) => {
+          const chips = grp.ids
+            .map((sid) => {
+              const name = this._getMorphoDisplayName(submodule, sid, centroids);
+              const activeCls = sid === selectedSid ? 'is-active' : '';
+              return `<button type="button" class="chip-btn ${activeCls}" data-sid="${sid}">${name}</button>`;
+            })
+            .join('');
+          return `
+            <div class="info-block">
+              <h3>${grp.title}</h3>
+              <div class="chip-list">${chips}</div>
+            </div>`;
         })
         .join('');
+
       bodyHtml = `
         ${cavWidgetHtml}
-        <div class="info-block">
-          <h3>Estruturas Paraselares no 3D</h3>
-          <div class="chip-list">${chips}</div>
-        </div>
+        ${selectedDetailHtml}
+        ${cavGroupsHtml}
       `;
     }
 
@@ -1605,6 +1669,9 @@ export class InspectorPanel {
 
     this._bindModeBar();
     this._bindInteractiveChips();
+    this.rootEl.querySelector('#btn-clear-cav-selection')?.addEventListener('click', () => {
+      this.onClearPathwaySelection?.();
+    });
     this.rootEl.querySelectorAll('.papez-tract-btn[data-pw-idx]').forEach((btn) => {
       const pidx = Number(btn.dataset.pwIdx);
       btn.addEventListener('click', () => {
@@ -1618,7 +1685,11 @@ export class InspectorPanel {
       });
     });
     bindCavernousSinusEvents(this.rootEl.querySelector('#cavernous-sinus-widget'), {
+      schema: submodule.cavernousCoronalSchema,
+      selectedItemId: selectedCavernousId,
+      isStudyActive,
       onSelectItem: (cavId) => this.onSelectCavernousItem?.(cavId),
+      onSelectCamera: (camId) => this.onSelectCavernousCamera?.(camId),
     });
   }
 
@@ -1712,7 +1783,11 @@ export class InspectorPanel {
     this._bindModeBar();
     this._bindInteractiveChips();
     bindCavernousSinusEvents(this.rootEl.querySelector('#cavernous-sinus-widget'), {
+      schema: submodule.cavernousCoronalSchema,
+      selectedItemId: selectedCavernousId,
+      isStudyActive,
       onSelectItem: (cavId) => this.onSelectCavernousItem?.(cavId),
+      onSelectCamera: (camId) => this.onSelectCavernousCamera?.(camId),
     });
   }
 
@@ -1744,6 +1819,8 @@ export class InspectorPanel {
       selectedTpMirrorId = null,
       selectedBpdDomainId = null,
       selectedHpaPathologyId = null,
+      activeCameraPreset = null,
+      selectedStructureUserData = null,
       hcpProvenance = null,
     } = {}
   ) {
@@ -1760,6 +1837,8 @@ export class InspectorPanel {
         morphoSubmode,
         morphoTerritoryRegion,
         selectedCavernousId,
+        activeCameraPreset,
+        selectedStructureUserData,
         hcpProvenance,
       });
       return;
@@ -2150,6 +2229,8 @@ export class InspectorPanel {
     studySubmode = 'recognize',
     click3dResult = null,
     overrideStructureIds = null,
+    morphoSubmode = null,
+    selectedCavernousId = null,
   }) {
     const hasSubmodule = Boolean(activeSubmodule);
     const subId = activeSubmodule?.id || 'free';
@@ -2385,6 +2466,23 @@ export class InspectorPanel {
       })
       .join('');
 
+    const maskedCav2dHtml =
+      appMode === 'morpho' &&
+      activeSubmodule?.id === 'r1_especifico' &&
+      morphoSubmode === 'cavernous' &&
+      activeSubmodule?.cavernousCoronalSchema &&
+      !isClick3d
+        ? renderCavernousSinusWidgetHtml(
+            activeSubmodule.cavernousCoronalSchema,
+            selectedCavernousId,
+            {
+              isStudyActive: true,
+              revealedStudySid: revealed ? targetSid : null,
+              compact: true,
+            }
+          )
+        : '';
+
     this.rootEl.innerHTML = `
       ${this._renderModeBar({ hasSubmodule, isGuidedActive: false, isStudyActive: true })}
       <div class="inspector-header">
@@ -2427,6 +2525,7 @@ export class InspectorPanel {
         }
 
         ${challengeHtml}
+        ${maskedCav2dHtml}
 
         <div class="info-block">
           <h3>Estruturas do Módulo (Mascaradas)</h3>
@@ -2438,6 +2537,15 @@ export class InspectorPanel {
 
     this._bindModeBar();
     this._bindVentricularToggle();
+    if (maskedCav2dHtml) {
+      bindCavernousSinusEvents(this.rootEl.querySelector('#cavernous-sinus-widget'), {
+        schema: activeSubmodule.cavernousCoronalSchema,
+        selectedItemId: selectedCavernousId,
+        isStudyActive: true,
+        revealedStudySid: revealed ? targetSid : null,
+        onSelectItem: (cavId) => this.onSelectCavernousItem?.(cavId),
+      });
+    }
 
     this.rootEl.querySelectorAll('#study-submode-segmented .seg-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -2499,13 +2607,14 @@ export class InspectorPanel {
       selectedTpMirrorId = null,
       selectedBpdDomainId = null,
       selectedHpaPathologyId = null,
+      activeCameraPreset = null,
       hcpProvenance = null,
       isVideoMode = false,
       morphoRoteiros = null,
     } = {}
   ) {
     this._activeVideoMode = Boolean(isVideoMode);
-    if (!userData) {
+    if (!userData || (activeSubmodule?.id === 'r1_especifico' && morphoSubmode === 'cavernous' && !isStudyActive)) {
       if (activeProblem && activeSubmodule) {
         this.showSubmoduleSummary(activeProblem, activeSubmodule, centroids, {
           isGuidedActive,
@@ -2531,6 +2640,8 @@ export class InspectorPanel {
           selectedTpMirrorId,
           selectedBpdDomainId,
           selectedHpaPathologyId,
+          activeCameraPreset,
+          selectedStructureUserData: userData,
           hcpProvenance,
         });
       } else {
