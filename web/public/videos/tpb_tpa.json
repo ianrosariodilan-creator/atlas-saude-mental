@@ -1,0 +1,988 @@
+{
+  "id": "tpb_tpa_reels_ep08_hcp1065_dti",
+  "title": "TPB e TPA — Tractografia HCP1065 (DTI-RGB) em Direções Opostas",
+  "submoduleId": "borderline",
+  "submoduleIds": [
+    "borderline",
+    "outros_tp"
+  ],
+  "extraPathways": [
+    {
+      "name": "Recompensa (VTA → Accumbens → CPFvm)",
+      "nodes": [
+        "vta",
+        "accumbens",
+        "vmpfc"
+      ],
+      "type": "dopamine",
+      "activity": "normal"
+    }
+  ],
+  "fps": 30,
+  "durationSec": 84.5,
+  "audioFile": "videos/tpb_tpa_narration.mp3",
+  "audioFadeOut": {
+    "startSec": 78.55,
+    "durationSec": 0.25
+  },
+  "scenes": [
+    {
+      "id": "shot_01_gancho_dti_rgb",
+      "startSec": 0.0,
+      "endSec": 11.45,
+      "layout": "3d-clean",
+      "badge": "PERSONALIDADE · TRACTOGRAFIA DTI-RGB",
+      "badgeTone": "default",
+      "title": "Do Pânico de Abandono ao Sangue Frio",
+      "cortexOpacity": 0.24,
+      "showBrainstem": false,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "amygdala",
+        "hippocampus",
+        "vmpfc",
+        "ofc",
+        "acc",
+        "insula",
+        "accumbens",
+        "hypothalamus"
+      ],
+      "visiblePathways": [],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf",
+          "hcp_cingulum",
+          "hcp_fornix",
+          "hcp_cc_genu",
+          "hcp_atr"
+        ],
+        "opacity": 0.92,
+        "showLegend": true
+      },
+      "globalNetworkWave": {
+        "peakEndSec": 5.75,
+        "dimEndSec": 11.0,
+        "pulseHz": 5.8,
+        "floorEnergy": 0.22
+      },
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 11.45,
+        "from": {
+          "targetRas": [
+            0,
+            0,
+            -6
+          ],
+          "distance": 274,
+          "elevation": 0.22,
+          "azimuth": -2.42,
+          "fov": 40
+        },
+        "to": {
+          "targetRas": [
+            0,
+            0,
+            -6
+          ],
+          "distance": 246,
+          "elevation": 0.22,
+          "azimuth": -1.96,
+          "fov": 40
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.55,
+          "text": "Uma mensagem sem resposta por [[color:#f59e0b|duas horas]]"
+        },
+        {
+          "startSec": 3.55,
+          "endSec": 5.85,
+          "text": "dispara [[color:#fb7185|pânico de abandono e desespero]]."
+        },
+        {
+          "startSec": 5.85,
+          "endSec": 9.25,
+          "text": "Já outra pessoa manipula vínculos a [[color:#38bdf8|sangue frio]],"
+        },
+        {
+          "startSec": 9.25,
+          "endSec": 11.45,
+          "text": "sem demonstrar [[color:#38bdf8|nenhum remorso]]."
+        }
+      ],
+      "contextSubmoduleId": "borderline"
+    },
+    {
+      "id": "shot_02_mesmo_eixo_hcp1065",
+      "startSec": 11.45,
+      "endSec": 19.45,
+      "layout": "3d-clean",
+      "badge": "BORDERLINE × ANTISSOCIAL · HCP1065",
+      "badgeTone": "default",
+      "title": "O Mesmo Eixo em Direções Opostas",
+      "cortexOpacity": 0.18,
+      "showBrainstem": false,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "amygdala",
+        "hippocampus",
+        "insula"
+      ],
+      "visiblePathways": [],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf",
+          "hcp_cingulum",
+          "hcp_fornix",
+          "hcp_cc_genu",
+          "hcp_atr"
+        ],
+        "focusTracts": [
+          "hcp_uf",
+          "hcp_cingulum",
+          "hcp_fornix"
+        ],
+        "opacity": 0.94,
+        "dimOpacity": 0.16,
+        "showLegend": false
+      },
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            0,
+            -6
+          ],
+          "distance": 236,
+          "elevation": 0.24,
+          "azimuth": -1.12,
+          "fov": 39
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 11.45,
+          "endSec": 15.4,
+          "text": "Nos transtornos de personalidade [[color:#fb7185|borderline]] e [[color:#38bdf8|antissocial]],"
+        },
+        {
+          "startSec": 15.4,
+          "endSec": 19.45,
+          "text": "a [[color:#2dd4bf|tractografia]] revela o mesmo eixo em direções opostas."
+        }
+      ],
+      "contextSubmoduleId": "borderline"
+    },
+    {
+      "id": "shot_03_tpb_uncinado_amigdala",
+      "startSec": 19.45,
+      "endSec": 26.65,
+      "layout": "3d-clean",
+      "badge": "BORDERLINE · FASCÍCULO UNCINADO",
+      "badgeTone": "alert",
+      "title": "Falha do Freio na Amígdala Hiperativa",
+      "cortexOpacity": 0.14,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "amygdala"
+      ],
+      "visiblePathways": [],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf",
+          "hcp_cingulum",
+          "hcp_fornix"
+        ],
+        "focusTracts": [
+          "hcp_uf"
+        ],
+        "opacity": 0.96,
+        "dimOpacity": 0.08,
+        "showLegend": false
+      },
+      "activeHighlights": [
+        {
+          "id": "hcp_uf",
+          "startSec": 20.6,
+          "endSec": 26.65,
+          "labelSec": [
+            20.6,
+            26.65
+          ],
+          "label": "Fascículo Uncinado (DTI-RGB)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 23.1,
+          "endSec": 26.65,
+          "intensity": 0.78,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "ofc",
+          "startSec": 23.1,
+          "endSec": 26.65,
+          "intensity": 0.78,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "amygdala",
+          "startSec": 24.8,
+          "endSec": 26.65,
+          "intensity": 1.0,
+          "labelSec": [
+            24.8,
+            26.65
+          ],
+          "label": "Amígdala (Hiperativa à Rejeição)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            8,
+            -16
+          ],
+          "distance": 244,
+          "elevation": 0.36,
+          "azimuth": -2.38,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 19.45,
+          "endSec": 22.85,
+          "text": "No borderline, o [[color:#2dd4bf|fascículo uncinado]] enfraquecido"
+        },
+        {
+          "startSec": 22.85,
+          "endSec": 26.65,
+          "text": "reduz o freio pré-frontal sobre uma [[color:#fb7185|amígdala hiperativa]]."
+        }
+      ],
+      "contextSubmoduleId": "borderline"
+    },
+    {
+      "id": "shot_04_tpb_cingulo_fornix",
+      "startSec": 26.65,
+      "endSec": 33.9,
+      "layout": "3d-clean",
+      "badge": "BORDERLINE · CÍNGULO E FÓRNIX",
+      "badgeTone": "alert",
+      "title": "Vazio Crônico e Eixo do Estresse",
+      "cortexOpacity": 0.12,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "acc",
+        "hippocampus",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_cingulum",
+          "hcp_fornix",
+          "hcp_uf"
+        ],
+        "focusTracts": [
+          "hcp_cingulum",
+          "hcp_fornix"
+        ],
+        "opacity": 0.96,
+        "dimOpacity": 0.07,
+        "showLegend": false
+      },
+      "activeHighlights": [
+        {
+          "id": "hcp_cingulum",
+          "startSec": 26.85,
+          "endSec": 33.9,
+          "labelSec": [
+            26.85,
+            30.8
+          ],
+          "label": "Feixe do Cíngulo (Vazio / DMN)"
+        },
+        {
+          "id": "hcp_fornix",
+          "startSec": 28.0,
+          "endSec": 33.9,
+          "labelSec": [
+            28.0,
+            33.9
+          ],
+          "label": "Fórnix (Hipocampo → Hipotálamo)"
+        },
+        {
+          "id": "hippocampus",
+          "startSec": 29.0,
+          "endSec": 33.9,
+          "intensity": 0.92,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "hypothalamus",
+          "startSec": 29.9,
+          "endSec": 33.9,
+          "intensity": 0.94,
+          "labelSec": [
+            30.85,
+            33.9
+          ],
+          "label": "Hipotálamo Ventral (Hiperestresse)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -6,
+            -4
+          ],
+          "distance": 234,
+          "elevation": 0.14,
+          "azimuth": -3.1,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 26.65,
+          "endSec": 30.95,
+          "text": "O [[color:#2dd4bf|feixe do cíngulo]] e o [[color:#2dd4bf|fórnix]], ligando hipocampo ao hipotálamo,"
+        },
+        {
+          "startSec": 30.95,
+          "endSec": 33.9,
+          "text": "sustentam [[color:#fb7185|vazio crônico e hiperestresse]]."
+        }
+      ],
+      "contextSubmoduleId": "borderline"
+    },
+    {
+      "id": "shot_05_tpb_rm_coronal",
+      "startSec": 33.9,
+      "endSec": 40.8,
+      "layout": "mri-solo",
+      "badge": "BORDERLINE · RM T1 CORONAL",
+      "badgeTone": "alert",
+      "title": "Hipocampo Reduzido e Ínsula Hiperativa",
+      "visibleStructures": [
+        "hippocampus",
+        "insula"
+      ],
+      "mri": {
+        "plane": "coronal",
+        "fromMm": -18,
+        "toMm": -6,
+        "highlightStructures": [
+          "hippocampus",
+          "insula"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.14
+      },
+      "subtitles": [
+        {
+          "startSec": 33.9,
+          "endSec": 36.05,
+          "text": "No [[color:#fb7185|corte coronal da ressonância]],"
+        },
+        {
+          "startSec": 36.05,
+          "endSec": 40.8,
+          "text": "[[color:#fb7185|hipocampo reduzido e ínsula hiperativa]] amplificam a dor emocional."
+        }
+      ],
+      "contextSubmoduleId": "borderline"
+    },
+    {
+      "id": "shot_06_tpa_uncinado_frio",
+      "startSec": 40.8,
+      "endSec": 48.5,
+      "layout": "3d-clean",
+      "badge": "ANTISSOCIAL · FASCÍCULO UNCINADO",
+      "badgeTone": "default",
+      "title": "Amígdala e Ínsula Hiporreativas",
+      "cortexOpacity": 0.14,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "amygdala",
+        "insula"
+      ],
+      "visiblePathways": [],
+      "occluderOpacity": {
+        "insula": 0.22
+      },
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf",
+          "hcp_cingulum"
+        ],
+        "focusTracts": [
+          "hcp_uf"
+        ],
+        "opacity": 0.94,
+        "dimOpacity": 0.08,
+        "showLegend": false
+      },
+      "activeHighlights": [
+        {
+          "id": "hcp_uf",
+          "startSec": 42.3,
+          "endSec": 48.5,
+          "labelSec": [
+            42.3,
+            44.6
+          ],
+          "label": "Fascículo Uncinado (Eixo Oposto)"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 44.3,
+          "endSec": 48.5,
+          "intensity": 0.52,
+          "labelSec": [
+            44.3,
+            48.5
+          ],
+          "label": "Amígdala (Hiporreativa)"
+        },
+        {
+          "id": "insula",
+          "startSec": 45.2,
+          "endSec": 48.5,
+          "intensity": 0.54,
+          "labelSec": [
+            45.2,
+            48.5
+          ],
+          "label": "Ínsula (Empatia ↓)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            4,
+            -12
+          ],
+          "distance": 230,
+          "elevation": 0.18,
+          "azimuth": -0.95,
+          "fov": 37
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 40.8,
+          "endSec": 44.3,
+          "text": "Já no [[color:#38bdf8|antissocial]], o mesmo [[color:#2dd4bf|fascículo uncinado]]"
+        },
+        {
+          "startSec": 44.3,
+          "endSec": 48.5,
+          "text": "acompanha [[color:#38bdf8|amígdala e ínsula hiporreativas]] ao sofrimento alheio."
+        }
+      ],
+      "contextSubmoduleId": "r5_antissocial"
+    },
+    {
+      "id": "shot_07_tpa_split_axial",
+      "startSec": 48.5,
+      "endSec": 56.25,
+      "layout": "3d-mri",
+      "badge": "ANTISSOCIAL · 3D + RM T1 AXIAL",
+      "badgeTone": "default",
+      "title": "Punição Embotada e Ganho Imediato",
+      "cortexOpacity": 0.15,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "ofc",
+        "vmpfc",
+        "accumbens"
+      ],
+      "visiblePathways": [],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf"
+        ],
+        "focusTracts": [
+          "hcp_uf"
+        ],
+        "opacity": 0.85,
+        "showLegend": false
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": -19,
+        "toMm": -9,
+        "highlightStructures": [
+          "ofc",
+          "vmpfc",
+          "accumbens"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.14,
+        "cutStructures": false,
+        "flipCut": false
+      },
+      "activeHighlights": [
+        {
+          "id": "ofc",
+          "startSec": 50.4,
+          "endSec": 56.25,
+          "intensity": 0.88,
+          "labelSec": [
+            50.4,
+            56.25
+          ],
+          "label": "Córtex Orbitofrontal (↓ Punição)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 50.4,
+          "endSec": 56.25,
+          "intensity": 0.68,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "accumbens",
+          "startSec": 51.6,
+          "endSec": 56.25,
+          "intensity": 0.96,
+          "labelSec": [
+            51.6,
+            56.25
+          ],
+          "label": "Núcleo Accumbens (Ganho Imediato)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            20,
+            -14
+          ],
+          "distance": 192,
+          "elevation": 0.34,
+          "azimuth": -2.1,
+          "fov": 36
+        },
+        "microOrbitDeg": 6.0,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 48.5,
+          "endSec": 52.8,
+          "text": "No [[color:#38bdf8|corte axial]], falhas entre [[color:#38bdf8|orbitofrontal e núcleo accumbens]]"
+        },
+        {
+          "startSec": 52.8,
+          "endSec": 56.25,
+          "text": "embotam punições e priorizam [[color:#f59e0b|ganho imediato]]."
+        }
+      ],
+      "contextSubmoduleId": "r5_antissocial"
+    },
+    {
+      "id": "shot_08_tpb_dbt_tratamento",
+      "startSec": 56.25,
+      "endSec": 67.15,
+      "layout": "3d-clean",
+      "badge": "TRATAMENTO · PRIMEIRA LINHA NO TPB",
+      "badgeTone": "pharma",
+      "title": "Terapia Dialética e Fármacos Pontuais",
+      "cortexOpacity": 0.15,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "dlpfc",
+        "vmpfc",
+        "acc",
+        "amygdala",
+        "raphe",
+        "accumbens"
+      ],
+      "visiblePathways": [
+        "Controle Top-Down DLPFC/ACC ⊣ Amígdala (↓)",
+        "Modulação Monoaminérgica e Impulsividade"
+      ],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf",
+          "hcp_cingulum"
+        ],
+        "focusTracts": [
+          "hcp_uf",
+          "hcp_cingulum"
+        ],
+        "opacity": 0.52,
+        "showLegend": false
+      },
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "gaba_inhibitory",
+          "serotonin"
+        ],
+        "restoreHypoFull": true,
+        "progressFrom": 0.1,
+        "progressTo": 0.95,
+        "growStartSec": 57.0,
+        "growEndSec": 66.8
+      },
+      "activeHighlights": [
+        {
+          "id": "dlpfc",
+          "startSec": 57.3,
+          "endSec": 62.85,
+          "intensity": 0.88,
+          "labelSec": [
+            57.3,
+            62.85
+          ],
+          "label": "Terapia Dialética (1ª Linha · Freio CPF)"
+        },
+        {
+          "id": "acc",
+          "startSec": 57.3,
+          "endSec": 62.85,
+          "intensity": 0.78,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "raphe",
+          "startSec": 62.95,
+          "endSec": 67.15,
+          "intensity": 0.92,
+          "labelSec": [
+            62.95,
+            67.15
+          ],
+          "label": "Serotonina / Dopamina (Sintomas Pontuais)"
+        },
+        {
+          "id": "accumbens",
+          "startSec": 63.5,
+          "endSec": 67.15,
+          "intensity": 0.86,
+          "labelSec": [
+            999,
+            999
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 10.9,
+        "from": {
+          "targetRas": [
+            0,
+            0,
+            -6
+          ],
+          "distance": 240,
+          "elevation": 0.22,
+          "azimuth": -1.32,
+          "fov": 38
+        },
+        "to": {
+          "targetRas": [
+            0,
+            2,
+            -6
+          ],
+          "distance": 228,
+          "elevation": 0.22,
+          "azimuth": -1.66,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.0,
+        "dollyBreathPct": 0.035
+      },
+      "subtitles": [
+        {
+          "startSec": 56.25,
+          "endSec": 60.35,
+          "text": "No borderline, a primeira linha é [[color:#34d399|psicoterapia estruturada]],"
+        },
+        {
+          "startSec": 60.35,
+          "endSec": 62.8,
+          "text": "como a [[color:#34d399|terapia comportamental dialética]]."
+        },
+        {
+          "startSec": 62.8,
+          "endSec": 67.15,
+          "text": "Fármacos de [[color:#34d399|serotonina ou dopamina]] ficam para sintomas pontuais,"
+        }
+      ],
+      "contextSubmoduleId": "borderline"
+    },
+    {
+      "id": "shot_09_alerta_bzd_tpb",
+      "startSec": 67.15,
+      "endSec": 71.65,
+      "layout": "3d-clean",
+      "badge": "ALERTA CLÍNICO · EVITAR BENZODIAZEPÍNICOS",
+      "badgeTone": "alert",
+      "title": "Risco de Desinibição Paradoxal no TPB",
+      "cortexOpacity": 0.16,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "bzd_tpb_alerta",
+      "suppressAlerts": false,
+      "visibleStructures": [
+        "dlpfc",
+        "vmpfc",
+        "ofc",
+        "amygdala"
+      ],
+      "visiblePathways": [
+        "Controle Top-Down DLPFC/ACC ⊣ Amígdala (↓)"
+      ],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf"
+        ],
+        "focusTracts": [
+          "hcp_uf"
+        ],
+        "opacity": 0.72,
+        "showLegend": false
+      },
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "dlpfc",
+          "startSec": 67.2,
+          "endSec": 71.65,
+          "intensity": 0.94,
+          "labelSec": [
+            67.2,
+            71.65
+          ],
+          "label": "Benzodiazepínicos (Evitar · GABA-A)"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 68.4,
+          "endSec": 71.65,
+          "intensity": 0.98,
+          "labelSec": [
+            68.4,
+            71.65
+          ],
+          "label": "Desinibição Paradoxal"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.4,
+        "to": {
+          "targetRas": [
+            0,
+            4,
+            -8
+          ],
+          "distance": 244,
+          "elevation": 0.22,
+          "azimuth": -1.9,
+          "fov": 38
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 67.15,
+          "endSec": 71.65,
+          "text": "evitando [[color:#fb7185|benzodiazepínicos]] pelo risco de [[color:#fb7185|desinibição paradoxal]]."
+        }
+      ],
+      "contextSubmoduleId": "borderline"
+    },
+    {
+      "id": "shot_10_tpa_comorbidades_respiro",
+      "startSec": 71.65,
+      "endSec": 79.7,
+      "layout": "3d-clean",
+      "badge": "ANTISSOCIAL · MANEJO DE COMORBIDADES",
+      "badgeTone": "pharma",
+      "title": "Sem Fármaco Específico: Comorbidades",
+      "cortexOpacity": 0.18,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "comorbidades_outros_tp",
+      "suppressAlerts": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vmpfc",
+        "ofc",
+        "raphe",
+        "amygdala"
+      ],
+      "visiblePathways": [
+        "Recompensa (VTA → Accumbens → CPFvm)",
+        "Sistemas Monoaminérgicos (5-HT / NA)"
+      ],
+      "fiberTracts": {
+        "visible": true,
+        "visibleTracts": [
+          "hcp_uf",
+          "hcp_cingulum"
+        ],
+        "focusTracts": [
+          "hcp_uf"
+        ],
+        "opacity": 0.62,
+        "dimOpacity": 0.14,
+        "showLegend": false
+      },
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "serotonin",
+          "dopamine"
+        ],
+        "restoreHypoFull": true,
+        "progressFrom": 0.35,
+        "progressTo": 1.0,
+        "growStartSec": 72.2,
+        "growEndSec": 78.6
+      },
+      "activeHighlights": [
+        {
+          "id": "vmpfc",
+          "startSec": 72.0,
+          "endSec": 79.7,
+          "intensity": 0.82,
+          "labelSec": [
+            72.0,
+            79.7
+          ],
+          "label": "Sem Fármaco Específico (Suporte Clínico)"
+        },
+        {
+          "id": "accumbens",
+          "startSec": 74.9,
+          "endSec": 79.7,
+          "intensity": 0.94,
+          "labelSec": [
+            74.9,
+            79.7
+          ],
+          "label": "Uso de Substâncias (Comorbidade-Alvo)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.8,
+        "to": {
+          "targetRas": [
+            0,
+            2,
+            -10
+          ],
+          "distance": 230,
+          "elevation": 0.2,
+          "azimuth": -2.24,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.035
+      },
+      "subtitles": [
+        {
+          "startSec": 71.65,
+          "endSec": 75.0,
+          "text": "E no antissocial [[color:#38bdf8|não existe medicação específica]],"
+        },
+        {
+          "startSec": 75.0,
+          "endSec": 79.7,
+          "text": "priorizando tratar comorbidades como o [[color:#34d399|uso de substâncias]]."
+        }
+      ],
+      "contextSubmoduleId": "r5_antissocial"
+    },
+    {
+      "id": "shot_11_cta_outro",
+      "startSec": 79.7,
+      "endSec": 84.5,
+      "layout": "cta-outro",
+      "cortexOpacity": 0.54,
+      "contextSubmoduleId": "borderline"
+    }
+  ]
+}

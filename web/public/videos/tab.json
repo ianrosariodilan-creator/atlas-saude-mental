@@ -1,0 +1,843 @@
+{
+  "id": "tab_reels_ep04_cinematic",
+  "title": "TAB — Desconexão Frontolímbica e Tratamento",
+  "submoduleId": "tab",
+  "fps": 30,
+  "durationSec": 74.7,
+  "audioFile": "videos/tab_narration.mp3",
+  "audioFadeOut": {
+    "startSec": 68.72,
+    "durationSec": 0.28
+  },
+  "extraPathways": [
+    {
+      "name": "Neuroproteção Hipocampo–CPF",
+      "nodes": [
+        "hippocampus",
+        "vmpfc",
+        "acc"
+      ],
+      "type": "glutamate",
+      "activity": "hypo"
+    },
+    {
+      "name": "Disparo Monoaminérgico Ascendente",
+      "nodes": [
+        "raphe",
+        "lc",
+        "amygdala",
+        "accumbens"
+      ],
+      "type": "noradrenaline",
+      "activity": "hypo"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "shot_01_gancho_bipolar",
+      "startSec": 0.0,
+      "endSec": 11.88,
+      "layout": "3d-clean",
+      "badge": "TRANSTORNO BIPOLAR · OS DOIS POLOS",
+      "badgeTone": "default",
+      "title": "Da Euforia Extrema ao Apagão",
+      "cortexOpacity": 0.28,
+      "showBrainstem": true,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "amygdala",
+        "hippocampus",
+        "vta",
+        "accumbens",
+        "caudate",
+        "hypothalamus",
+        "raphe",
+        "lc"
+      ],
+      "visiblePathways": [
+        "Desconexão Frontolímbica",
+        "Circuito de Recompensa / Energia"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "globalNetworkWave": {
+        "peakEndSec": 7.18,
+        "dimEndSec": 11.88,
+        "pulseHz": 5.2,
+        "floorEnergy": 0.12
+      },
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 11.88,
+        "from": {
+          "targetRas": [
+            0,
+            -6,
+            -4
+          ],
+          "distance": 274,
+          "elevation": 0.22,
+          "azimuth": -2.38,
+          "fov": 40
+        },
+        "to": {
+          "targetRas": [
+            0,
+            -6,
+            -4
+          ],
+          "distance": 246,
+          "elevation": 0.24,
+          "azimuth": -1.98,
+          "fov": 40
+        },
+        "microOrbitDeg": 4.0,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 0.0,
+          "endSec": 4.5,
+          "text": "Imagina dormir só 2 horas e acordar se sentindo [[color:#f59e0b|invencível]],"
+        },
+        {
+          "startSec": 4.5,
+          "endSec": 7.25,
+          "text": "gastar o que não tem em vários projetos"
+        },
+        {
+          "startSec": 7.25,
+          "endSec": 11.88,
+          "text": "e depois [[color:#38bdf8|travar na cama sem prazer em nada]]."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_02_amortecedor_rede",
+      "startSec": 11.88,
+      "endSec": 18.0,
+      "layout": "3d-clean",
+      "badge": "TRANSTORNO AFETIVO BIPOLAR",
+      "badgeTone": "alert",
+      "title": "Falha nos Dois Polos",
+      "cortexOpacity": 0.22,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "amygdala",
+        "hippocampus",
+        "vta",
+        "accumbens",
+        "caudate"
+      ],
+      "visiblePathways": [
+        "Desconexão Frontolímbica",
+        "Circuito de Recompensa / Energia"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "amygdala",
+          "startSec": 14.0,
+          "endSec": 18.0,
+          "intensity": 0.72,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "accumbens",
+          "startSec": 15.2,
+          "endSec": 18.0,
+          "intensity": 0.7,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 16.0,
+          "endSec": 18.0,
+          "intensity": 0.65,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -4,
+            -6
+          ],
+          "distance": 232,
+          "elevation": 0.34,
+          "azimuth": -1.05,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 11.88,
+          "endSec": 14.0,
+          "text": "No [[color:#fb7185|transtorno afetivo bipolar]],"
+        },
+        {
+          "startSec": 14.0,
+          "endSec": 18.0,
+          "text": "o amortecedor emocional [[color:#fb7185|falha nos dois polos]]."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_03_freio_frontolimbico",
+      "startSec": 18.0,
+      "endSec": 25.2,
+      "layout": "3d-clean",
+      "badge": "DESCONEXÃO FRONTOLÍMBICA",
+      "badgeTone": "alert",
+      "title": "Perda do Freio Sobre a Amígdala",
+      "cortexOpacity": 0.12,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "amygdala",
+        "hippocampus"
+      ],
+      "visiblePathways": [
+        "Desconexão Frontolímbica"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "vmpfc",
+          "startSec": 18.04,
+          "endSec": 21.85,
+          "intensity": 0.84,
+          "labelSec": [
+            18.04,
+            21.85
+          ],
+          "label": "Córtex Pré-Frontal (↓ Freio)"
+        },
+        {
+          "id": "ofc",
+          "startSec": 18.04,
+          "endSec": 21.85,
+          "intensity": 0.72,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "acc",
+          "startSec": 19.4,
+          "endSec": 25.2,
+          "intensity": 0.85,
+          "labelSec": [
+            19.4,
+            25.2
+          ]
+        },
+        {
+          "id": "amygdala",
+          "startSec": 21.85,
+          "endSec": 25.2,
+          "intensity": 0.96,
+          "labelSec": [
+            21.85,
+            25.2
+          ],
+          "label": "Amígdala (Emoções Instáveis)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 3.5,
+        "from": {
+          "targetRas": [
+            -2,
+            14,
+            -8
+          ],
+          "distance": 192,
+          "elevation": 0.12,
+          "azimuth": -2.24,
+          "fov": 34
+        },
+        "to": {
+          "targetRas": [
+            0,
+            8,
+            -8
+          ],
+          "distance": 214,
+          "elevation": 0.14,
+          "azimuth": -2.1,
+          "fov": 37
+        },
+        "microOrbitDeg": 5.0,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 18.0,
+          "endSec": 21.0,
+          "text": "O córtex pré-frontal e o cingulado anterior"
+        },
+        {
+          "startSec": 21.0,
+          "endSec": 25.2,
+          "text": "perdem o freio sobre a [[color:#fb7185|amígdala]], gerando instabilidade."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_04_gangorra_anatomia",
+      "startSec": 25.2,
+      "endSec": 32.35,
+      "layout": "3d-clean",
+      "badge": "CIRCUITO DE RECOMPENSA · DOPAMINA",
+      "badgeTone": "default",
+      "title": "A Gangorra Dopaminérgica",
+      "cortexOpacity": 0.08,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "caudate"
+      ],
+      "visiblePathways": [
+        "Circuito de Recompensa / Energia"
+      ],
+      "pathwaySemantics": {
+        "mode": "hyper_loop"
+      },
+      "activeHighlights": [
+        {
+          "id": "vta",
+          "startSec": 27.2,
+          "endSec": 29.95,
+          "intensity": 0.94,
+          "labelSec": [
+            27.2,
+            29.95
+          ],
+          "label": "Área Tegmentar Ventral"
+        },
+        {
+          "id": "accumbens",
+          "startSec": 28.95,
+          "endSec": 32.35,
+          "intensity": 0.96,
+          "labelSec": [
+            28.95,
+            32.35
+          ]
+        },
+        {
+          "id": "caudate",
+          "startSec": 29.95,
+          "endSec": 32.35,
+          "intensity": 0.92,
+          "labelSec": [
+            29.95,
+            32.35
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -6
+          ],
+          "distance": 168,
+          "elevation": -0.22,
+          "azimuth": -1.42,
+          "fov": 34
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 25.2,
+          "endSec": 30.45,
+          "text": "A dopamina da [[color:#f59e0b|área tegmentar ventral ao núcleo accumbens]] e caudado"
+        },
+        {
+          "startSec": 30.45,
+          "endSec": 32.35,
+          "text": "funciona como uma [[color:#f59e0b|gangorra]]."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_05_gangorra_mania_depressao",
+      "startSec": 32.35,
+      "endSec": 38.65,
+      "layout": "3d-clean",
+      "badge": "OSCILAÇÃO DE ENERGIA",
+      "badgeTone": "alert",
+      "title": "Disparo na Mania vs. Apagão",
+      "cortexOpacity": 0.09,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "caudate"
+      ],
+      "visiblePathways": [
+        "Circuito de Recompensa / Energia"
+      ],
+      "pathwaySemantics": {
+        "mode": "bipolar_seesaw",
+        "maniaStartSec": 32.35,
+        "depStartSec": 36.45
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 32.35,
+          "endSec": 36.45,
+          "intensity": 1.0,
+          "labelSec": [
+            32.35,
+            36.45
+          ],
+          "label": "Núcleo Accumbens (↑↑ Disparo na Mania)"
+        },
+        {
+          "id": "caudate",
+          "startSec": 32.35,
+          "endSec": 36.45,
+          "intensity": 0.9,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "accumbens",
+          "startSec": 36.45,
+          "endSec": 38.65,
+          "intensity": 0.25,
+          "labelSec": [
+            36.45,
+            38.65
+          ],
+          "label": "Núcleo Accumbens (↓ Apaga na Depressão)"
+        },
+        {
+          "id": "vta",
+          "startSec": 36.45,
+          "endSec": 38.65,
+          "intensity": 0.25,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.2,
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -6
+          ],
+          "distance": 192,
+          "elevation": 0.06,
+          "azimuth": -1.78,
+          "fov": 36
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 32.35,
+          "endSec": 36.45,
+          "text": "Ela [[color:#f59e0b|dispara na mania]], gerando euforia e impulsividade,"
+        },
+        {
+          "startSec": 36.45,
+          "endSec": 38.65,
+          "text": "e [[color:#38bdf8|apaga na depressão bipolar]]."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_06_hipotalamo_sono",
+      "startSec": 38.65,
+      "endSec": 45.2,
+      "layout": "3d-clean",
+      "badge": "RITMO CIRCADIANO · SONO",
+      "badgeTone": "alert",
+      "title": "Relógio Biológico Desregulado",
+      "cortexOpacity": 0.08,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "hypothalamus",
+        "amygdala",
+        "hippocampus"
+      ],
+      "visiblePathways": [],
+      "activeHighlights": [
+        {
+          "id": "hypothalamus",
+          "startSec": 39.75,
+          "endSec": 45.2,
+          "intensity": 0.96,
+          "labelSec": [
+            39.75,
+            45.2
+          ],
+          "label": "Hipotálamo (Relógio Biológico)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.2,
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -15
+          ],
+          "distance": 154,
+          "elevation": -0.16,
+          "azimuth": -2.08,
+          "fov": 32
+        },
+        "microOrbitDeg": 5.0,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 38.65,
+          "endSec": 42.45,
+          "text": "O [[color:#ec4899|hipotálamo]] bagunça o relógio biológico"
+        },
+        {
+          "startSec": 42.45,
+          "endSec": 45.2,
+          "text": "e reduz a necessidade de sono na mania."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_07_alerta_antidepressivo",
+      "startSec": 45.2,
+      "endSec": 54.6,
+      "layout": "3d-clean",
+      "badge": "ALERTA CLÍNICO · VIRADA MANÍACA",
+      "badgeTone": "alert",
+      "title": "Risco do Antidepressivo Isolado",
+      "cortexOpacity": 0.09,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "raphe",
+        "lc",
+        "amygdala",
+        "accumbens"
+      ],
+      "visiblePathways": [
+        "Disparo Monoaminérgico Ascendente"
+      ],
+      "pathwaySemantics": {
+        "mode": "manic_switch_surge",
+        "surgeStartSec": 52.0
+      },
+      "activeHighlights": [
+        {
+          "id": "raphe",
+          "startSec": 50.05,
+          "endSec": 54.6,
+          "intensity": 0.94,
+          "labelSec": [
+            50.05,
+            54.6
+          ],
+          "label": "Núcleos da Rafe (↑ Serotonina)"
+        },
+        {
+          "id": "lc",
+          "startSec": 51.15,
+          "endSec": 54.6,
+          "intensity": 0.94,
+          "labelSec": [
+            51.15,
+            54.6
+          ],
+          "label": "Locus Coeruleus (↑ Noradrenalina)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            -6,
+            -24,
+            -18
+          ],
+          "distance": 182,
+          "elevation": 0.1,
+          "azimuth": 0.62,
+          "fov": 34
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 45.2,
+          "endSec": 49.05,
+          "text": "Usar [[color:#fb7185|antidepressivo isolado]] é perigoso:"
+        },
+        {
+          "startSec": 49.05,
+          "endSec": 54.6,
+          "text": "ativar Rafe e Locus Coeruleus pode causar [[color:#fb7185|virada maníaca]]."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_08_litio_valproato",
+      "startSec": 54.6,
+      "endSec": 63.1,
+      "layout": "3d-clean",
+      "badge": "TRATAMENTO · ESTABILIZADORES",
+      "badgeTone": "pharma",
+      "title": "Lítio e Valproato: Proteção e Freio",
+      "cortexOpacity": 0.16,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "hippocampus",
+        "amygdala",
+        "vta",
+        "accumbens",
+        "caudate"
+      ],
+      "visiblePathways": [
+        "Desconexão Frontolímbica",
+        "Neuroproteção Hipocampo–CPF",
+        "Circuito de Recompensa / Energia"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "gaba_inhibitory",
+          "glutamate"
+        ],
+        "progressFrom": 0.0,
+        "progressTo": 1.0,
+        "growStartSec": 57.5,
+        "growEndSec": 62.6
+      },
+      "activeHighlights": [
+        {
+          "id": "hippocampus",
+          "startSec": 57.72,
+          "endSec": 63.1,
+          "intensity": 0.94,
+          "labelSec": [
+            57.72,
+            63.1
+          ],
+          "label": "Hipocampo e CPF (Neuroproteção · Lítio)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 57.72,
+          "endSec": 63.1,
+          "intensity": 0.85,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "amygdala",
+          "startSec": 60.7,
+          "endSec": 63.1,
+          "intensity": 0.9,
+          "labelSec": [
+            60.7,
+            63.1
+          ],
+          "label": "Amígdala (Freio GABA · Valproato)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -4,
+            -6
+          ],
+          "distance": 222,
+          "elevation": 0.22,
+          "azimuth": -1.96,
+          "fov": 38
+        },
+        "microOrbitDeg": 6.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 54.6,
+          "endSec": 60.45,
+          "text": "O tratamento exige estabilizadores: o [[color:#34d399|lítio]] protege hipocampo e pré-frontal,"
+        },
+        {
+          "startSec": 60.45,
+          "endSec": 63.1,
+          "text": "o [[color:#34d399|valproato]] contém a mania aguda,"
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_09_quetiapina_lamotrigina_respiro",
+      "startSec": 63.1,
+      "endSec": 69.9,
+      "layout": "3d-clean",
+      "badge": "DEPRESSÃO BIPOLAR · MANUTENÇÃO",
+      "badgeTone": "pharma",
+      "title": "Estabilização Segura dos Dois Polos",
+      "cortexOpacity": 0.18,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "hippocampus",
+        "amygdala",
+        "vta",
+        "accumbens",
+        "caudate"
+      ],
+      "visiblePathways": [
+        "Desconexão Frontolímbica",
+        "Neuroproteção Hipocampo–CPF",
+        "Circuito de Recompensa / Energia"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "gaba_inhibitory",
+          "glutamate",
+          "dopamine"
+        ],
+        "progressFrom": 0.7,
+        "progressTo": 1.0,
+        "growStartSec": 63.1,
+        "growEndSec": 67.5
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 63.26,
+          "endSec": 69.9,
+          "intensity": 0.9,
+          "labelSec": [
+            63.26,
+            69.9
+          ],
+          "label": "Via Mesolímbica (Quetiapina / Lurasidona)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 64.5,
+          "endSec": 69.9,
+          "intensity": 0.88,
+          "labelSec": [
+            64.5,
+            69.9
+          ],
+          "label": "Rede Frontolímbica (Lamotrigina)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.5,
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -6
+          ],
+          "distance": 218,
+          "elevation": 0.2,
+          "azimuth": -1.22,
+          "fov": 38
+        },
+        "microOrbitDeg": 6.0,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 63.1,
+          "endSec": 69.9,
+          "text": "e [[color:#34d399|quetiapina, lurasidona ou lamotrigina]] tratam a depressão bipolar com segurança."
+        }
+      ],
+      "contextSubmoduleId": "tab"
+    },
+    {
+      "id": "shot_10_cta_outro",
+      "startSec": 69.9,
+      "endSec": 74.7,
+      "layout": "cta-outro",
+      "cortexOpacity": 0.54,
+      "contextSubmoduleId": "tab"
+    }
+  ]
+}

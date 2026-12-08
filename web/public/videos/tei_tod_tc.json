@@ -1,0 +1,767 @@
+{
+  "id": "tei_tod_tc_reels_ep07_disruptivos",
+  "title": "TEI, TOD e Transtorno de Conduta — Circuitos Opostos da Agressividade",
+  "submoduleId": "tei_tod",
+  "submoduleIds": [
+    "tei_tod",
+    "tc"
+  ],
+  "fps": 30,
+  "durationSec": 87.8,
+  "audioFile": "videos/tei_tod_tc_narration.mp3",
+  "audioFadeOut": {
+    "startSec": 81.9,
+    "durationSec": 0.25
+  },
+  "scenes": [
+    {
+      "id": "shot_01_gancho_quente_frio",
+      "startSec": 0.0,
+      "endSec": 11.15,
+      "layout": "3d-clean",
+      "badge": "TRANSTORNOS DISRUPTIVOS · VISÃO GERAL",
+      "badgeTone": "default",
+      "title": "Da Explosão Reativa ao Sangue Frio",
+      "cortexOpacity": 0.28,
+      "showBrainstem": true,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "insula",
+        "amygdala",
+        "accumbens",
+        "exa",
+        "pag",
+        "raphe"
+      ],
+      "visiblePathways": [
+        "Falha de Controle Top-Down",
+        "Circuito de Ameaça (↑)",
+        "Modulação Serotoninérgica (↓)",
+        "Hipo-reatividade Empatia/Medo",
+        "Processamento Recompensa/Punição"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "globalNetworkWave": {
+        "peakEndSec": 5.15,
+        "dimEndSec": 10.65,
+        "pulseHz": 5.8,
+        "floorEnergy": 0.16
+      },
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 11.15,
+        "from": {
+          "targetRas": [
+            0,
+            0,
+            -10
+          ],
+          "distance": 276,
+          "elevation": 0.24,
+          "azimuth": -2.38,
+          "fov": 40
+        },
+        "to": {
+          "targetRas": [
+            0,
+            0,
+            -10
+          ],
+          "distance": 248,
+          "elevation": 0.24,
+          "azimuth": -1.96,
+          "fov": 40
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.75,
+          "text": "Um esbarrão na rua vira [[color:#fb7185|explosão de fúria]] em segundos,"
+        },
+        {
+          "startSec": 3.75,
+          "endSec": 5.25,
+          "text": "seguida de [[color:#f59e0b|culpa]]."
+        },
+        {
+          "startSec": 5.25,
+          "endSec": 8.8,
+          "text": "Já outro jovem intimida colegas a [[color:#38bdf8|sangue frio]],"
+        },
+        {
+          "startSec": 8.8,
+          "endSec": 11.15,
+          "text": "sem demonstrar [[color:#38bdf8|nenhum remorso]]."
+        }
+      ],
+      "contextSubmoduleId": "tei_tod"
+    },
+    {
+      "id": "shot_02_circuitos_opostos",
+      "startSec": 11.15,
+      "endSec": 19.3,
+      "layout": "3d-clean",
+      "badge": "EXPLOSIVO · OPOSITIVO · CONDUTA",
+      "badgeTone": "default",
+      "title": "Agressividade em Circuitos Opostos",
+      "cortexOpacity": 0.22,
+      "showBrainstem": true,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "acc",
+        "insula",
+        "amygdala",
+        "accumbens",
+        "exa",
+        "pag",
+        "raphe"
+      ],
+      "visiblePathways": [
+        "Falha de Controle Top-Down",
+        "Circuito de Ameaça (↑)",
+        "Modulação Serotoninérgica (↓)",
+        "Hipo-reatividade Empatia/Medo",
+        "Processamento Recompensa/Punição"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            0,
+            -10
+          ],
+          "distance": 236,
+          "elevation": 0.24,
+          "azimuth": -1.12,
+          "fov": 40
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 11.15,
+          "endSec": 16.5,
+          "text": "Nos transtornos [[color:#fb7185|explosivo intermitente]], [[color:#f59e0b|opositivo desafiador]] e de [[color:#38bdf8|conduta]],"
+        },
+        {
+          "startSec": 16.5,
+          "endSec": 19.3,
+          "text": "a agressividade tem [[color:#38bdf8|circuitos opostos]]."
+        }
+      ],
+      "contextSubmoduleId": "tei_tod"
+    },
+    {
+      "id": "shot_03_reativa_freio_frontal",
+      "startSec": 19.3,
+      "endSec": 26.85,
+      "layout": "3d-clean",
+      "badge": "AGRESSIVIDADE REATIVA · TEI E TOD",
+      "badgeTone": "alert",
+      "title": "Falha do Freio Pré-Frontal",
+      "cortexOpacity": 0.14,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vmpfc",
+        "ofc",
+        "amygdala"
+      ],
+      "visiblePathways": [
+        "Falha de Controle Top-Down"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "vmpfc",
+          "startSec": 20.65,
+          "endSec": 26.85,
+          "intensity": 0.88,
+          "labelSec": [
+            20.65,
+            24.45
+          ],
+          "label": "Córtex Pré-Frontal Ventromedial"
+        },
+        {
+          "id": "ofc",
+          "startSec": 22.65,
+          "endSec": 26.85,
+          "intensity": 0.88,
+          "labelSec": [
+            22.65,
+            26.85
+          ],
+          "label": "Córtex Orbitofrontal"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 25.0,
+          "endSec": 26.85,
+          "intensity": 1.0,
+          "labelSec": [
+            25.0,
+            26.85
+          ],
+          "label": "Amígdala (Hiperativa)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            10,
+            -16
+          ],
+          "distance": 238,
+          "elevation": 0.42,
+          "azimuth": -2.35,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 19.3,
+          "endSec": 24.15,
+          "text": "Nos dois primeiros, [[color:#f59e0b|córtex pré-frontal ventromedial e orbitofrontal]]"
+        },
+        {
+          "startSec": 24.15,
+          "endSec": 26.85,
+          "text": "perdem o freio sobre a [[color:#fb7185|amígdala hiperativa]]."
+        }
+      ],
+      "contextSubmoduleId": "tei_tod"
+    },
+    {
+      "id": "shot_04_reativa_rafe_pag",
+      "startSec": 26.85,
+      "endSec": 35.7,
+      "layout": "3d-clean",
+      "badge": "CIRCUITO DE AMEAÇA · ATAQUE REATIVO",
+      "badgeTone": "alert",
+      "title": "Baixa Serotonina e Disparo Motor",
+      "cortexOpacity": 0.1,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "raphe",
+        "exa",
+        "amygdala",
+        "pag",
+        "vmpfc"
+      ],
+      "visiblePathways": [
+        "Modulação Serotoninérgica (↓)",
+        "Circuito de Ameaça (↑)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "raphe",
+          "startSec": 27.6,
+          "endSec": 35.7,
+          "intensity": 0.94,
+          "labelSec": [
+            27.6,
+            31.15
+          ],
+          "label": "Núcleos da Rafe (↓ Serotonina)"
+        },
+        {
+          "id": "exa",
+          "startSec": 29.65,
+          "endSec": 35.7,
+          "intensity": 0.94,
+          "labelSec": [
+            29.65,
+            35.7
+          ],
+          "label": "Amígdala Estendida"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 29.65,
+          "endSec": 35.7,
+          "intensity": 0.88,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "pag",
+          "startSec": 31.5,
+          "endSec": 35.7,
+          "intensity": 1.0,
+          "labelSec": [
+            31.5,
+            35.7
+          ],
+          "label": "Substância Cinzenta Periaquedutal"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -14,
+            -14
+          ],
+          "distance": 210,
+          "elevation": 0.12,
+          "azimuth": 1.18,
+          "fov": 36
+        },
+        "microOrbitDeg": 6.0,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 26.85,
+          "endSec": 29.6,
+          "text": "Com [[color:#f59e0b|baixa serotonina dos núcleos da rafe]],"
+        },
+        {
+          "startSec": 29.6,
+          "endSec": 35.7,
+          "text": "a [[color:#fb7185|amígdala estendida]] aciona a [[color:#fb7185|substância cinzenta periaquedutal]] em ataques reativos."
+        }
+      ],
+      "contextSubmoduleId": "tei_tod"
+    },
+    {
+      "id": "shot_05_conduta_rm_coronal",
+      "startSec": 35.7,
+      "endSec": 43.95,
+      "layout": "mri-solo",
+      "badge": "TRANSTORNO DE CONDUTA · RM T1 CORONAL",
+      "badgeTone": "default",
+      "title": "Amígdala e Ínsula Hiporreativas",
+      "visibleStructures": [
+        "amygdala",
+        "insula"
+      ],
+      "mri": {
+        "plane": "coronal",
+        "fromMm": -6,
+        "toMm": 4,
+        "highlightStructures": [
+          "amygdala",
+          "insula"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.14
+      },
+      "subtitles": [
+        {
+          "startSec": 35.7,
+          "endSec": 39.2,
+          "text": "Na [[color:#38bdf8|conduta com traços frios]], o corte coronal mostra"
+        },
+        {
+          "startSec": 39.2,
+          "endSec": 43.95,
+          "text": "[[color:#38bdf8|amígdala e ínsula hiporreativas]], apagando medo e empatia."
+        }
+      ],
+      "contextSubmoduleId": "tc"
+    },
+    {
+      "id": "shot_06_conduta_split_axial",
+      "startSec": 43.95,
+      "endSec": 52.1,
+      "layout": "3d-mri",
+      "badge": "CONDUTA · 3D + RM T1 AXIAL",
+      "badgeTone": "default",
+      "title": "Punição Embotada e Ganho Imediato",
+      "cortexOpacity": 0.16,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "ofc",
+        "vmpfc",
+        "accumbens"
+      ],
+      "visiblePathways": [
+        "Processamento Recompensa/Punição"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": -19,
+        "toMm": -9,
+        "highlightStructures": [
+          "ofc",
+          "vmpfc",
+          "accumbens"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.14,
+        "cutStructures": false,
+        "flipCut": false
+      },
+      "activeHighlights": [
+        {
+          "id": "ofc",
+          "startSec": 45.8,
+          "endSec": 52.1,
+          "intensity": 0.9,
+          "labelSec": [
+            45.8,
+            52.1
+          ],
+          "label": "Córtex Orbitofrontal (↓ Punição)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 45.8,
+          "endSec": 52.1,
+          "intensity": 0.72,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "accumbens",
+          "startSec": 47.0,
+          "endSec": 52.1,
+          "intensity": 0.96,
+          "labelSec": [
+            47.0,
+            52.1
+          ],
+          "label": "Núcleo Accumbens (Ganho Imediato)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            22,
+            -14
+          ],
+          "distance": 188,
+          "elevation": 0.34,
+          "azimuth": -2.08,
+          "fov": 36
+        },
+        "microOrbitDeg": 6.0,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 43.95,
+          "endSec": 48.45,
+          "text": "No [[color:#38bdf8|corte axial]], falhas entre [[color:#38bdf8|orbitofrontal e núcleo accumbens]]"
+        },
+        {
+          "startSec": 48.45,
+          "endSec": 52.1,
+          "text": "embotam punições e priorizam [[color:#f59e0b|ganhos imediatos]]."
+        }
+      ],
+      "contextSubmoduleId": "tc"
+    },
+    {
+      "id": "shot_07_tratamento_primeira_linha",
+      "startSec": 52.1,
+      "endSec": 72.9,
+      "layout": "3d-clean",
+      "badge": "TRATAMENTO · PRIMEIRA LINHA",
+      "badgeTone": "pharma",
+      "title": "Reforço Positivo, Fluoxetina e Metilfenidato",
+      "cortexOpacity": 0.16,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "ofc",
+        "vmpfc",
+        "accumbens",
+        "amygdala",
+        "raphe",
+        "pag"
+      ],
+      "visiblePathways": [
+        "Processamento Recompensa/Punição",
+        "Modulação Serotoninérgica (↓)",
+        "Falha de Controle Top-Down",
+        "Circuito de Ameaça (↑)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "serotonin",
+          "gaba_inhibitory",
+          "dopamine"
+        ],
+        "restoreHypoFull": true,
+        "progressFrom": 0.05,
+        "progressTo": 0.92,
+        "growStartSec": 53.0,
+        "growEndSec": 72.4
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 52.5,
+          "endSec": 58.45,
+          "intensity": 0.92,
+          "labelSec": [
+            52.5,
+            58.45
+          ],
+          "label": "Orbitofrontal e Accumbens (Reforço Positivo)"
+        },
+        {
+          "id": "ofc",
+          "startSec": 52.5,
+          "endSec": 58.45,
+          "intensity": 0.78,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "raphe",
+          "startSec": 59.6,
+          "endSec": 66.5,
+          "intensity": 0.94,
+          "labelSec": [
+            59.6,
+            66.5
+          ],
+          "label": "Núcleos da Rafe (Bloqueio SERT · ↑ 5-HT)"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 62.6,
+          "endSec": 66.5,
+          "intensity": 0.88,
+          "labelSec": [
+            62.6,
+            66.5
+          ],
+          "label": "Freio Frontal (Crises ↓ até 4 sem)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 67.8,
+          "endSec": 72.9,
+          "intensity": 0.92,
+          "labelSec": [
+            67.8,
+            72.9
+          ],
+          "label": "Córtex Pré-Frontal (↑ Dopamina / Noradrenalina)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 20.8,
+        "from": {
+          "targetRas": [
+            0,
+            0,
+            -10
+          ],
+          "distance": 238,
+          "elevation": 0.22,
+          "azimuth": -1.28,
+          "fov": 38
+        },
+        "to": {
+          "targetRas": [
+            0,
+            4,
+            -10
+          ],
+          "distance": 222,
+          "elevation": 0.18,
+          "azimuth": -1.72,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 52.1,
+          "endSec": 58.45,
+          "text": "[[color:#34d399|Treinamento parental com reforço positivo]] é a base no opositivo desafiador e na conduta."
+        },
+        {
+          "startSec": 58.45,
+          "endSec": 63.65,
+          "text": "No explosivo intermitente, a [[color:#34d399|fluoxetina]] bloqueia o transportador de serotonina,"
+        },
+        {
+          "startSec": 63.65,
+          "endSec": 66.55,
+          "text": "reduzindo crises em [[color:#34d399|até quatro semanas]]."
+        },
+        {
+          "startSec": 66.55,
+          "endSec": 72.9,
+          "text": "Com déficit de atenção, o [[color:#34d399|metilfenidato]] eleva dopamina e noradrenalina no córtex pré-frontal."
+        }
+      ],
+      "contextSubmoduleId": "tei_tod"
+    },
+    {
+      "id": "shot_08_risperidona_cautela_respiro",
+      "startSec": 72.9,
+      "endSec": 83.0,
+      "layout": "3d-clean",
+      "badge": "CAUTELA CLÍNICA · SEGUNDA LINHA RESTRITA",
+      "badgeTone": "alert",
+      "title": "Risperidona: Grave Refratária (4 Semanas)",
+      "cortexOpacity": 0.18,
+      "showBrainstem": false,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "risperidona_tc",
+      "suppressAlerts": false,
+      "visibleStructures": [
+        "accumbens",
+        "amygdala",
+        "vmpfc",
+        "ofc",
+        "pag"
+      ],
+      "visiblePathways": [
+        "Processamento Recompensa/Punição",
+        "Falha de Controle Top-Down",
+        "Circuito de Ameaça (↑)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "dopamine",
+          "gaba_inhibitory"
+        ],
+        "restoreHypoFull": true,
+        "progressFrom": 0.86,
+        "progressTo": 1.0,
+        "growStartSec": 73.1,
+        "growEndSec": 81.5
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 73.2,
+          "endSec": 83.0,
+          "intensity": 0.9,
+          "labelSec": [
+            73.2,
+            83.0
+          ],
+          "label": "Risperidona (Bloqueio D2 / 5-HT2A)"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 77.2,
+          "endSec": 83.0,
+          "intensity": 0.88,
+          "labelSec": [
+            77.2,
+            83.0
+          ],
+          "label": "Grave Refratária (Reavaliar em 4 sem)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 73.2,
+          "endSec": 83.0,
+          "intensity": 0.65,
+          "labelSec": [
+            999,
+            999
+          ]
+        },
+        {
+          "id": "ofc",
+          "startSec": 73.2,
+          "endSec": 83.0,
+          "intensity": 0.65,
+          "labelSec": [
+            999,
+            999
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 2.0,
+        "to": {
+          "targetRas": [
+            0,
+            6,
+            -12
+          ],
+          "distance": 224,
+          "elevation": 0.22,
+          "azimuth": -1.98,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.035
+      },
+      "subtitles": [
+        {
+          "startSec": 72.9,
+          "endSec": 77.15,
+          "text": "A [[color:#fb7185|risperidona]] bloqueia receptores de dopamina e serotonina"
+        },
+        {
+          "startSec": 77.15,
+          "endSec": 83.0,
+          "text": "só na [[color:#fb7185|agressividade grave refratária]], reavaliada em quatro semanas."
+        }
+      ],
+      "contextSubmoduleId": "tc"
+    },
+    {
+      "id": "shot_09_cta_outro",
+      "startSec": 83.0,
+      "endSec": 87.8,
+      "layout": "cta-outro",
+      "cortexOpacity": 0.54,
+      "contextSubmoduleId": "tei_tod"
+    }
+  ]
+}

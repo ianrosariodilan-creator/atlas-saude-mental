@@ -3,6 +3,7 @@ import { AtlasViewer } from './viewer/AtlasViewer.js';
 import { Sidebar } from './ui/Sidebar.js';
 import { InspectorPanel } from './ui/InspectorPanel.js';
 import { GuidedTourBar } from './ui/GuidedTourBar.js';
+import { InteractiveVideoPlayer } from './ui/InteractiveVideoPlayer.js';
 import { ExamOverlay } from './ui/ExamOverlay.js';
 import { MorphoPracticeOverlay } from './ui/MorphoPracticeOverlay.js';
 import { LoginView } from './ui/LoginView.js';
@@ -40,6 +41,9 @@ function mountAtlasApp({ user, onLogout }) {
   const viewportWrapEl = document.getElementById('viewport-wrap');
   const viewportEl = document.getElementById('viewport');
   const guidedBarEl = document.getElementById('guided-tour-bar');
+  const videoSceneHudEl = document.getElementById('video-scene-hud');
+  const videoPlayerDockEl = document.getElementById('video-player-dock');
+  const videoEndOverlayEl = document.getElementById('video-end-overlay');
   const mriSplitPaneEl = document.getElementById('mri-split-pane');
   const sidebarEl = document.getElementById('sidebar');
   const inspectorEl = document.getElementById('inspector');
@@ -78,6 +82,7 @@ function mountAtlasApp({ user, onLogout }) {
   let loadedPharmacology = null;
   let loadedExamsBank = null;
   let sidebar = null;
+  let videoPlayer = null;
   let mriUpdateSeq = 0;
 
   const guidedState = {
@@ -88,6 +93,7 @@ function mountAtlasApp({ user, onLogout }) {
     leftCollapsed: false,
     rightCollapsed: false,
     savedBeforeGuided: null,
+    savedBeforeVideo: null,
   };
 
   function applyPanelCollapseUI() {
@@ -117,6 +123,14 @@ function mountAtlasApp({ user, onLogout }) {
     panelState.leftCollapsed = panelState.savedBeforeGuided.leftCollapsed;
     panelState.rightCollapsed = panelState.savedBeforeGuided.rightCollapsed;
     panelState.savedBeforeGuided = null;
+    applyPanelCollapseUI();
+  }
+
+  function restorePanelsAfterVideo() {
+    if (!panelState.savedBeforeVideo) return;
+    panelState.leftCollapsed = panelState.savedBeforeVideo.leftCollapsed;
+    panelState.rightCollapsed = panelState.savedBeforeVideo.rightCollapsed;
+    panelState.savedBeforeVideo = null;
     applyPanelCollapseUI();
   }
 
@@ -183,9 +197,10 @@ function mountAtlasApp({ user, onLogout }) {
   };
 
   const appState = {
-    mode: 'tutoria', // 'tutoria' | 'morpho'
+    mode: 'tutoria', // 'tutoria' | 'morpho' | 'videos'
     msub: 'r1_especifico',
     mlayer: 'willis',
+    video: 'tag',
     sub: 'free',
     ventriclesOnly: false,
     view: 'anterolateral',
@@ -205,7 +220,7 @@ function mountAtlasApp({ user, onLogout }) {
   };
 
   function getEffectiveCentroids() {
-    if (appState.mode === 'morpho' && viewer.allCentroids) {
+    if ((appState.mode === 'morpho' || appState.mode === 'videos') && viewer.allCentroids) {
       return viewer.allCentroids;
     }
     return loadedCentroids;
@@ -427,8 +442,42 @@ function mountAtlasApp({ user, onLogout }) {
     syncUrl();
   }
 
+  function resolveVideoContextSubmodule() {
+    const subId = videoPlayer?.getCurrentContextSubmoduleId?.();
+    if (!subId) return { problem: null, submodule: null };
+    const found = findSubmoduleById(subId);
+    if (found) return found;
+    const rots = viewer.morphoRoteiros || morphoState.roteirosData;
+    if (rots && !morphoState.roteirosData) {
+      morphoState.roteirosData = rots;
+    }
+    const morphoFound = findMorphoSubmoduleById(subId);
+    if (morphoFound) {
+      return { problem: morphoFound.roteiro, submodule: morphoFound.submodule };
+    }
+    return { problem: null, submodule: null };
+  }
+
   function renderInspector(selectionUserData = null) {
     const centroidsMap = getEffectiveCentroids();
+    if (appState.mode === 'videos' && videoPlayer) {
+      const ctx = resolveVideoContextSubmodule();
+      const ctxSub = ctx.submodule || activeSubmodule;
+      const ctxProb = ctx.problem || activeProblem;
+      const rots = viewer.morphoRoteiros || morphoState.roteirosData;
+      inspector.showSelection(selectionUserData, ctxProb, ctxSub, centroidsMap, {
+        isGuidedActive: false,
+        isStudyActive: false,
+        ventriclesOnly: false,
+        guidedStudy: loadedGuidedStudy,
+        interventions: ctxSub ? getSubmoduleInterventions(ctxSub.id) : [],
+        neurotransmitterDysregulation: ctxSub ? getSubmoduleDysregulation(ctxSub.id) : [],
+        hcpProvenance: viewer.fiberTractRenderer?.getProvenance?.() || null,
+        isVideoMode: true,
+        morphoRoteiros: rots,
+      });
+      return;
+    }
     if (studyState.active) {
       inspector.showActiveStudy({
         activeProblem,
@@ -730,6 +779,10 @@ function mountAtlasApp({ user, onLogout }) {
 
   const inspector = new InspectorPanel(inspectorEl, {
     onInspectStructure: (sid) => {
+      if (appState.mode === 'videos' && videoPlayer) {
+        videoPlayer.focusItemFromChip('structure', sid);
+        return;
+      }
       if (studyState.active) return;
       appState.struct = sid;
       syncUrl();
@@ -1149,6 +1202,11 @@ function mountAtlasApp({ user, onLogout }) {
       }
       renderInspector(viewer.selectedObject?.userData || null);
     },
+    onResumeVideo: () => {
+      if (appState.mode === 'videos') {
+        void videoPlayer?.play();
+      }
+    },
   });
 
   function syncExamsBadge() {
@@ -1210,6 +1268,7 @@ function mountAtlasApp({ user, onLogout }) {
       if (!question) return;
       if (studyState.active) exitStudyMode();
       if (guidedState.active) exitGuidedMode();
+      if (appState.mode === 'videos') exitVideosMode();
       if (appState.mode === 'morpho') {
         await switchToTutoriaMode({ targetSub: question.focusSubmoduleId || 'free', animateCamera: false });
       }
@@ -1277,6 +1336,16 @@ function mountAtlasApp({ user, onLogout }) {
   async function openExamsHub() {
     if (studyState.active) exitStudyMode();
     if (guidedState.active) exitGuidedMode();
+    if (appState.mode === 'videos') {
+      if (videoPlayer?.state === 'playing') {
+        videoPlayer.pause({ reason: 'exams' });
+      }
+      morphoPracticeOverlay.close();
+      examOverlay.openHub({
+        activeProblemId: videoPlayer?.currentMeta?.problemId || activeProblem?.id || null,
+      });
+      return;
+    }
     if (appState.mode === 'morpho') {
       examOverlay.close();
       try {
@@ -1296,6 +1365,17 @@ function mountAtlasApp({ user, onLogout }) {
 
   const viewer = new AtlasViewer(viewportEl, {
     onSelect: (userData) => {
+      if (appState.mode === 'videos' && videoPlayer) {
+        if (videoPlayer.state === 'playing') {
+          videoPlayer.pause({ reason: 'select' });
+        }
+        if (userData) {
+          panelState.rightCollapsed = false;
+          applyPanelCollapseUI();
+        }
+        renderInspector(userData);
+        return;
+      }
       if (studyState.active) {
         const isPickableHit =
           userData &&
@@ -1420,6 +1500,10 @@ function mountAtlasApp({ user, onLogout }) {
       refreshMri().then(syncUrl);
     },
     onSelectStructure: (sid) => {
+      if (appState.mode === 'videos' && videoPlayer) {
+        videoPlayer.focusItemFromChip('structure', sid);
+        return;
+      }
       if (studyState.active) {
         studyState.targetSid = sid;
         studyState.revealed = false;
@@ -1430,6 +1514,61 @@ function mountAtlasApp({ user, onLogout }) {
       appState.struct = sid;
       syncUrl();
       viewer.selectStructureById(sid);
+    },
+  });
+
+  videoPlayer = new InteractiveVideoPlayer({
+    viewer,
+    mriSplitView,
+    viewportWrapEl,
+    mriSplitPaneEl,
+    sceneHudEl: videoSceneHudEl,
+    playerDockEl: videoPlayerDockEl,
+    endOverlayEl: videoEndOverlayEl,
+    callbacks: {
+      isModalOpen: () =>
+        examOverlay.isOpen ||
+        morphoPracticeOverlay.isOpen ||
+        !creditsModalEl.hidden,
+      onEpisodeLoaded: (meta) => {
+        appState.video = meta.id;
+        sidebar?.setActiveVideoUI(meta.id, videoPlayer.watchedSet);
+        renderInspector(null);
+        syncUrl();
+      },
+      onPlayStateChange: (nextState) => {
+        if (nextState === 'playing') {
+          if (!panelState.savedBeforeVideo) {
+            panelState.savedBeforeVideo = {
+              leftCollapsed: panelState.leftCollapsed,
+              rightCollapsed: panelState.rightCollapsed,
+            };
+          }
+          panelState.leftCollapsed = true;
+          panelState.rightCollapsed = true;
+          applyPanelCollapseUI();
+        }
+      },
+      onInspectItem: (userData) => {
+        panelState.rightCollapsed = false;
+        applyPanelCollapseUI();
+        renderInspector(userData);
+      },
+      onWatchedChanged: (watchedSet) => {
+        sidebar?.setActiveVideoUI(appState.video, watchedSet);
+      },
+      onOpenInTutoria: (meta) => {
+        if (!meta) return;
+        void switchToTutoriaMode({
+          targetSub: meta.primarySubmoduleId || 'free',
+          animateCamera: true,
+        });
+      },
+      onOpenProblemExams: (meta) => {
+        if (!meta) return;
+        morphoPracticeOverlay.close();
+        examOverlay.openHub({ activeProblemId: meta.problemId || null });
+      },
     },
   });
 
@@ -1710,6 +1849,37 @@ function mountAtlasApp({ user, onLogout }) {
     syncOverviewBottomBar();
   }
 
+  function exitVideosMode() {
+    if (!videoPlayer?.active) return;
+    videoPlayer.deactivate();
+    restorePanelsAfterVideo();
+  }
+
+  async function switchToVideosMode({ targetVideoId = null, autoPlay = false } = {}) {
+    if (studyState.active) exitStudyMode();
+    if (guidedState.active) exitGuidedMode();
+
+    clearMorphoInteractiveSelectors();
+    viewer.setMorphoConfig({ active: false, submoduleId: null });
+    appState.mode = 'videos';
+    appState.drug = null;
+    appState.mri = 'off';
+    syncTopModeUI();
+    syncOverviewBottomBar();
+    syncExamsBadge();
+
+    const manifest = await videoPlayer.loadManifest();
+    if (disposed) return;
+
+    const desiredId = targetVideoId || appState.video || manifest[0]?.id || 'tag';
+    appState.video = desiredId;
+
+    sidebar?.setAppMode('videos', null, loadedCentroids);
+    sidebar?.setVideosCatalog(manifest, videoPlayer.watchedSet, desiredId);
+
+    await videoPlayer.loadEpisode(desiredId, { autoPlay });
+  }
+
   async function switchToMorphoMode({
     targetMsub = null,
     targetMlayer = null,
@@ -1717,6 +1887,7 @@ function mountAtlasApp({ user, onLogout }) {
   } = {}) {
     if (studyState.active) exitStudyMode();
     if (guidedState.active) exitGuidedMode();
+    if (appState.mode === 'videos') exitVideosMode();
 
     const { morphoRoteiros, allCentroids } = await viewer.ensureMorphoLoaded();
     if (disposed) return;
@@ -1745,6 +1916,7 @@ function mountAtlasApp({ user, onLogout }) {
   async function switchToTutoriaMode({ targetSub = null, animateCamera = true } = {}) {
     if (studyState.active) exitStudyMode();
     if (guidedState.active) exitGuidedMode();
+    if (appState.mode === 'videos') exitVideosMode();
 
     appState.mode = 'tutoria';
     clearMorphoInteractiveSelectors();
@@ -1782,7 +1954,12 @@ function mountAtlasApp({ user, onLogout }) {
       () => {
         const nextMode = btn.dataset.appMode;
         if (nextMode === appState.mode) return;
-        if (nextMode === 'morpho') {
+        if (nextMode === 'videos') {
+          void switchToVideosMode({
+            targetVideoId: appState.video || 'tag',
+            autoPlay: false,
+          });
+        } else if (nextMode === 'morpho') {
           void switchToMorphoMode({
             targetMsub: appState.msub || 'r1_especifico',
             targetMlayer: appState.mlayer || 'willis',
@@ -1895,6 +2072,14 @@ function mountAtlasApp({ user, onLogout }) {
     if (!studyState.active) {
       viewer.setLabelMode(labelMode);
       sidebar?.setLabelModeUI(labelMode);
+    }
+
+    if (parsed.mode === 'videos') {
+      await switchToVideosMode({
+        targetVideoId: parsed.video || 'tag',
+        autoPlay: false,
+      });
+      return;
     }
 
     if (parsed.mode === 'morpho') {
@@ -2095,6 +2280,9 @@ function mountAtlasApp({ user, onLogout }) {
         onSelectMorphoSubmodule: (roteiro, submodule) => {
           selectMorphoSubmodule(roteiro, submodule, { animateCamera: true });
         },
+        onSelectVideo: (videoId) => {
+          void switchToVideosMode({ targetVideoId: videoId, autoPlay: true });
+        },
       onSelectSubmodule: (problem, submodule) => {
         if (guidedState.active) {
           guidedState.active = false;
@@ -2125,6 +2313,10 @@ function mountAtlasApp({ user, onLogout }) {
         syncUrl();
       },
       onSearchStructure: (sid) => {
+        if (appState.mode === 'videos' && videoPlayer) {
+          videoPlayer.focusItemFromChip('structure', sid);
+          return;
+        }
         if (studyState.active) return;
         if (guidedState.active) exitGuidedMode();
 
@@ -2463,6 +2655,7 @@ function mountAtlasApp({ user, onLogout }) {
       fadeOutTimer = null;
     }
     uiAbort.abort();
+    videoPlayer?.deactivate();
     examOverlay.dispose();
     morphoPracticeOverlay.dispose();
     guidedTourBar.dispose();

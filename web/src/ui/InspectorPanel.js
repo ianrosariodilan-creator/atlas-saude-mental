@@ -168,6 +168,7 @@ export class InspectorPanel {
       onSetMorphoSubmode,
       onStudyChangeMode,
       onStudyClick3dReveal,
+      onResumeVideo,
     } = {}
   ) {
     this.rootEl = rootEl;
@@ -202,6 +203,8 @@ export class InspectorPanel {
     this.onSelectTpMirror = onSelectTpMirror;
     this.onSelectBpdDomain = onSelectBpdDomain;
     this.onSelectHpaPathology = onSelectHpaPathology;
+    this.onResumeVideo = onResumeVideo;
+    this._activeVideoMode = false;
     this.onSetMorphoSubmode = onSetMorphoSubmode;
     this.onStudyChangeMode = onStudyChangeMode;
     this.onStudyClick3dReveal = onStudyClick3dReveal;
@@ -211,6 +214,19 @@ export class InspectorPanel {
   }
 
   _renderModeBar({ hasSubmodule = false, isGuidedActive = false, isStudyActive = false } = {}) {
+    if (this._activeVideoMode) {
+      return `
+        <div class="inspector-video-banner">
+          <div class="inspector-video-status">
+            <strong>⏸ Vídeo pausado</strong>
+            <span>Explore o 3D livremente ou clique em outro núcleo.</span>
+          </div>
+          <button type="button" id="btn-inspector-resume-video" class="mode-btn mode-btn-guided is-active">
+            ▶ Retomar rota
+          </button>
+        </div>
+      `;
+    }
     return `
       <div class="inspector-mode-bar">
         <button
@@ -242,6 +258,9 @@ export class InspectorPanel {
   }
 
   _bindModeBar() {
+    this.rootEl.querySelector('#btn-inspector-resume-video')?.addEventListener('click', () => {
+      this.onResumeVideo?.();
+    });
     this.rootEl.querySelector('#btn-start-guided')?.addEventListener('click', () => {
       this.onStartGuided?.();
     });
@@ -306,6 +325,7 @@ export class InspectorPanel {
     centroids,
     { isGuidedActive = false, isStudyActive = false, ventriclesOnly = false } = {}
   ) {
+    this._activeVideoMode = false;
     const count = centroids ? Math.max(0, Object.keys(centroids).length - 2) : 28;
     const ventricularChips = VENTRICULAR_IDS.map((sid) => {
       const name = centroids?.[sid]?.name || VENTRICULAR_FALLBACK_NAMES[sid] || sid;
@@ -2480,8 +2500,11 @@ export class InspectorPanel {
       selectedBpdDomainId = null,
       selectedHpaPathologyId = null,
       hcpProvenance = null,
+      isVideoMode = false,
+      morphoRoteiros = null,
     } = {}
   ) {
+    this._activeVideoMode = Boolean(isVideoMode);
     if (!userData) {
       if (activeProblem && activeSubmodule) {
         this.showSubmoduleSummary(activeProblem, activeSubmodule, centroids, {
@@ -2538,6 +2561,21 @@ export class InspectorPanel {
     }
 
     if (userData.kind === 'tract') {
+      const r5EspSub = (morphoRoteiros?.roteiros || [])
+        .flatMap((r) => r.submodules || [])
+        .find((s) => s.id === 'r5_especifico') || null;
+      const tractCatalogItem = r5EspSub ? this._findMorphoCatalogItem(r5EspSub, userData.id) : null;
+      if (tractCatalogItem) {
+        this._renderMorphoVesselOrTerritoryCard(
+          userData,
+          activeProblem,
+          r5EspSub,
+          tractCatalogItem,
+          centroids,
+          { isGuidedActive, isStudyActive, hcpProvenance }
+        );
+        return;
+      }
       const provHtml = this._renderHcp1065ProvenanceBox(hcpProvenance, isStudyActive);
       this.rootEl.innerHTML = `
         ${this._renderModeBar({ hasSubmodule: Boolean(activeSubmodule), isGuidedActive, isStudyActive })}

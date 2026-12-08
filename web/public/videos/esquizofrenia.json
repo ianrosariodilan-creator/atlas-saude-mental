@@ -1,0 +1,943 @@
+{
+  "id": "esquizofrenia_reels_ep06_4vias_mri",
+  "title": "Esquizofrenia — 4 Vias Dopaminérgicas e Típicos vs. Atípicos",
+  "submoduleId": "esquizofrenia",
+  "fps": 30,
+  "durationSec": 105.6,
+  "audioFile": "videos/esquizofrenia_narration.mp3",
+  "audioFadeOut": {
+    "startSec": 99.65,
+    "durationSec": 0.28
+  },
+  "scenes": [
+    {
+      "id": "shot_01_gancho_3d",
+      "startSec": 0.0,
+      "endSec": 11.45,
+      "layout": "3d-clean",
+      "badge": "ESQUIZOFRENIA · VISÃO GERAL",
+      "badgeTone": "default",
+      "title": "Da Perseguição à Falta de Energia",
+      "cortexOpacity": 0.28,
+      "showBrainstem": true,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "dlpfc",
+        "vmpfc",
+        "ofc",
+        "snc",
+        "caudate",
+        "putamen",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Mesolímbica (↑ Positivos)",
+        "Mesocortical (↓ Negativos/Cognitivos)",
+        "Nigroestriatal (SEP / Típicos)",
+        "Tuberoinfundibular (Prolactina)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "globalNetworkWave": {
+        "peakEndSec": 7.15,
+        "dimEndSec": 11.1,
+        "pulseHz": 5.2,
+        "floorEnergy": 0.22
+      },
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 11.45,
+        "from": {
+          "targetRas": [
+            0,
+            -2,
+            -4
+          ],
+          "distance": 278,
+          "elevation": 0.24,
+          "azimuth": -2.38,
+          "fov": 40
+        },
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -4
+          ],
+          "distance": 250,
+          "elevation": 0.24,
+          "azimuth": -1.96,
+          "fov": 40
+        },
+        "microOrbitDeg": 4.0,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.8,
+          "text": "Você está no ônibus, um desconhecido olha e tosse,"
+        },
+        {
+          "startSec": 3.8,
+          "endSec": 7.35,
+          "text": "e o cérebro transforma isso em [[color:#f59e0b|certeza de perseguição]]."
+        },
+        {
+          "startSec": 7.35,
+          "endSec": 11.45,
+          "text": "Em casa, porém, falta energia até para [[color:#38bdf8|levantar da cama]]."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_02_quatro_vias_3d",
+      "startSec": 11.45,
+      "endSec": 15.9,
+      "layout": "3d-clean",
+      "badge": "ESQUIZOFRENIA · 4 VIAS DOPAMINÉRGICAS",
+      "badgeTone": "alert",
+      "title": "Quatro Vias de Dopamina",
+      "cortexOpacity": 0.22,
+      "showBrainstem": true,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "dlpfc",
+        "vmpfc",
+        "ofc",
+        "snc",
+        "caudate",
+        "putamen",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Mesolímbica (↑ Positivos)",
+        "Mesocortical (↓ Negativos/Cognitivos)",
+        "Nigroestriatal (SEP / Típicos)",
+        "Tuberoinfundibular (Prolactina)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -4
+          ],
+          "distance": 236,
+          "elevation": 0.28,
+          "azimuth": -0.92,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 11.45,
+          "endSec": 15.9,
+          "text": "Na [[color:#38bdf8|esquizofrenia]], esse contraste envolve [[color:#f59e0b|quatro vias de dopamina]]."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_03_mesolimbica_3d",
+      "startSec": 15.9,
+      "endSec": 26.15,
+      "layout": "3d-clean",
+      "badge": "VIA 1 · MESOLÍMBICA (↑ DOPAMINA)",
+      "badgeTone": "alert",
+      "title": "Saliência Aberrante e Psicose",
+      "cortexOpacity": 0.08,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens"
+      ],
+      "visiblePathways": [
+        "Mesolímbica (↑ Positivos)"
+      ],
+      "pathwaySemantics": {
+        "mode": "hyper_loop"
+      },
+      "activeHighlights": [
+        {
+          "id": "vta",
+          "startSec": 17.8,
+          "endSec": 26.15,
+          "intensity": 0.96,
+          "labelSec": [
+            17.8,
+            26.15
+          ],
+          "label": "Área Tegmentar Ventral"
+        },
+        {
+          "id": "accumbens",
+          "startSec": 19.4,
+          "endSec": 26.15,
+          "intensity": 0.98,
+          "labelSec": [
+            19.4,
+            26.15
+          ],
+          "label": "Núcleo Accumbens (↑ Saliência)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 9.8,
+        "from": {
+          "targetRas": [
+            0,
+            -5,
+            -11
+          ],
+          "distance": 158,
+          "elevation": 0.08,
+          "azimuth": -1.57,
+          "fov": 33
+        },
+        "to": {
+          "targetRas": [
+            0,
+            -5,
+            -11
+          ],
+          "distance": 168,
+          "elevation": 0.06,
+          "azimuth": -3.0,
+          "fov": 34
+        },
+        "microOrbitDeg": 0.0,
+        "dollyBreathPct": 0.02
+      },
+      "subtitles": [
+        {
+          "startSec": 15.9,
+          "endSec": 20.75,
+          "text": "Na [[color:#f59e0b|via mesolímbica]], da área tegmentar ventral para o núcleo accumbens,"
+        },
+        {
+          "startSec": 20.75,
+          "endSec": 26.15,
+          "text": "o excesso de dopamina gera [[color:#fb7185|saliência aberrante, delírios e alucinações]]."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_04_mesocortical_3d",
+      "startSec": 26.15,
+      "endSec": 36.3,
+      "layout": "3d-clean",
+      "badge": "VIA 2 · MESOCORTICAL (↓ DOPAMINA)",
+      "badgeTone": "default",
+      "title": "Sintomas Negativos e Cognição",
+      "cortexOpacity": 0.14,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "vmpfc",
+        "dlpfc",
+        "ofc"
+      ],
+      "visiblePathways": [
+        "Mesocortical (↓ Negativos/Cognitivos)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "vta",
+          "startSec": 26.4,
+          "endSec": 30.8,
+          "intensity": 0.72,
+          "labelSec": [
+            26.4,
+            30.8
+          ],
+          "label": "Área Tegmentar Ventral (↓ Via)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 29.3,
+          "endSec": 36.3,
+          "intensity": 0.9,
+          "labelSec": [
+            29.3,
+            36.3
+          ],
+          "label": "Córtex Pré-Frontal (Embotamento)"
+        },
+        {
+          "id": "dlpfc",
+          "startSec": 31.1,
+          "endSec": 36.3,
+          "intensity": 0.9,
+          "labelSec": [
+            31.1,
+            36.3
+          ],
+          "label": "CPF Dorsolateral (↓ Cognição)"
+        },
+        {
+          "id": "ofc",
+          "startSec": 31.1,
+          "endSec": 36.3,
+          "intensity": 0.65,
+          "labelSec": [
+            999,
+            999
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            14,
+            2
+          ],
+          "distance": 218,
+          "elevation": 0.24,
+          "azimuth": -0.78,
+          "fov": 37
+        },
+        "microOrbitDeg": 6.0,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 26.15,
+          "endSec": 31.1,
+          "text": "Já na [[color:#38bdf8|via mesocortical]], a falta de dopamina no córtex pré-frontal"
+        },
+        {
+          "startSec": 31.1,
+          "endSec": 36.3,
+          "text": "causa [[color:#38bdf8|embotamento afetivo]], perda de iniciativa e déficit cognitivo."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_05_tipicos_haloperidol_3d",
+      "startSec": 36.3,
+      "endSec": 44.95,
+      "layout": "3d-clean",
+      "badge": "ANTIPSICÓTICOS TÍPICOS · BLOQUEIO D2",
+      "badgeTone": "alert",
+      "title": "Haloperidol: Bloqueio nas 4 Vias",
+      "cortexOpacity": 0.16,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "haloperidol_esq",
+      "suppressAlerts": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "dlpfc",
+        "vmpfc",
+        "snc",
+        "caudate",
+        "putamen",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Mesolímbica (↑ Positivos)",
+        "Mesocortical (↓ Negativos/Cognitivos)",
+        "Nigroestriatal (SEP / Típicos)",
+        "Tuberoinfundibular (Prolactina)"
+      ],
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 38.2,
+          "endSec": 44.95,
+          "intensity": 0.92,
+          "labelSec": [
+            38.2,
+            44.95
+          ],
+          "label": "Haloperidol (Bloqueio D2 Global)"
+        },
+        {
+          "id": "caudate",
+          "startSec": 41.0,
+          "endSec": 44.95,
+          "intensity": 0.9,
+          "labelSec": [
+            41.0,
+            44.95
+          ],
+          "label": "4 Vias Atingidas Sem Seletividade"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -4
+          ],
+          "distance": 228,
+          "elevation": 0.22,
+          "azimuth": -2.05,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 36.3,
+          "endSec": 39.45,
+          "text": "Os antipsicóticos típicos, como o [[color:#fb7185|haloperidol]],"
+        },
+        {
+          "startSec": 39.45,
+          "endSec": 44.95,
+          "text": "bloqueiam os [[color:#fb7185|receptores D2]] de forma indiscriminada nas quatro vias."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_06_rm_coronal_estriado",
+      "startSec": 44.95,
+      "endSec": 50.2,
+      "layout": "mri-solo",
+      "badge": "RM T1 CORONAL · ESTRIADO",
+      "badgeTone": "mri",
+      "title": "Accumbens, Caudado e Putâmen",
+      "visibleStructures": [
+        "accumbens",
+        "caudate",
+        "putamen"
+      ],
+      "mri": {
+        "plane": "coronal",
+        "fromMm": 10,
+        "toMm": 2,
+        "highlightStructures": [
+          "accumbens",
+          "caudate",
+          "putamen"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.12
+      },
+      "subtitles": [
+        {
+          "startSec": 44.95,
+          "endSec": 47.05,
+          "text": "No [[color:#2dd4bf|corte coronal da ressonância em T1]],"
+        },
+        {
+          "startSec": 47.05,
+          "endSec": 50.2,
+          "text": "vemos o [[color:#f59e0b|accumbens, o caudado e o putâmen]]."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_07_nigroestriatal_sep_3d",
+      "startSec": 50.2,
+      "endSec": 60.15,
+      "layout": "3d-clean",
+      "badge": "VIA 3 · NIGROESTRIATAL (>80% D2)",
+      "badgeTone": "alert",
+      "title": "Rigidez, Tremor e Acatisia",
+      "cortexOpacity": 0.1,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "haloperidol_esq",
+      "suppressAlerts": true,
+      "visibleStructures": [
+        "snc",
+        "caudate",
+        "putamen"
+      ],
+      "visiblePathways": [
+        "Nigroestriatal (SEP / Típicos)"
+      ],
+      "activeHighlights": [
+        {
+          "id": "snc",
+          "startSec": 53.8,
+          "endSec": 60.15,
+          "intensity": 0.96,
+          "labelSec": [
+            53.8,
+            60.15
+          ],
+          "label": "Substância Negra"
+        },
+        {
+          "id": "putamen",
+          "startSec": 55.2,
+          "endSec": 60.15,
+          "intensity": 0.96,
+          "labelSec": [
+            55.2,
+            60.15
+          ],
+          "label": "Estriado Dorsal (>80% D2 → SEP)"
+        },
+        {
+          "id": "caudate",
+          "startSec": 55.2,
+          "endSec": 60.15,
+          "intensity": 0.88,
+          "labelSec": [
+            999,
+            999
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -8,
+            -4
+          ],
+          "distance": 196,
+          "elevation": 0.08,
+          "azimuth": 1.08,
+          "fov": 35
+        },
+        "microOrbitDeg": 6.0,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 50.2,
+          "endSec": 54.2,
+          "text": "Acima de [[color:#fb7185|80% de bloqueio]] na via nigroestriatal,"
+        },
+        {
+          "startSec": 54.2,
+          "endSec": 57.0,
+          "text": "da [[color:#f59e0b|substância negra ao estriado dorsal]],"
+        },
+        {
+          "startSec": 57.0,
+          "endSec": 60.15,
+          "text": "surgem [[color:#fb7185|rigidez, tremor e acatisia]]."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_08_split_tuberoinfundibular_sagital",
+      "startSec": 60.15,
+      "endSec": 68.55,
+      "layout": "3d-mri",
+      "badge": "VIA 4 · 3D + RM T1 SAGITAL",
+      "badgeTone": "mri",
+      "title": "Via Tuberoinfundibular e Prolactina",
+      "cortexOpacity": 0.16,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "haloperidol_esq",
+      "suppressAlerts": true,
+      "visibleStructures": [
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Tuberoinfundibular (Prolactina)"
+      ],
+      "mri": {
+        "plane": "sagittal",
+        "fromMm": -3,
+        "toMm": 2,
+        "highlightStructures": [
+          "hypothalamus",
+          "pituitary"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.14,
+        "cutStructures": false,
+        "flipCut": false
+      },
+      "activeHighlights": [
+        {
+          "id": "hypothalamus",
+          "startSec": 64.2,
+          "endSec": 68.55,
+          "intensity": 0.94,
+          "labelSec": [
+            64.2,
+            68.55
+          ],
+          "label": "Hipotálamo Ventral"
+        },
+        {
+          "id": "pituitary",
+          "startSec": 65.2,
+          "endSec": 68.55,
+          "intensity": 0.98,
+          "labelSec": [
+            65.2,
+            68.55
+          ],
+          "label": "Hipófise (↑ Prolactina)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -1,
+            -18
+          ],
+          "distance": 168,
+          "elevation": 0.12,
+          "azimuth": -0.78,
+          "fov": 35
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 60.15,
+          "endSec": 64.2,
+          "text": "E no [[color:#2dd4bf|corte sagital]], bloquear a via tuberoinfundibular,"
+        },
+        {
+          "startSec": 64.2,
+          "endSec": 68.55,
+          "text": "entre [[color:#ec4899|hipotálamo e hipófise]], solta o freio da prolactina."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_09_atipicos_risperidona_3d",
+      "startSec": 68.55,
+      "endSec": 83.05,
+      "layout": "3d-clean",
+      "badge": "ANTIPSICÓTICOS ATÍPICOS · 5-HT2A / D2",
+      "badgeTone": "pharma",
+      "title": "Risperidona e Dopamina Compensatória",
+      "cortexOpacity": 0.16,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "snc",
+        "caudate",
+        "putamen",
+        "dlpfc",
+        "vmpfc",
+        "ofc"
+      ],
+      "visiblePathways": [
+        "Mesolímbica (↑ Positivos)",
+        "Mesocortical (↓ Negativos/Cognitivos)",
+        "Nigroestriatal (SEP / Típicos)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [],
+        "restoreHypoFull": true,
+        "progressFrom": 0.0,
+        "progressTo": 1.0,
+        "growStartSec": 73.2,
+        "growEndSec": 82.4
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 69.4,
+          "endSec": 76.5,
+          "intensity": 0.92,
+          "labelSec": [
+            69.4,
+            76.5
+          ],
+          "label": "Risperidona (Bloqueio 5-HT2A / D2)"
+        },
+        {
+          "id": "putamen",
+          "startSec": 76.6,
+          "endSec": 83.05,
+          "intensity": 0.92,
+          "labelSec": [
+            76.6,
+            83.05
+          ],
+          "label": "Via Nigroestriatal (Protegida)"
+        },
+        {
+          "id": "dlpfc",
+          "startSec": 79.8,
+          "endSec": 83.05,
+          "intensity": 0.92,
+          "labelSec": [
+            79.8,
+            83.05
+          ],
+          "label": "Via Mesocortical (↑ DA Cortical)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 79.8,
+          "endSec": 83.05,
+          "intensity": 0.78,
+          "labelSec": [
+            999,
+            999
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            2,
+            -2
+          ],
+          "distance": 224,
+          "elevation": 0.24,
+          "azimuth": -2.18,
+          "fov": 38
+        },
+        "microOrbitDeg": 6.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 68.55,
+          "endSec": 73.9,
+          "text": "Nos atípicos, como a [[color:#34d399|risperidona]], o antagonismo 5-HT2A"
+        },
+        {
+          "startSec": 73.9,
+          "endSec": 76.6,
+          "text": "libera [[color:#34d399|dopamina compensatória]]."
+        },
+        {
+          "startSec": 76.6,
+          "endSec": 79.8,
+          "text": "Isso protege o movimento na [[color:#34d399|via nigroestriatal]]"
+        },
+        {
+          "startSec": 79.8,
+          "endSec": 83.05,
+          "text": "e o [[color:#34d399|córtex pré-frontal]] na via mesocortical."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_10_aripiprazol_3d",
+      "startSec": 83.05,
+      "endSec": 91.7,
+      "layout": "3d-clean",
+      "badge": "AGONISTA PARCIAL D2 · ESTABILIZAÇÃO",
+      "badgeTone": "pharma",
+      "title": "Aripiprazol Poupa Movimento e Prolactina",
+      "cortexOpacity": 0.16,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "aripiprazol_lurasidona",
+      "suppressAlerts": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "dlpfc",
+        "vmpfc",
+        "snc",
+        "caudate",
+        "putamen",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Mesolímbica (↑ Positivos)",
+        "Mesocortical (↓ Negativos/Cognitivos)",
+        "Nigroestriatal (SEP / Típicos)",
+        "Tuberoinfundibular (Prolactina)"
+      ],
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 83.6,
+          "endSec": 91.7,
+          "intensity": 0.92,
+          "labelSec": [
+            83.6,
+            91.7
+          ],
+          "label": "Aripiprazol (Agonista Parcial D2)"
+        },
+        {
+          "id": "pituitary",
+          "startSec": 89.4,
+          "endSec": 91.7,
+          "intensity": 0.92,
+          "labelSec": [
+            89.4,
+            91.7
+          ],
+          "label": "Hipófise (Prolactina Poupada)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -6
+          ],
+          "distance": 224,
+          "elevation": 0.18,
+          "azimuth": -1.02,
+          "fov": 38
+        },
+        "microOrbitDeg": 6.0,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 83.05,
+          "endSec": 86.85,
+          "text": "Já o [[color:#34d399|aripiprazol]] é um agonista parcial D2,"
+        },
+        {
+          "startSec": 86.85,
+          "endSec": 91.7,
+          "text": "estabilizando a dopamina sem desligar o circuito e [[color:#34d399|poupando a prolactina]]."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_11_clozapina_respiro_3d",
+      "startSec": 91.7,
+      "endSec": 100.8,
+      "layout": "3d-clean",
+      "badge": "REFRATARIEDADE · PADRÃO-OURO",
+      "badgeTone": "pharma",
+      "title": "Clozapina e Vigilância Clínica",
+      "cortexOpacity": 0.18,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "interventionId": "clozapina_esq",
+      "suppressAlerts": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "dlpfc",
+        "vmpfc",
+        "ofc",
+        "snc",
+        "caudate",
+        "putamen"
+      ],
+      "visiblePathways": [
+        "Mesolímbica (↑ Positivos)",
+        "Mesocortical (↓ Negativos/Cognitivos)",
+        "Nigroestriatal (SEP / Típicos)"
+      ],
+      "activeHighlights": [
+        {
+          "id": "dlpfc",
+          "startSec": 94.1,
+          "endSec": 100.8,
+          "intensity": 0.9,
+          "labelSec": [
+            94.1,
+            100.8
+          ],
+          "label": "Clozapina (Padrão-Ouro na Resistência)"
+        },
+        {
+          "id": "accumbens",
+          "startSec": 96.5,
+          "endSec": 100.8,
+          "intensity": 0.9,
+          "labelSec": [
+            96.5,
+            100.8
+          ],
+          "label": "Vigilância: Hemograma e Miocardite"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.8,
+        "to": {
+          "targetRas": [
+            0,
+            0,
+            -4
+          ],
+          "distance": 230,
+          "elevation": 0.22,
+          "azimuth": -1.78,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 91.7,
+          "endSec": 96.55,
+          "text": "Na resistência a dois antipsicóticos, a [[color:#34d399|clozapina]] é o padrão-ouro,"
+        },
+        {
+          "startSec": 96.55,
+          "endSec": 100.8,
+          "text": "sempre com [[color:#f59e0b|vigilância de hemograma e miocardite]]."
+        }
+      ],
+      "contextSubmoduleId": "esquizofrenia"
+    },
+    {
+      "id": "shot_12_cta_outro",
+      "startSec": 100.8,
+      "endSec": 105.6,
+      "layout": "cta-outro",
+      "cortexOpacity": 0.54,
+      "contextSubmoduleId": "esquizofrenia"
+    }
+  ]
+}

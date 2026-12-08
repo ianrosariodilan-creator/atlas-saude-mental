@@ -173,6 +173,7 @@ export class AtlasViewer {
     this._bottomCardObstructionPx = 0;
     this._viewOffsetCurrentY = 0;
     this._viewOffsetTargetY = 0;
+    this.customRenderHook = null;
     this._guidedZoomScale = 1.0;
 
     this._initScene();
@@ -1748,6 +1749,11 @@ export class AtlasViewer {
     } else if (this._viewOffsetCurrentY !== this._viewOffsetTargetY) {
       this._viewOffsetCurrentY = this._viewOffsetTargetY;
       this._syncCameraViewOffset();
+    }
+
+    if (this.customRenderHook) {
+      this.customRenderHook(dt);
+      return;
     }
 
     if (this.cameraTween) {

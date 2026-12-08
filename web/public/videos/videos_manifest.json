@@ -1,0 +1,143 @@
+{
+  "version": "1.0",
+  "episodes": [
+    {
+      "id": "tag",
+      "title": "TAG — Neurobiologia, Corte Axial e Farmacologia",
+      "shortTitle": "TAG — Alarme, RM Axial e Farmacologia",
+      "problemId": "p1_ansiedade_toc",
+      "problemLabel": "Problema 1 — Ansiedade e TOC",
+      "primarySubmoduleId": "tag",
+      "submoduleIds": [
+        "tag"
+      ],
+      "durationSec": 136.05,
+      "clinicalEndSec": 136.05,
+      "episodeFile": "videos/tag.json",
+      "audioFile": "videos/tag_narration.mp3",
+      "hasDtiRgb": false,
+      "chapterCount": 13
+    },
+    {
+      "id": "toc",
+      "title": "TOC — Alça CSTC e Tratamento",
+      "shortTitle": "TOC — Alça CSTC e Tratamento",
+      "problemId": "p1_ansiedade_toc",
+      "problemLabel": "Problema 1 — Ansiedade e TOC",
+      "primarySubmoduleId": "toc",
+      "submoduleIds": [
+        "toc"
+      ],
+      "durationSec": 61.07,
+      "clinicalEndSec": 61.07,
+      "episodeFile": "videos/toc.json",
+      "audioFile": "videos/toc_narration.mp3",
+      "hasDtiRgb": false,
+      "chapterCount": 11
+    },
+    {
+      "id": "tdm",
+      "title": "TDM — Circuitos em Curto e Tratamento",
+      "shortTitle": "TDM — Circuitos em Curto e Tratamento",
+      "problemId": "p2_humor",
+      "problemLabel": "Problema 2 — Transtornos do Humor",
+      "primarySubmoduleId": "tdm",
+      "submoduleIds": [
+        "tdm"
+      ],
+      "durationSec": 78.4,
+      "clinicalEndSec": 73.6,
+      "episodeFile": "videos/tdm.json",
+      "audioFile": "videos/tdm_narration.mp3",
+      "hasDtiRgb": false,
+      "chapterCount": 9
+    },
+    {
+      "id": "tab",
+      "title": "TAB — Desconexão Frontolímbica e Tratamento",
+      "shortTitle": "TAB — Gangorra Dopaminérgica e Estabilizadores",
+      "problemId": "p2_humor",
+      "problemLabel": "Problema 2 — Transtornos do Humor",
+      "primarySubmoduleId": "tab",
+      "submoduleIds": [
+        "tab"
+      ],
+      "durationSec": 74.7,
+      "clinicalEndSec": 69.9,
+      "episodeFile": "videos/tab.json",
+      "audioFile": "videos/tab_narration.mp3",
+      "hasDtiRgb": false,
+      "chapterCount": 9
+    },
+    {
+      "id": "tus",
+      "title": "TUS — Ciclo da Adicção em 3D e RM T1",
+      "shortTitle": "TUS — Ciclo da Adicção em 3D e RM T1",
+      "problemId": "p3_adiccao",
+      "problemLabel": "Problema 3 — Uso de Substâncias",
+      "primarySubmoduleId": "recompensa_craving",
+      "submoduleIds": [
+        "recompensa_craving"
+      ],
+      "durationSec": 70.3,
+      "clinicalEndSec": 65.5,
+      "episodeFile": "videos/tus.json",
+      "audioFile": "videos/tus_narration.mp3",
+      "hasDtiRgb": false,
+      "chapterCount": 8
+    },
+    {
+      "id": "esquizofrenia",
+      "title": "Esquizofrenia — 4 Vias Dopaminérgicas e Típicos vs. Atípicos",
+      "shortTitle": "Esquizofrenia — 4 Vias Dopaminérgicas",
+      "problemId": "p4_psicoses",
+      "problemLabel": "Problema 4 — Psicoses",
+      "primarySubmoduleId": "esquizofrenia",
+      "submoduleIds": [
+        "esquizofrenia"
+      ],
+      "durationSec": 105.6,
+      "clinicalEndSec": 100.8,
+      "episodeFile": "videos/esquizofrenia.json",
+      "audioFile": "videos/esquizofrenia_narration.mp3",
+      "hasDtiRgb": false,
+      "chapterCount": 11
+    },
+    {
+      "id": "tei_tod_tc",
+      "title": "TEI, TOD e Transtorno de Conduta — Circuitos Opostos da Agressividade",
+      "shortTitle": "TEI, TOD e Conduta — Circuitos Opostos",
+      "problemId": "p5_disruptivos",
+      "problemLabel": "Problema 5 — Disruptivos e Conduta",
+      "primarySubmoduleId": "tei_tod",
+      "submoduleIds": [
+        "tei_tod",
+        "tc"
+      ],
+      "durationSec": 87.8,
+      "clinicalEndSec": 83.0,
+      "episodeFile": "videos/tei_tod_tc.json",
+      "audioFile": "videos/tei_tod_tc_narration.mp3",
+      "hasDtiRgb": false,
+      "chapterCount": 8
+    },
+    {
+      "id": "tpb_tpa",
+      "title": "TPB e TPA — Tractografia HCP1065 (DTI-RGB) em Direções Opostas",
+      "shortTitle": "TPB e TPA — Tractografia HCP1065 (DTI-RGB)",
+      "problemId": "p6_personalidade",
+      "problemLabel": "Problema 6 — Personalidade",
+      "primarySubmoduleId": "borderline",
+      "submoduleIds": [
+        "borderline",
+        "outros_tp"
+      ],
+      "durationSec": 84.5,
+      "clinicalEndSec": 79.7,
+      "episodeFile": "videos/tpb_tpa.json",
+      "audioFile": "videos/tpb_tpa_narration.mp3",
+      "hasDtiRgb": true,
+      "chapterCount": 10
+    }
+  ]
+}

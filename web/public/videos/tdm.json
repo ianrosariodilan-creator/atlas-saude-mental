@@ -1,0 +1,945 @@
+{
+  "id": "tdm_reels_ep03_cinematic",
+  "title": "TDM — Circuitos em Curto e Tratamento",
+  "submoduleId": "tdm",
+  "fps": 30,
+  "durationSec": 78.4,
+  "audioFile": "videos/tdm_narration.mp3",
+  "audioFadeOut": {
+    "startSec": 72.45,
+    "durationSec": 0.28
+  },
+  "extraPathways": [
+    {
+      "name": "Freio Frontolímbico (↓ Top-Down)",
+      "nodes": [
+        "dlpfc",
+        "vmpfc",
+        "acc",
+        "amygdala"
+      ],
+      "type": "glutamate",
+      "activity": "hypo"
+    },
+    {
+      "name": "Feedback Hipocampal (↓ BDNF)",
+      "nodes": [
+        "hypothalamus",
+        "hippocampus"
+      ],
+      "type": "hpa_endocrine",
+      "activity": "hypo"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "shot_01_gancho_geral",
+      "startSec": 0.0,
+      "endSec": 5.95,
+      "layout": "3d-clean",
+      "badge": "TDM · QUEDA DE PRAZER",
+      "badgeTone": "default",
+      "title": "Quando Tudo Perde a Graça",
+      "cortexOpacity": 0.34,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "dlpfc",
+        "vmpfc",
+        "acc",
+        "amygdala",
+        "hippocampus",
+        "vta",
+        "accumbens",
+        "raphe",
+        "lc",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Via Serotoninérgica (↓)",
+        "Via Noradrenérgica (↓)",
+        "Via Mesolímbica (↓ Anedonia)",
+        "Eixo HHA (↑ Cortisol / ↓ BDNF)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 1.4,
+          "endSec": 5.95,
+          "intensity": 0.55,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "amygdala",
+          "startSec": 2.6,
+          "endSec": 5.95,
+          "intensity": 0.55,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 3.8,
+          "endSec": 5.95,
+          "intensity": 0.45,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 5.95,
+        "from": {
+          "targetRas": [
+            0,
+            -8,
+            -4
+          ],
+          "distance": 278,
+          "elevation": 0.24,
+          "azimuth": -2.36,
+          "fov": 40
+        },
+        "to": {
+          "targetRas": [
+            0,
+            -8,
+            -4
+          ],
+          "distance": 250,
+          "elevation": 0.22,
+          "azimuth": -2.04,
+          "fov": 40
+        },
+        "microOrbitDeg": 4.0,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 0.0,
+          "endSec": 2.85,
+          "text": "Sabe quando até comer seu prato favorito"
+        },
+        {
+          "startSec": 2.85,
+          "endSec": 5.95,
+          "text": "ou encontrar amigos [[color:#f59e0b|perde totalmente a graça]]?"
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_02_curto_quatro_vias",
+      "startSec": 5.95,
+      "endSec": 14.35,
+      "layout": "3d-clean",
+      "badge": "DESREGULAÇÃO EM REDE",
+      "badgeTone": "alert",
+      "title": "Quatro Circuitos em Curto",
+      "cortexOpacity": 0.16,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "dlpfc",
+        "vmpfc",
+        "acc",
+        "amygdala",
+        "hippocampus",
+        "vta",
+        "accumbens",
+        "vep",
+        "raphe",
+        "lc",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Via Serotoninérgica (↓)",
+        "Via Noradrenérgica (↓)",
+        "Via Mesolímbica (↓ Anedonia)",
+        "Eixo HHA (↑ Cortisol / ↓ BDNF)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "occluderOpacity": {
+        "dlpfc": 0.12
+      },
+      "activeHighlights": [
+        {
+          "id": "amygdala",
+          "startSec": 7.6,
+          "endSec": 14.35,
+          "intensity": 0.85,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "acc",
+          "startSec": 9.8,
+          "endSec": 14.35,
+          "intensity": 0.72,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "hypothalamus",
+          "startSec": 11.9,
+          "endSec": 14.35,
+          "intensity": 0.78,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "accumbens",
+          "startSec": 12.6,
+          "endSec": 14.35,
+          "intensity": 0.65,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -8,
+            -4
+          ],
+          "distance": 206,
+          "elevation": 0.42,
+          "azimuth": -1.04,
+          "fov": 35
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 5.95,
+          "endSec": 9.95,
+          "text": "O corpo pesa e qualquer crítica vira [[color:#fb7185|semanas de culpa]]."
+        },
+        {
+          "startSec": 9.95,
+          "endSec": 14.35,
+          "text": "No TDM, [[color:#fb7185|quatro circuitos]] entram em curto."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_03_tronco_rafe_lc",
+      "startSec": 14.35,
+      "endSec": 20.4,
+      "layout": "3d-clean",
+      "badge": "CIRCUITO 1 & 2 · MONOAMINAS ↓",
+      "badgeTone": "alert",
+      "title": "Queda de 5-HT e Noradrenalina",
+      "cortexOpacity": 0.08,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "raphe",
+        "lc",
+        "hippocampus",
+        "acc",
+        "vmpfc",
+        "amygdala",
+        "dlpfc"
+      ],
+      "visiblePathways": [
+        "Via Serotoninérgica (↓)",
+        "Via Noradrenérgica (↓)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "occluderOpacity": {
+        "dlpfc": 0.06,
+        "vmpfc": 0.08,
+        "acc": 0.1,
+        "hippocampus": 0.14,
+        "amygdala": 0.14
+      },
+      "activeHighlights": [
+        {
+          "id": "raphe",
+          "startSec": 16.35,
+          "endSec": 20.4,
+          "intensity": 0.94,
+          "labelSec": [
+            16.35,
+            20.4
+          ],
+          "label": "Núcleos da Rafe (↓ Serotonina)"
+        },
+        {
+          "id": "lc",
+          "startSec": 18.9,
+          "endSec": 20.4,
+          "intensity": 0.94,
+          "labelSec": [
+            18.9,
+            20.4
+          ],
+          "label": "Locus Coeruleus (↓ Noradrenalina)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -35,
+            -24
+          ],
+          "distance": 146,
+          "elevation": -0.05,
+          "azimuth": 1.08,
+          "fov": 32
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 14.35,
+          "endSec": 17.65,
+          "text": "No tronco, cai a [[color:#38bdf8|serotonina da Rafe]]"
+        },
+        {
+          "startSec": 17.65,
+          "endSec": 20.4,
+          "text": "e a [[color:#10b981|noradrenalina do Locus Coeruleus]]."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_04_freio_frontolimbico",
+      "startSec": 20.4,
+      "endSec": 30.8,
+      "layout": "3d-clean",
+      "badge": "DESCONEXÃO FRONTOLÍMBICA",
+      "badgeTone": "alert",
+      "title": "CPF Perde o Freio Límbico",
+      "cortexOpacity": 0.14,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "dlpfc",
+        "vmpfc",
+        "acc",
+        "amygdala",
+        "insula"
+      ],
+      "visiblePathways": [
+        "Freio Frontolímbico (↓ Top-Down)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "occluderOpacity": {
+        "dlpfc": 0.08
+      },
+      "activeHighlights": [
+        {
+          "id": "dlpfc",
+          "startSec": 21.35,
+          "endSec": 23.85,
+          "intensity": 0.85,
+          "labelSec": [
+            99,
+            99
+          ]
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 21.35,
+          "endSec": 23.85,
+          "intensity": 0.88,
+          "labelSec": [
+            21.35,
+            23.85
+          ],
+          "label": "Córtex Pré-Frontal (↓ Freio Top-Down)"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 23.85,
+          "endSec": 28.6,
+          "intensity": 0.96,
+          "labelSec": [
+            23.85,
+            28.6
+          ]
+        },
+        {
+          "id": "acc",
+          "startSec": 24.85,
+          "endSec": 30.8,
+          "intensity": 0.94,
+          "labelSec": [
+            24.85,
+            30.8
+          ]
+        },
+        {
+          "id": "insula",
+          "startSec": 28.6,
+          "endSec": 30.8,
+          "intensity": 0.9,
+          "labelSec": [
+            28.6,
+            30.8
+          ],
+          "label": "Ínsula (Amplificação da Dor)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 4.2,
+        "from": {
+          "targetRas": [
+            -4,
+            16,
+            -6
+          ],
+          "distance": 184,
+          "elevation": 0.12,
+          "azimuth": -2.26,
+          "fov": 33
+        },
+        "to": {
+          "targetRas": [
+            0,
+            8,
+            -4
+          ],
+          "distance": 214,
+          "elevation": 0.14,
+          "azimuth": -2.14,
+          "fov": 37
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 20.4,
+          "endSec": 26.15,
+          "text": "O pré-frontal perde o freio sobre [[color:#fb7185|amígdala e cingulado anterior]],"
+        },
+        {
+          "startSec": 26.15,
+          "endSec": 30.8,
+          "text": "gerando ruminação, fadiga e [[color:#f59e0b|dores físicas]]."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_05_mesolimbica_anedonia",
+      "startSec": 30.8,
+      "endSec": 38.75,
+      "layout": "3d-clean",
+      "badge": "CIRCUITO 3 · DOPAMINA ↓",
+      "badgeTone": "alert",
+      "title": "Anedonia: Via da Recompensa",
+      "cortexOpacity": 0.08,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep"
+      ],
+      "visiblePathways": [
+        "Via Mesolímbica (↓ Anedonia)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "vta",
+          "startSec": 32.5,
+          "endSec": 38.75,
+          "intensity": 0.94,
+          "labelSec": [
+            32.5,
+            38.75
+          ],
+          "label": "Área Tegmentar Ventral (↓ Dopamina)"
+        },
+        {
+          "id": "accumbens",
+          "startSec": 34.15,
+          "endSec": 38.75,
+          "intensity": 0.96,
+          "labelSec": [
+            34.15,
+            38.75
+          ],
+          "label": "Núcleo Accumbens (Anedonia)"
+        },
+        {
+          "id": "vep",
+          "startSec": 35.45,
+          "endSec": 38.75,
+          "intensity": 0.78,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -5,
+            -11
+          ],
+          "distance": 156,
+          "elevation": -0.3,
+          "azimuth": -1.42,
+          "fov": 33
+        },
+        "microOrbitDeg": 5.0,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 30.8,
+          "endSec": 35.35,
+          "text": "A queda de [[color:#f59e0b|dopamina da VTA ao Accumbens]]"
+        },
+        {
+          "startSec": 35.35,
+          "endSec": 38.75,
+          "text": "desliga a recompensa, causando a [[color:#f59e0b|anedonia]]."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_06_eixo_hha_hipocampo",
+      "startSec": 38.75,
+      "endSec": 47.7,
+      "layout": "3d-clean",
+      "badge": "CIRCUITO 4 · EIXO HHA ↑",
+      "badgeTone": "alert",
+      "title": "Cortisol Alto e Queda de BDNF",
+      "cortexOpacity": 0.09,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "amygdala",
+        "hypothalamus",
+        "pituitary",
+        "hippocampus"
+      ],
+      "visiblePathways": [
+        "Eixo HHA (↑ Cortisol / ↓ BDNF)",
+        "Feedback Hipocampal (↓ BDNF)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "activeHighlights": [
+        {
+          "id": "hypothalamus",
+          "startSec": 39.84,
+          "endSec": 45.25,
+          "intensity": 0.94,
+          "labelSec": [
+            39.84,
+            45.25
+          ],
+          "label": "Hipotálamo (↑ Cortisol)"
+        },
+        {
+          "id": "pituitary",
+          "startSec": 41.04,
+          "endSec": 47.7,
+          "intensity": 0.94,
+          "labelSec": [
+            41.04,
+            47.7
+          ],
+          "label": "Hipófise (Eixo HHA Ativo)"
+        },
+        {
+          "id": "hippocampus",
+          "startSec": 45.25,
+          "endSec": 47.7,
+          "intensity": 0.92,
+          "labelSec": [
+            45.25,
+            47.7
+          ],
+          "label": "Hipocampo (↓ BDNF / Perda Sináptica)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.35,
+        "to": {
+          "targetRas": [
+            -4,
+            -9,
+            -16
+          ],
+          "distance": 168,
+          "elevation": -0.14,
+          "azimuth": -1.96,
+          "fov": 35
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 38.75,
+          "endSec": 43.35,
+          "text": "Hipotálamo e hipófise mantêm o [[color:#ec4899|cortisol alto]],"
+        },
+        {
+          "startSec": 43.35,
+          "endSec": 47.7,
+          "text": "derrubando o [[color:#fb7185|BDNF]] e encolhendo sinapses no hipocampo."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_07_isrs_irsn_tronco",
+      "startSec": 47.7,
+      "endSec": 55.65,
+      "layout": "3d-clean",
+      "badge": "TRATAMENTO · 1ª LINHA",
+      "badgeTone": "pharma",
+      "title": "ISRS e IRSN: Resgate Monoaminérgico",
+      "cortexOpacity": 0.14,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "raphe",
+        "lc",
+        "hippocampus",
+        "acc",
+        "vmpfc",
+        "amygdala",
+        "dlpfc"
+      ],
+      "visiblePathways": [
+        "Via Serotoninérgica (↓)",
+        "Via Noradrenérgica (↓)",
+        "Freio Frontolímbico (↓ Top-Down)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "serotonin",
+          "noradrenaline"
+        ],
+        "progressFrom": 0.0,
+        "progressTo": 0.55,
+        "growStartSec": 49.0,
+        "growEndSec": 55.6
+      },
+      "occluderOpacity": {
+        "dlpfc": 0.12
+      },
+      "activeHighlights": [
+        {
+          "id": "raphe",
+          "startSec": 48.9,
+          "endSec": 55.65,
+          "intensity": 0.94,
+          "labelSec": [
+            48.9,
+            55.65
+          ],
+          "label": "Núcleos da Rafe (Bloqueio SERT · ↑ 5-HT)"
+        },
+        {
+          "id": "lc",
+          "startSec": 51.19,
+          "endSec": 55.65,
+          "intensity": 0.94,
+          "labelSec": [
+            51.19,
+            55.65
+          ],
+          "label": "Locus Coeruleus (Bloqueio NET · ↑ NA e Dor)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            -10,
+            -16,
+            -8
+          ],
+          "distance": 222,
+          "elevation": 0.16,
+          "azimuth": 0.45,
+          "fov": 37
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 47.7,
+          "endSec": 51.15,
+          "text": "[[color:#34d399|ISRS]] (sertralina) ou duais como [[color:#34d399|duloxetina e venlafaxina]]"
+        },
+        {
+          "startSec": 51.15,
+          "endSec": 55.65,
+          "text": "agem quando há [[color:#38bdf8|dor e apatia]], reerguendo 5-HT e NA."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_08_bdnf_reconexao",
+      "startSec": 55.65,
+      "endSec": 63.9,
+      "layout": "3d-clean",
+      "badge": "NEUROPLASTICIDADE · 6 A 8 SEMANAS",
+      "badgeTone": "pharma",
+      "title": "BDNF e Reconexão Frontolímbica",
+      "cortexOpacity": 0.18,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "dlpfc",
+        "vmpfc",
+        "acc",
+        "hippocampus",
+        "amygdala",
+        "raphe",
+        "lc",
+        "hypothalamus",
+        "pituitary"
+      ],
+      "visiblePathways": [
+        "Via Serotoninérgica (↓)",
+        "Via Noradrenérgica (↓)",
+        "Feedback Hipocampal (↓ BDNF)",
+        "Eixo HHA (↑ Cortisol / ↓ BDNF)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "serotonin",
+          "noradrenaline"
+        ],
+        "progressFrom": 0.55,
+        "progressTo": 1.0,
+        "growStartSec": 55.65,
+        "growEndSec": 60.8
+      },
+      "occluderOpacity": {
+        "amygdala": 0.24
+      },
+      "activeHighlights": [
+        {
+          "id": "hippocampus",
+          "startSec": 55.76,
+          "endSec": 63.9,
+          "intensity": 0.94,
+          "labelSec": [
+            55.76,
+            63.9
+          ],
+          "label": "Hipocampo (↑ BDNF / Sinaptogênese)"
+        },
+        {
+          "id": "dlpfc",
+          "startSec": 56.4,
+          "endSec": 63.9,
+          "intensity": 0.9,
+          "labelSec": [
+            56.4,
+            63.9
+          ],
+          "label": "Córtex Pré-Frontal (Freio Restaurado)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.8,
+        "to": {
+          "targetRas": [
+            0,
+            -6,
+            -2
+          ],
+          "distance": 228,
+          "elevation": 0.24,
+          "azimuth": -0.78,
+          "fov": 39
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 55.65,
+          "endSec": 60.85,
+          "text": "Restauram o [[color:#34d399|BDNF]] e reconectam as vias em 6 a 8 semanas,"
+        },
+        {
+          "startSec": 60.85,
+          "endSec": 63.9,
+          "text": "sempre descartando [[color:#f59e0b|bipolaridade]] antes."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_09_resistente_escetamina_respiro",
+      "startSec": 63.9,
+      "endSec": 73.6,
+      "layout": "3d-clean",
+      "badge": "TDM RESISTENTE · AÇÃO RÁPIDA",
+      "badgeTone": "pharma",
+      "title": "Bupropiona & Escetamina (24h)",
+      "cortexOpacity": 0.2,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep",
+        "vmpfc",
+        "dlpfc",
+        "hippocampus",
+        "acc"
+      ],
+      "visiblePathways": [
+        "Via Mesolímbica (↓ Anedonia)",
+        "Freio Frontolímbico (↓ Top-Down)",
+        "Via Serotoninérgica (↓)",
+        "Via Noradrenérgica (↓)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "dopamine",
+          "glutamate",
+          "serotonin",
+          "noradrenaline"
+        ],
+        "progressFrom": 0.35,
+        "progressTo": 1.0,
+        "growStartSec": 65.7,
+        "growEndSec": 70.5
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 65.7,
+          "endSec": 73.6,
+          "intensity": 0.92,
+          "labelSec": [
+            65.7,
+            73.6
+          ],
+          "label": "Via Mesolímbica (↑ DA · Bupropiona)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 66.7,
+          "endSec": 73.6,
+          "intensity": 0.94,
+          "labelSec": [
+            66.7,
+            73.6
+          ],
+          "label": "CPF e Hipocampo (NMDA → BDNF em 24h)"
+        },
+        {
+          "id": "hippocampus",
+          "startSec": 68.6,
+          "endSec": 73.6,
+          "intensity": 0.88,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -4,
+            -6
+          ],
+          "distance": 218,
+          "elevation": 0.16,
+          "azimuth": -2.06,
+          "fov": 37
+        },
+        "microOrbitDeg": 4.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 63.9,
+          "endSec": 68.5,
+          "text": "Nos quadros resistentes, [[color:#f59e0b|bupropiona]] ou [[color:#34d399|escetamina intranasal]]"
+        },
+        {
+          "startSec": 68.5,
+          "endSec": 73.6,
+          "text": "reativam sinapses glutamatérgicas em até [[color:#34d399|24 horas]]."
+        }
+      ],
+      "contextSubmoduleId": "tdm"
+    },
+    {
+      "id": "shot_10_cta_outro",
+      "startSec": 73.6,
+      "endSec": 78.4,
+      "layout": "cta-outro",
+      "cortexOpacity": 0.54,
+      "contextSubmoduleId": "tdm"
+    }
+  ]
+}

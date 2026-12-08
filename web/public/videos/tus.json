@@ -1,0 +1,732 @@
+{
+  "id": "tus_reels_ep05_cinematic_mri",
+  "title": "TUS — Ciclo da Adicção em 3D e RM T1",
+  "submoduleId": "recompensa_craving",
+  "fps": 30,
+  "durationSec": 70.3,
+  "audioFile": "videos/tus_narration.mp3",
+  "audioFadeOut": {
+    "startSec": 64.35,
+    "durationSec": 0.28
+  },
+  "scenes": [
+    {
+      "id": "shot_01_gancho_3d",
+      "startSec": 0.0,
+      "endSec": 10.45,
+      "layout": "3d-clean",
+      "badge": "CICLO DA ADICÇÃO · VISÃO GERAL",
+      "badgeTone": "default",
+      "title": "Da Euforia ao Piloto Automático",
+      "cortexOpacity": 0.28,
+      "showBrainstem": true,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep",
+        "exa",
+        "caudate",
+        "putamen",
+        "amygdala",
+        "hippocampus",
+        "insula",
+        "vmpfc",
+        "ofc",
+        "lc"
+      ],
+      "visiblePathways": [
+        "1. Mesolímbica (Intoxicação / DA)",
+        "2. Estresse / Abstinência",
+        "3. Migração para Hábito (Estriado Dorsal)",
+        "4. Gatilhos e Hipofrontalidade (Craving)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "globalNetworkWave": {
+        "peakEndSec": 3.8,
+        "dimEndSec": 7.4,
+        "pulseHz": 5.4,
+        "floorEnergy": 0.22
+      },
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 10.45,
+        "from": {
+          "targetRas": [
+            0,
+            -6,
+            -4
+          ],
+          "distance": 274,
+          "elevation": 0.22,
+          "azimuth": -2.36,
+          "fov": 40
+        },
+        "to": {
+          "targetRas": [
+            0,
+            -6,
+            -4
+          ],
+          "distance": 248,
+          "elevation": 0.24,
+          "azimuth": -1.98,
+          "fov": 40
+        },
+        "microOrbitDeg": 4.0,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 0.0,
+          "endSec": 3.7,
+          "text": "No começo, a substância traz [[color:#f59e0b|euforia e alívio]]."
+        },
+        {
+          "startSec": 3.7,
+          "endSec": 6.25,
+          "text": "Meses depois, o prazer some,"
+        },
+        {
+          "startSec": 6.25,
+          "endSec": 10.45,
+          "text": "mas passar em frente a um bar dispara o [[color:#fb7185|piloto automático]]."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_02_tres_estagios_3d",
+      "startSec": 10.45,
+      "endSec": 15.45,
+      "layout": "3d-clean",
+      "badge": "USO DE SUBSTÂNCIAS · 3 ESTÁGIOS",
+      "badgeTone": "alert",
+      "title": "Três Estágios Sequestram o Cérebro",
+      "cortexOpacity": 0.22,
+      "showBrainstem": true,
+      "labelMode": "hidden",
+      "progressiveDisclosure": false,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep",
+        "exa",
+        "caudate",
+        "putamen",
+        "amygdala",
+        "hippocampus",
+        "insula",
+        "vmpfc",
+        "ofc",
+        "lc"
+      ],
+      "visiblePathways": [
+        "1. Mesolímbica (Intoxicação / DA)",
+        "2. Estresse / Abstinência",
+        "3. Migração para Hábito (Estriado Dorsal)",
+        "4. Gatilhos e Hipofrontalidade (Craving)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -6,
+            -4
+          ],
+          "distance": 234,
+          "elevation": 0.3,
+          "azimuth": -0.92,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 10.45,
+          "endSec": 12.9,
+          "text": "No [[color:#38bdf8|transtorno por uso de substâncias]],"
+        },
+        {
+          "startSec": 12.9,
+          "endSec": 15.45,
+          "text": "[[color:#f59e0b|três estágios]] sequestram o cérebro."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_03_estagio1_recompensa_3d",
+      "startSec": 15.45,
+      "endSec": 23.2,
+      "layout": "3d-clean",
+      "badge": "ESTÁGIO 1 · REFORÇO POSITIVO",
+      "badgeTone": "alert",
+      "title": "Picos de Dopamina na Recompensa",
+      "cortexOpacity": 0.08,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep"
+      ],
+      "visiblePathways": [
+        "1. Mesolímbica (Intoxicação / DA)"
+      ],
+      "pathwaySemantics": {
+        "mode": "hyper_loop"
+      },
+      "activeHighlights": [
+        {
+          "id": "vta",
+          "startSec": 18.1,
+          "endSec": 23.2,
+          "intensity": 0.96,
+          "labelSec": [
+            18.1,
+            23.2
+          ],
+          "label": "Área Tegmentar Ventral"
+        },
+        {
+          "id": "accumbens",
+          "startSec": 19.7,
+          "endSec": 23.2,
+          "intensity": 0.98,
+          "labelSec": [
+            19.7,
+            23.2
+          ],
+          "label": "Núcleo Accumbens (Recompensa)"
+        },
+        {
+          "id": "vep",
+          "startSec": 21.3,
+          "endSec": 23.2,
+          "intensity": 0.78,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 7.4,
+        "from": {
+          "targetRas": [
+            0,
+            -5,
+            -11
+          ],
+          "distance": 158,
+          "elevation": 0.08,
+          "azimuth": -1.57,
+          "fov": 33
+        },
+        "to": {
+          "targetRas": [
+            0,
+            -5,
+            -11
+          ],
+          "distance": 168,
+          "elevation": 0.06,
+          "azimuth": -3.0,
+          "fov": 34
+        },
+        "microOrbitDeg": 0.0,
+        "dollyBreathPct": 0.02
+      },
+      "subtitles": [
+        {
+          "startSec": 15.45,
+          "endSec": 19.65,
+          "text": "Primeiro, picos exagerados de [[color:#f59e0b|dopamina da área tegmentar ventral]]"
+        },
+        {
+          "startSec": 19.65,
+          "endSec": 23.2,
+          "text": "para o [[color:#f59e0b|núcleo accumbens]] dominam a recompensa."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_04_estagio2_abstinencia_3d",
+      "startSec": 23.2,
+      "endSec": 34.5,
+      "layout": "3d-clean",
+      "badge": "ESTÁGIO 2 · REFORÇO NEGATIVO",
+      "badgeTone": "alert",
+      "title": "Queda Basal e Tempestade de Estresse",
+      "cortexOpacity": 0.09,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep",
+        "exa",
+        "amygdala",
+        "lc"
+      ],
+      "visiblePathways": [
+        "1. Mesolímbica (Intoxicação / DA)",
+        "2. Estresse / Abstinência"
+      ],
+      "pathwaySemantics": {
+        "mode": "withdrawal_shift",
+        "dropStartSec": 23.4,
+        "stressStartSec": 27.05
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 23.4,
+          "endSec": 27.05,
+          "intensity": 0.3,
+          "labelSec": [
+            23.4,
+            27.05
+          ],
+          "label": "Núcleo Accumbens (↓ Dopamina Basal)"
+        },
+        {
+          "id": "exa",
+          "startSec": 27.05,
+          "endSec": 34.5,
+          "intensity": 0.96,
+          "labelSec": [
+            27.05,
+            34.5
+          ],
+          "label": "Amígdala Estendida (Estresse)"
+        },
+        {
+          "id": "lc",
+          "startSec": 28.45,
+          "endSec": 34.5,
+          "intensity": 0.96,
+          "labelSec": [
+            28.45,
+            34.5
+          ],
+          "label": "Locus Coeruleus (Abstinência)"
+        },
+        {
+          "id": "amygdala",
+          "startSec": 30.0,
+          "endSec": 34.5,
+          "intensity": 0.8,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -14,
+            -12
+          ],
+          "distance": 192,
+          "elevation": 0.06,
+          "azimuth": 0.72,
+          "fov": 35
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.05
+      },
+      "subtitles": [
+        {
+          "startSec": 23.2,
+          "endSec": 26.95,
+          "text": "Com o uso repetido, a [[color:#38bdf8|dopamina basal despenca]]."
+        },
+        {
+          "startSec": 26.95,
+          "endSec": 31.1,
+          "text": "A [[color:#fb7185|amígdala estendida e o locus coeruleus]] disparam estresse,"
+        },
+        {
+          "startSec": 31.1,
+          "endSec": 34.5,
+          "text": "fazendo usar só para [[color:#fb7185|fugir da abstinência]]."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_05_rm_t1_coronal_solo",
+      "startSec": 34.5,
+      "endSec": 40.75,
+      "layout": "mri-solo",
+      "badge": "ESTÁGIO 3 · RM T1 CORONAL",
+      "badgeTone": "mri",
+      "title": "Migração do Prazer para o Hábito",
+      "visibleStructures": [
+        "accumbens",
+        "caudate",
+        "putamen"
+      ],
+      "mri": {
+        "plane": "coronal",
+        "fromMm": 10,
+        "toMm": 2,
+        "highlightStructures": [
+          "accumbens",
+          "caudate",
+          "putamen"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.12
+      },
+      "subtitles": [
+        {
+          "startSec": 34.5,
+          "endSec": 36.7,
+          "text": "No [[color:#2dd4bf|corte coronal da ressonância em T1]],"
+        },
+        {
+          "startSec": 36.7,
+          "endSec": 40.75,
+          "text": "o hábito migra do [[color:#f59e0b|accumbens para caudado e putâmen]]."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_06_split_axial_t1",
+      "startSec": 40.75,
+      "endSec": 48.95,
+      "layout": "3d-mri",
+      "badge": "FISSURA · 3D + RM T1 AXIAL",
+      "badgeTone": "mri",
+      "title": "Gatilhos e Hipofrontalidade no Axial",
+      "cortexOpacity": 0.22,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "insula",
+        "hippocampus",
+        "ofc",
+        "vmpfc",
+        "dlpfc",
+        "accumbens"
+      ],
+      "visiblePathways": [
+        "4. Gatilhos e Hipofrontalidade (Craving)"
+      ],
+      "pathwaySemantics": {
+        "mode": "pathology_mix"
+      },
+      "mri": {
+        "plane": "axial",
+        "fromMm": -16,
+        "toMm": 2,
+        "highlightStructures": [
+          "insula",
+          "hippocampus",
+          "vmpfc",
+          "ofc"
+        ],
+        "brightness": 1.0,
+        "contrast": 1.12,
+        "cutStructures": false,
+        "flipCut": false
+      },
+      "activeHighlights": [
+        {
+          "id": "insula",
+          "startSec": 43.1,
+          "endSec": 46.1,
+          "intensity": 0.88,
+          "labelSec": [
+            43.1,
+            46.1
+          ],
+          "label": "Ínsula (Gatilhos Corporais)"
+        },
+        {
+          "id": "hippocampus",
+          "startSec": 44.1,
+          "endSec": 48.95,
+          "intensity": 0.94,
+          "labelSec": [
+            44.1,
+            48.95
+          ],
+          "label": "Hipocampo (Memória de Gatilho)"
+        },
+        {
+          "id": "vmpfc",
+          "startSec": 46.1,
+          "endSec": 48.95,
+          "intensity": 0.86,
+          "labelSec": [
+            46.1,
+            48.95
+          ],
+          "label": "Córtex Pré-Frontal (↓ Freio)"
+        },
+        {
+          "id": "ofc",
+          "startSec": 46.1,
+          "endSec": 48.95,
+          "intensity": 0.72,
+          "labelSec": [
+            99,
+            99
+          ]
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -2,
+            -6
+          ],
+          "distance": 244,
+          "elevation": 0.34,
+          "azimuth": -1.96,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.03
+      },
+      "subtitles": [
+        {
+          "startSec": 40.75,
+          "endSec": 45.2,
+          "text": "No [[color:#2dd4bf|corte axial]], gatilhos da [[color:#14b8a6|ínsula e hipocampo]]"
+        },
+        {
+          "startSec": 45.2,
+          "endSec": 48.95,
+          "text": "vencem o freio fraco do pré-frontal, gerando a [[color:#fb7185|fissura]]."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_07_tratamento_alcool_3d",
+      "startSec": 48.95,
+      "endSec": 59.9,
+      "layout": "3d-clean",
+      "badge": "TRATAMENTO · ÁLCOOL",
+      "badgeTone": "pharma",
+      "title": "Bloqueio da Recompensa e Proteção",
+      "cortexOpacity": 0.16,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep",
+        "exa",
+        "amygdala",
+        "hippocampus",
+        "ofc",
+        "vmpfc",
+        "lc"
+      ],
+      "visiblePathways": [
+        "1. Mesolímbica (Intoxicação / DA)",
+        "2. Estresse / Abstinência",
+        "4. Gatilhos e Hipofrontalidade (Craving)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "glutamate_excitatory"
+        ],
+        "progressFrom": 0.0,
+        "progressTo": 0.85,
+        "growStartSec": 50.2,
+        "growEndSec": 59.6
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 50.4,
+          "endSec": 55.65,
+          "intensity": 0.92,
+          "labelSec": [
+            50.4,
+            55.65
+          ],
+          "label": "Via Mesolímbica (Naltrexona)"
+        },
+        {
+          "id": "exa",
+          "startSec": 53.06,
+          "endSec": 59.9,
+          "intensity": 0.92,
+          "labelSec": [
+            53.06,
+            59.9
+          ],
+          "label": "Amígdala Estendida (Acamprosato)"
+        },
+        {
+          "id": "hippocampus",
+          "startSec": 55.7,
+          "endSec": 59.9,
+          "intensity": 0.92,
+          "labelSec": [
+            55.7,
+            59.9
+          ],
+          "label": "Hipocampo e Tronco (GABA + Tiamina)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "cut",
+        "to": {
+          "targetRas": [
+            0,
+            -6,
+            -6
+          ],
+          "distance": 218,
+          "elevation": 0.22,
+          "azimuth": -1.12,
+          "fov": 38
+        },
+        "microOrbitDeg": 6.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 48.95,
+          "endSec": 52.9,
+          "text": "No álcool, a [[color:#34d399|naltrexona]] bloqueia o prazer,"
+        },
+        {
+          "startSec": 52.9,
+          "endSec": 55.6,
+          "text": "o [[color:#34d399|acamprosato]] acalma o glutamato"
+        },
+        {
+          "startSec": 55.6,
+          "endSec": 59.9,
+          "text": "e [[color:#34d399|benzodiazepínicos com tiamina]] protegem na abstinência."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_08_opioides_estabilizacao_respiro",
+      "startSec": 59.9,
+      "endSec": 65.5,
+      "layout": "3d-clean",
+      "badge": "TRATAMENTO · OPIOIDES",
+      "badgeTone": "pharma",
+      "title": "Estabilização do Circuito",
+      "cortexOpacity": 0.18,
+      "showBrainstem": true,
+      "labelMode": "hover",
+      "progressiveDisclosure": true,
+      "visibleStructures": [
+        "vta",
+        "accumbens",
+        "vep",
+        "exa",
+        "amygdala",
+        "hippocampus",
+        "vmpfc",
+        "ofc",
+        "lc"
+      ],
+      "visiblePathways": [
+        "1. Mesolímbica (Intoxicação / DA)",
+        "2. Estresse / Abstinência",
+        "4. Gatilhos e Hipofrontalidade (Craving)"
+      ],
+      "pathwaySemantics": {
+        "mode": "therapeutic_restore",
+        "restoreTypes": [
+          "glutamate_excitatory"
+        ],
+        "progressFrom": 0.85,
+        "progressTo": 1.0,
+        "growStartSec": 59.9,
+        "growEndSec": 64.0
+      },
+      "activeHighlights": [
+        {
+          "id": "accumbens",
+          "startSec": 60.8,
+          "endSec": 65.5,
+          "intensity": 0.9,
+          "labelSec": [
+            60.8,
+            65.5
+          ],
+          "label": "Via Mesolímbica (Metadona / Buprenorfina)"
+        },
+        {
+          "id": "lc",
+          "startSec": 61.8,
+          "endSec": 65.5,
+          "intensity": 0.88,
+          "labelSec": [
+            61.8,
+            65.5
+          ],
+          "label": "Locus Coeruleus (Controle da Abstinência)"
+        }
+      ],
+      "cameraSpec": {
+        "transitionType": "tween",
+        "transitionSec": 1.6,
+        "to": {
+          "targetRas": [
+            0,
+            -8,
+            -8
+          ],
+          "distance": 222,
+          "elevation": 0.2,
+          "azimuth": -1.78,
+          "fov": 38
+        },
+        "microOrbitDeg": 5.5,
+        "dollyBreathPct": 0.04
+      },
+      "subtitles": [
+        {
+          "startSec": 59.9,
+          "endSec": 65.5,
+          "text": "Nos opioides, [[color:#34d399|metadona e buprenorfina]] estabilizam o circuito."
+        }
+      ],
+      "contextSubmoduleId": "recompensa_craving"
+    },
+    {
+      "id": "shot_09_cta_outro",
+      "startSec": 65.5,
+      "endSec": 70.3,
+      "layout": "cta-outro",
+      "cortexOpacity": 0.54,
+      "contextSubmoduleId": "recompensa_craving"
+    }
+  ]
+}

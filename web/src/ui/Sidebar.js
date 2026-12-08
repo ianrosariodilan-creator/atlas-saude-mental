@@ -115,6 +115,7 @@ export class Sidebar {
             </button>
             <div class="problems-accordion" id="tutoria-problems-accordion">${problemsHtml}</div>
             <div class="problems-accordion" id="morpho-roteiros-accordion" hidden></div>
+            <div class="problems-accordion" id="videos-catalog-list" hidden></div>
           </div>
         </details>
 
@@ -532,7 +533,7 @@ export class Sidebar {
   }
 
   setAppMode(mode, morphoData = null, allCentroids = null) {
-    this.appMode = mode === 'morpho' ? 'morpho' : 'tutoria';
+    this.appMode = mode === 'morpho' ? 'morpho' : mode === 'videos' ? 'videos' : 'tutoria';
     if (morphoData) {
       this.morphoData = morphoData;
     }
@@ -541,19 +542,38 @@ export class Sidebar {
     }
 
     const summaryEl = this.rootEl.querySelector('#acc-modules-summary');
+    const freeBtn = this.rootEl.querySelector('#btn-free-overview');
     const tutoriaEl = this.rootEl.querySelector('#tutoria-problems-accordion');
     const morphoEl = this.rootEl.querySelector('#morpho-roteiros-accordion');
+    const videosEl = this.rootEl.querySelector('#videos-catalog-list');
     const willisCamBtn = this.rootEl.querySelector('.cam-btn-morpho');
+    const accMri = this.rootEl.querySelector('#acc-mri');
+    const accLayers = this.rootEl.querySelector('#acc-layers');
+    const accClips = this.rootEl.querySelector('#acc-clips');
+    const cameraGrid = this.rootEl.querySelector('#acc-camera .camera-grid');
+    const legendSection = this.rootEl.querySelector('#legend-section');
 
     const isMorpho = this.appMode === 'morpho';
+    const isVideos = this.appMode === 'videos';
+
     if (summaryEl) {
-      summaryEl.textContent = isMorpho
+      summaryEl.textContent = isVideos
+        ? 'Vídeos 3D Interativos (8 Episódios)'
+        : isMorpho
         ? 'Roteiros — Morfofuncional'
         : 'Módulos — 6 Problemas do CEP';
     }
-    if (tutoriaEl) tutoriaEl.hidden = isMorpho;
+    if (freeBtn) freeBtn.hidden = isVideos;
+    if (tutoriaEl) tutoriaEl.hidden = isMorpho || isVideos;
     if (morphoEl) morphoEl.hidden = !isMorpho;
+    if (videosEl) videosEl.hidden = !isVideos;
     if (willisCamBtn) willisCamBtn.hidden = !isMorpho;
+
+    if (accMri) accMri.hidden = isVideos;
+    if (accLayers) accLayers.hidden = isVideos;
+    if (accClips) accClips.hidden = isVideos;
+    if (cameraGrid) cameraGrid.hidden = isVideos;
+    if (legendSection && isVideos) legendSection.hidden = true;
 
     if (isMorpho && morphoEl && this.morphoData && !morphoEl.dataset.bound) {
       morphoEl.innerHTML = (this.morphoData.roteiros || [])
@@ -593,6 +613,83 @@ export class Sidebar {
       });
       morphoEl.dataset.bound = '1';
     }
+  }
+
+  setVideosCatalog(manifestItems = [], watchedSet = new Set(), activeVideoId = null) {
+    const videosEl = this.rootEl.querySelector('#videos-catalog-list');
+    if (!videosEl) return;
+
+    const watchedCount = manifestItems.filter((item) => watchedSet.has(item.id)).length;
+    const fmtDur = (sec) => {
+      const s = Math.max(0, Math.round(sec || 0));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    };
+
+    const itemsHtml = manifestItems
+      .map((item, idx) => {
+        const isWatched = watchedSet.has(item.id);
+        const isActive = item.id === activeVideoId;
+        const dtiBadge = item.hasDtiRgb
+          ? '<span class="video-cat-tag is-dti">DTI-RGB</span>'
+          : '';
+        const watchedBadge = isWatched
+          ? '<span class="video-cat-watched" title="Episódio assistido">✓</span>'
+          : '';
+        return `
+          <button
+            type="button"
+            class="video-cat-btn ${isActive ? 'is-active' : ''}"
+            data-video-id="${item.id}"
+          >
+            <div class="video-cat-top">
+              <span class="video-cat-prob">Ep. ${idx + 1} · ${item.problemLabel.split('—')[0].trim()}</span>
+              <span class="video-cat-meta">${dtiBadge}<span class="video-cat-dur">${fmtDur(item.clinicalEndSec || item.durationSec)}</span>${watchedBadge}</span>
+            </div>
+            <div class="video-cat-title">${item.shortTitle}</div>
+          </button>`;
+      })
+      .join('');
+
+    videosEl.innerHTML = `
+      <div class="video-cat-progress">
+        <span>Progresso: <strong>${watchedCount}/${manifestItems.length}</strong> assistidos</span>
+        <span class="video-cat-hint">Pause e clique no 3D para explorar</span>
+      </div>
+      <div class="video-cat-stack">${itemsHtml}</div>
+    `;
+
+    videosEl.querySelectorAll('.video-cat-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.callbacks.onSelectVideo?.(btn.dataset.videoId);
+      });
+    });
+  }
+
+  setActiveVideoUI(videoId, watchedSet = new Set()) {
+    const videosEl = this.rootEl.querySelector('#videos-catalog-list');
+    if (!videosEl) return;
+    videosEl.querySelectorAll('.video-cat-btn').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.videoId === videoId);
+    });
+    const total = videosEl.querySelectorAll('.video-cat-btn').length;
+    const watchedCount = Array.from(videosEl.querySelectorAll('.video-cat-btn')).filter((btn) =>
+      watchedSet.has(btn.dataset.videoId)
+    ).length;
+    const progStrong = videosEl.querySelector('.video-cat-progress strong');
+    if (progStrong) progStrong.textContent = `${watchedCount}/${total}`;
+    videosEl.querySelectorAll('.video-cat-btn').forEach((btn) => {
+      const vid = btn.dataset.videoId;
+      const metaEl = btn.querySelector('.video-cat-meta');
+      if (!metaEl) return;
+      const existing = metaEl.querySelector('.video-cat-watched');
+      if (watchedSet.has(vid) && !existing) {
+        const span = document.createElement('span');
+        span.className = 'video-cat-watched';
+        span.title = 'Episódio assistido';
+        span.textContent = '✓';
+        metaEl.appendChild(span);
+      }
+    });
   }
 
   setActiveSubmoduleUI(problemId, submodule) {

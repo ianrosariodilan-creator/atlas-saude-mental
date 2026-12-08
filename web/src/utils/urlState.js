@@ -4,7 +4,7 @@ const VALID_LABEL_MODES = new Set(['hidden', 'hover', 'all']);
 const VALID_MRI = new Set(['off', 't1', 't2']);
 const VALID_MRI_PLANES = new Set(['axial', 'coronal', 'sagittal']);
 const VALID_MRI_MODES = new Set(['split', 'overlay']);
-const VALID_MODES = new Set(['tutoria', 'morpho']);
+const VALID_MODES = new Set(['tutoria', 'morpho', 'videos']);
 const VALID_MLAYERS = new Set([
   'willis',
   'territories',
@@ -48,6 +48,11 @@ export function parseHashState() {
   const mlayer = params.get('mlayer');
   if (mlayer && VALID_MLAYERS.has(mlayer)) {
     state.mlayer = mlayer;
+  }
+
+  const video = params.get('video');
+  if (video) {
+    state.video = video;
   }
 
   const subRaw = params.get('sub');
@@ -105,6 +110,7 @@ export function writeHashState({
   mode = 'tutoria',
   msub = null,
   mlayer = 'willis',
+  video = 'tag',
   sub,
   view,
   hemi,
@@ -118,6 +124,15 @@ export function writeHashState({
   ventriclesOnly,
 }) {
   const params = new URLSearchParams();
+  if (mode === 'videos') {
+    params.set('mode', 'videos');
+    params.set('video', video || 'tag');
+    const nextHash = `#${params.toString()}`;
+    if (window.location.hash !== nextHash) {
+      window.history.replaceState(null, '', nextHash);
+    }
+    return;
+  }
   if (mode === 'morpho') {
     params.set('mode', 'morpho');
     params.set('msub', msub || 'free');
