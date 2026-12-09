@@ -422,7 +422,10 @@ function mountAtlasApp({ user, onLogout }) {
     if (studyState.active) {
       studyState.targetSid = null;
       studyState.revealed = false;
-      viewer.setStudyTarget(null);
+      studyState.click3dResult = null;
+      viewer.setStudyTarget(null, {
+        hideAllLabels: appState.mode === 'morpho' && studyState.studySubmode === 'click3d',
+      });
     }
 
     viewer.setFreeOverview({
@@ -871,8 +874,10 @@ function mountAtlasApp({ user, onLogout }) {
       studyState.targetSid = nextSid;
       studyState.revealed = false;
       studyState.click3dResult = null;
-      syncCavernousSelectionFrom3d(nextSid);
       const isClick3d = appState.mode === 'morpho' && studyState.studySubmode === 'click3d';
+      if (!isClick3d) {
+        syncCavernousSelectionFrom3d(nextSid);
+      }
       viewer.setStudyTarget(nextSid, {
         revealed: false,
         pulse: !isClick3d,
@@ -923,6 +928,7 @@ function mountAtlasApp({ user, onLogout }) {
       if (!studyState.active || !studyState.targetSid) return;
       studyState.revealed = true;
       studyState.click3dResult = { status: 'revealed' };
+      syncCavernousSelectionFrom3d(studyState.targetSid);
       const anatomicalName = getMorphoAnatomicalName(studyState.targetSid);
       viewer.setStudyTarget(studyState.targetSid, {
         revealed: true,
@@ -947,7 +953,10 @@ function mountAtlasApp({ user, onLogout }) {
       resetSubmoduleStudy(subId);
       studyState.targetSid = null;
       studyState.revealed = false;
-      viewer.setStudyTarget(null);
+      studyState.click3dResult = null;
+      viewer.setStudyTarget(null, {
+        hideAllLabels: appState.mode === 'morpho' && studyState.studySubmode === 'click3d',
+      });
       renderInspector();
     },
     onToggleVentriclesOnly: () => {
@@ -1453,7 +1462,22 @@ function mountAtlasApp({ user, onLogout }) {
           (userData.kind === 'structure' || userData.kind === 'vascular' || userData.kind === 'tract');
         const isClick3d = appState.mode === 'morpho' && studyState.studySubmode === 'click3d';
 
-        if (isClick3d && studyState.targetSid) {
+        if (isClick3d) {
+          if (!studyState.targetSid) {
+            viewer.clearSelection();
+            return;
+          }
+          if (studyState.revealed) {
+            viewer.setStudyTarget(studyState.targetSid, {
+              revealed: true,
+              pulse: false,
+              animateCamera: false,
+              anatomicalName: getMorphoAnatomicalName(studyState.targetSid),
+              hideAllLabels: true,
+              selectMesh: true,
+            });
+            return;
+          }
           if (!isPickableHit) {
             viewer.clearSelection();
             return;
@@ -1461,6 +1485,7 @@ function mountAtlasApp({ user, onLogout }) {
           if (userData.id === studyState.targetSid) {
             studyState.revealed = true;
             studyState.click3dResult = { status: 'correct' };
+            syncCavernousSelectionFrom3d(studyState.targetSid);
             const subId = activeSubmodule?.id || 'free';
             setStructureStudyStatus(subId, studyState.targetSid, 'dominei');
             viewer.setStudyTarget(studyState.targetSid, {
@@ -1578,6 +1603,9 @@ function mountAtlasApp({ user, onLogout }) {
         return;
       }
       if (studyState.active) {
+        if (appState.mode === 'morpho' && studyState.studySubmode === 'click3d') {
+          return;
+        }
         studyState.targetSid = sid;
         studyState.revealed = false;
         viewer.setStudyTarget(sid, { revealed: false, pulse: false, animateCamera: true });
@@ -2255,8 +2283,11 @@ function mountAtlasApp({ user, onLogout }) {
 
     studyState.targetSid = null;
     studyState.revealed = false;
+    studyState.click3dResult = null;
     if (studyState.active) {
-      viewer.setStudyTarget(null);
+      viewer.setStudyTarget(null, {
+        hideAllLabels: appState.mode === 'morpho' && studyState.studySubmode === 'click3d',
+      });
     }
     renderInspector(null);
 
@@ -2345,7 +2376,12 @@ function mountAtlasApp({ user, onLogout }) {
           syncOverviewBottomBar();
           studyState.targetSid = null;
           studyState.revealed = false;
-          if (studyState.active) viewer.setStudyTarget(null);
+          studyState.click3dResult = null;
+          if (studyState.active) {
+            viewer.setStudyTarget(null, {
+              hideAllLabels: appState.mode === 'morpho' && studyState.studySubmode === 'click3d',
+            });
+          }
           renderInspector(null);
           if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
           syncUrl();
@@ -2380,7 +2416,12 @@ function mountAtlasApp({ user, onLogout }) {
         syncOverviewBottomBar();
         studyState.targetSid = null;
         studyState.revealed = false;
-        if (studyState.active) viewer.setStudyTarget(null);
+        studyState.click3dResult = null;
+        if (studyState.active) {
+          viewer.setStudyTarget(null, {
+            hideAllLabels: appState.mode === 'morpho' && studyState.studySubmode === 'click3d',
+          });
+        }
         renderInspector(null);
         if (appState.mri !== 'off' && appState.mriMode === 'split') refreshMri();
         syncUrl();

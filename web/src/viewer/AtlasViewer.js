@@ -168,6 +168,8 @@ export class AtlasViewer {
     this.guidedFocus = null; // { structureIds: Set<string>, pathwayIndices: Set<number> }
     this.pulsingStructureId = null;
     this._pulseElapsed = 0;
+    this.studyTargetSelected = false;
+    this.studyBlindHover = false;
     this._alertPulseElapsed = 0;
     this._alertMap = new Map();
     this._alertSprites = [];
@@ -535,6 +537,7 @@ export class AtlasViewer {
     this.hoveredObject = null;
     this.externalFocus = null;
     this.pulsingStructureId = null;
+    this.studyTargetSelected = false;
     this.renderer.domElement.style.cursor = 'grab';
     this.onHover?.(null);
     this._refreshCrossHighlight();
@@ -1291,9 +1294,17 @@ export class AtlasViewer {
       selectMesh = true,
     } = {}
   ) {
+    this.studyBlindHover = Boolean(hideAllLabels);
+    if (this.studyBlindHover && this.hoveredObject) {
+      this.hoveredObject = null;
+      this.renderer.domElement.style.cursor = 'grab';
+      this.onHover?.(null);
+    }
+
     if (!sid) {
       this.pulsingStructureId = null;
       this.selectedObject = null;
+      this.studyTargetSelected = false;
       this.labelOverlay.setStudyState({ active: true, targetId: null, revealedName: null, hideAllLabels });
       this._refreshCrossHighlight();
       return;
@@ -1305,6 +1316,7 @@ export class AtlasViewer {
     const preferredHemi = this.hemiFilter !== 'both' ? this.hemiFilter : 'right';
     const targetMesh = allCandidates.find((m) => m.userData.hemisphere === preferredHemi) || allCandidates[0];
 
+    this.studyTargetSelected = Boolean(selectMesh);
     this.selectedObject = selectMesh ? targetMesh || null : null;
     this.pulsingStructureId = pulse ? sid : null;
     this._pulseElapsed = 0;
@@ -1323,6 +1335,8 @@ export class AtlasViewer {
   }
 
   setStudyMaskActive(active, { hideAllLabels = false } = {}) {
+    this.studyBlindHover = Boolean(active && hideAllLabels);
+    this.studyTargetSelected = false;
     if (!active) {
       this.pulsingStructureId = null;
       this.selectedObject = null;
@@ -1341,6 +1355,8 @@ export class AtlasViewer {
     this.hoveredObject = null;
     this.externalFocus = null;
     this.pulsingStructureId = null;
+    this.renderer.domElement.style.cursor = 'grab';
+    this.onHover?.(null);
     this.labelOverlay.setStudyState({ active: true, targetId: null, revealedName: null, hideAllLabels });
     this._refreshCrossHighlight();
   }
@@ -1657,17 +1673,21 @@ export class AtlasViewer {
       selData?.kind === 'vascular' || selData?.kind === 'structure' || selData?.kind === 'tract'
         ? selData.id
         : null;
+    const activeStudyTargetId =
+      this.labelOverlay.studyState.active && this.studyTargetSelected
+        ? this.labelOverlay.studyState.targetId
+        : null;
     this.vascularRenderer.applyHighlight({
       selectedId: vascSelectedId,
       hoveredId: vascHoveredId,
       highlightedIds: active ? structureIds : null,
-      studyTargetId: this.labelOverlay.studyState.active ? this.labelOverlay.studyState.targetId : null,
+      studyTargetId: activeStudyTargetId,
     });
     this.fiberTractRenderer.applyHighlight({
       selectedId: vascSelectedId,
       hoveredId: vascHoveredId,
       highlightedIds: active ? structureIds : null,
-      studyTargetId: this.labelOverlay.studyState.active ? this.labelOverlay.studyState.targetId : null,
+      studyTargetId: activeStudyTargetId,
     });
 
     const selectedPwIdx = selData?.kind === 'pathway' ? selData.pathwayIndex : null;
@@ -1721,6 +1741,7 @@ export class AtlasViewer {
   }
 
   _setHoveredObject(obj) {
+    if (this.studyBlindHover) obj = null;
     if (this.hoveredObject === obj) return;
     this.hoveredObject = obj;
     this.renderer.domElement.style.cursor = obj ? 'pointer' : 'grab';
@@ -1753,6 +1774,7 @@ export class AtlasViewer {
         this._refreshCrossHighlight();
         this.onSelect?.(hit.userData);
         if (
+          this.selectedObject === hit &&
           (hit.userData.kind === 'structure' ||
             hit.userData.kind === 'vascular' ||
             hit.userData.kind === 'tract') &&
